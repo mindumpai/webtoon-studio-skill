@@ -1,0 +1,127 @@
+# Webtoon Skill
+
+Build a vertical-scroll webtoon end to end from any story: intake,
+episode division, characters, backgrounds, director breakdown, dialogue
+and communication (exact words, bubbles, tails, and who hands what to
+whom), continuity, reader criteria, blind audit, scroll reader and
+library, metadata, and video clip handoff.
+
+It works for any series because the workflow is fixed and the look is a
+per-series lock: bordered or borderless panels, flat or cinematic
+style, short indie episodes or long drama episodes are all chosen once
+at intake and then held. Free tools only, no copied art or text.
+
+## Install
+
+This is a skill folder plus plain files. Two ways to use it:
+
+**As an agent skill.** Copy this folder into your agent's skills
+directory (or point your agent at it). The agent reads `SKILL.md`,
+which routes it to the reference and template for each step.
+
+**As a human workflow.** Read `SKILL.md` top to bottom, then follow the
+references in order. The templates are fill-in files; the scripts do
+the counting and checking.
+
+Requirements: Python 3 for the scripts. Standard library only, nothing
+to install, no accounts, no paid tools.
+
+## Quickstart
+
+Create an episode folder from the templates:
+
+    python3 scripts/scaffold_series.py ~/my-series --title "My Series"
+
+Or a library that holds webtoons and their episodes, then add episodes
+to it (episode 2, 3, 4, ...). Adding an episode creates its folder and
+relinks the library page (webtoon -> episodes in order -> reader):
+
+    python3 scripts/scaffold_series.py ~/my-library --library --title "My Library"
+    python3 scripts/scaffold_series.py ~/my-library --add-episode 1 --webtoon "My Series"
+    python3 scripts/scaffold_series.py ~/my-library --add-episode 2 --webtoon "My Series"
+    python3 scripts/validate.py ~/my-library
+
+Plan how a story divides into episodes and segments:
+
+    python3 scripts/divide_episodes.py --panels 112 --per-episode 56
+    # Episode 1: 56 panels, 14 segments [4, 4, ...]
+    # Episode 2: 56 panels, 14 segments [4, 4, ...]
+
+Or from beats (one beat is one turn of the story):
+
+    python3 scripts/divide_episodes.py --beats 28 --panels-per-beat 2
+
+Check a series folder before review or publishing:
+
+    python3 scripts/validate.py examples/mini-example
+    # PASS: metadata fields complete, paths resolve, statuses valid
+    # PASS: episode division math (12 panels in 3 segments)
+    # PASS: every speaker is registered (Jonah, Mina)
+    # PASS: registry complete (2 characters)
+    # PASS: continuity ledger complete, checklist all ticked
+    # PASS: reader criteria, background plates, and blind audit present and consistent
+    # PASS: reader links resolve, cover first, segments in reading order
+    # RESULT: PASS (7 passed, 0 failed)
+
+    python3 scripts/validate.py examples/library
+    # PASS: library links resolve in webtoon/episode order and every episode passes
+    # RESULT: PASS (1 passed, 0 failed)
+
+The validator checks episode division math, registry completeness
+(every cast member and speaker registered, every sheet present),
+continuity checklist, reader-criteria/background plates/blind audit,
+metadata fields, types, placeholder TODOs, and that every metadata
+path resolves. Reader links must resolve and run cover first, then
+segments in reading order. Point it at a library folder and it also
+checks webtoon/episode order and every library-page link. It prints
+each failure in plain words, never a traceback.
+
+Run the tests:
+
+    python3 -m unittest discover -s tests -v
+
+## Example run
+
+`examples/mini-example/` is a complete tiny series, "The Last Ferry
+Bell": 12 panels, 3 segments, 2 characters, with intake, story bible,
+character sheets and registry, dialogue script, continuity ledger,
+reader page, and metadata. Segment files are simple placeholder
+images so the structure validates end to end; replace them with real
+art in your own series. `examples/sqquishy-folk/` shows the same
+structure for a slime-town drama series. Structure only: no art, text,
+or character designs are copied from that project.
+`examples/library/` is a library with one webtoon and two episodes:
+library page -> episodes in order -> episode readers.
+
+A real run goes: scaffold, fill intake and lock form/style/length,
+divide the story, design and register the cast, plate the backgrounds,
+write director breakdown and exact dialogue, keep the continuity
+ledger beside the script, generate segments, blind-audit at phone
+width, fix by editing, reaudit, build the scroll reader, write
+metadata, validate, get the owner's approval, then publish. Video
+clips come after the webtoon is approved, never before.
+
+## Layout
+
+    SKILL.md          entry point: workflow, locks, gates
+    references/       one file per topic, read the step you are on
+    templates/        fill-in files for every production document
+    scripts/          scaffold, divide, validate (stdlib Python)
+    examples/         worked episode folders and a library, all passing
+    tests/            unittest suite for the scripts and repo shape
+    LICENSE           MIT licence for the original work in this repo
+    LICENSES/         Apache-2.0 text for the adapted form-grammar parts
+    NOTICE            which parts are Apache-2.0, and the changes made
+
+## Credits and licence
+
+Mixed licensing, stated plainly. The original work in this repo
+(scripts, tests, templates, examples, most references) is MIT, see
+`LICENSE`. The scroll form grammar and style-lock method adapted from
+build-scroll-webtoon and base-webtoon-style are under the Apache
+License 2.0: full text in `LICENSES/Apache-2.0.txt`, the exact adapted
+parts and changes listed in `NOTICE`. Sources and adaptation notes are
+in `CREDITS.md`. Short version: comic, character, and storyboard craft
+adapted from Awesome Muse Skills catalog originals (MIT); character
+idea-library study credited to Koda (@aimikoda); storytelling method
+inspired by OpenMontage (AGPL) with no code or text copied.
