@@ -1,0 +1,615 @@
+#!/usr/bin/env python3
+"""Validate a webtoon episode folder, or a whole library, before
+review or publishing.
+
+Usage:
+    python3 scripts/validate.py path/to/episode-folder
+    python3 scripts/validate.py path/to/library-folder
+
+Exit code 0 means every check passed. Each failure is printed in plain
+words so a person or an agent can fix exactly that thing. Bad input
+(wrong types, placeholder TODOs, broken JSON) fails in plain words,
+never with a traceback.
+
+An episode folder looks like this (scripts/scaffold_series.py makes it):
+
+    episode-01/
+      metadata.json            title, slug, panels, cast, status, paths
+      episode-plan.json        total_panels + segments (file, panels, beat)
+      characters/registry.json one row per character: the single source
+      characters/sheets/*.md   one sheet per registered character
+      backgrounds/*.md         one plate record per place
+      script/dialogue-script.md   speakers written as **Name:** line
+      script/continuity-ledger.md sections + checklist, all ticked
+      script/reader-criteria.md   questions a first reader must answer
+      webtoon/cover.svg, 01.svg, 02.svg, ...   segment files in order
+      webtoon/blind-audit.md   blind retell with a PASS/FAIL verdict
+      reader/index.html        cover first, then segments in reading order
+
+A library folder holds webtoons, each holding episode folders:
+
+    library/
+      library.json   title, slug, webtoons -> episodes (number, title, path)
+      index.html     library page linking every episode reader, in order
+      my-webtoon/episode-01/   an episode folder as above
+      my-webtoon/episode-02/
+
+Checks: required files; metadata fields, types, placeholder TODOs, and
+that every metadata path (cover, script, director, video plan) resolves;
+audit/publish status values; episode division math (segment panels sum
+to the total, 1-5 panels per segment, beats filled, files exist);
+registry completeness (every cast member and every speaker is
+registered, every registered sheet exists, no unregistered sheet);
+continuity ledger sections present, no TODOs, checklist all ticked;
+reader-criteria and background plates present with no TODOs; blind
+audit present with a verdict matching audit_status; reader links
+resolve and run cover first, then segments in episode-plan order.
+For a library: webtoon/episode order, library page links resolve to
+each episode reader (with its cover) in that exact order, and every
+episode folder passes the episode checks above.
+"""
+import json
+import re
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+
+METADATA_FIELDS = ["title", "slug", "episode_number", "panels", "segments",
+                   "synopsis", "cover", "cast", "script", "director",
+                   "video_plan", "credits", "audit_status",
+                   "publish_status"]
+METADATA_PATH_FIELDS = ["cover", "script", "director", "video_plan"]
+REGISTRY_FIELDS = ["name", "role", "sheet", "identity_block", "palette",
+                   "voice", "status", "version"]
+CONTINUITY_SECTIONS = ["Cast locks", "Geography locks", "Prop locks",
+                       "Time and light", "Wardrobe", "Hard bans",
+                       "State changes"]
+MAX_PANELS_PER_SEGMENT = 5
+SPEAKER_RE = re.compile(r"\*\*([^*:\n]+):\*\*")
+# Uppercase markers only, so the word "example" in normal prose is fine.
+PLACEHOLDER_RE = re.compile(r"\b(TODO|EXAMPLE)\b|todo-")
+AUDIT_STATUS_RE = re.compile(r"^(not audited|pass|fail)\b", re.IGNORECASE)
+PUBLISH_STATUS_RE = re.compile(r"^(unpublished|published|scheduled)\b",
+                               re.IGNORECASE)
+DATE_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
+
+
+class Result:
+    def __init__(self):
+        self.passes = []
+        self.failures = []
+
+    def ok(self, message):
+        self.passes.append(message)
+
+    def fail(self, message):
+        self.failures.append(message)
+
+    @property
+    def passed(self):
+        return not self.failures
+
+    def report(self):
+        lines = ["PASS: " + m for m in self.passes]
+        lines += ["FAIL: " + m for m in self.failures]
+        lines.append("RESULT: %s (%d passed, %d failed)"
+                     % ("PASS" if self.passed else "FAIL",
+                        len(self.passes), len(self.failures)))
+        return "\n".join(lines)
+
+
+def _is_int(value):
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _is_placeholder(value):
+    if isinstance(value, str):
+        return bool(PLACEHOLDER_RE.search(value))
+    if isinstance(value, list):
+        return any(_is_placeholder(v) for v in value)
+    return False
+
+
+def _load_json(path, result, label):
+    if not path.is_file():
+        result.fail("%s is missing (%s)" % (label, path.name))
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        result.fail("%s is not valid JSON: %s" % (label, exc))
+        return None
+    except (OSError, UnicodeDecodeError) as exc:
+        result.fail("%s could not be read: %s" % (label, exc))
+        return None
+    if not isinstance(data, dict):
+        result.fail("%s must be a JSON object, not %s"
+                    % (label, type(data).__name__))
+        return None
+    return data
+
+
+def _read_text(path, result, label):
+    try:
+        return path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        result.fail("%s could not be read: %s" % (label, exc))
+        return None
+
+
+def _check_metadata(series, result):
+    before = len(result.failures)
+    meta = _load_json(series / "metadata.json", result, "metadata")
+    if meta is None:
+        return None
+    missing = [f for f in METADATA_FIELDS
+               if meta.get(f) in (None, "", [])]
+    if missing:
+        result.fail("metadata is missing field(s): " + ", ".join(missing))
+    for field in ("episode_number", "panels", "segments"):
+        value = meta.get(field)
+        if value is not None and not (_is_int(value) and value >= 1):
+            result.fail("metadata %s must be a whole number of 1 or more, "
+                        "not %r" % (field, value))
+    for field in ("title", "slug", "synopsis", "credits"):
+        value = meta.get(field)
+        if value is not None and not isinstance(value, str):
+            result.fail("metadata %s must be text, not %r" % (field, value))
+    cast = meta.get("cast")
+    if cast is not None and not (
+            isinstance(cast, list)
+            and all(isinstance(c, str) and c for c in cast)):
+        result.fail("metadata cast must be a list of character names")
+    for field in METADATA_FIELDS:
+        if _is_placeholder(meta.get(field)):
+            result.fail("metadata %s still holds a TODO/EXAMPLE "
+                        "placeholder: %r" % (field, meta.get(field)))
+    for field in METADATA_PATH_FIELDS:
+        value = meta.get(field)
+        if value is None:
+            continue
+        if not isinstance(value, str):
+            result.fail("metadata %s must be a file path, not %r"
+                        % (field, value))
+        elif not (series / value).is_file():
+            result.fail("metadata %s file does not exist: %s"
+                        % (field, value))
+    audit = meta.get("audit_status")
+    if isinstance(audit, str) and audit:
+        match = AUDIT_STATUS_RE.match(audit)
+        if not match or "/" in audit:
+            result.fail("metadata audit_status must start with 'not "
+                        "audited', 'pass', or 'fail' (one value, with a "
+                        "date), not %r" % audit)
+        elif match.group(1).lower() in ("pass", "fail") \
+                and not DATE_RE.search(audit):
+            result.fail("metadata audit_status %r needs the audit date "
+                        "(YYYY-MM-DD)" % audit)
+    publish = meta.get("publish_status")
+    if isinstance(publish, str) and publish \
+            and not PUBLISH_STATUS_RE.match(publish):
+        result.fail("metadata publish_status must start with "
+                    "'unpublished', 'published', or 'scheduled', not %r"
+                    % publish)
+    if len(result.failures) == before:
+        result.ok("metadata fields complete, paths resolve, statuses valid")
+    return meta
+
+
+def _check_division(series, meta, result):
+    before = len(result.failures)
+    plan = _load_json(series / "episode-plan.json", result, "episode plan")
+    if plan is None:
+        return []
+    segments = plan.get("segments")
+    total = plan.get("total_panels")
+    if not isinstance(segments, list) or not segments:
+        result.fail("episode plan segments must be a non-empty list")
+        return []
+    if not (_is_int(total) and total >= 1):
+        result.fail("episode plan total_panels must be a whole number of "
+                    "1 or more, not %r" % (total,))
+    files = []
+    summed = 0
+    math_ok = _is_int(total)
+    for index, seg in enumerate(segments, 1):
+        if not isinstance(seg, dict):
+            result.fail("episode plan segment %d must be an object with "
+                        "file, panels, and beat" % index)
+            math_ok = False
+            continue
+        panels = seg.get("panels")
+        if not _is_int(panels):
+            result.fail("segment %s panels must be a whole number, not %r"
+                        % (seg.get("file"), panels))
+            math_ok = False
+        else:
+            summed += panels
+            if not 1 <= panels <= MAX_PANELS_PER_SEGMENT:
+                result.fail("segment %s has %s panels; keep 1-%d per "
+                            "segment and split bigger ones"
+                            % (seg.get("file"), panels,
+                               MAX_PANELS_PER_SEGMENT))
+        beat = seg.get("beat")
+        if not isinstance(beat, str) or not beat:
+            result.fail("segment %s has no beat" % seg.get("file"))
+        elif _is_placeholder(beat):
+            result.fail("segment %s beat still holds a TODO placeholder"
+                        % seg.get("file"))
+        rel = seg.get("file")
+        if not isinstance(rel, str) or not rel:
+            result.fail("episode plan segment %d has no file path" % index)
+            continue
+        files.append(rel)
+        if not (series / rel).is_file():
+            result.fail("segment file does not exist: " + rel)
+    if math_ok and total != summed:
+        result.fail("division math: segment panels sum to %s but "
+                    "total_panels is %s" % (summed, total))
+    elif math_ok and meta and _is_int(meta.get("panels")) \
+            and meta.get("panels") != total:
+        result.fail("division math: metadata panels %s != episode plan "
+                    "total_panels %s" % (meta.get("panels"), total))
+    elif math_ok and meta and _is_int(meta.get("segments")) \
+            and meta.get("segments") != len(segments):
+        result.fail("division math: metadata segments %s != %d segments "
+                    "in episode plan" % (meta.get("segments"), len(segments)))
+    if len(files) != len(set(files)):
+        result.fail("segment files are not unique")
+    if len(result.failures) == before:
+        result.ok("episode division math (%s panels in %d segments)"
+                  % (total, len(segments)))
+    return files
+
+
+def _check_registry(series, meta, result):
+    before = len(result.failures)
+    data = _load_json(series / "characters" / "registry.json", result,
+                      "character registry")
+    if data is None:
+        return
+    entries = data.get("characters")
+    if not isinstance(entries, list) or not entries:
+        result.fail("character registry characters must be a non-empty list")
+        return
+    names = []
+    registered_sheets = set()
+    for entry in entries:
+        if not isinstance(entry, dict):
+            result.fail("registry entry must be an object, not %r" % (entry,))
+            continue
+        missing = [f for f in REGISTRY_FIELDS if not entry.get(f)]
+        if missing:
+            result.fail("registry entry %r is missing: %s"
+                        % (entry.get("name"), ", ".join(missing)))
+        for field in REGISTRY_FIELDS:
+            if _is_placeholder(entry.get(field)):
+                result.fail("registry entry %r field %s still holds a "
+                            "TODO/EXAMPLE placeholder"
+                            % (entry.get("name"), field))
+        names.append(entry.get("name"))
+        sheet = entry.get("sheet")
+        if isinstance(sheet, str) and sheet:
+            registered_sheets.add(Path(sheet).name)
+            if not (series / sheet).is_file():
+                result.fail("character sheet does not exist for %s: %s"
+                            % (entry.get("name"), sheet))
+        elif sheet is not None:
+            result.fail("registry entry %r sheet must be a file path"
+                        % (entry.get("name"),))
+    if len(names) != len(set(names)):
+        result.fail("registry has duplicate character names")
+    cast = (meta or {}).get("cast")
+    if isinstance(cast, list):
+        for person in cast:
+            if person not in names:
+                result.fail("cast member %s is not in the registry" % person)
+    script = series / "script" / "dialogue-script.md"
+    if not script.is_file():
+        result.fail("dialogue script is missing (script/dialogue-script.md)")
+    else:
+        text = _read_text(script, result, "dialogue script")
+        if text is not None:
+            speakers = set(SPEAKER_RE.findall(text))
+            unregistered = [s for s in sorted(speakers) if s not in names]
+            for speaker in unregistered:
+                result.fail("speaker %s speaks in the script but is not in "
+                            "the registry (sheet first, then panels)"
+                            % speaker)
+            if speakers and not unregistered:
+                result.ok("every speaker is registered (%s)"
+                          % ", ".join(sorted(speakers)))
+    sheets_dir = series / "characters" / "sheets"
+    if sheets_dir.is_dir():
+        for sheet_file in sorted(sheets_dir.glob("*.md")):
+            if sheet_file.name not in registered_sheets:
+                result.fail("sheet file %s is not in the registry"
+                            % sheet_file.name)
+    if len(result.failures) == before:
+        result.ok("registry complete (%d characters)" % len(entries))
+
+
+def _check_continuity(series, result):
+    before = len(result.failures)
+    ledger = series / "script" / "continuity-ledger.md"
+    if not ledger.is_file():
+        result.fail("continuity ledger is missing "
+                    "(script/continuity-ledger.md)")
+        return
+    text = _read_text(ledger, result, "continuity ledger")
+    if text is None:
+        return
+    for section in CONTINUITY_SECTIONS:
+        if section.lower() not in text.lower():
+            result.fail("continuity ledger is missing section: " + section)
+    if _is_placeholder(text):
+        result.fail("continuity ledger still holds TODO/EXAMPLE "
+                    "placeholders")
+    unticked = [ln.strip() for ln in text.splitlines()
+                if ln.strip().startswith("- [ ]")]
+    for item in unticked:
+        result.fail("continuity checklist item not done: " + item)
+    if len(result.failures) == before:
+        result.ok("continuity ledger complete, checklist all ticked")
+
+
+def _check_criteria_plates_audit(series, meta, result):
+    before = len(result.failures)
+    criteria = series / "script" / "reader-criteria.md"
+    if not criteria.is_file():
+        result.fail("reader criteria is missing "
+                    "(script/reader-criteria.md)")
+    else:
+        text = _read_text(criteria, result, "reader criteria")
+        if text is not None and _is_placeholder(text):
+            result.fail("reader criteria still holds TODO/EXAMPLE "
+                        "placeholders")
+    plates_dir = series / "backgrounds"
+    plates = sorted(plates_dir.glob("*.md")) if plates_dir.is_dir() else []
+    if not plates:
+        result.fail("no background plate records found (backgrounds/*.md)")
+    for plate in plates:
+        if _is_placeholder(plate.name):
+            result.fail("background plate %s is still an EXAMPLE "
+                        "placeholder; rename and fill it" % plate.name)
+            continue
+        text = _read_text(plate, result, "background plate " + plate.name)
+        if text is not None and _is_placeholder(text):
+            result.fail("background plate %s still holds TODO/EXAMPLE "
+                        "placeholders" % plate.name)
+    audit_file = series / "webtoon" / "blind-audit.md"
+    audit = (meta or {}).get("audit_status")
+    status = None
+    if isinstance(audit, str):
+        match = AUDIT_STATUS_RE.match(audit)
+        if match and "/" not in audit:
+            status = match.group(1).lower()
+    if not audit_file.is_file():
+        result.fail("blind audit is missing (webtoon/blind-audit.md)")
+    elif status in ("pass", "fail"):
+        text = _read_text(audit_file, result, "blind audit")
+        if text is not None:
+            if _is_placeholder(text):
+                result.fail("blind audit still holds TODO/EXAMPLE "
+                            "placeholders")
+            verdict = re.search(r"verdict:?\s*\**\s*(PASS|FAIL)\b",
+                                text, re.IGNORECASE)
+            if not verdict:
+                result.fail("blind audit has no 'Verdict: PASS' or "
+                            "'Verdict: FAIL' line")
+            elif verdict.group(1).lower() != status:
+                result.fail("blind audit verdict is %s but metadata "
+                            "audit_status is %r"
+                            % (verdict.group(1).upper(), audit))
+    if len(result.failures) == before:
+        result.ok("reader criteria, background plates, and blind audit "
+                  "present and consistent")
+
+
+class _LinkParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+
+    def handle_starttag(self, tag, attrs):
+        for key, value in attrs:
+            if key in ("href", "src") and value:
+                self.links.append(value)
+
+
+def _resolved_links(page, result, label):
+    """Local links of an HTML page, resolved, in page order."""
+    text = _read_text(page, result, label)
+    if text is None:
+        return []
+    parser = _LinkParser()
+    parser.feed(text)
+    resolved = []
+    for link in parser.links:
+        if link.startswith(("http://", "https://", "mailto:", "#", "data:")):
+            continue
+        target = (page.parent / link.split("#")[0]).resolve()
+        resolved.append((link, target))
+        if not target.is_file():
+            result.fail("%s link does not resolve to a real file: %s"
+                        % (label, link))
+    return resolved
+
+
+def _order_failure(result, label, expected, actual_targets, order_words):
+    expected_targets = [t for _, t in expected]
+    if actual_targets == expected_targets:
+        return
+    lookup = {t: name for name, t in expected}
+
+    def names(targets):
+        return ", ".join(lookup.get(t, str(t)) for t in targets) or "(none)"
+
+    result.fail("%s links are missing, duplicated, or out of order: "
+                "page links run %s, but order is %s: %s"
+                % (label, names(actual_targets), order_words,
+                   names(expected_targets)))
+
+
+def _check_reader(series, meta, segment_files, result):
+    before = len(result.failures)
+    reader = series / "reader" / "index.html"
+    if not reader.is_file():
+        result.fail("reader page is missing (reader/index.html)")
+        return
+    cover = (meta or {}).get("cover")
+    expected = []
+    if isinstance(cover, str) and cover:
+        expected.append((cover, (series / cover).resolve()))
+    else:
+        result.fail("reader cannot be checked for cover order: metadata "
+                    "cover is missing")
+    expected += [(rel, (series / rel).resolve()) for rel in segment_files]
+    links = _resolved_links(reader, result, "reader")
+    expected_targets = [t for _, t in expected]
+    actual = [t for _, t in links if t in expected_targets]
+    _order_failure(result, "reader", expected, actual,
+                   "cover first, then segments in episode-plan order")
+    if len(result.failures) == before:
+        result.ok("reader links resolve, cover first, segments in "
+                  "reading order")
+
+
+def _validate_episode(series, result):
+    meta = _check_metadata(series, result)
+    segment_files = _check_division(series, meta, result)
+    _check_registry(series, meta, result)
+    _check_continuity(series, result)
+    _check_criteria_plates_audit(series, meta, result)
+    _check_reader(series, meta, segment_files, result)
+    return meta
+
+
+def _validate_library(library, result):
+    before = len(result.failures)
+    data = _load_json(library / "library.json", result, "library")
+    if data is None:
+        return
+    for field in ("title", "slug"):
+        value = data.get(field)
+        if not isinstance(value, str) or not value:
+            result.fail("library %s must be text" % field)
+        elif _is_placeholder(value):
+            result.fail("library %s still holds a TODO placeholder" % field)
+    webtoons = data.get("webtoons")
+    if not isinstance(webtoons, list) or not webtoons:
+        result.fail("library webtoons must be a non-empty list")
+        return
+    expected_links = []
+    seen_slugs = set()
+    for webtoon in webtoons:
+        if not isinstance(webtoon, dict):
+            result.fail("library webtoon entry must be an object")
+            continue
+        title = webtoon.get("title")
+        slug = webtoon.get("slug")
+        for field, value in (("title", title), ("slug", slug)):
+            if not isinstance(value, str) or not value:
+                result.fail("library webtoon %s must be text" % field)
+            elif _is_placeholder(value):
+                result.fail("library webtoon %s still holds a TODO "
+                            "placeholder" % field)
+        if slug in seen_slugs:
+            result.fail("library has two webtoons with slug %r" % slug)
+        seen_slugs.add(slug)
+        episodes = webtoon.get("episodes")
+        if not isinstance(episodes, list) or not episodes:
+            result.fail("webtoon %r episodes must be a non-empty list"
+                        % title)
+            continue
+        numbers = [e.get("episode_number") if isinstance(e, dict) else None
+                   for e in episodes]
+        if not all(_is_int(n) and n >= 1 for n in numbers):
+            result.fail("webtoon %r episode_number values must be whole "
+                        "numbers of 1 or more" % title)
+        elif numbers != sorted(numbers) or len(set(numbers)) != len(numbers):
+            result.fail("webtoon %r episodes must be listed once each, "
+                        "in ascending episode_number order (got %s)"
+                        % (title, numbers))
+        for episode in episodes:
+            if not isinstance(episode, dict):
+                result.fail("webtoon %r episode entry must be an object"
+                            % title)
+                continue
+            number = episode.get("episode_number")
+            path = episode.get("path")
+            label = "%s episode %s" % (title, number)
+            if not isinstance(path, str) or not path:
+                result.fail("%s has no folder path in library.json" % label)
+                continue
+            folder = (library / path).resolve()
+            if library.resolve() not in folder.parents:
+                result.fail("%s path %s points outside the library folder"
+                            % (label, path))
+                continue
+            if not folder.is_dir():
+                result.fail("%s folder does not exist: %s" % (label, path))
+                continue
+            sub = Result()
+            meta = _validate_episode(folder, sub)
+            for failure in sub.failures:
+                result.fail("%s: %s" % (label, failure))
+            if meta is not None and _is_int(number) \
+                    and meta.get("episode_number") != number:
+                result.fail("%s: metadata episode_number is %r, library "
+                            "says %s" % (label, meta.get("episode_number"),
+                                         number))
+            expected_links.append(
+                ("%s reader" % label,
+                 (folder / "reader" / "index.html").resolve()))
+            cover = (meta or {}).get("cover")
+            if isinstance(cover, str) and cover:
+                expected_links.append(
+                    ("%s cover" % label, (folder / cover).resolve()))
+    page = library / "index.html"
+    if not page.is_file():
+        result.fail("library page is missing (index.html)")
+    else:
+        links = _resolved_links(page, result, "library page")
+        expected_targets = [t for _, t in expected_links]
+        actual = [t for _, t in links if t in expected_targets]
+        _order_failure(result, "library page", expected_links, actual,
+                       "webtoon by webtoon, episodes ascending, reader "
+                       "with its cover")
+    if len(result.failures) == before:
+        result.ok("library links resolve in webtoon/episode order and "
+                  "every episode passes")
+
+
+def validate_series(series_dir):
+    """Validate an episode folder, or a library folder (library.json)."""
+    series = Path(series_dir)
+    result = Result()
+    if not series.is_dir():
+        result.fail("series folder does not exist: %s" % series)
+        return result
+    if (series / "library.json").is_file():
+        _validate_library(series, result)
+    else:
+        _validate_episode(series, result)
+    return result
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if len(argv) != 1:
+        print("usage: python3 scripts/validate.py path/to/episode-or-"
+              "library-folder")
+        return 2
+    try:
+        result = validate_series(argv[0])
+    except OSError as exc:
+        print("FAIL: could not read %s: %s" % (argv[0], exc))
+        print("RESULT: FAIL (0 passed, 1 failed)")
+        return 1
+    print(result.report())
+    return 0 if result.passed else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

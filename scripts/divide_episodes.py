@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""Divide a story into long scroll episodes and generated segments.
+
+The math, in plain words:
+
+- An episode is a long vertical scroll made of panels.
+- Panels are produced in segments (one generated image holds a few
+  panels). 3-4 panels per segment is the working range; 1-2 for a big
+  reveal, 5 at most. 6 or more must be split, so this script refuses it.
+- Segment count = ceil(total_panels / panels_per_segment). The panels
+  are then spread as evenly as possible across those segments, so no
+  segment is much bigger than another and the last segment is never a
+  leftover stub. Example: 57 panels at 4 per segment -> 15 segments:
+  twelve of 4 and three of 3 (57 = 12*4 + 3*3), not fourteen of 4 plus
+  a lonely 1.
+- Episodes work the same way one level up: episode count =
+  ceil(total_panels / panels_per_episode), panels spread evenly, so a
+  story never ends with a tiny final episode.
+- Story length can be given in panels, or in beats (one beat = one
+  turn of the story) with panels_per_beat. Beats * panels_per_beat =
+  total panels.
+
+Length guide (pick at intake, then hold it; see
+references/episodes-division.md): indie episode 20-40 panels, standard
+serial episode 40-60, full story in one episode about 56 panels
+(14 segments x 4), long drama up to about 66-76.
+
+Usage:
+    python3 scripts/divide_episodes.py --panels 112 --per-episode 56
+    python3 scripts/divide_episodes.py --beats 28 --panels-per-beat 2
+"""
+import argparse
+import json
+import math
+
+MAX_PANELS_PER_SEGMENT = 5
+
+
+def _spread(total, parts):
+    """Split total into `parts` whole numbers differing by at most 1."""
+    base, extra = divmod(total, parts)
+    return [base + 1] * extra + [base] * (parts - extra)
+
+
+def divide_panels(total_panels, panels_per_segment=4):
+    """Panels per segment for one episode, as a list of ints.
+
+    >>> divide_panels(56)
+    [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+    """
+    if total_panels < 1:
+        raise ValueError("total_panels must be at least 1")
+    if not 1 <= panels_per_segment <= MAX_PANELS_PER_SEGMENT:
+        raise ValueError(
+            "panels_per_segment must be 1-%d; 6+ panels in one segment "
+            "must be split at a natural break" % MAX_PANELS_PER_SEGMENT)
+    segments = math.ceil(total_panels / panels_per_segment)
+    return _spread(total_panels, segments)
+
+
+def plan_episodes(total_panels=None, total_beats=None, panels_per_beat=2,
+                  panels_per_episode=56, panels_per_segment=4):
+    """Plan a whole story: list of episodes, each with its segments.
+
+    Returns [{"episode": 1, "panels": 56, "segments": [4, 4, ...]}, ...]
+    """
+    if total_panels is None:
+        if total_beats is None:
+            raise ValueError("give total_panels or total_beats")
+        if total_beats < 1 or panels_per_beat < 1:
+            raise ValueError("total_beats and panels_per_beat must be >= 1")
+        total_panels = total_beats * panels_per_beat
+    if total_panels < 1:
+        raise ValueError("total_panels must be at least 1")
+    if panels_per_episode < 1:
+        raise ValueError("panels_per_episode must be at least 1")
+    count = math.ceil(total_panels / panels_per_episode)
+    return [
+        {"episode": i + 1, "panels": panels,
+         "segments": divide_panels(panels, panels_per_segment)}
+        for i, panels in enumerate(_spread(total_panels, count))
+    ]
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--panels", type=int, help="total story panels")
+    parser.add_argument("--beats", type=int, help="total story beats")
+    parser.add_argument("--panels-per-beat", type=int, default=2)
+    parser.add_argument("--per-episode", type=int, default=56,
+                        help="target panels per episode (default 56)")
+    parser.add_argument("--per-segment", type=int, default=4,
+                        help="target panels per segment (default 4, max 5)")
+    args = parser.parse_args(argv)
+    try:
+        plan = plan_episodes(total_panels=args.panels,
+                             total_beats=args.beats,
+                             panels_per_beat=args.panels_per_beat,
+                             panels_per_episode=args.per_episode,
+                             panels_per_segment=args.per_segment)
+    except ValueError as exc:
+        print("STOP: %s. Give --panels N or --beats N with numbers of "
+              "1 or more, and --per-segment between 1 and %d."
+              % (exc, MAX_PANELS_PER_SEGMENT))
+        return 2
+    for ep in plan:
+        print("Episode %d: %d panels, %d segments %s"
+              % (ep["episode"], ep["panels"], len(ep["segments"]),
+                 ep["segments"]))
+    print(json.dumps(plan))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

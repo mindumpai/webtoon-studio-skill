@@ -1,0 +1,28 @@
+# Dialogue script: structure example
+
+Placeholder lines showing format only, not episode dialogue.
+Borderless fade form, bubbles in white for overheard and thought.
+
+## Segment 01 (P01-P04)
+- P01 place strip, town lane morning. Caption: Morning in the lane.
+- P02 Lead Slime enters frame left. **Lead Slime:** Placeholder want line.
+- P03 detail insert, cost made visible. **Lead Slime:** Placeholder price line.
+- P04 Neighbour Slime at a doorway. **Neighbour Slime:** Placeholder reply.
+
+## Segment 02 (P05-P08)
+- P05 overheard bubbles in white, no panel. **Neighbour Slime:** Placeholder overheard line.
+- P06 listener detail, movement halts.
+- P07 listener face, emotion leaks through shape.
+- P08 speakers revealed. **Lead Slime:** Placeholder reaction line.
+
+## Segment 03 (P09-P12)
+- P09 shape change begins, limit sign visible.
+- P10 action panel, one sound effect.
+- P11 cost lands, weakened form. **Lead Slime:** Placeholder cost line.
+- P12 Neighbour Slime reacts. **Neighbour Slime:** Placeholder concern line.
+
+## Segment 04 (P13-P16)
+- P13 choice framed, two directions in the lane.
+- P14 thought in white. **Lead Slime:** Placeholder decision line.
+- P15 tall peak, reveal in lower part.
+- P16 cliffhanger image; next episode opens here.
