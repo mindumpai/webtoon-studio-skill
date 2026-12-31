@@ -170,5 +170,12 @@
    ]
   }
  ],
- "total_panels": 4
+ "total_panels": 4,
+ "genre_profile": "drama",
+ "episode_job": {
+  "question": "what will she choose?",
+  "change": "choice made, cost paid",
+  "ending_type": "dilemma",
+  "recap_panels": 0
+ }
 }

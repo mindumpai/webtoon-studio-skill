@@ -375,7 +375,7 @@
  "total_panels": 11,
  "genre_profile": "drama",
  "episode_job": {
-  "question": "what must reader ask all episode?",
+  "question": "TODO question reader asks all episode",
   "change": "information/relationship/cost/decision different at end",
   "ending_type": "revelation",
   "recap_panels": 0
