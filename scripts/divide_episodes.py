@@ -27,13 +27,20 @@ serial episode 40-60, full story in one episode about 56 panels
 
 Usage:
     python3 scripts/divide_episodes.py --panels 112 --per-episode 56
+    python3 scripts/divide_episodes.py --panels 76 --length-class long-drama
     python3 scripts/divide_episodes.py --beats 28 --panels-per-beat 2
+
+A long single episode is never split silently: over 56 panels you must
+either name the intake length class (long-drama keeps up to 76 in one
+episode) or pass --per-episode explicitly to split.
 """
 import argparse
 import json
 import math
 
 MAX_PANELS_PER_SEGMENT = 5
+LENGTH_CLASSES = {"indie": (20, 40), "standard": (40, 60),
+                  "full-story": (48, 64), "long-drama": (60, 76)}
 
 
 def _spread(total, parts):
@@ -87,11 +94,30 @@ def main(argv=None):
     parser.add_argument("--panels", type=int, help="total story panels")
     parser.add_argument("--beats", type=int, help="total story beats")
     parser.add_argument("--panels-per-beat", type=int, default=2)
-    parser.add_argument("--per-episode", type=int, default=56,
-                        help="target panels per episode (default 56)")
+    parser.add_argument("--per-episode", type=int, default=None,
+                        help="target panels per episode (explicit split)")
+    parser.add_argument("--length-class", choices=sorted(LENGTH_CLASSES),
+                        help="intake length class; keeps one episode "
+                             "up to its ceiling")
     parser.add_argument("--per-segment", type=int, default=4,
                         help="target panels per segment (default 4, max 5)")
     args = parser.parse_args(argv)
+    total = args.panels
+    if total is None and args.beats is not None:
+        total = args.beats * args.panels_per_beat
+    if args.per_episode is None:
+        if args.length_class:
+            ceiling = LENGTH_CLASSES[args.length_class][1]
+            args.per_episode = max(ceiling, total or ceiling)
+        elif total is not None and total > 56:
+            print("STOP: %d panels is over the 56-panel default. A "
+                  "long single episode is never split silently: pass "
+                  "--length-class long-drama to keep it one episode "
+                  "(up to 76), or --per-episode N to split it on "
+                  "purpose." % total)
+            return 2
+        else:
+            args.per_episode = 56
     try:
         plan = plan_episodes(total_panels=args.panels,
                              total_beats=args.beats,

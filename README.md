@@ -1,6 +1,6 @@
 # Webtoon Skill
 
-Version: 1.1.0 (see `VERSION` + `CHANGELOG.md`; tag/release only
+Version: 1.1.1 (see `VERSION` + `CHANGELOG.md`; tag/release only
 after review, fixes, test/compare, and merge).
 
 Build a vertical-scroll webtoon end to end from any story: intake,

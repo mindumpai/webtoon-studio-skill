@@ -5,7 +5,23 @@ Semantic Versioning. A version is published only after review, fixes,
 re-test/compare, and merge; the GitHub tag/release is created from the
 merged commit, never from an unreviewed branch.
 
-## [1.1.0] - Unreleased
+## [1.1.1] - Unreleased
+
+### Fixed
+- Igris PR5 review bypasses, each with a permanent adversarial test:
+  detailed-sheet section/content gate (keyword stuffing fails),
+  whole-cast enforcement (mentioned-only sheet+pin, exact pin set,
+  int pins, cast type), shared-workspace path containment (absolute
+  and traversal paths fail; library example migrated to one shared
+  workspace), anchored sheet Version line, skill_version validation.
+- Publish gate now requires owner approval, plain AI disclosure, and
+  a per-episode asset/licence manifest; structured waivers with
+  approver; plain-word type guards (no tracebacks); length-class
+  ceiling; divide_episodes never splits a long episode silently.
+- SKILL table reordered to workflow order (sheets before form/
+  generation); companion-skills routing added with fallbacks.
+
+## [1.1.0] - 2026-12-31
 
 ### Added
 - Character-sheet-first gate: create detailed, versioned sheets for the

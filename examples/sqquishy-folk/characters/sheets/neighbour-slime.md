@@ -1,27 +1,49 @@
-# Character sheet: Neighbour Slime (synthetic demo)
+# Character sheet: Neighbour Slime
 
-Status: locked (example). Version: 1. Support characters with dialogue
-need sheets too; a sheet-less support character is a known audit
-failure. synthetic demo only, same sheet contents and checks as the lead.
+Status: locked by owner (structure demo example).
+Version: 1
+Registry version: 1
+Workspace: characters/sheets/ (shared, reused every episode)
 
-## Detailed sheet contents
+## Brief
 
-Turnaround front/side/back/three-quarter; 8 expressions; poses idle,
-locomotion, extremes, signature action, weakened/alternate form;
-detail callouts eyes/surface/accessory; palette exact values in
-registry; construction height/mass vs anchor; do/don't drift panel;
-cast lineup true scale, phone-shrink, grayscale. Movement signature,
-voice, flaw/desire, home, relationships, wardrobe/props, power or
-ability limits where the genre uses them, forbidden drift list.
+- Role: support of the structure example, adult neighbour on the lane.
+- Home: the next leaf-roof house, shared fence and shared well rope.
+- Flaw: counts every drop twice and trusts nobody with the jar.
+- Desire: a full store jar before the dry season starts.
 
-Checks: black-silhouette naming, 390px phone, 64px avatar, grayscale,
-same-face/recolour, stress test from identity block only, originality,
-owner pick locked before any panel.
+## Identity block (verbatim in every prompt, never paraphrased)
 
-## Version history
+Neighbour Slime: original slime column, palette ['#f2b04e', '#7a4a12'], distinct silhouette, sheet-locked.
+Copy that block exactly into every generation prompt, unchanged.
 
-- v1: locked for reuse across all episodes; attach exact v1 sheet to
-  every generation. Change = new version + registry bump, keep v1.
+## Silhouette and differentiation
 
-Brief: support. Identity block (verbatim): Neighbour Slime: original slime column, palette ['#f2b04e', '#7a4a12'], distinct silhouette, sheet-locked.
-Silhouette, turnaround, expressions, poses, palette, drift, checks: see detailed contents above.
+- Silhouette: short wide amber column, flatter dome than the lead, puddle base wider.
+- Height and mass: shorter and wider than the lead, slower heavier hops.
+- Palette values: amber #f2b04e with bark brown #7a4a12 shading only.
+- Movement signature: low heavy hops, nub arms guarding the jar, slow turns.
+- Drift bans: never tall, never green, never human anatomy or fingers.
+
+## Sheet contents (attach the exact sheet to every generation)
+
+- Turnaround: front, side, back, and three-quarter views at true scale.
+- Expressions: eight locked expressions from calm to extreme emotion.
+- Poses: idle, locomotion, extremes, signature action, weakened form.
+- Detail callouts: eyes, surface, accessory attachment, palette values.
+- Construction notes: height and mass against the size anchor, drift bans.
+- Cast lineup at true scale with phone-shrink and grayscale versions.
+
+## Checks
+
+- Black-silhouette naming test passed against the whole cast lineup.
+- 390px phone test and 64px avatar crop both stay recognisable.
+- Grayscale test, same-face test, and recolour checks passed.
+- Stress test: new pose generated from the identity block only.
+- Originality check against references; owner pick recorded above.
+
+## Reuse and version history
+
+- Used in every episode of this series; attach this exact version.
+- v1: locked for reuse across all episodes before any panel work.
+- Change rule: new version plus registry bump plus owner pick; keep v1.

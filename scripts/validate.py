@@ -72,6 +72,15 @@ AUDIT_STATUS_RE = re.compile(r"^(not audited|pass|fail)\b", re.IGNORECASE)
 PUBLISH_STATUS_RE = re.compile(r"^(unpublished|published|scheduled)\b",
                                re.IGNORECASE)
 DATE_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
+SKILL_VERSION = "1.1.1"
+# Episodes pinned to these skill versions validate; anything else needs
+# the migration note in references/versioning-release.md first.
+SUPPORTED_SKILL_VERSIONS = {"1.1.0", "1.1.1"}
+# Episode length classes (SKILL.md locks): name -> (floor, ceiling).
+LENGTH_CLASSES = {"indie": (20, 40), "standard": (40, 60),
+                  "full-story": (48, 64), "long-drama": (60, 76)}
+MAX_EPISODE_PANELS = 76
+WAIVER_RULES = {"ending", "silent", "dialogue", "length"}
 
 
 class Result:
@@ -204,13 +213,40 @@ def _check_profile(plan, panels, result, label):
     template and SKILL.md require them for new plans."""
     before = len(result.failures)
     profile_name = plan.get("genre_profile")
-    job = plan.get("episode_job") or {}
+    job = plan.get("episode_job")
+    if job is not None and not isinstance(job, dict):
+        result.fail("%s episode_job must be an object with question, "
+                    "change, ending_type, recap_panels, not %r"
+                    % (label, job))
+        job = {}
+    job = job or {}
     if profile_name is None and not job:
         result.fail("%s needs genre_profile + episode_job (STOP gate)" % label)
         return
-    notes = " ".join(str(n.get("rule")) for n in (plan.get("adaptation_notes") or [])
-                     if isinstance(n, dict) and len(str(n.get("reason") or "")) > 25
-                     and n.get("compensation")).lower()
+    # Structured waivers only: exact rule name, real reason,
+    # compensation, and a named approver. A keyword-stuffed note
+    # ("ending silent dialogue") waives nothing.
+    waived = set()
+    notes_raw = plan.get("adaptation_notes")
+    if notes_raw is not None and not isinstance(notes_raw, list):
+        result.fail("%s adaptation_notes must be a list of structured "
+                    "waivers {rule, reason, compensation, approved_by}"
+                    % label)
+        notes_raw = []
+    for note in notes_raw or []:
+        if not isinstance(note, dict) \
+                or note.get("rule") not in WAIVER_RULES \
+                or len(str(note.get("reason") or "")) <= 25 \
+                or not note.get("compensation") \
+                or not note.get("approved_by"):
+            result.fail("%s adaptation_notes entry %r is not a structured "
+                        "waiver: rule must be exactly one of %s, with a "
+                        "reason over 25 characters, a compensation, and "
+                        "approved_by naming who approved it"
+                        % (label, note, sorted(WAIVER_RULES)))
+        else:
+            waived.add(note["rule"])
+    notes = waived
     if profile_name not in GENRE_PROFILES:
         result.fail("%s genre_profile %r is not one of %s"
                     % (label, profile_name, sorted(GENRE_PROFILES)))
@@ -227,7 +263,11 @@ def _check_profile(plan, panels, result, label):
         result.fail("%s %s profile ending %r is off-profile %s; adapt "
                     "with an adaptation_notes entry or change ending"
                     % (label, profile_name, ending, sorted(prof["endings"])))
-    recap = job.get("recap_panels") or 0
+    recap = job.get("recap_panels", 0)
+    if not _is_int(recap) or recap < 0:
+        result.fail("%s episode_job.recap_panels must be a whole number "
+                    "of 0 or more, not %r" % (label, recap))
+        recap = 0
     if panels and recap > max(1, int(0.15 * len(panels))):
         result.fail("%s recap_panels %d over 15%% of %d panels; visual "
                     "reminder only, never replayed panels"
@@ -240,7 +280,10 @@ def _check_profile(plan, panels, result, label):
                         "reaction/empty panels let lines land"
                         % (label, profile_name, silent, len(panels),
                            prof["min_silent_ratio"] * 100))
-        words = sum(len(str(b.get("text") or "").split()) or (b.get("words") or 0) for x in panels for b in (x.get("bubbles") or []) if isinstance(b,dict))
+        words = sum(len(str(b.get("text") or "").split())
+                    for x in panels
+                    for b in (x.get("bubbles") or [])
+                    if isinstance(b, dict))
         if words / len(panels) > prof["max_words_per_panel"] \
                 and "dialogue" not in notes:
             result.fail("%s %s profile dialogue %.1f words/panel over "
@@ -252,14 +295,22 @@ def _check_profile(plan, panels, result, label):
         v = plan.get(field)
         if v is not None and v not in allowed:
             result.fail("%s %s %r not in %s" % (label, field, v, sorted(allowed)))
-    for sp in plan.get("secondary_profiles") or []:
+    secondary = plan.get("secondary_profiles") or []
+    if not isinstance(secondary, list):
+        result.fail("%s secondary_profiles must be a list" % label)
+        secondary = []
+    for sp in secondary:
         if sp not in GENRE_PROFILES:
             result.fail("%s secondary profile %r unknown" % (label, sp))
     if profile_name in ("fantasy", "sci-fi", "anime", "animation") or plan.get("setting_profile") in ("fantasy", "sci-fi"):
-        wp = plan.get("world_profile") or {}
-        if not (wp.get("rules") and wp.get("cost") and wp.get("limits")):
+        wp = plan.get("world_profile")
+        if not isinstance(wp, dict) or not (wp.get("rules") and wp.get("cost") and wp.get("limits")):
             result.fail("%s %s needs world_profile {rules, cost, limits}; magic/tech without limits breaks stakes" % (label, profile_name))
-    for entry in plan.get("source_ledger") or []:
+    ledger = plan.get("source_ledger") or []
+    if not isinstance(ledger, list):
+        result.fail("%s source_ledger must be a list" % label)
+        ledger = []
+    for entry in ledger:
         if not isinstance(entry, dict) or not entry.get("claim"):
             result.fail("%s source_ledger entry needs a claim" % label); continue
         st = entry.get("status")
@@ -273,6 +324,27 @@ def _check_profile(plan, panels, result, label):
         shots = plan.get("animation_shots") or []
         if not shots or any(not (isinstance(x, dict) and x.get("duration_s") and x.get("action") and x.get("camera")) for x in shots):
             result.fail("%s animation needs animation_shots with duration_s, action, camera; panels alone do not validate motion" % label)
+    # Length class is a ceiling, not prose. Declared class binds the
+    # episode; over the long-drama ceiling always needs a split or a
+    # structured approved length waiver.
+    declared = plan.get("total_panels")
+    count = max(len(panels), declared if _is_int(declared) else 0)
+    length_class = plan.get("length_class")
+    if length_class is not None and length_class not in LENGTH_CLASSES:
+        result.fail("%s length_class %r is not one of %s"
+                    % (label, length_class, sorted(LENGTH_CLASSES)))
+    elif length_class and count > LENGTH_CLASSES[length_class][1] \
+            and "length" not in waived:
+        result.fail("%s length_class %s ceiling is %d panels but the "
+                    "episode has %d; split it or record an approved "
+                    "length waiver" % (label, length_class,
+                                       LENGTH_CLASSES[length_class][1],
+                                       count))
+    if count > MAX_EPISODE_PANELS and "length" not in waived:
+        result.fail("%s episode has %d panels, over the %d-panel "
+                    "single-episode ceiling; divide it into episodes "
+                    "(scripts/divide_episodes.py) or record an approved "
+                    "length waiver" % (label, count, MAX_EPISODE_PANELS))
     if len(result.failures) == before:
         result.ok("%s genre profile %s + episode job" % (label, profile_name))
 
@@ -280,14 +352,34 @@ def _check_profile(plan, panels, result, label):
 def _check_form_plan(plan, result, label="segment plan"):
     """Anti-stiff checks on panels_detail. Returns True if plan had detail."""
     segments = plan.get("segments") or []
+    if not isinstance(segments, list):
+        result.fail("%s segments must be a list" % label)
+        return True
     panels = []
     for seg in segments:
-        if isinstance(seg, dict):
-            panels += [x for x in seg.get("panels_detail") or []
-                       if isinstance(x, dict)]
+        if not isinstance(seg, dict):
+            result.fail("%s segment %r must be an object" % (label, seg))
+            continue
+        detail = seg.get("panels_detail") or []
+        if not isinstance(detail, list) or \
+                not all(isinstance(x, dict) for x in detail):
+            result.fail("%s segment %s panels_detail must be a list of "
+                        "panel objects" % (label, seg.get("file")))
+            continue
+        if detail and _is_int(seg.get("panels")) \
+                and seg["panels"] != len(detail):
+            result.fail("%s segment %s declares %d panels but "
+                        "panels_detail has %d; counts are derived, "
+                        "not declared" % (label, seg.get("file"),
+                                           seg["panels"], len(detail)))
+        panels += detail
     if not panels:
         return False
     before = len(result.failures)
+    ids = [x.get("id") for x in panels]
+    if len(ids) != len(set(ids)) or None in ids:
+        result.fail("%s panel ids must be present and unique (got %s)"
+                    % (label, ids))
     preset = plan.get("form_preset") or "a-h-scroll"
     geometry = PANEL_GEOMETRY
     if isinstance(preset, dict):
@@ -295,18 +387,31 @@ def _check_form_plan(plan, result, label="segment plan"):
         if not preset.get("name") or set(geo) != set("ABCDEFGH"):
             result.fail("%s custom form_preset needs name + geometry for A-H" % label)
         else:
-            geometry = {k: tuple(v) for k, v in geo.items()}
+            try:
+                geometry = {k: tuple(int(n) for n in v)
+                            for k, v in geo.items()}
+                assert all(len(v) == 4 for v in geometry.values())
+            except (TypeError, ValueError, AssertionError):
+                result.fail("%s custom form_preset geometry values must "
+                            "be [w_min, w_max, h_min, h_max] numbers"
+                            % label)
     elif preset not in FORM_PRESETS:
         result.fail("%s form_preset %r not one of %s (or a custom preset object with its own geometry)" % (label, preset, sorted(FORM_PRESETS)))
     elif FORM_PRESETS[preset]:
         geometry = FORM_PRESETS[preset]
     if _is_placeholder(str(plan)):
         result.fail("%s plan still holds placeholder text" % label)
-    hook = plan.get("hook") or {}
+    hook = plan.get("hook")
+    if not isinstance(hook, dict):
+        result.fail("%s hook must be an object with image + "
+                    "open_question" % label)
+        hook = {}
     if not hook.get("image") or not hook.get("open_question"):
         result.fail("%s hook needs image + open_question in panels 1-3" % label)
     if plan.get("ending") == "cliffhanger":
-        cliff = plan.get("cliffhanger") or {}
+        cliff = plan.get("cliffhanger")
+        if not isinstance(cliff, dict):
+            cliff = {}
         if not cliff.get("unresolved") or cliff.get("resolution") is not False:
             result.fail("%s cliffhanger needs unresolved choice/threat "
                         "with resolution false" % label)
@@ -321,19 +426,29 @@ def _check_form_plan(plan, result, label="segment plan"):
     bubble_types = set(); seg_pause=[]
     for seg in segments:
         detail = seg.get("panels_detail") or [] if isinstance(seg, dict) else []
-        height = sum((x.get("h") or 0) + (x.get("gap_after_px") or 0)
+        height = sum((x.get("h") if _is_int(x.get("h")) else 0)
+                     + (x.get("gap_after_px")
+                        if _is_int(x.get("gap_after_px")) else 0)
                      for x in detail if isinstance(x, dict))
-        seg_h = (plan.get("canvas") or {}).get("segment_h", 3200)
+        canvas = plan.get("canvas")
+        seg_h = canvas.get("segment_h", 3200) \
+            if isinstance(canvas, dict) else 3200
         if _is_int(seg_h) and height > seg_h:
             result.fail("%s segment %s panels+gaps %dpx exceed segment "
                         "height %d; split, never shrink gaps"
                         % (label, seg.get("file"), height, seg_h))
-        seg_pause.append(any((x.get("gap_after_px") or 0) >= 550 for x in detail if isinstance(x, dict)))
+        seg_pause.append(any(_is_int(x.get("gap_after_px"))
+                             and x["gap_after_px"] >= 550
+                             for x in detail if isinstance(x, dict)))
     if seg_pause and sum(seg_pause) < (len(seg_pause)+1)//2:
         result.fail("%s pause/scene gap in only %d/%d segments; white is story time" % (label,sum(seg_pause),len(seg_pause)))
     if plan.get("total_panels") not in (None,len(panels)):
         result.fail("%s total_panels %r != %d detail panels" % (label,plan.get("total_panels"),len(panels)))
-    hp=(plan.get("hook") or {}).get("panels") or []
+    hp = hook.get("panels") or []
+    if not isinstance(hp, list) or not all(_is_int(n) for n in hp):
+        result.fail("%s hook panels must be a list of panel numbers"
+                    % label)
+        hp = []
     if hp and (min(hp)<1 or max(hp)>3):
         result.fail("%s hook panels %r must be within 1-3" % (label,hp))
     for x in panels:
@@ -355,12 +470,28 @@ def _check_form_plan(plan, result, label="segment plan"):
                 result.fail("%s panel %s gap %r (%s) outside its band %s"
                             % (label, pid, gap, intent, GAP_BANDS.get(intent)))
         chars = x.get("characters") or []
+        if not isinstance(chars, list) or \
+                not all(isinstance(c, str) for c in chars):
+            result.fail("%s panel %s characters must be a list of "
+                        "names" % (label, pid))
+            chars = []
         sheets = x.get("sheets_attached") or []
+        if not isinstance(sheets, list):
+            result.fail("%s panel %s sheets_attached must be a list; "
+                        "the exact sheet attaches to every panel"
+                        % (label, pid))
+            sheets = []
         for c in chars:
             if not any(str(sh).split("@")[0]==c for sh in sheets):
                 result.fail("%s panel %s character %s has no sheet attached"
                             % (label, pid, c))
         bubbles = x.get("bubbles") or []
+        if not isinstance(bubbles, list) or \
+                not all(isinstance(b, dict) for b in bubbles):
+            result.fail("%s panel %s bubbles must be a list of bubble "
+                        "objects" % (label, pid))
+            bubbles = [b for b in bubbles if isinstance(b, dict)] \
+                if isinstance(bubbles, list) else []
         if len(bubbles) > 3:
             result.fail("%s panel %s has %d bubbles; max 3" % (label, pid, len(bubbles)))
         for b in bubbles:
@@ -371,11 +502,13 @@ def _check_form_plan(plan, result, label="segment plan"):
                 result.fail("%s panel %s %s bubble must sit alone in white"
                             % (label, pid, b.get("type")))
             actual_words = len(str(b.get("text") or "").split())
-            if actual_words > 12 or (b.get("lines") or 0) > 4:
+            if actual_words > 12 or (_is_int(b.get("lines"))
+                                     and b["lines"] > 4):
                 result.fail("%s panel %s bubble over 12 words / 4 lines; split with white" % (label, pid))
             if b.get("words") is not None and b.get("words") != actual_words:
                 result.fail("%s panel %s bubble words %r != actual %d; word counts are derived, not declared" % (label, pid, b.get("words"), actual_words))
-            if b.get("w") is not None and not 450 <= b["w"] <= 680:
+            if b.get("w") is not None and not (_is_int(b["w"])
+                                               and 450 <= b["w"] <= 680):
                 result.fail("%s panel %s bubble width %r outside 450-680" % (label, pid, b.get("w")))
             if not b.get("tail_target"):
                 result.fail("%s panel %s bubble has no tail_target" % (label, pid))
@@ -384,13 +517,16 @@ def _check_form_plan(plan, result, label="segment plan"):
             if b.get("speaker") and chars and b["speaker"] not in chars and b.get("tail_target") != "none-overheard":
                 result.fail("%s panel %s speaker %s not in panel characters" % (label, pid, b["speaker"]))
         power = x.get("power")
-        if power and not (power.get("cost") and power.get("state_change")):
+        if power and not (isinstance(power, dict) and power.get("cost")
+                          and power.get("state_change")):
             result.fail("%s panel %s power beat needs cost + state_change" % (label, pid))
-    white_moment = any(b.get("placement") == "white" for x in panels for b in (x.get("bubbles") or []))
+    white_moment = any(b.get("placement") == "white" for x in panels
+                       for b in (x.get("bubbles") or [])
+                       if isinstance(b, dict))
     if "H" not in types and not white_moment:
         result.fail("%s needs an H overheard or white-bubble moment; sound before source builds curiosity" % label)
     for x in panels:
-        if x.get("type") == "H" and not any(b.get("type") in ("jagged", "spiky") and b.get("placement") == "white" for b in (x.get("bubbles") or [])):
+        if x.get("type") == "H" and not any(b.get("type") in ("jagged", "spiky") and b.get("placement") == "white" for b in (x.get("bubbles") or []) if isinstance(b, dict)):
             result.fail("%s H panel %s needs jagged/spiky bubbles in white before speakers appear" % (label, x.get("id")))
         if not x.get("shot"):
             result.fail("%s panel %s has no shot; framing must be declared" % (label, x.get("id")))
@@ -405,7 +541,9 @@ def _check_form_plan(plan, result, label="segment plan"):
             return u and v and abs(u - v) <= 0.10 * max(u, v)
         if all(near(a.get(k), b.get(k)) and near(b.get(k), c.get(k)) for k in ("w", "h", "gap_after_px")) and not b.get("repeat_intent"):
             result.fail("%s panels %s-%s near-identical geometry 3x (stiff)" % (label, a.get("id"), c.get("id")))
-    bubble_total = sum(len(x.get("bubbles") or []) for x in panels)
+    bubble_total = sum(len(x.get("bubbles") or [])
+                       if isinstance(x.get("bubbles"), list) else 0
+                       for x in panels)
     min_bt = 2 if plan.get("genre_profile") in ("slice","comedy","horror","animation") else 3
     if bubble_total >= 4 and len(bubble_types) < min_bt:
         result.fail("%s uses only bubble type(s) %s; shape is emotion, "
@@ -427,6 +565,58 @@ def _check_form_plan(plan, result, label="segment plan"):
         result.ok("%s form A-H anti-stiff (%d panels, %d types)"
                   % (label, len(panels), len(set(types))))
     return True
+
+
+def _check_asset_manifest(series, meta, result):
+    """Per-episode licence manifest gate. Third-party assets are never
+    bundled with the skill; every used asset is logged with licence,
+    date checked, and attribution. NC/ND/GPL-only/no-licence = fail."""
+    rel = meta.get("asset_manifest")
+    if not rel or not isinstance(rel, str):
+        result.fail("publish gate: asset_manifest path is required "
+                    "(per-episode licence log; see "
+                    "templates/asset-manifest.json)")
+        return
+    if Path(rel).is_absolute() or \
+            series.resolve() not in (series / rel).resolve().parents:
+        result.fail("publish gate: asset_manifest %s must live inside "
+                    "the episode folder" % rel)
+        return
+    data = _load_json(series / rel, result, "asset manifest")
+    if data is None:
+        return
+    assets = data.get("assets")
+    if not isinstance(assets, list):
+        result.fail("asset manifest assets must be a list (empty only "
+                    "when every asset is original, stated in "
+                    "original_only)")
+        return
+    if not assets and not data.get("original_only"):
+        result.fail("asset manifest is empty but original_only is not "
+                    "stated; log every third-party asset or declare "
+                    "the episode original-only")
+    for asset in assets:
+        if not isinstance(asset, dict):
+            result.fail("asset manifest entry %r must be an object"
+                        % (asset,))
+            continue
+        for field in ("name", "creator", "source_url", "licence",
+                      "date_checked", "attribution"):
+            if not asset.get(field):
+                result.fail("asset manifest entry %r is missing %s"
+                            % (asset.get("name"), field))
+        licence = str(asset.get("licence") or "").upper()
+        if any(tag in licence for tag in ("NC", "ND", "GPL")) \
+                or licence in ("", "FREE", "UNKNOWN"):
+            result.fail("asset %r licence %r blocks commercial "
+                        "publishing (NC/ND/GPL-only/no licence); "
+                        "replace it with an original or CC0/CC BY asset"
+                        % (asset.get("name"), asset.get("licence")))
+        if asset.get("standalone_redistribution"):
+            result.fail("asset %r claims standalone redistribution; "
+                        "third-party assets are used in-panel only, "
+                        "never bundled or redistributed"
+                        % asset.get("name"))
 
 
 def _check_metadata(series, result):
@@ -452,6 +642,25 @@ def _check_metadata(series, result):
             isinstance(cast, list)
             and all(isinstance(c, str) and c for c in cast)):
         result.fail("metadata cast must be a list of character names")
+    mentioned = meta.get("mentioned_only", [])
+    if not (isinstance(mentioned, list)
+            and all(isinstance(c, str) and c for c in mentioned)):
+        result.fail("metadata mentioned_only must be a list of "
+                    "character names (minor characters still need a "
+                    "locked sheet + pin before they appear)")
+    skill_version = meta.get("skill_version")
+    if skill_version is not None \
+            and skill_version not in SUPPORTED_SKILL_VERSIONS:
+        result.fail("metadata skill_version %r is not supported by "
+                    "validator %s (supported: %s); follow the "
+                    "migration note in references/versioning-release.md"
+                    % (skill_version, SKILL_VERSION,
+                       ", ".join(sorted(SUPPORTED_SKILL_VERSIONS))))
+    if _is_int(meta.get("panels")) \
+            and meta["panels"] > MAX_EPISODE_PANELS:
+        result.fail("metadata panels %d is over the %d-panel "
+                    "single-episode ceiling; divide the episode"
+                    % (meta["panels"], MAX_EPISODE_PANELS))
     for field in METADATA_FIELDS:
         if _is_placeholder(meta.get(field)):
             result.fail("metadata %s still holds a TODO/EXAMPLE "
@@ -491,11 +700,22 @@ def _check_metadata(series, result):
             result.fail("publish gate: %r but audit_status is %r; published unaudited work is how defects ship" % (publish, audit))
         if meta.get("structure_demo"):
             result.fail("publish gate: structure demo cannot be published")
-        proof = meta.get("render_proof") or {}
+        proof = meta.get("render_proof")
+        if not isinstance(proof, dict):
+            proof = {}
         for view in ("phone", "tablet", "desktop"):
             rel = proof.get(view)
             if not rel or not (series / str(rel)).is_file():
                 result.fail("publish gate: render_proof.%s screenshot missing; code inspection is not render proof" % view)
+        if not meta.get("owner_approved_by") \
+                or not DATE_RE.search(str(meta.get("owner_approved_date") or "")):
+            result.fail("publish gate: owner_approved_by + "
+                        "owner_approved_date (YYYY-MM-DD) are required; "
+                        "nothing publishes without the owner's approval")
+        if not str(meta.get("ai_disclosure") or "").strip():
+            result.fail("publish gate: ai_disclosure is required; say "
+                        "plainly what AI made and what a person made")
+        _check_asset_manifest(series, meta, result)
     if aud.startswith(("pass", "fail")):
         m = DATE_RE.search(aud)
         if m:
@@ -598,14 +818,78 @@ def _check_division(series, meta, result):
     return files
 
 
-SHEET_REQUIRED = ["brief", "identity block", "silhouette",
-                  "turnaround", "expression", "poses", "palette",
-                  "drift", "checks", "version history"]
+# A detailed sheet follows templates/character-sheet.md: real section
+# headings with real content under each. Keywords alone prove nothing.
+SHEET_SECTIONS = {
+    "brief": 12,
+    "identity block": 15,
+    "silhouette and differentiation": 15,
+    "sheet contents": 15,
+    "checks": 10,
+    "reuse and version history": 10,
+}
+SHEET_CONTENT_WORDS = ["turnaround", "expression", "poses", "palette",
+                       "drift"]
 
 
-def _check_registry(series, meta, result):
+def _sheet_sections(text):
+    """Map lower-cased '## heading' -> body text under it."""
+    sections, current = {}, None
+    for line in text.splitlines():
+        match = re.match(r"^##\s+(.+?)\s*$", line)
+        if match:
+            current = match.group(1).strip().lower()
+            sections[current] = []
+        elif current:
+            sections[current].append(line)
+    return {k: "\n".join(v) for k, v in sections.items()}
+
+
+def _section_words(body):
+    """Words of real content: empty template labels do not count."""
+    words = 0
+    for line in body.splitlines():
+        line = re.sub(r"^\s*[-*]\s*(\[[ xX]\]\s*)?", "", line).strip()
+        if not line:
+            continue
+        if ":" in line and not line.split(":", 1)[1].strip():
+            continue  # "- Role:" with nothing after it
+        words += len(line.split())
+    return words
+
+
+def _check_detailed_sheet(name, text, result):
+    sections = _sheet_sections(text)
+    for heading, floor in SHEET_SECTIONS.items():
+        body = next((b for h, b in sections.items()
+                     if h.startswith(heading)), None)
+        if body is None:
+            result.fail("character sheet %s is not detailed: missing "
+                        "section heading '## %s' from "
+                        "templates/character-sheet.md (sheets first, "
+                        "more detail than the examples)"
+                        % (name, heading.title()))
+        elif _section_words(body) < floor:
+            result.fail("character sheet %s is not detailed: section "
+                        "'## %s' holds only %d words of real content "
+                        "(need %d+); keyword lists and empty template "
+                        "labels are not a sheet"
+                        % (name, heading.title(),
+                           _section_words(body), floor))
+    contents = next((b.lower() for h, b in sections.items()
+                     if h.startswith("sheet contents")), "")
+    for need in SHEET_CONTENT_WORDS:
+        if need not in contents:
+            result.fail("character sheet %s sheet-contents section "
+                        "does not cover %r (turnaround, expressions, "
+                        "poses, palette, drift)" % (name, need))
+
+
+def _check_registry(series, meta, result, library_episode=False):
     """Character-sheet-first gate: detailed locked versioned sheets for
-    the whole cast, kept in the shared workspace, pinned per episode."""
+    the whole cast (cast + mentioned-only), kept in the shared
+    workspace, pinned per episode. Paths must stay inside the
+    workspace: no absolute paths, no traversal out."""
     before = len(result.failures)
     meta = meta or {}
     reg_rel = meta.get("character_registry") or "characters/registry.json"
@@ -613,9 +897,33 @@ def _check_registry(series, meta, result):
         result.fail("metadata character_registry must be a path to the "
                     "shared workspace registry")
         return
+    if Path(reg_rel).is_absolute():
+        result.fail("metadata character_registry %s is an absolute "
+                    "path; the registry lives in the shared series "
+                    "workspace, referenced relatively" % reg_rel)
+        return
     reg_path = (series / reg_rel).resolve()
-    # workspace root = parent of characters/ ; sheets resolve from there
+    # Workspace root = parent of characters/. It must be the episode
+    # folder itself (single episode) or its parent (library episodes
+    # share one workspace per webtoon). Anything else is outside.
     root = reg_path.parent.parent
+    if reg_path.name != "registry.json" \
+            or reg_path.parent.name != "characters" \
+            or root not in (series.resolve(), series.resolve().parent):
+        result.fail("metadata character_registry %s resolves outside "
+                    "the series workspace; sheets live in the shared "
+                    "characters/ workspace, never copied per episode "
+                    "and never outside it" % reg_rel)
+        return
+    if library_episode and root != series.resolve().parent:
+        result.fail("library episode must use the shared workspace "
+                    "../characters/registry.json, not a per-episode "
+                    "characters/ copy")
+        return
+    if library_episode and (series / "characters").exists():
+        result.fail("library episode carries its own characters/ copy; "
+                    "one shared workspace per webtoon, reused by "
+                    "every episode")
     data = _load_json(reg_path, result, "character registry")
     if data is None:
         return
@@ -655,58 +963,95 @@ def _check_registry(series, meta, result):
                         "number >= 1)" % name)
         sheet = entry.get("sheet")
         if isinstance(sheet, str) and sheet:
-            if not sheet.startswith("characters/sheets/"):
-                result.fail("character %s sheet %r must live in the "
-                            "shared workspace characters/sheets/"
+            sheet_path = (root / sheet).resolve()
+            sheets_root = (root / "characters" / "sheets").resolve()
+            if Path(sheet).is_absolute() or ".." in Path(sheet).parts \
+                    or sheets_root not in sheet_path.parents:
+                result.fail("character %s sheet %r must live inside "
+                            "the shared workspace characters/sheets/ "
+                            "(no absolute paths, no ../ traversal)"
                             % (name, sheet))
-            registered_sheets.add(Path(sheet).name)
-            sheet_path = root / sheet
+                continue
+            registered_sheets.add(sheet_path.name)
             if not sheet_path.is_file():
                 result.fail("character sheet does not exist for %s: %s"
                             % (name, sheet))
             else:
                 text = _read_text(sheet_path, result,
                                   "character sheet " + str(name)) or ""
-                low = text.lower()
-                for need in SHEET_REQUIRED:
-                    if need not in low:
-                        result.fail("character sheet %s is not detailed: "
-                                    "missing %r (sheets first, more "
-                                    "detail than the examples)"
-                                    % (name, need))
+                _check_detailed_sheet(name, text, result)
                 if _is_placeholder(text):
                     result.fail("character sheet %s still holds "
                                 "TODO/EXAMPLE placeholders" % name)
-                vm = re.search(r"version:?\s*(\d+)", low)
+                # Anchored to the sheet's own Version line; a
+                # "Registry version:" line elsewhere must not match.
+                vm = re.search(r"^Version:\s*(\d+)\s*$", text,
+                               re.MULTILINE)
                 if not vm or int(vm.group(1)) != entry.get("version"):
                     result.fail("character sheet %s version does not "
-                                "match registry version %r"
+                                "match registry version %r (sheet needs "
+                                "its own 'Version: N' line)"
                                 % (name, entry.get("version")))
+                rm = re.search(r"^Registry version:\s*(\d+)\s*$", text,
+                               re.MULTILINE)
+                if rm and _is_int(reg_version) \
+                        and int(rm.group(1)) != reg_version:
+                    result.fail("character sheet %s registry version "
+                                "line says %s but the registry is v%s; "
+                                "bump both together"
+                                % (name, rm.group(1), reg_version))
                 ident = str(entry.get("identity_block") or "")
+                # Whitespace-normalized: line wraps are fine, changed
+                # words/colours are drift and still fail.
                 norm = lambda s: re.sub(r"\s+", " ", s).strip().lower()
                 if ident and norm(ident) not in norm(text):
                     result.fail("character sheet %s does not contain the "
-                                "registry identity block verbatim" % name)
+                                "registry identity block verbatim "
+                                "(whitespace may differ, words may not)"
+                                % name)
         elif sheet is not None:
             result.fail("registry entry %r sheet must be a file path" % (name,))
     if len(names) != len(set(names)):
         result.fail("registry has duplicate character names")
+    # Whole cast: cast + mentioned-only. Minor/mentioned-only
+    # characters get the same locked sheet + pin before they appear;
+    # the fast path is a short sheet, never no sheet.
     cast = meta.get("cast")
+    mentioned = meta.get("mentioned_only") or []
+    if not isinstance(cast, list) \
+            or not all(isinstance(c, str) and c for c in cast):
+        result.fail("metadata cast must be a list of character names")
+        cast = []
+    if not isinstance(mentioned, list) \
+            or not all(isinstance(c, str) and c for c in mentioned):
+        result.fail("metadata mentioned_only must be a list of "
+                    "character names")
+        mentioned = []
+    overlap = sorted(set(cast) & set(mentioned))
+    if overlap:
+        result.fail("character(s) %s are in both cast and "
+                    "mentioned_only; pick one" % ", ".join(overlap))
+    required = list(cast) + [c for c in mentioned if c not in cast]
     pins = meta.get("character_versions")
     if not isinstance(pins, dict) or not pins:
         result.fail("episode metadata must pin character_versions "
                     "{name: sheet_version} for the whole cast")
         pins = {}
-    if isinstance(cast, list):
-        for person in cast:
-            if person not in names:
-                result.fail("cast member %s has no character sheet in "
-                            "the registry (all sheets first)" % person)
-            elif pins.get(person) != by_name[person].get("version"):
-                result.fail("episode pin for %s is %r, registry sheet "
-                            "version is %r"
-                            % (person, pins.get(person),
-                               by_name[person].get("version")))
+    for person in required:
+        if person not in names:
+            result.fail("cast member %s has no character sheet in "
+                        "the registry (all sheets first, mentioned-only "
+                        "included)" % person)
+        elif not _is_int(pins.get(person)) \
+                or pins.get(person) != by_name[person].get("version"):
+            result.fail("episode pin for %s is %r, registry sheet "
+                        "version is %r (pins are whole numbers)"
+                        % (person, pins.get(person),
+                           by_name[person].get("version")))
+    for ghost in sorted(set(pins) - set(required)):
+        result.fail("episode pin for %s has no cast or mentioned-only "
+                    "character; pins cover exactly the whole cast"
+                    % ghost)
     script = series / "script" / "dialogue-script.md"
     if not script.is_file():
         result.fail("dialogue script is missing (script/dialogue-script.md)")
@@ -714,11 +1059,18 @@ def _check_registry(series, meta, result):
         text = _read_text(script, result, "dialogue script")
         if text is not None:
             speakers = set(SPEAKER_RE.findall(text))
-            unregistered = [s for s in sorted(speakers) if s not in names]
-            for speaker in unregistered:
-                result.fail("speaker %s speaks in the script but has no "
-                            "character sheet (all sheets first)" % speaker)
-            if speakers and not unregistered:
+            for speaker in sorted(speakers):
+                if speaker not in names:
+                    result.fail("speaker %s speaks in the script but has "
+                                "no character sheet (all sheets first)"
+                                % speaker)
+                elif speaker in mentioned:
+                    result.fail("mentioned-only character %s speaks in "
+                                "the script; move them to cast (sheet "
+                                "+ pin already required either way)"
+                                % speaker)
+            if speakers and speakers <= set(names) \
+                    and not speakers & set(mentioned):
                 result.ok("every speaker has a locked sheet (%s)"
                           % ", ".join(sorted(speakers)))
     sheets_dir = root / "characters" / "sheets"
@@ -731,6 +1083,7 @@ def _check_registry(series, meta, result):
         result.ok("character sheets first: %d detailed locked sheets, "
                   "registry v%s, episode pins match"
                   % (len(entries), reg_version))
+
 
 def _check_continuity(series, result):
     before = len(result.failures)
@@ -795,6 +1148,19 @@ def _check_criteria_plates_audit(series, meta, result):
             if _is_placeholder(text):
                 result.fail("blind audit still holds TODO/EXAMPLE "
                             "placeholders")
+            auditor = re.search(r"^Auditor:\s*(.+)$", text,
+                                re.MULTILINE | re.IGNORECASE)
+            generator = re.search(r"^Generator:\s*(.+)$", text,
+                                  re.MULTILINE | re.IGNORECASE)
+            if not auditor or not generator:
+                result.fail("blind audit must name Auditor: and "
+                            "Generator: (the auditor never generated "
+                            "what they judge)")
+            elif auditor.group(1).strip().lower() == \
+                    generator.group(1).strip().lower():
+                result.fail("blind audit auditor and generator are "
+                            "the same (%s); self-audit misses its own "
+                            "drift" % auditor.group(1).strip())
             verdict = re.search(r"verdict:?\s*\**\s*(PASS|FAIL)\b",
                                 text, re.IGNORECASE)
             if not verdict:
@@ -881,10 +1247,10 @@ def _check_reader(series, meta, segment_files, result):
                   "reading order")
 
 
-def _validate_episode(series, result):
+def _validate_episode(series, result, library_episode=False):
     meta = _check_metadata(series, result)
     segment_files = _check_division(series, meta, result)
-    _check_registry(series, meta, result)
+    _check_registry(series, meta, result, library_episode)
     _check_continuity(series, result)
     _check_criteria_plates_audit(series, meta, result)
     _check_reader(series, meta, segment_files, result)
@@ -957,7 +1323,7 @@ def _validate_library(library, result):
                 result.fail("%s folder does not exist: %s" % (label, path))
                 continue
             sub = Result()
-            meta = _validate_episode(folder, sub)
+            meta = _validate_episode(folder, sub, library_episode=True)
             for failure in sub.failures:
                 result.fail("%s: %s" % (label, failure))
             if meta is not None and _is_int(number) \
@@ -1016,8 +1382,8 @@ def main(argv=None):
         return 2
     try:
         result = validate_series(argv[0])
-    except OSError as exc:
-        print("FAIL: could not read %s: %s" % (argv[0], exc))
+    except Exception as exc:  # fail closed, plain words, no traceback
+        print("FAIL: could not validate %s: %s" % (argv[0], exc))
         print("RESULT: FAIL (0 passed, 1 failed)")
         return 1
     print(result.report())
