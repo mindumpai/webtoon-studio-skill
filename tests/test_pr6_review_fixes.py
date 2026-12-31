@@ -13,7 +13,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
-from validate import validate_series  # noqa: E402
+from validate import SUPPORTED_SKILL_VERSIONS, validate_series  # noqa: E402
 
 MINI = REPO / "examples" / "mini-example"
 GOOD_PLAN = REPO / "examples" / "dry-test-fresh-profile" / "segment-plan-good.json"
@@ -247,6 +247,13 @@ class PlanAndDocsGate(unittest.TestCase):
         self.assertIn("cannot verify", gates)
         self.assertIn("approved_by", gates)
         self.assertIn("ceiling-only", gates)
+
+
+class SupportedVersionsDocConsistency(unittest.TestCase):
+    def test_versioning_doc_lists_supported_versions(self):
+        doc = (REPO / "references" / "versioning-release.md").read_text()
+        for v in SUPPORTED_SKILL_VERSIONS:
+            self.assertIn(v, doc)
 
 
 if __name__ == "__main__":
