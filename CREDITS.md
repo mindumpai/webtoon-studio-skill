@@ -19,8 +19,10 @@ that notice.
   (storyboard-artist). Page and film logic was replaced with vertical
   scroll logic. Wording is rewritten throughout.
 - **build-scroll-webtoon and base-webtoon-style** - scroll form grammar
-  and style-lock method, under the Apache License 2.0, attributed in
-  the source files to an "agent-comic-kit". The adapted parts, and
+  and style-lock method, under the Apache License 2.0, from agent-comic-kit by Saeyeon-developer
+  (https://github.com/Saeyeon-developer/agent-comic-kit), commit
+  c0d76d86cb571955cd6215d22f4826e743ea7dea. Its example images and
+  Lumi character are not Apache-2.0 and are not included here. The adapted parts, and
   only these, are under Apache-2.0: the form/style/canvas locks in
   SKILL.md, references/intake-story.md, references/episodes-division.md,
   and references/reader-library.md. Changes: generalised from one

@@ -172,7 +172,7 @@ class RepoShape(unittest.TestCase):
             "episode-plan.json", "director-breakdown.md",
             "dialogue-script.md", "continuity-ledger.md",
             "reader-criteria.md", "blind-audit.md", "metadata.json",
-            "video-clip-plan.md", "library.json", "library.html",
+            "video-clip-plan.md", "library.json", "library.html", "segment-plan.json",
         ]
         for name in expected:
             self.assertTrue((REPO / "templates" / name).is_file(), name)
@@ -183,6 +183,9 @@ class RepoShape(unittest.TestCase):
             "characters-consistency.md", "backgrounds-world.md",
             "director-dialogue.md", "continuity-audit.md",
             "reader-library.md", "metadata-video-free-tools.md",
+            "form-grammar-anti-stiff.md", "intake-questions.md",
+            "generation-qc.md",
+            "design-structure-lettering-writing.md",
         ]
         for name in expected:
             self.assertTrue((REPO / "references" / name).is_file(), name)
@@ -474,3 +477,28 @@ class LicencePaperwork(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AntiStiffFormPlan(unittest.TestCase):
+    """Uniform grid must FAIL; varied A-H plan must PASS."""
+    def _run(self, name):
+        import subprocess
+        return subprocess.run(
+            [sys.executable, str(REPO / "scripts" / "validate.py"),
+             str(REPO / "examples" / "dry-test-fresh-profile" / name)],
+            capture_output=True, text=True)
+    def test_good_plan_passes(self):
+        r = self._run("segment-plan-good.json")
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertIn("anti-stiff", r.stdout)
+    def test_romance_and_horror_profiles_pass_differently(self):
+        for name, profile in (("segment-plan-romance.json", "romance"),
+                              ("segment-plan-horror.json", "horror")):
+            r = self._run(name)
+            self.assertEqual(r.returncode, 0, r.stdout)
+            self.assertIn("genre profile " + profile, r.stdout)
+    def test_stiff_plan_fails(self):
+        r = self._run("segment-plan-stiff-bad.json")
+        self.assertEqual(r.returncode, 1, r.stdout)
+        for word in ("uniform", "same shot", "bubble"):
+            self.assertIn(word, r.stdout)
