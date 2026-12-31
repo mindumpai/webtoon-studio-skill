@@ -20,6 +20,13 @@ Attach only the 1-3 plates for the current step (plate 16).
 - examples: examples/dry-test-fresh-profile/segment-plan-good.json
 - tests: tests/test_v130_story_tools.py
 
+## references/story-skill-tournament.md
+- tools: scripts/story_check.py, scripts/validate.py
+- images: references/images/01-story-five-stage.png, references/images/02-beat-cause-effect.png
+- templates: templates/story-bible.md, templates/beat-sheet.md, templates/story-tournament-record.md
+- examples: examples/dry-test-fresh-profile/segment-plan-good.json
+- tests: tests/test_v140_story_tournament.py
+
 ## references/intake-story.md
 - tools: scripts/validate.py
 - images: references/images/01-story-five-stage.png

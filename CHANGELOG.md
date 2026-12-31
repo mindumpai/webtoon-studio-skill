@@ -5,6 +5,26 @@ Semantic Versioning. A version is published only after review, fixes,
 re-test/compare, and merge; the GitHub tag/release is created from the
 merged commit, never from an unreviewed branch.
 
+## [1.4.0] - Unreleased
+
+### Added
+- Five-skill story tournament (references/story-skill-tournament.md),
+  owner rule 2026-12-31: every new story/series idea first installs
+  the five story skills (oh-story MIT, webnovel-writer GPL-3.0,
+  shuohao-skills Apache-2.0, zenstory drama-skills MIT,
+  screenwriting-skills MIT with quotation carve-out; official repos,
+  install routes, pins, and safety gates recorded), then five
+  separate workers get the same common prompt, one skill each, blind
+  to each other and to existing story files, same output format.
+  Ranked on hook, clarity, character, causality, cliffhangers, local
+  truth, and ending; owner reads all five short versions and chooses
+  one before any visual production. Always five different options.
+  A skill that cannot install safely is method-only and labelled so.
+  Chosen option and why are recorded in the story bible; the chosen
+  story then passes the story-first lock as before. First evidence:
+  One Life tournament 2026-12-31 (screenwriting 9.0, oh-story 8.7,
+  zenstory 8.4, shuohao 8.1, webnovel-writer 7.8, method-only run).
+
 ## [1.3.0] - Unreleased
 
 > Rebased and reconciled/rebased onto that merged main (v1.2.0,
