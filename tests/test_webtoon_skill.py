@@ -536,10 +536,6 @@ class GateEnforcement(unittest.TestCase):
             self.assertTrue((target/"script"/"source-ledger.md").is_file())
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class CharacterSheetsFirstAndVersioning(unittest.TestCase):
     """E rule: all detailed sheets first, workspace reuse, versioned."""
     def _copy(self, tmp):
@@ -584,3 +580,7 @@ class CharacterSheetsFirstAndVersioning(unittest.TestCase):
                 meta = json.loads((ep / "metadata.json").read_text())
                 self.assertEqual(meta["character_registry"],
                                  "../characters/registry.json")
+
+
+if __name__ == "__main__":
+    unittest.main()

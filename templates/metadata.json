@@ -22,5 +22,9 @@
   "character_versions": {
     "TODO Name": 1
   },
-  "skill_version": "1.1.0"
+  "skill_version": "1.1.1",
+  "owner_approved_by": "",
+  "owner_approved_date": "",
+  "ai_disclosure": "",
+  "asset_manifest": "asset-manifest.json"
 }

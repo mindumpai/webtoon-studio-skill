@@ -1,5 +1,6 @@
 # Blind audit: The Last Ferry Bell, episode 1 (demo)
 
+Generator: demo generator.
 Auditor: demo reviewer, did not write the script. Blind read at 390px.
 
 Retell: a ferry keeper is about to ring the last bell of the season
