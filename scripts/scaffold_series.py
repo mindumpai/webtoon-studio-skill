@@ -22,6 +22,19 @@ A library looks like this; validate.py checks the whole tree:
       my-series/episode-01/        episode folder (reader/index.html inside)
       my-series/episode-02/
 
+Character sheets + main-character reference packs (front/side/back/
+three-quarter, close face, full body, expressions, poses/actions,
+scale vs others, outfit variants, signature details, do/don't drift)
+and place reference sheets (places/registry.json + places/sheets/)
+are created in the shared workspace: in a library, one characters/
+and one places/ per webtoon, reused and pinned by every episode,
+never copied per episode. Every panel/image/video shot names
+place_id, a registered situation, visible background elements tracing
+to the place registry with relevance, place_state, angle/camera, and a
+minimal sufficient reference_selection: only in-frame characters at
+the needed angle/expression/outfit, the one place view shown, and
+relevant props, each with a specific why. Never dump-all.
+
 Nothing is overwritten. Creation is atomic: files are built in a
 temporary folder beside the target and moved into place only when
 complete, so a failure (disk full, permission) leaves no half-made
@@ -80,6 +93,142 @@ max-width:800px;margin:0 auto}}</style></head>
 """
 
 
+# Place reference sheets + main-character reference pack, created in
+# the shared workspace beside characters/ (see validate.py gates).
+PLACE_REGISTRY = {
+    "registry_version": 1,
+    "library_complete": False,
+    "planned_places": ["TODO-place"],
+    "places": [{
+        "place_id": "TODO-place",
+        "name": "TODO place name",
+        "sheet": "places/sheets/EXAMPLE-place.md",
+        "status": "proposed",
+        "version": 1,
+        "fixed_elements": ["TODO fixed background element"],
+        "detail_elements": ["TODO registered detail element"],
+        "situations": ["TODO registered situation in this place"],
+        "planned_variants": ["TODO day or night variant the story uses"],
+        "state": {"time": "TODO", "weather": "TODO", "damage": "TODO",
+                  "props": ["TODO"], "crowd": "TODO",
+                  "layout": "TODO"},
+        "library": {
+            "top_view_map": "places/library/EXAMPLE-place-library.md#top-view-map",
+            "close_ups": ["places/library/EXAMPLE-place-library.md#close-ups"],
+            "angle_views": [
+                "places/library/EXAMPLE-place-library.md#angle-views",
+                "places/library/EXAMPLE-place-library.md#angle-views-reverse"],
+            "interior": "places/library/EXAMPLE-place-library.md#interior",
+            "exterior": "places/library/EXAMPLE-place-library.md#exterior",
+            "day_variant": "places/library/EXAMPLE-place-library.md#day-variant",
+            "night_variant": "places/library/EXAMPLE-place-library.md#night-variant",
+        },
+    }],
+    "note": "PLACE LIBRARY FIRST: every background/room for the "
+            "entire story in planned_places, with top-view map, "
+            "close-ups, angle views, interior/exterior and day/night "
+            "variants in shared places/, library_complete true before "
+            "episode production. Reuse across episodes, pin versions. "
+            "Every panel/image/video shot names place_id, a "
+            "registered situation, visible background elements "
+            "tracing to fixed_elements/detail_elements with relevance "
+            "(nothing irrelevant), place_state, angle/camera, and a "
+            "minimal sufficient reference_selection (only in-frame "
+            "characters at the needed angle/expression/outfit, the "
+            "one place view shown, relevant props, specific why "
+            "each; never dump-all or off-frame refs); movement "
+            "follows map routes/landmarks, never teleport. Shared "
+            "registries win: plans must not embed registry copies "
+            "that shadow places/ or characters/.",
+}
+
+PLACE_SHEET = """# Place reference sheet: TODO-place
+
+Status: proposed. Version: 1. Place_id: TODO-place.
+
+## Map and layout
+TODO map position, neighbours, fixed layout, entrances and exits
+(which side, who uses them), screen-direction locks.
+
+## Light, palette, scale
+TODO light direction per time of day, palette with exact values,
+scale anchors vs characters, fixed props and where they sit.
+
+## Fixed background elements
+TODO the elements that define this place. Panels list only visible
+elements with a relevance reason; nothing irrelevant or random is
+added in generation.
+
+## State
+TODO default time, weather, damage, props, crowd, layout. A panel
+changes state only with a story_beat/change_reason.
+
+## Do / don't drift
+TODO what must never move, appear, or disappear without a beat.
+
+## Version history
+- v1: TODO lock before any panel. Panels select only the minimal
+  place view they show from this sheet/library. Change = new version
+  + registry bump.
+"""
+
+PLACE_LIBRARY_MD = """# Place library: TODO-place
+
+Status: proposed. Version: 1. Complete for the entire story before
+episode production; reference images live in shared places/.
+
+- Top-view map: TODO rooms, routes, landmarks, entrances/exits.
+- Close-ups: TODO fixed props and details panels will show.
+- Angle views: TODO each camera angle the story uses, plus reverse.
+- Interior: TODO interior view, or not-applicable with reason.
+- Exterior: TODO exterior view, or not-applicable with reason.
+- Day variant: TODO day light/palette reference.
+- Night variant: TODO night light/palette reference.
+"""
+
+CHARACTER_PACK_MD = """# Character reference pack: EXAMPLE Name
+
+Status: proposed. Version: 1. Shared workspace pack for the main
+character; the character registry tracks which references exist.
+Select from this pack only the minimal sufficient reference per
+panel/shot: the angle/expression/outfit actually shown (a second
+ref only for focal face/signature/scale, with why). Never select
+the whole pack.
+
+- Front angle: TODO
+- Side angle: TODO
+- Back angle: TODO
+- Three-quarter angle: TODO
+- Close face: TODO
+- Full body: TODO
+- Expressions (at least 6 for a main character): TODO neutral, joy, anger, grief, shock, fear
+- Poses/actions (at least 3): TODO idle, signature action, weakened
+- Scale vs others: TODO height/mass vs the rest of the cast lineup
+- Outfit variants: TODO locked outfit and each variant
+- Signature details: TODO details that must never drift
+- Do drift rules: TODO allowed variation
+- Don't drift rules: TODO forbidden drift
+"""
+
+_PACK_BASE = "characters/references/EXAMPLE-character/reference-pack.md"
+CHARACTER_REFERENCE_PACK = {
+    "front": _PACK_BASE + "#front",
+    "side": _PACK_BASE + "#side",
+    "back": _PACK_BASE + "#back",
+    "three_quarter": _PACK_BASE + "#three-quarter",
+    "close_face": _PACK_BASE + "#close-face",
+    "full_body": _PACK_BASE + "#full-body",
+    "expressions": ["TODO neutral", "TODO joy", "TODO anger",
+                    "TODO grief", "TODO shock", "TODO fear"],
+    "poses_actions": ["TODO idle", "TODO signature action",
+                      "TODO weakened"],
+    "scale_vs_others": "TODO scale vs the rest of the cast",
+    "outfit_variants": ["TODO locked outfit"],
+    "signature_details": ["TODO signature detail"],
+    "do_drift": ["TODO allowed variation"],
+    "dont_drift": ["TODO forbidden drift"],
+}
+
 def slugify(title):
     slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
     return slug or "untitled"
@@ -93,9 +242,43 @@ def _build_episode(target, title, episode_number=1):
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(TEMPLATES / template_name, dest)
         created.append(str(dest))
-    for folder in ("characters/sheets", "backgrounds", "webtoon",
+    for folder in ("characters/sheets", "characters/references",
+                   "places/sheets", "backgrounds", "webtoon",
                    "reader", "video"):
         (target / folder).mkdir(parents=True, exist_ok=True)
+    # Shared-workspace reference structure: place registry + sheet,
+    # main-character reference pack, tracked in the registries.
+    place_registry = target / "places" / "registry.json"
+    place_registry.write_text(
+        json.dumps(PLACE_REGISTRY, indent=2) + "\n", encoding="utf-8")
+    place_sheet = target / "places" / "sheets" / "EXAMPLE-place.md"
+    place_sheet.write_text(PLACE_SHEET, encoding="utf-8")
+    (target / "places" / "library").mkdir(parents=True, exist_ok=True)
+    place_library = (target / "places" / "library"
+                     / "EXAMPLE-place-library.md")
+    place_library.write_text(PLACE_LIBRARY_MD, encoding="utf-8")
+    pack_dir = target / "characters" / "references" / "EXAMPLE-character"
+    pack_dir.mkdir(parents=True, exist_ok=True)
+    pack_md = pack_dir / "reference-pack.md"
+    pack_md.write_text(CHARACTER_PACK_MD, encoding="utf-8")
+    created += [str(place_registry), str(place_sheet),
+                str(place_library), str(pack_md)]
+    char_registry = target / "characters" / "registry.json"
+    registry = json.loads(char_registry.read_text(encoding="utf-8"))
+    for entry in registry.get("characters") or []:
+        if isinstance(entry, dict):
+            entry["main"] = True
+            entry["reference_pack"] = CHARACTER_REFERENCE_PACK
+    char_registry.write_text(json.dumps(registry, indent=2) + "\n",
+                             encoding="utf-8")
+    # Shared registries win inside an episode folder: the segment
+    # plan must not carry embedded registry copies that shadow them.
+    seg_path = target / "segment-plan.json"
+    seg_plan = json.loads(seg_path.read_text(encoding="utf-8"))
+    seg_plan.pop("places", None)
+    seg_plan.pop("characters", None)
+    seg_path.write_text(json.dumps(seg_plan, indent=1) + "\n",
+                        encoding="utf-8")
     reader = target / "reader" / "index.html"
     reader.write_text(READER_HTML.format(title=html.escape(title)),
                       encoding="utf-8")
@@ -104,6 +287,9 @@ def _build_episode(target, title, episode_number=1):
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     meta["title"] = title
     meta["episode_number"] = episode_number
+    meta["place_registry"] = "places/registry.json"
+    meta["place_registry_version"] = 1
+    meta["place_versions"] = {"TODO-place": 1}
     meta_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     return created
 
@@ -240,28 +426,43 @@ def add_episode(library_dir, webtoon_title, episode_number,
     old_page = page_path.read_text(encoding="utf-8") \
         if page_path.is_file() else None
     created = scaffold(target, title=title, episode_number=episode_number)
-    # Character sheets first, shared workspace: one characters/ per
-    # webtoon, reused by every episode (never copied per episode).
-    shared = library_dir / slug / "characters"
-    shared_created = False
+    # Character + place sheets first, shared workspace: one
+    # characters/ (sheets + reference packs) and one places/
+    # (registry + place sheets) per webtoon, reused by every episode
+    # (never copied per episode).
+    shared_created = []
     try:
-        if not shared.exists():
-            shutil.move(str(target / "characters"), str(shared))
-            shared_created = True
-        else:
-            shutil.rmtree(target / "characters")
+        for name in ("characters", "places"):
+            shared = library_dir / slug / name
+            if not shared.exists():
+                shutil.move(str(target / name), str(shared))
+                shared_created.append(shared)
+            else:
+                shutil.rmtree(target / name)
         meta_path = target / "metadata.json"
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
         meta["character_registry"] = "../characters/registry.json"
+        meta["place_registry"] = "../places/registry.json"
         meta_path.write_text(json.dumps(meta, indent=2) + "\n",
                              encoding="utf-8")
-        created = [c for c in created if "/characters/" not in c]
-        if shared_created:
-            created += [str(shared / "registry.json"),
-                        str(shared / "sheets" / "EXAMPLE-character.md")]
+        created = [c for c in created
+                   if "/characters/" not in c and "/places/" not in c]
+        for shared in shared_created:
+            if shared.name == "characters":
+                created += [str(shared / "registry.json"),
+                            str(shared / "sheets"
+                                / "EXAMPLE-character.md"),
+                            str(shared / "references"
+                                / "EXAMPLE-character"
+                                / "reference-pack.md")]
+            else:
+                created += [str(shared / "registry.json"),
+                            str(shared / "sheets" / "EXAMPLE-place.md"),
+                            str(shared / "library"
+                                / "EXAMPLE-place-library.md")]
     except BaseException:
         shutil.rmtree(target, ignore_errors=True)
-        if shared_created:
+        for shared in shared_created:
             shutil.rmtree(shared, ignore_errors=True)
         raise
     try:
@@ -270,7 +471,7 @@ def add_episode(library_dir, webtoon_title, episode_number,
         _write_atomic(page_path, render_library_page(library))
     except BaseException:
         shutil.rmtree(target, ignore_errors=True)
-        if shared_created:
+        for shared in shared_created:
             shutil.rmtree(shared, ignore_errors=True)
         _write_atomic(library_path, old_library)
         if old_page is None:
@@ -344,11 +545,12 @@ def main(argv=None):
             created = add_episode(args.target, args.webtoon,
                                   args.add_episode,
                                   episode_title=args.episode_title)
-            next_step = ("Next: CHARACTER SHEETS FIRST - complete detailed "
-                         "sheets for the whole cast in the shared "
-                         "characters/ workspace, lock + pin versions, "
-                         "then fill the episode and run "
-                         "validate.py on the library.")
+            next_step = ("Next: CHARACTER + PLACE SHEETS FIRST - complete "
+                         "detailed sheets and main-character reference "
+                         "packs in the shared characters/ workspace and "
+                         "locked place sheets in the shared places/ "
+                         "workspace, lock + pin versions, then fill the "
+                         "episode and run validate.py on the library.")
         elif args.refresh:
             created = refresh_library(args.target)
             next_step = "Next: run validate.py on the library."

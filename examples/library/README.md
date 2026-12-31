@@ -7,9 +7,13 @@ order, `index.html` is the library page linking each episode reader
 
     python3 scripts/validate.py examples/library
 
-Episode folders here are copies of `examples/mini-example/` with
-episode 2 metadata, so the structure validates end to end. In a real
-library, create it and add episodes with the scaffold script:
+Characters and places are shared once at webtoon level
+(`the-last-ferry-bell/characters/`, `the-last-ferry-bell/places/`),
+never copied per episode: each episode's metadata pins them with
+`character_registry: ../characters/registry.json` and
+`place_registry: ../places/registry.json` plus registry/sheet
+version pins. In a real library, create it and add episodes with
+the scaffold script:
 
     python3 scripts/scaffold_series.py ~/my-library --library --title "My Library"
     python3 scripts/scaffold_series.py ~/my-library --add-episode 1 --webtoon "My Series"

@@ -105,7 +105,7 @@ Neutral auditor (never a generator) scores, per segment and episode:
 | Lettering | One system, tails correct, captions/SFX per section 2 |
 | Exact text | Panel-by-panel diff vs script = zero differences |
 | Writing | Hook, causality, caption economy, voice cards honoured |
-| Identity | Sheets attached every generation, no drift, props counted |
+| Identity | Minimal selected references per generation (why each, cap held), no drift, props counted |
 | Reader | Blind first-to-last retell, who/where/want/cause clear |
 
 Any segment fail = episode fail. Fixes edit-only first (crop, overlay
@@ -114,3 +114,52 @@ broken hero panel, archive originals, reaudit from segment 1. The
 audit file records governing order, conflicts and which lock won,
 fixes applied, and residual gaps needing an owner decision. Self-audit
 is not approval; owner approves before library/publish.
+
+## 5. Real-webtoon craft checks (explicit, every episode)
+
+General vertical-scroll craft, distilled from the researched
+sources in references/research-reader-creator-evidence.md and
+credited there and in CREDITS.md. Structure and method only: no
+copied art, dialogue, characters, story, or signature motifs from
+any published webtoon. The neutral auditor checks each item by
+name and records pass/fail per segment; "reads fine overall" is
+not a check.
+
+- [ ] **Vertical-scroll pacing.** One beat per phone screen; never
+      two dialogue panels readable in one screen; reveals land
+      after a scroll, not visible early; segment/file slices fall
+      in white gutters; thumb-scroll test at 390px with no
+      scroll-back still reads in order.
+- [ ] **Panel rhythm and gutters.** Panel heights and white gaps
+      follow intensity (quick/normal/pause/scene bands in
+      form-grammar-anti-stiff.md), never a metronome or uniform
+      grid; a pause gap precedes each reveal; scene changes get a
+      scene gap; deliberate repetition is labelled `repeat_intent`.
+- [ ] **Hook and cliffhanger.** Panels 1-3 carry a concrete image
+      plus open question (character/problem, never lore first),
+      want and price early; ending is the profile's type (specific
+      unresolved question, dilemma, revelation, or soft close),
+      paid honestly in next episode panels 1-3, never an arbitrary
+      mid-scene cut.
+- [ ] **Readable dialogue and bubbles.** At 390px: one thought per
+      bubble, word/line caps held, reading order unambiguous,
+      every tail aimed at its speaker, bubble shape matches
+      emotion, text never covers faces, action hands, or motif
+      props, exact-text diff vs script is zero.
+- [ ] **Establishing shots.** First entry, scene change, return
+      after long absence, and time skip each open with an
+      establishing panel: landmark readable, where + when + what
+      is happening clear with text covered. Close panels keep a
+      landmark/anchor or are marked deliberate blank/white.
+- [ ] **Place relatability.** Movement follows the top-view maps
+      and routes: leave, route landmark, arrive/enter; doors,
+      windows, furniture sides match the map; screen direction
+      and neighbours stay fixed; distance/travel time plausible;
+      no teleport confusion. Blind reader can say how characters
+      got from place to place.
+- [ ] **Continuity.** Cast identity, wardrobe, props (count and
+      state chain), place state (time, weather, damage, crowd),
+      light, and geography carry panel to panel and episode to
+      episode; every change has an on-screen beat or captioned
+      skip, ledgered. Reference selections were minimal, why-
+      recorded, and inside the cap (generation-qc.md).

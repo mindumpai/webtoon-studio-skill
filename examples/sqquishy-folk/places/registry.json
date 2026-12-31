@@ -1,0 +1,61 @@
+{
+  "registry_version": 1,
+  "places": [
+    {
+      "place_id": "town-lane",
+      "name": "town lane",
+      "sheet": "places/sheets/town-lane.md",
+      "status": "locked",
+      "version": 1,
+      "fixed_elements": [
+        "fixed homes left",
+        "fixed homes right",
+        "marketplace direction"
+      ],
+      "state": {
+        "time": "morning",
+        "weather": "clear",
+        "damage": "none",
+        "props": [
+          "fixed homes",
+          "marketplace direction"
+        ],
+        "crowd": "scripted characters only, no extras",
+        "layout": "homes left and right, marketplace ahead, morning light from one locked side"
+      },
+      "library": {
+        "top_view_map": "places/library/town-lane-library.md#top-view-map",
+        "close_ups": [
+          "places/library/town-lane-library.md#close-ups"
+        ],
+        "angle_views": [
+          "places/library/town-lane-library.md#angle-views",
+          "places/library/town-lane-library.md#angle-views-reverse"
+        ],
+        "interior": {
+          "not_applicable": "open-air place; no interior view appears in the story"
+        },
+        "exterior": "places/library/town-lane-library.md#exterior",
+        "day_variant": "places/library/town-lane-library.md#day-variant",
+        "night_variant": "places/library/town-lane-library.md#night-variant"
+      },
+      "situations": [
+        "town lane scene at morning"
+      ],
+      "detail_elements": [
+        "lane stones",
+        "stall",
+        "drain",
+        "rooftops"
+      ],
+      "planned_variants": [
+        "day",
+        "night"
+      ]
+    }
+  ],
+  "library_complete": true,
+  "planned_places": [
+    "town-lane"
+  ]
+}

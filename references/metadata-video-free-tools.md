@@ -10,7 +10,14 @@ templates/metadata.json) that the library and reader consume:
 - Synopsis, 2-3 lines, no spoilers beyond the hook.
 - Cover path and the ordered segment list (in the episode plan, with
   per-segment beat titles and panel counts).
-- Cast list, with mentioned-only roles marked.
+- Cast list, with mentioned-only roles marked, pinning
+  `character_registry` + `character_registry_version` +
+  `character_versions`.
+- Place pins: `place_registry` + `place_registry_version` +
+  `place_versions` from shared `places/`. In a library both
+  registry paths point one level up (`../characters/registry.json`,
+  `../places/registry.json`): shared at webtoon level, never
+  copied per episode.
 - Script, director, and video-plan paths.
 - Credits: idea-library credit, adaptation note, licence notes.
 - Gap-fix and revision log.
@@ -29,8 +36,13 @@ Project folder pattern per story:
 
     intake.md
     world/story-bible.md
-    characters/registry.json, characters/sheets/
-    backgrounds/            plates
+    characters/registry.json, characters/sheets/,
+           characters/references/<slug>/reference-pack.md
+    places/registry.json, places/sheets/,
+           places/library/<place_id>-library.md
+           (whole-story library, shared, reused every episode;
+           in a library these sit at webtoon level, episodes pin
+           them with ../ registry paths in metadata)
     script/dialogue-script.md, director-breakdown.md,
            continuity-ledger.md, reader-criteria.md
     episode-plan.json, metadata.json
@@ -50,10 +62,14 @@ panned animatic passed off as video: real animated clips only, real
 motion synced to dialogue or narration, no slideshow.
 
 - Director breakdown scene by scene for video: talking, scenario,
-  background, camera angle, sound, shot list, clip plan with exact
-  seconds per clip. Each clip's requirement written down. One action
-  per clip. Dialogue written to fit the seconds (about 2.2 words per
-  second).
+  place_id + situation, camera from the place sheet, characters,
+  background_elements each with its relevance reason, place_state,
+  reference_selection, sound, shot
+  list, clip plan with exact seconds per clip. Each clip's
+  requirement written down. One action per clip. The background of
+  every shot must read (where + what is happening) with nothing
+  irrelevant in it, exactly as in panels. Dialogue written to fit the
+  seconds (about 2.2 words per second).
 - Audio first, as a hard sequence: lock lines, record the full voice
   track (one locked voice per character, saved processing preset, lock
   test line approved once), measure. Clip edit length is audio length
@@ -64,11 +80,21 @@ motion synced to dialogue or narration, no slideshow.
 - Lip-sync: mouth timing in the prompt, short visible lines, cutaways
   and reactions where risk is high. Minor roles narrated rather than
   voiced, to save variants.
-- Reference pack before clips, as much as needed: every character
-  sheet, every scene plate, props and effects, locked voice samples,
-  scenario stills. Fix the pack first (audit and repair weak plates,
-  drift, voices) before generation. Still first: approve stills, then
-  generate.
+- Reference libraries before clips, complete: every character's
+  reference pack (many angles, close face, full body, expressions,
+  poses/actions, scale, outfit variants, signature details, do/don't
+  drift) and the whole-story place library (top-view maps, sheets,
+  library{} anchors: top-view map, close-ups, angle views,
+  interior/exterior, day/night variants), props and effects,
+  locked voice samples,
+  scenario stills. Libraries are selection pools, not attachment
+  bundles: each clip generation runs the reference selection step
+  (references/generation-qc.md) and attaches only the minimal
+  sufficient set for that shot (in-frame characters at the needed
+  angle/expression, the place view actually shown, relevant props),
+  why each image is needed, cap respected, never dump-all. Fix the
+  libraries first (audit and repair weak plates, drift, voices)
+  before generation. Still first: approve stills, then generate.
 - Gate-0 reconciliation: one governing clip plan. No conflicts between
   director breakdown, shot list, and clip plan. Totals (runtime, clips,
   shots, hero clips) stated. Verify audio sample rate and speed on
@@ -95,8 +121,8 @@ unlimited, for consistent geography, inserts, maps, interface elements,
 and fixes. Plan at a realistic keep rate and state how many quality
 episodes the pool actually supports.
 
-No-regeneration rule, hard: plan text first, reference pack and still
-approved, smallest proof first, one generation per planned panel or
+No-regeneration rule, hard: plan text first, reference selection
+and still approved, smallest proof first, one generation per planned panel or
 clip. A second generation only for hook or payoff, with approval.
 Failure is a reported gap, re-queued, never a silent regeneration and
 never blind whole-episode recreation. Fix in edit or code first (trim,

@@ -1,0 +1,53 @@
+{
+  "registry_version": 1,
+  "library_complete": false,
+  "planned_places": [
+    "TODO-place"
+  ],
+  "note": "PLACE/BACKGROUND LIBRARY FIRST, WHOLE STORY: at story start list EVERY background/room the planned story uses in planned_places and gather/create its references in shared places/ before episode production; set library_complete true only when every planned place is registered and complete. Canonical schema (same shape as the places[] list in templates/segment-plan.json; scripts/validate.py is the checker): each place row carries place_id, name, sheet (places/sheets/<place_id>.md), status, version, fixed_elements[] (the background elements that define the place), state{time, weather, damage, props, crowd, layout} (the default place_state), situations[] (registered\nrecurring moments), detail_elements[] (registered background\ndetails beyond the fixed elements), planned_variants[] (day/\nnight variants the story uses), and library{} anchors into places/library/<place_id>-library.md (top_view_map, close_ups[], angle_views[] at least 2, interior, exterior, day_variant, night_variant; interior/exterior may be {not_applicable: reason} only when the story never shows that side). Reuse across all episodes, never copy per episode; pin place_registry + place_registry_version + place_versions in episode metadata. New place/room/angle/variant mid-story = map + views + sheet + registry row first, panels after. The library is a selection pool: each generation attaches only the shown view (minimal reference_selection, why each, cap min(6, in-frame + 3)), never the whole library. Every panel/image/video shot names place_id, situation (what is happening there, plain text), angle (panels) or camera (video shots), background_elements[] each {element, relevance}, and place_state; a place change carries transition {from, to, route, landmarks, establishing_beat}. Nothing irrelevant in the background, no teleporting.",
+  "places": [
+    {
+      "place_id": "TODO-place",
+      "name": "TODO place name",
+      "sheet": "places/sheets/TODO-place.md",
+      "status": "proposed / locked / superseded",
+      "version": 1,
+      "fixed_elements": [
+        "TODO fixed background element"
+      ],
+      "state": {
+        "time": "TODO",
+        "weather": "TODO",
+        "damage": "TODO",
+        "props": [
+          "TODO"
+        ],
+        "crowd": "TODO",
+        "layout": "TODO"
+      },
+      "library": {
+        "top_view_map": "places/library/TODO-place-library.md#top-view-map",
+        "close_ups": [
+          "places/library/TODO-place-library.md#close-ups"
+        ],
+        "angle_views": [
+          "places/library/TODO-place-library.md#angle-views",
+          "places/library/TODO-place-library.md#angle-views-reverse"
+        ],
+        "interior": "places/library/TODO-place-library.md#interior",
+        "exterior": "places/library/TODO-place-library.md#exterior",
+        "day_variant": "places/library/TODO-place-library.md#day-variant",
+        "night_variant": "places/library/TODO-place-library.md#night-variant"
+      },
+      "situations": [
+        "TODO registered situation in this place"
+      ],
+      "detail_elements": [
+        "TODO registered detail element"
+      ],
+      "planned_variants": [
+        "TODO day or night variant the story uses"
+      ]
+    }
+  ]
+}
