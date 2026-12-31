@@ -28,9 +28,15 @@ Never claim a checklist gate passed without the named person's check.
   a fixed bypass that can return silently is not fixed.
 - Licence allowlist: CC0, CC BY, CC BY-SA, OFL, or a named stock
   licence from the resource library (Pexels, Clip Studio Assets,
-  Blambot indie, Wapopo, NASA media, public domain). Unknown or
-  invented licence names fail closed; NC/ND/GPL-only blocks publish.
-  `owner_approved_date` and asset `date_checked` must be real dates.
+  Blambot indie, Wapopo, NASA media, public domain). The whole
+  licence string must match an exact spelling in
+  `references/resource-library.md`; a string merely containing an
+  allowlisted token ("Fake CC0 Trust Me", "not CC0") fails.
+  Unknown or invented licence names fail closed; NC/ND/GPL-only
+  blocks publish.
+  `owner_approved_date` and asset `date_checked` must be real
+  dates, and owner approval cannot be dated in the future (a
+  scheduled episode still needs approval already given).
   Sheets hold exactly one `Version: N` line and registry sheet paths
   are unique per character. `skill_version` pin is required;
   `ai_disclosure` is a plain full sentence.

@@ -84,14 +84,24 @@ WAIVER_RULES = {"ending", "silent", "dialogue", "length"}
 # Publish licence allowlist (references/resource-library.md +
 # publish-gates.md): unknown or invented licence names fail closed.
 # Blocked tags win first, so CC BY-NC never rides the CC BY allowance.
+# Patterns are full-string (fullmatch): a licence merely containing
+# an allowlisted token ("Fake CC0 Trust Me", "not CC0",
+# "CC0 revoked", "CC0-ish") fails. Only the exact spellings named
+# in the resource library pass, with a version suffix only where
+# the library names one (CC BY 4.0, SIL OFL 1.1, ...). Bare "MIT"
+# and "Apache-2.0" fail closed; write "MIT License" /
+# "Apache License 2.0".
 LICENCE_BLOCKED_RE = re.compile(r"\b(NC|ND|GPL)\b|GPL-")
 LICENCE_ALLOWED_RES = [re.compile(pat, re.IGNORECASE) for pat in (
-    r"\bCC0\b", r"\bCC BY(?:-SA)?\b", r"\bOFL\b",
-    r"\bApache(?: License)? 2\.0\b", r"\bMIT License\b",
-    r"\bpublic domain\b", r"\bPexels\b",
-    r"\bClip Studio Assets\b", r"\bBlambot indie\b",
-    r"\bWapopo\b", r"\bNASA media\b",
-    r"^original(?: own work)?$")]
+    r"CC0(?: 1\.0)?", r"CC BY(?:-SA)?(?: \d\.\d)?",
+    r"(?:SIL )?OFL(?: 1\.1)?",
+    r"Apache(?: License)? 2\.0", r"MIT License",
+    r"public domain", r"Pexels(?: License)?",
+    r"Clip Studio Assets(?: terms)?",
+    r"Blambot indie(?: licen[cs]e)?",
+    r"Wapopo(?: export terms)?",
+    r"NASA media(?: use guidelines)?",
+    r"original(?: own work)?")]
 
 
 class Result:
@@ -619,9 +629,9 @@ def _check_asset_manifest(series, meta, result):
             if not asset.get(field):
                 result.fail("asset manifest entry %r is missing %s"
                             % (asset.get("name"), field))
-        licence = str(asset.get("licence") or "")
+        licence = str(asset.get("licence") or "").strip()
         if LICENCE_BLOCKED_RE.search(licence.upper()) \
-                or not any(pat.search(licence)
+                or not any(pat.fullmatch(licence)
                            for pat in LICENCE_ALLOWED_RES):
             result.fail("asset %r licence %r is not on the publish "
                         "allowlist (CC0, CC BY, CC BY-SA, OFL, or a "
@@ -757,10 +767,20 @@ def _check_metadata(series, result):
         else:
             import datetime
             try:
-                datetime.date.fromisoformat(owner_match.group(0))
+                approved = datetime.date.fromisoformat(
+                    owner_match.group(0))
             except ValueError:
                 result.fail("publish gate: owner_approved_date %s is "
                             "not a real date" % owner_match.group(0))
+            else:
+                # Approval cannot be dated in the future; a
+                # scheduled episode still needs approval already
+                # given, dated today or earlier.
+                if approved > datetime.date.today():
+                    result.fail("publish gate: owner_approved_date "
+                                "%s is in the future; owner approval "
+                                "must already be given (today or "
+                                "earlier)" % owner_match.group(0))
         disclosure = str(meta.get("ai_disclosure") or "").strip()
         if len(disclosure) < 40 or len(disclosure.split()) < 8:
             result.fail("publish gate: ai_disclosure must say in plain "
@@ -1052,14 +1072,18 @@ def _check_registry(series, meta, result, library_episode=False):
                                 "TODO/EXAMPLE placeholders" % name)
                 # Anchored to the sheet's own Version line; a
                 # "Registry version:" line elsewhere must not match.
+                # "Version : 2" (space before colon) still counts as
+                # a Version line, so it cannot hide a second one.
                 version_lines = re.findall(
-                    r"^Version:\s*(\d+)\s*$", text, re.MULTILINE)
+                    r"^Version\s*:.*$", text, re.MULTILINE)
                 if len(version_lines) != 1:
                     result.fail("character sheet %s must hold exactly "
                                 "one 'Version: N' line (found %d); "
                                 "duplicate version lines hide drift"
                                 % (name, len(version_lines)))
-                vm = version_lines[0] if version_lines else None
+                numeric = re.findall(
+                    r"^Version\s*:\s*(\d+)\s*$", text, re.MULTILINE)
+                vm = numeric[0] if len(numeric) == 1 else None
                 if vm is None or int(vm) != entry.get("version"):
                     result.fail("character sheet %s version does not "
                                 "match registry version %r (sheet needs "

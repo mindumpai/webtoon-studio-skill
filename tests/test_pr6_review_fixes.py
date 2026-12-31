@@ -133,9 +133,31 @@ class PublishLicenceGate(_Mini):
             self.publishable(licence=licence)
             self.assertNotIn("licence", self.fails().lower(), licence)
 
+    def test_licence_allowlist_is_full_string_not_token(self):
+        # Igris PR6B: a licence merely containing an allowlisted
+        # token passed. The whole string must be the licence.
+        for licence in ("Fake CC0 Trust Me", "not CC0",
+                        "CC0 revoked", "CC0-ish", "Pexels-ish",
+                        "CC BY 4.0 trust me", "MIT", "Apache-2.0"):
+            self.publishable(licence=licence)
+            self.assertIn("licence", self.fails().lower(), licence)
+
+    def test_exact_licence_spellings_pass(self):
+        for licence in ("CC0", "CC BY", "CC BY-SA", "OFL",
+                        "MIT License", "Apache License 2.0",
+                        "Apache 2.0", "Pexels", "Clip Studio Assets",
+                        "Blambot indie", "Wapopo", "NASA media",
+                        "original"):
+            self.publishable(licence=licence)
+            self.assertNotIn("licence", self.fails().lower(), licence)
+
     def test_owner_approved_date_must_be_real(self):
         self.publishable(owner_date="2026-99-99")
         self.assertIn("not a real date", self.fails())
+
+    def test_owner_approved_date_not_in_future(self):
+        self.publishable(owner_date="2099-01-01")
+        self.assertIn("future", self.fails().lower())
 
     def test_ai_disclosure_needs_plain_words(self):
         self.publishable(disclosure="x")
@@ -148,6 +170,11 @@ class SheetUniquenessGate(_Mini):
     def test_duplicate_version_lines_fail(self):
         sheet = self.series / "characters" / "sheets" / "mina.md"
         sheet.write_text(sheet.read_text() + "\nVersion: 2\n")
+        self.assertIn("exactly one", self.fails())
+
+    def test_version_line_with_space_before_colon_counts(self):
+        sheet = self.series / "characters" / "sheets" / "mina.md"
+        sheet.write_text(sheet.read_text() + "\nVersion : 2\n")
         self.assertIn("exactly one", self.fails())
 
     def test_one_sheet_file_for_two_characters_fails(self):
