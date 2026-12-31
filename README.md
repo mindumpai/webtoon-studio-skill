@@ -1,10 +1,11 @@
 # Webtoon Skill
 
-Version: 1.4.0, unreleased (see `VERSION` + `CHANGELOG.md`;
+Version: 1.4.1, unreleased (see `VERSION` + `CHANGELOG.md`;
 tag/release only after review, fixes, test/compare, and merge.
 Rebased onto main v1.2.0 (626f141, place/character merged);
-story/lettering v1.3.0 merged as PR #9; v1.4.0 adds the
-five-skill story tournament, pending review/merge.)
+story/lettering v1.3.0 merged as PR #9; v1.4.0 five-skill
+story tournament merged as PR #10; v1.4.1 fixes the two
+full-suite failures found on merged main.)
 
 Build a vertical-scroll webtoon end to end from any story: intake,
 five-skill story tournament for every new story idea (install the

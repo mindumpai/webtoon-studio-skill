@@ -1,6 +1,6 @@
 ---
 name: webtoon
-version: 1.4.0
+version: 1.4.1
 description: Build, plan, fix, or audit a vertical-scroll webtoon/manhwa episode from any story, any genre (romance, action, fantasy, sci-fi, horror, comedy, drama, anime style, animation). Use whenever someone says comic from my story, storyboard my panels, fix stiff panels, story structure and clarity, character sheet consistency, place/background consistency, lettering/bubbles (nano-default preset), episode plan, or webtoon library/reader, even if they do not say webtoon. Five-skill story tournament for every new story idea (five options, owner chooses), story-first lock with blind retell gates, one series LOCK sheet (form, style, lettering law), anti-stiff segment plan validator, sample/episode STOP gates, blind audit, publish gate. Self-contained except the five story-tournament skills for a new story idea; other companions optional. Not for print page comics or copying existing art/dialogue. Free tools, original work only.
 ---
 
