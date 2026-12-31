@@ -1,4 +1,4 @@
-# Generation workflow, QC and fix loop
+# Generation workflow, QC and fix loop (generation owner)
 
 ## Order of work (gates, in order)
 1. Intake + reference confirmation (references/intake-questions.md).
@@ -64,6 +64,60 @@
    fail = episode fail. Fix, then reaudit from segment 1.
 10. Reader/library, metadata, validate.py pass. Video handoff only
     after the owner approves the webtoon.
+Single-owner file: this file owns generation order, the AI-mistake
+prevention table, and the phone-width audit only. Lettering rules
+are owned by design-structure-lettering-writing.md section 2;
+geometry by form-grammar-anti-stiff.md; conflicts follow the ONE
+governing order in SKILL.md.
+
+## Order of work (STOP gates, in order)
+
+1. Intake + reference confirmation + series LOCK sheet written
+   (references/intake-questions.md, templates/series-lock.md).
+2. Story bible: world map, zones, rooms, routes, screen direction,
+   place tonality, movement rules, power limits, continuity ledger.
+3. Cast: detailed sheets for the WHOLE cast first, registry pinned
+   (references/characters-consistency.md). New character mid-story
+   = sheet first, then panels.
+4. Script: exact dialogue, captions, and SFX locked BEFORE layout;
+   cause->effect beats, hook panels 1-3, cliffhanger/closing last
+   3-5 panels, power beat = showcase + visible cost + changed state.
+5. Segment plan with panels_detail, reserved `bubble_space` per
+   panel; `scripts/validate.py` PASS before any image exists.
+6. Sample segment gate: one segment (dialogue panel, close-up,
+   caption, SFX, group staging) generated and lettered, judged by a
+   neutral auditor who is not the generator (alias dressing does
+   not count: gen-a vs gen-a (neutral auditor) / Gen-A. / gen_a /
+   auditor-gen-a is one identity and fails), artifact recorded in
+   `gates.sample_segment` with a `file` that exists, resolved
+   relative to the episode folder (plan-only checks resolve
+   relative to the plan file); a fabricated artifact path fails. No batch, swarm, or parallel generation
+   before sample PASS. Fix the base, not the batch; batch drift is
+   never audited in as acceptable.
+7. Generate segment by segment. Attach, with numbered roles: one
+   locked sheet per in-frame character (mandatory), then selected
+   extras only (layout guide, background/place plate, previous
+   finished segment). Dump-all attachment is a defect. One
+   generation per planned segment; defined minor fixes in edit,
+   regenerate only the broken panel in the lock, log it. No
+   regeneration loops burning free limits.
+8. Letter as a post layer from the locked script with the locked
+   font (default text-free mode), then phone QC at 390px using the
+   checklist below. Fresh-profile route (design section 2 owns the
+   law): SVG/HTML overlay script route by default (overlay drawn
+   from the plan's exact text + reserved bubble_space, composited
+   over text-free art, overlay source kept in the episode folder),
+   or Krita/Inkscape by hand under the same lock. Font source:
+   Google Fonts OFL families by default (for example Patrick Hand
+   + Comic Neue fallback, both SIL OFL 1.1), licences for both
+   faces checked and recorded before batch.
+9. Neutral reader audit of the whole episode, fixes, reaudit from
+   segment 1. One episode PASS (`gates.episode_gate`) before
+   scaling, swarm, inserts, or episode 2. Inserts into an audited
+   episode need a fresh reaudit from the top.
+10. Reader/library, metadata, validate.py pass, owner approval,
+    publish gate. Video handoff only after the owner approves the
+    webtoon.
 
 ## Reference selection: minimal sufficient set (per generation)
 
@@ -156,13 +210,73 @@ no extra words, signs, logos or pseudo-text. No [forbidden traits].
 Previous segment continuity: [clothing, props, light, geography,
 place state: time, weather, damage, moved props, crowd].
 
-## Lettering exactness
-Dialogue in the script is copied verbatim into prompts and checked
-character by character in QC. Zero added, dropped or paraphrased
-words. Fix text in edit overlay where possible instead of
-regenerating art. Signs are pictograms; screens show shapes.
+Default text-free mode; the LOCK sheet text is copied verbatim,
+never paraphrased:
+
+ONE vertical scroll webtoon segment [800x3200], one column,
+phone-first. Series LOCK sheet verbatim: [paste LOCK sheet]. Form
+preset [name]: varied panel types [types with widths/heights/
+offsets], varied gutters [gap px + intent per panel]. Text-free
+art: NO dialogue, captions, SFX, signs, logos, or pseudo-text in
+the image; reserved empty bubble space inside each panel exactly
+where the plan states [zone per panel], clear of faces. Characters:
+exact attached sheet per in-frame character, [identity blocks
+verbatim], no drift, no extra characters, at most 3 named in
+close/medium. Place: [place lock], background detail near
+characters, negative space where bubble space is reserved. Panels
+in order: [per panel: story_beat, shot, angle, action, emotion,
+composition, continuity in/out]. No [forbidden drift traits].
+Previous segment continuity: [clothing, props, light, geography,
+state ledger].
+
+Integrated in-art lettering replaces the text-free lines only when
+the LOCK sheet declares it and the sample has proved exact text;
+then the prompt lists exact bubble text + shape + tail target per
+panel and QC diffs every character.
+
+## AI mistake prevention table (check every segment)
+
+| Failure | Prevention in plan/prompt | Check before PASS |
+|---|---|---|
+| Identity drift (face, hair, age, marks) | locked sheet per in-frame character attached every call; identity block verbatim; sheet is truth, fix sheet first if sheet is wrong | panel vs sheet side by side; silhouette + 390px naming test |
+| Costume/colour/state slip | outfit as named objects, palette lock, state ledger per panel (held item + hand, injuries, wet/dry, light direction) | neighbour-to-neighbour delta, not single-panel beauty |
+| Hands/fingers/limbs | simplify/occlude hands by design, avoid interlaced fingers and complex grips, larger hand scale when action matters | zoomed hands/limbs/props inspection; minor inpaint or regenerate panel |
+| Counts/duplicates | exact cast count + who per panel, max 3 named close/medium, separate sheet references | count characters, limbs, props, bubbles; extra/missing = FAIL |
+| Gibberish/baked text | text-free art default; signs are pictograms; all text in post lettering layer | vision scan for drawn text = automatic fault; remove/regenerate, never letter over |
+| Style drift | one rendering lock verbatim, forbidden drift named, sustainable flat values | neighbour delta for line weight, shading, palette temperature, background detail |
+| Panel incoherence | geography/screen-direction locks, relative-height statement, one freeze-frame beat per panel, continuity_link per panel | background/state ledger audit; cause before effect; no teleports |
+| Pasted lettering | dialogue locked before layout, reserved bubble_space, locked font/shapes/padding/tails (design section 2); SFX capped at 4 words so narration cannot hide in sfx.text | phone-width placement/tail/reading-order audit below |
+| Tagged AI image | anti-tagged fields per panel, varied panels/gutters, face floors, hook + declared ending | removing text leaves a sequence, not posters; reordering panels breaks story causality |
+
+Repair routing: diagnose the bucket first (identity / costume-state
+/ hands-props / drawn text / background / missing action frame).
+Defined minor fixes in edit; anything larger regenerates the broken
+panel in the lock. A lock change regenerates and re-passes the
+sample; patching old panels into a new lock is banned.
+
+## Phone-width placement/tail/reading-order audit (390px)
+
+One scroll at about 390px, no zoom, no scroll-back on first pass:
+
+- [ ] H1 tail target named without guessing; stubby tail stops
+      short of the head, crosses no face/tail/bubble
+- [ ] H2 register read from shape alone (speech / urgent thought /
+      quiet thought / shout / despair / system / vote)
+- [ ] H3 reading order: caption, straddle bubble, in-panel bubble,
+      SFX at source, gutter beat, next panel, top-to-bottom
+- [ ] H4 no face/action covered; SFX beside its visible source
+- [ ] H5 all text readable at 390px without zoom, small SFX and
+      system bubbles included; contrast at least 4.5:1
+- [ ] H6 caption law/place/time only, bare gutter text (capsule
+      only on a dark LOCK, badged adapted)
+- [ ] Faces read (speaking/emotional floors), identity vs sheets,
+      hands/counts/props checked zoomed after the blind pass
+- [ ] Gutter time reads as planned; hook in panels 1-3; ending beat
+      lands; no two dialogue panels readable in one screen
+- [ ] Exact-text diff vs locked script = zero, signs/screens included
 
 ## Video handoff (after webtoon approval only)
+
 Audio first, one consistent voice per character (or one storyteller
 with subtle shades, locked at intake), panel = shot with camera
 intent, duration, dialogue, transition. Every video shot carries the
@@ -177,12 +291,70 @@ type/overlays may use HyperFrames; stitch/loudness with FFmpeg;
 generated clips for character motion. Free/watermarked/non-commercial
 tools are test-only until terms are verified for the actual use.
 Owner approves final cut before any upload.
+intent, duration, dialogue, transition. Real animated clips only;
+a panned animatic is a timing proof, never the video. Owner
+approves final cut before any upload.
 
 ## Sources and method credits
-Form grammar distilled from the Sqquishy Folk build (owner-approved
-2026-12-30) and structure-only study of published scroll webtoons.
-Segment/layout-guide/previous-segment method adapted from
-agent-comic-kit (Apache-2.0, see CREDITS.md). Story/cinematic method
-adapted from OpenMontage creative skills (but/therefore beats, visual
-cause over mood words, named transitions, rhythm variation). No art,
-characters, dialogue or story copied from any source.
+
+Form grammar distilled from a proven scroll production build and
+structure-only study of published scroll webtoons. Segment/layout-
+guide/previous-segment method adapted from agent-comic-kit
+(Apache-2.0, see CREDITS.md). Staged production method adapted at idea level from OpenMontage
+(AGPL-3.0; no code/text/tables copied): the stage map with
+inputs, outputs, and gates is references/openmontage-stage-map.md.
+At generation, attach the relevant Nano visual plate (17-20,
+owner's own segments, visual/structure only, never story) for
+the segment's form/lettering problem, beside the locked sheets;
+the sample gate records `locked_base` naming the locked
+rendering base judged, never a clean-flat default. Lettering and
+gutter numbers: research-reader-creator-evidence.md (URLs + access
+date, sourced vs inferred labelled). No art, characters, dialogue,
+or story copied from any source.
+
+## Segment production loop (absorbed, self-contained)
+
+**Segment math:** 3-4 panels per generated image; 1-2 for
+reveal, complex action, or long lines; 5 suggested maximum; 6 or
+more splits at a natural break. Count insets and borderless
+moments as panels. A file boundary alone never delays a reveal.
+
+**Reference role numbering:** every attached image is numbered
+(`reference_selection[].role_number`, 1..n) with exactly one job:
+identity, layout geometry, previous-segment continuity, editing
+target, or reference. Order attachments sheets, then layout,
+then previous segment. Style block stands verbatim on its own;
+character, scene, and composition get separate blocks. The
+previous approved segment attaches for continuity; continuation
+starts from the last approved image.
+
+**Panel guide:** for important geometry (shared rows, diagonals,
+insets, overlaps, timed reveals) draw a blank guide first (boxes
+or polygons, percent coordinates, layer order), inspect it,
+attach it with the prompt, and repeat key coordinates in text.
+Text-only fallback uses explicit boxes and discloses the limit.
+
+**Prepare, generate, joined review, measure, revise:** storyboard
+JSON to prepared segments; generate in order, inspect and save
+each before the next; joined phone-width review page with the
+planned-frame overlay (`scripts/reader_build.py` builds the
+scroll reader); measure white-gap runs against the plan; revise
+targeted panels only, candidate saved separately, approved
+original archived before a revision is adopted.
+
+**Checkpoint and resume:** write `production-state.json` on
+entering a stage and after each finished segment or locked
+sheet. Resume checks the checkpoint first. Superseded versions
+are archived, never destroyed. A gated stage is complete only
+with its recorded approval; an earlier "go ahead" never covers a
+later gate. Each stage declares what it produces, its review
+focus, its success criteria, and whether a checkpoint and human
+approval are required (SKILL.md STOP gates are that manifest).
+
+Exact-text discipline: exact wording and order in the prompt,
+quotes and meaning preserved across pacing breaks, only agreed
+titles, labels, and SFX in art, no planning marks or guide
+numbers in output. Reading direction is recorded at intake,
+stated in every prompt, first action verified on the correct
+side; never flip finished art, never infer direction from
+dialogue language.

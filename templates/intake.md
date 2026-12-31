@@ -16,16 +16,28 @@ source exactly as supplied. Log first, break down second.
 
 ## Locks (decide once, then hold)
 
+Write every lock on the one series LOCK sheet
+(world/series-lock.md, template templates/series-lock.md) and mirror
+it in the segment plan. One lock per series; a lock change is a new
+LOCK version plus regenerate plus sample re-pass.
+
 - Audience:
 - Reading direction: left-to-right / right-to-left (never inferred)
-- Form law: bordered / borderless fade / full-bleed mix
-- Style law: rendering, palette, material, forbidden drift
+- Form preset + geometry: a-h-scroll default / locked custom preset
+- Style/rendering lock (one): default clean-flat / locked alternative,
+  palette, material, forbidden drift
+- Lettering lock: nano-default preset (DEFAULT, geometry fixed);
+  text-free-post default / integrated only with sample exact-text
+  proof; named dialogue + caption fonts, fallbacks, licences
+  checked; LOCK colours; caption mode bare-gutter (capsule only
+  on a dark/full-bleed page)
 - Canvas and segment size: 800 wide x TODO
-- Episode length class: indie 20-40 / serial 40-60 / full-arc ~56 / long 66-76
-- Ending type: cliffhanger serial / closed arc
+- Episode length class + ceiling: indie 20-40 / serial 40-60 /
+  full-arc ~56 / long 66-76 (over 76 needs a structured waiver)
+- Ending type: from taxonomy, per genre profile
 - Language pipeline: (each language native, never translation)
 - Budget and tool pool: free tools; paid steps need owner approval
-- Approval gates: cast lock / final art / final video / publish
+- Approval gates: cast lock / sample PASS / episode PASS / publish
 
 ## Rights status
 

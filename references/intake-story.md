@@ -1,40 +1,15 @@
 # Intake and story
 
-## Intake
+## Intake (questions/locks owner: intake-questions.md)
 
-Accept any input form: an idea, a scene, dialogue, a full plot, voice
-or text, a supplied script or comic, an adaptation source. Log it as
-given, with the date, before breaking it down. The log is the record of
-what the owner actually asked for.
-
-Name the role of every supplied image before using it: editing target
-or reference; story source, layout or geometry reference, character
-identity, or previous-segment continuity. Never infer one role from
-another. A layout reference is not permission to copy its art.
-
-Decide what the owner delegated. Ask only when an essential source is
-missing. If design was delegated, do not demand a layout or an approval
-round as a prerequisite; produce options and let the owner pick.
-
-Lock these at intake and record them in the story bible before any
-generation (see SKILL.md, Parameters and locks): audience, reading
-direction, form law, style law, canvas and segment size, episode
-length class, ending type, language pipeline, budget and tool pool,
-approval gates, rights status.
-
-Walk the decision tree like a spec: audience, job, in scope, out of
-scope, how success is checked. Recommend an answer per branch, label
-sample or demo data as demo, and list open choices for the owner at the
-end instead of blocking on them. Build the smallest thing that fully
-works; never cut validation to save effort.
-
+Intake questions, reference confirmation, and the LOCK sheet are
+owned by intake-questions.md and templates/series-lock.md. This
+file owns story structure only. Log the input as given, with the
+date, before breaking it down; name the role of every supplied
+image; list open choices for the owner instead of guessing.
 Rights check happens at intake, not at publish: original, public
-domain, licensed, or idea-only reference. For adaptations of older
-works, copyright status varies by jurisdiction and edition; verify for
-the exact use, keep dialogue original, and never reuse source text,
-translations, or existing adaptation designs. New dialogue does not
-clear protected names and settings. A quality pass is never a rights
-pass.
+domain, licensed, or idea-only reference. A quality pass is never a
+rights pass.
 
 ## Story
 
@@ -51,10 +26,11 @@ One episode, one question.
 Causality chain, no jumps. Every segment ends on the state the next
 opens on. Connect beats with "but / therefore", never "and then". Show
 arrive, enter, meet, decide, leave; a character never appears somewhere
-the chain did not take them. Time and place captions mark every change,
-placed so they cannot be misread as the current scene's time. A
-transition caption sitting inside the previous scene is a repeated
-audit failure; place it in the gap or the new scene.
+the chain did not take them. Time/place change is shown in art and
+gutter first; a caption marks it only when the reader cannot tell
+(caption budget and clock rule: design section 2). A transition
+caption sits in the H narration-alone beat or the new scene, never
+inside the previous scene where it reads as current time.
 
 Familiar engines carry retention: betrayal, secret, vote, rival,
 transformation, overheard insult, letter or revelation. The engine is
@@ -68,7 +44,7 @@ not decoration.
 Order tricks that read well in scroll:
 
 - Emotion before action. Thought before action.
-- Sound before source. Overheard before speakers appear.
+- Sound before source. Off-camera voice (H caption) before speakers appear.
 - Detail insert before face reveal.
 
 Describe visual causes, not mood adjectives. "Epic" and "moody" do not

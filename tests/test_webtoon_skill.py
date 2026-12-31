@@ -939,9 +939,11 @@ class ReferenceSelectionLibraryTransitionCraft(unittest.TestCase):
             (lambda p: [b.update(reading_order=9)
                         for b in self._panels(p)["P08"]["bubbles"]],
              "reading_order"),
+            # Evidence-ledger Rule 31 bands supersede the old
+            # 12-word cap: flag over 20, reject over 35.
             (lambda p: self._panels(p)["P03"]["bubbles"][0].update(
-                text="word " * 20, words=20),
-             "bubble over 12 words"),
+                text="word " * 36, words=36),
+             "hard ceiling 35"),
         ]
         for mutate, needle in cases:
             with self.subTest(needle=needle):
@@ -1196,7 +1198,8 @@ class Lane2SemanticMutations(unittest.TestCase):
         def second_ref(plan):
             panel = self._panels(plan)["P03"]
             panel["reference_selection"].append(
-                {"ref": "Mina@v1#close-face", "kind": "character",
+                {"role_number": len(panel["reference_selection"]) + 1,
+                 "ref": "Mina@v1#close-face", "kind": "character",
                  "subject": "Mina", "view": "close-face",
                  "expression": "shock",
                  "why": "focal face: Mina shock expression fills "
@@ -1208,7 +1211,8 @@ class Lane2SemanticMutations(unittest.TestCase):
         def second_scale_ref(plan):
             panel = self._panels(plan)["P03"]
             panel["reference_selection"].append(
-                {"ref": "Mina@v1#full-body", "kind": "character",
+                {"role_number": len(panel["reference_selection"]) + 1,
+                 "ref": "Mina@v1#full-body", "kind": "character",
                  "subject": "Mina", "view": "full-body",
                  "why": "scale vs the spirit in frame"})
         self.assertEqual(self._result(second_scale_ref).failures, [])
@@ -1367,12 +1371,13 @@ class ResidualReviewDefects(unittest.TestCase):
             with self.subTest(relevance=value):
                 self.assertIn("no meaningful relevance reason",
                               self._failures(mutate))
-        # P10 changes place_state weather; the beat must name it.
+        # P10 changes place_state weather; change_reason must
+        # name it (story_beat alone no longer justifies state).
         for value in ("x", "stuff", "change", "things change",
                       "stuff happens", "the state changes"):
             def mutate(plan, value=value):
-                self._panels(plan)["P10"]["story_beat"] = value
-            with self.subTest(story_beat=value):
+                self._panels(plan)["P10"]["change_reason"] = value
+            with self.subTest(change_reason=value):
                 self.assertIn("does not name the change",
                               self._failures(mutate))
         # A beat naming the change passes (the good plan's own).

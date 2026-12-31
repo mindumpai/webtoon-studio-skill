@@ -1,19 +1,32 @@
 # Webtoon Skill
 
-Version: 1.2.0 (see `VERSION` + `CHANGELOG.md`; tag/release only
-after review, fixes, test/compare, and merge).
+Version: 1.3.0, unreleased (see `VERSION` + `CHANGELOG.md`;
+tag/release only after review, fixes, test/compare, and merge.
+Rebased onto main v1.2.0 (626f141, place/character merged);
+story/lettering v1.3.0 kept alongside it. Not pushed, not merged,
+pending other-agent review.)
 
 Build a vertical-scroll webtoon end to end from any story: intake,
-episode division, characters and their reference packs, the
+story lock first (premise, want/need/flaw/price, cause chain,
+ledgers, blind retell at ages 10/15/20), episode division,
+characters and their reference packs, the
 whole-story place/background library, director breakdown, dialogue
 and communication (exact words, bubbles, tails, and who hands what to
 whom), continuity, reader criteria, blind audit, scroll reader and
 library, metadata, and video clip handoff.
 
-It works for any series because the workflow is fixed and the look is a
-per-series lock: bordered or borderless panels, flat or cinematic
-style, short indie episodes or long drama episodes are all chosen once
-at intake and then held. Free tools only, no copied art or text.
+It works for any series because the workflow is fixed and the look is
+one series LOCK sheet: form preset, one rendering lock, one
+lettering system (nano-default preset for all webtoons: register
+shapes, bare gutter captions, stubby tails; dialogue locked before
+layout, reserved bubble space, text-free art + post lettering by
+default, named dialogue + caption fonts with licences checked, SFX
+at most 4 words), length class and ceiling,
+all chosen once at intake and then held. Changing a lock means a
+new LOCK version, regenerate, and a fresh sample PASS; patching old
+panels into a new look is banned. Sample segment neutral PASS
+before batch; one episode neutral PASS before scaling. Free tools
+only, no copied art or text.
 
 ## Install
 
@@ -27,18 +40,32 @@ which routes it to the reference and template for each step.
 references in order. The templates are fill-in files; the scripts do
 the counting and checking.
 
-Requirements: Python 3 for the scripts. Standard library only, nothing
-to install, no accounts, no paid tools.
+Requirements: Python 3 for the scripts. Standard library only
+(PNG lettering composite optionally uses Pillow and says so
+plainly), no accounts, no paid tools. Self-contained: companion
+skills are optional enhancements, never requirements.
 
 ## Quickstart
 
 First run intake (references/intake-questions.md): answer or delegate
-the questions, confirm what each reference is for, lock form preset
-a-h-scroll (genre-neutral default). Then plan panels and check the plan before generating:
+the questions, confirm what each reference is for, write the series
+LOCK sheet (templates/series-lock.md; form preset a-h-scroll is the
+genre-neutral default). Lock the story before form
+(references/story-first.md), lock dialogue before layout, then plan
+panels with reserved bubble space and check the plan before
+generating:
 
+    python3 scripts/story_check.py examples/dry-test-fresh-profile/segment-plan-good.json
+    python3 scripts/image_index_check.py
+    python3 scripts/reader_build.py examples/mini-example
+
+    python3 scripts/validate.py examples/reference-episode
+    # publishable end-to-end reference (non-demo): RESULT PASS
+    python3 scripts/validate.py --checklist examples/reference-episode
     python3 scripts/validate.py examples/dry-test-fresh-profile/segment-plan-good.json
     python3 scripts/validate.py examples/dry-test-fresh-profile/segment-plan-stiff-bad.json
-    # good plan PASSes; uniform-grid stiff plan FAILs with reasons
+    # good plan PLAN PASSes (sample/episode gates still pending);
+    # uniform-grid stiff plan FAILs with reasons
 
 Create an episode folder from the templates:
 
@@ -108,11 +135,10 @@ with a `story_beat`/`change_reason`); minimal sufficient
 each, capped, never dump-all); map-route `transition` records on
 place changes (no teleporting); continuity checklist;
 reader-criteria/background plates/blind audit; metadata fields,
-types, placeholder TODOs, and that every metadata path resolves.
-Reader links must resolve and run cover first, then segments in
-reading order. Point it at a library folder and it also checks
-webtoon/episode order and every library-page link. It prints each
-failure in plain words, never a traceback.
+It is the machine subset of the gates and never claims art or
+story quality. Story lock, 5-aspect panel spec, visual-cause
+lint, LOCK/lettering/rendering locks, and sample/episode STOP
+gates are checked in the same pass.
 
 Run the tests:
 
@@ -137,8 +163,15 @@ plans for place/selection/transition discipline (good passes, bad
 fails with one break of each kind), and
 `examples/dry-test-fresh-profile/` holds genre segment plans,
 including a stiff-bad plan that must fail.
+`examples/sqquishy-ep01-real/` is a historical pre-1.3.0 excerpt,
+annotated superseded: its gutter bubbles and legacy shapes fail
+1.3.0 checks by design and must not be copied. Genre dry plans in
+`examples/dry-test-fresh-profile/` cover drama, romance, action,
+fantasy, sci-fi, anime, comedy, horror, slice, and animation,
+each with story fields; stiff-bad must fail.
 
-A real run goes: scaffold, fill intake and lock form/style/length,
+A real run goes: scaffold, fill intake, lock the story (retell
+gates pass), lock form/style/length,
 create detailed character sheets plus a many-angle reference pack
 for every main character, and build the whole-story place/background
 library first: inventory every background and room the planned story
@@ -169,7 +202,10 @@ clips come after the webtoon is approved, never before.
     CHANGELOG.md      version history + release gate
     references/       one file per topic, read the step you are on
     templates/        fill-in files for every production document
-    scripts/          scaffold, divide, validate (stdlib Python)
+    scripts/          scaffold, divide, validate, story_check,
+                      lettering_render, image_index_check,
+                      reader_build (stdlib Python; PNG lettering
+                      optionally Pillow)
     examples/         worked episodes, a library, good/bad plans
     evals/            trigger + behaviour eval prompts
     tests/            unittest suite for the scripts and repo shape
@@ -185,7 +221,11 @@ Mixed licensing, stated plainly. The original work in this repo
 build-scroll-webtoon and base-webtoon-style are under the Apache
 License 2.0: full text in `LICENSES/Apache-2.0.txt`, the exact adapted
 parts and changes listed in `NOTICE`. Sources and adaptation notes are
-in `CREDITS.md`. Short version: comic, character, and storyboard craft
-adapted from Awesome Muse Skills catalog originals (MIT); character
-idea-library study credited to Koda (@aimikoda); storytelling method
-inspired by OpenMontage (AGPL) with no code or text copied.
+in `CREDITS.md`, including the documented reject list. Short
+version: comic, character, and storyboard craft adapted from
+Awesome Muse Skills catalog originals (MIT); segment production
+from agent-comic-kit (Apache-2.0); beat/motion method from
+HyperFrames (Apache-2.0, adapted with credit); character
+idea-library study credited to Koda (@aimikoda); production
+method inspired by OpenMontage (AGPL) at idea level only, with no
+code, text, tables, or schemas copied.

@@ -1,34 +1,65 @@
 {
-  "audit_status": "pass (demo audit, 2026-12-30)",
-  "cast": [
-    "Mina",
-    "Jonah"
-  ],
-  "cover": "webtoon/cover.svg",
-  "credits": "Original story written for this repo. Synthetic segment art for structure demo.",
-  "director": "script/director-breakdown.md",
-  "episode_number": 1,
-  "mentioned_only": [],
-  "panels": 12,
-  "publish_status": "unpublished",
-  "revision_log": [],
-  "script": "script/dialogue-script.md",
-  "segments": 3,
-  "slug": "the-last-ferry-bell",
-  "synopsis": "The last ferry of the season leaves at dusk. One late traveller, one bell, one rule about to bend.",
-  "title": "The Last Ferry Bell",
-  "video_plan": "video/clip-plan.md",
-  "structure_demo": true,
-  "character_registry": "../characters/registry.json",
-  "character_registry_version": 1,
-  "character_versions": {
-    "Mina": 1,
-    "Jonah": 1
+ "audit_status": "pass (demo audit, 2026-12-30)",
+ "cast": [
+  "Mina",
+  "Jonah"
+ ],
+ "cover": "webtoon/cover.svg",
+ "credits": "Original story written for this repo. Synthetic segment art for structure demo.",
+ "director": "script/director-breakdown.md",
+ "episode_number": 1,
+ "mentioned_only": [],
+ "panels": 12,
+ "publish_status": "unpublished",
+ "revision_log": [],
+ "script": "script/dialogue-script.md",
+ "segments": 3,
+ "slug": "the-last-ferry-bell",
+ "synopsis": "The last ferry of the season leaves at dusk. One late traveller, one bell, one rule about to bend.",
+ "title": "The Last Ferry Bell",
+ "video_plan": "video/clip-plan.md",
+ "structure_demo": true,
+ "character_registry": "../characters/registry.json",
+ "character_registry_version": 1,
+ "character_versions": {
+  "Mina": 1,
+  "Jonah": 1
+ },
+ "skill_version": "1.3.0",
+ "place_registry": "../places/registry.json",
+ "place_registry_version": 1,
+ "place_versions": {
+  "ferry-dock": 1
+ },
+ "gates": {
+  "sample_segment": {
+   "status": "pending",
+   "file": "",
+   "generator": "",
+   "auditor": "",
+   "date": "",
+   "phone_width_checked": false,
+   "exact_text_diff": ""
   },
-  "skill_version": "1.2.0",
-  "place_registry": "../places/registry.json",
-  "place_registry_version": 1,
-  "place_versions": {
-    "ferry-dock": 1
+  "episode_gate": {
+   "status": "pending",
+   "file": "",
+   "generator": "",
+   "auditor": "",
+   "date": "",
+   "phone_width_checked": false,
+   "exact_text_diff": ""
   }
+ },
+ "status": "draft",
+ "companions_used": [],
+ "owner_approver": "",
+ "sample_gate": {
+  "segment": "",
+  "verdict": "pending",
+  "by": "",
+  "generator": "",
+  "date": "",
+  "locked_base": ""
+ }
 }

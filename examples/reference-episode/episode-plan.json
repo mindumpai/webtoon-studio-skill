@@ -1,0 +1,26 @@
+{
+ "episode": 1,
+ "total_panels": 11,
+ "segments": [
+  {
+   "file": "webtoon/01.png",
+   "panels": 3,
+   "beat": "Hook: last bell of the season, Mina about to ring, running feet heard"
+  },
+  {
+   "file": "webtoon/02.png",
+   "panels": 3,
+   "beat": "Jonah begs a crossing; the satchel holds winter medicine"
+  },
+  {
+   "file": "webtoon/03.png",
+   "panels": 3,
+   "beat": "Mina refuses by the rule, then sees the medicine bottles"
+  },
+  {
+   "file": "webtoon/04.png",
+   "panels": 2,
+   "beat": "Mina rings late on purpose; closing callback on the bell"
+  }
+ ]
+}

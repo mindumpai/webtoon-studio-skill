@@ -13,7 +13,7 @@ opened P06, between Jonah's feet P10. Medicine bottles: inside
 satchel throughout, count fixed at three.
 
 ## Time and light
-Dusk gold throughout, deepening by P11. Captions at P01 and P12 only,
+Dusk gold throughout, deepening by P11. Rectangle captions at P01 (place) and P12 (time) only, within budget,
 both unambiguous.
 
 ## Wardrobe
@@ -36,7 +36,7 @@ Satchel state, bell rope state, dusk light drift, Jonah's scarf colour.
 - [x] Cast identity matches sheets and registry, no sheet-less speaker
 - [x] Geography and screen-direction locks honoured
 - [x] Prop state chains unbroken, counts fixed
-- [x] Time and light changes captioned, captions unambiguous
+- [x] Time/light state ledgered; captions within budget, unambiguous
 - [x] Wardrobe and form states match segment by segment
 - [x] Hard bans respected, no logos or pseudo-text
 - [x] State changes ledgered and carried into the next episode

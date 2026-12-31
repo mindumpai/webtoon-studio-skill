@@ -1,0 +1,7 @@
+{
+ "stage": "plan",
+ "completed_segments": [],
+ "locked_sheets": [],
+ "updated": "TODO YYYY-MM-DD",
+ "note": "Checkpoint: write on entering a stage and after each finished segment or locked sheet. Resume checks this file first. A gated stage is complete only with its recorded approval in the plan gates. Superseded versions are archived, never destroyed."
+}

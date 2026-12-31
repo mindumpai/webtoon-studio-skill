@@ -1,4 +1,10 @@
-# Continuity, reader criteria, blind audit
+# Continuity, reader criteria, blind audit (audit owner)
+
+Single-owner file: this file owns the continuity/state ledger,
+reader criteria, and audit roles only. Lettering checks are owned
+by design-structure-lettering-writing.md section 4; AI-mistake
+checks by generation-qc.md; conflicts follow the ONE governing
+order in SKILL.md.
 
 ## Continuity ledger
 
@@ -28,8 +34,10 @@ templates/continuity-ledger.md. It holds:
   defects, listed and removed, never canonised.
 - **Prop locks with state chains.** First seen, each state change,
   final state. Count and identity of props are fixed.
-- **Time and light.** Every change captioned; no light change without
-  its caption.
+- **Time and light.** State per segment in the ledger; shown in art
+  and gutter first. A caption marks a change only when the reader
+  cannot tell, within the caption budget; clock captions only on a
+  real time change (design section 2).
 - **Wardrobe by segment.**
 - **Form-state rules.** Alternate or weakened forms, injuries appearing
   and fading on schedule.
@@ -82,9 +90,16 @@ script writer, continuity auditor, reader-criteria writer, generators
 in parallel, neutral auditor, fixers, reauditor, artifact builder,
 skills librarian. The doer is never the reviewer. The owner is the only
 approver. Team communication runs through written task packets, not
-chat memory. Each task packet names: owner, a different reviewer, exact
-inputs, steps, tools allowed and forbidden, acceptance checklist,
-evidence format, failure path. Verdicts, must-fixes, and lock changes
+chat memory (template: templates/task-packet.md). Each task packet
+names: owner, a different reviewer, exact inputs, steps, tools
+allowed and forbidden, acceptance checklist, evidence format,
+failure path, and the one status transition it serves. Episode
+`status` moves draft -> story-locked -> sample -> generated ->
+audited -> approved -> published, one step at a time, each step
+evidenced in a validated `revision_log`; no jump to published.
+The blind audit file itself is content-checked: unticked items,
+empty retell/criteria sections, missing generator/auditor ids,
+and unticked H1-H6 lettering checks fail validation. Verdicts, must-fixes, and lock changes
 are communicated in the audit and ledger files themselves, so the next
 person or agent reads the same record.
 
@@ -107,6 +122,9 @@ Audit method:
    gutters, hook/cliffhanger, bubble readability, establishing
    shots, place relatability, continuity) in
    references/design-structure-lettering-writing.md section 5.
+3. Then quality checks: design section 4 phone checklist plus
+   generation-qc AI-mistake table (identity, hands, counts,
+   gibberish, style drift, duplicates, state ledger).
 4. Output: an explicit verdict, the reader-understanding result stated
    plainly, and a numbered must-fix list with the exact fix per file.
 
@@ -124,12 +142,38 @@ glyph-like marks inviting reading; anatomy slips; failed craft
 checks (pacing, rhythm/gutters, hook/cliffhanger, bubbles,
 establishing shots, relatability, continuity).
 
-Fixes are edit-only batches: fix the broken part by crop, overlay, or
-local edit. Never regenerate a whole segment or episode from scratch.
-Archive originals before adopting a revision. Candidate revisions are
-saved under unused names and rechecked against their neighbours.
+Fixes are defined minor fixes only (crop, lettering/SFX
+replacement, colour balance, small-prop inpaint, bubble-tail fix)
+or regenerate the broken panel in the lock. Patch/overlay
+restyling and lock changes by patching are banned; a lock change
+is a new LOCK version plus regenerate plus sample re-pass. Archive
+originals before adopting a revision; recheck neighbours. Inserts
+into an audited episode need a fresh reaudit from segment 1.
 
 Reaudit from segment 1: must-fix closure check plus a full re-read.
 Gap-fix passes get their own reaudit note. The report states the
 reader-understanding audit result. Self-checking is not approval, at
 every stage.
+
+## Reviewer protocol (findings, severity, round cap)
+
+Review the artifact, not the process; locks are law. Schema and
+validator run first. Every finding is:
+
+- **Accurate** — points at the panel, field, or frame.
+- **Complete** — the rest of the same class was scanned.
+- **Constructive** — every critical finding carries a concrete
+  proposed fix, or it is downgraded to investigation.
+
+Severities: critical, suggestion, nitpick, investigation.
+Record each finding with severity, proposed fix, and status in
+the blind audit. Maximum two revision rounds, then
+pass-with-warnings; review never blocks indefinitely and never
+loops regeneration. Slideshow-risk check at plan and finished
+stages: static or repetitive framing, no subject motion, uniform
+transitions, text-heavy panels are stiff-panel findings by name.
+When a cut or scroll break is disputed, decide in order: emotion,
+story, rhythm, eye trace, screen geography, spatial continuity.
+Final delivery check: the episode matches the intake promise
+(genre, ending type, length class, style lock), and locked
+choices with their reasons are in the decision log.

@@ -78,16 +78,36 @@
        "kind": "place",
        "subject": "animation-place-1",
        "view": "exterior-day",
-       "why": "the day exterior view shown in this shot"
+       "why": "the day exterior view shown in this shot",
+       "role_number": 1
       },
       {
        "ref": "animation-place-1#animation-place-1 fixed landmark",
        "kind": "prop",
        "subject": "animation-place-1 fixed landmark",
        "view": "close-up",
-       "why": "visible background element the panel depends on: animation-place-1 fixed landmark"
+       "why": "visible background element the panel depends on: animation-place-1 fixed landmark",
+       "role_number": 2
       }
-     ]
+     ],
+     "story_beat": "place strip establishes where and when",
+     "composition": "wide strip offset left, empty sky above rooftops",
+     "continuity_link": "opens the place before any face",
+     "camera_purpose": "establish place and mood",
+     "face_px_at_800": 0,
+     "caption": null,
+     "bubble_space": {
+      "reserved": false,
+      "reason": "silent or sound beat, no lettering in this panel"
+     },
+     "panel_spec": {
+      "subject": "no character in frame",
+      "subject_motion": "place strip establishes where and when",
+      "scene": "animation-place-1 - Paper Boat Storm beat 1: a paper boat sails up a waterfall (wide shot)",
+      "spatial_framing": "wide shot, panel 480x140 at 800 width",
+      "camera": "establish place and mood"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
     },
     {
      "id": "P02",
@@ -107,10 +127,7 @@
      ],
      "place_id": "animation-place-1",
      "bubbles": [],
-     "sfx": {
-      "text": "hum",
-      "placement": "in-art"
-     },
+     "sfx": null,
      "offset": "right",
      "border": "thin-black",
      "situation": "Paper Boat Storm beat 1: a paper boat sails up a waterfall (detail shot)",
@@ -145,23 +162,44 @@
        "kind": "character",
        "subject": "Pip",
        "view": "three-quarter",
-       "why": "Pip in frame at the three-quarter angle shown"
+       "why": "Pip in frame at the three-quarter angle shown",
+       "role_number": 1
       },
       {
        "ref": "animation-place-1@v1#exterior-day",
        "kind": "place",
        "subject": "animation-place-1",
        "view": "exterior-day",
-       "why": "the day exterior view shown in this shot"
+       "why": "the day exterior view shown in this shot",
+       "role_number": 2
       },
       {
        "ref": "animation-place-1#animation-place-1 fixed landmark",
        "kind": "prop",
        "subject": "animation-place-1 fixed landmark",
        "view": "close-up",
-       "why": "visible background element the panel depends on: animation-place-1 fixed landmark"
+       "why": "visible background element the panel depends on: animation-place-1 fixed landmark",
+       "role_number": 3
       }
-     ]
+     ],
+     "story_beat": "detail insert shows the small wrong thing",
+     "composition": "close crop on hands and object, edge-cropped",
+     "continuity_link": "detail before reveal of the speaker",
+     "camera_purpose": "make the cost/object readable",
+     "face_px_at_800": 0,
+     "caption": null,
+     "bubble_space": {
+      "reserved": false,
+      "reason": "silent or sound beat, no lettering in this panel"
+     },
+     "panel_spec": {
+      "subject": "Pip",
+      "subject_motion": "detail insert shows the small wrong thing",
+      "scene": "animation-place-1 - Paper Boat Storm beat 1: a paper boat sails up a waterfall (detail shot)",
+      "spatial_framing": "detail shot, panel 460x420 at 800 width",
+      "camera": "make the cost/object readable"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
     },
     {
      "id": "P03",
@@ -183,14 +221,23 @@
      "bubbles": [
       {
        "speaker": "Pip",
-       "type": "spiky",
+       "type": "wavy",
        "text": "Paper cannot climb water.",
        "words": 4,
-       "lines": 1,
-       "w": 520,
-       "placement": "white",
+       "lines": 2,
+       "w": 336,
+       "placement": "in-panel-top",
        "tail_target": "Pip",
-       "reading_order": 1
+       "tail_to": "mouth",
+       "reading_order": 1,
+       "register": "weak",
+       "h": 160,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "triangle",
+       "tail_length_px": 42,
+       "tail_base_px": 26,
+       "tail_tip_gap_px": 24
       }
      ],
      "sfx": null,
@@ -228,23 +275,47 @@
        "subject": "Pip",
        "view": "three-quarter",
        "why": "Pip in frame at the three-quarter angle shown with the shock expression shown",
-       "expression": "shock"
+       "expression": "shock",
+       "role_number": 1
       },
       {
        "ref": "animation-place-1@v1#exterior-day",
        "kind": "place",
        "subject": "animation-place-1",
        "view": "exterior-day",
-       "why": "the day exterior view shown in this shot"
+       "why": "the day exterior view shown in this shot",
+       "role_number": 2
       },
       {
        "ref": "animation-place-1#animation-place-1 fixed landmark",
        "kind": "prop",
        "subject": "animation-place-1 fixed landmark",
        "view": "close-up",
-       "why": "visible background element the panel depends on: animation-place-1 fixed landmark"
+       "why": "visible background element the panel depends on: animation-place-1 fixed landmark",
+       "role_number": 3
       }
-     ]
+     ],
+     "story_beat": "lead reacts to the impossible detail",
+     "composition": "close face, bubble reserved in upper panel space",
+     "continuity_link": "reaction causes the next question",
+     "camera_purpose": "show emotion at readable face size",
+     "face_px_at_800": 190,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "straddle-top",
+      "w": 336,
+      "h": 190,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Pip",
+      "subject_motion": "lead reacts to the impossible detail",
+      "scene": "animation-place-1 - Paper Boat Storm beat 1: a paper boat sails up a waterfall (close shot)",
+      "spatial_framing": "close shot, panel 800x800 at 800 width",
+      "camera": "show emotion at readable face size"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
     }
    ]
   },
@@ -268,19 +339,7 @@
      "characters": [],
      "sheets_attached": [],
      "place_id": "animation-place-2",
-     "bubbles": [
-      {
-       "speaker": "Nia",
-       "type": "jagged",
-       "text": "Hold the sail.",
-       "words": 3,
-       "lines": 1,
-       "w": 520,
-       "placement": "white",
-       "tail_target": "none-overheard",
-       "reading_order": 1
-      }
-     ],
+     "bubbles": [],
      "sfx": null,
      "situation": "Paper Boat Storm beat 2: Nia becomes the wind by letting go (none shot)",
      "background_elements": [
@@ -308,7 +367,8 @@
        "kind": "place",
        "subject": "animation-place-2",
        "view": "exterior-day",
-       "why": "the day exterior view shown in this shot"
+       "why": "the day exterior view shown in this shot",
+       "role_number": 1
       }
      ],
      "transition": {
@@ -320,7 +380,41 @@
        "animation-place-2 fixed landmark"
       ],
       "establishing_beat": "wide establishing view of animation-place-2 on arrival, animation-place-2 fixed landmark in frame"
-     }
+     },
+     "story_beat": "off-camera voice arrives before its speaker",
+     "composition": "narration-alone caption in white gutter, no art panel",
+     "continuity_link": "sound before source, listener next",
+     "camera_purpose": "delay the speaker reveal",
+     "face_px_at_800": 0,
+     "caption": {
+      "text": "\"Hold the sail.\"",
+      "kind": "off-camera",
+      "shape": "bare",
+      "placement": "gutter-above",
+      "speaker": "Nia",
+      "words": 3,
+      "w": 460,
+      "reading_order": 1,
+      "mode": "bare-gutter",
+      "clearance_px": 64,
+      "lines": 1,
+      "alignment": "center"
+     },
+     "bubble_space": {
+      "reserved": true,
+      "zone": "white-gutter",
+      "w": 460,
+      "h": 90,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "no character in frame",
+      "subject_motion": "off-camera voice arrives before its speaker",
+      "scene": "animation-place-2 - Paper Boat Storm beat 2: Nia becomes the wind by letting go (none shot)",
+      "spatial_framing": "none shot, panel 0x0 at 800 width",
+      "camera": "delay the speaker reveal"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
     },
     {
      "id": "P05",
@@ -339,7 +433,28 @@
       "Pip@v1"
      ],
      "place_id": "animation-place-2",
-     "bubbles": [],
+     "bubbles": [
+      {
+       "speaker": "Pip",
+       "type": "oval",
+       "text": "Water cannot hold paper.",
+       "words": 4,
+       "lines": 2,
+       "w": 336,
+       "placement": "straddle-top",
+       "tail_target": "Pip",
+       "tail_to": "mouth",
+       "reading_order": 1,
+       "register": "speech",
+       "h": 160,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "triangle",
+       "tail_length_px": 42,
+       "tail_base_px": 26,
+       "tail_tip_gap_px": 24
+      }
+     ],
      "sfx": null,
      "border": "thin-black",
      "tilt_deg": 4,
@@ -376,23 +491,48 @@
        "subject": "Pip",
        "view": "three-quarter",
        "why": "Pip in frame at the three-quarter angle shown with the neutral expression shown",
-       "expression": "neutral"
+       "expression": "neutral",
+       "role_number": 1
       },
       {
        "ref": "animation-place-2@v1#exterior-day",
        "kind": "place",
        "subject": "animation-place-2",
        "view": "exterior-day",
-       "why": "the day exterior view shown in this shot"
+       "why": "the day exterior view shown in this shot",
+       "role_number": 2
       },
       {
        "ref": "animation-place-2#animation-place-2 fixed landmark",
        "kind": "prop",
        "subject": "animation-place-2 fixed landmark",
        "view": "close-up",
-       "why": "visible background element the panel depends on: animation-place-2 fixed landmark"
+       "why": "visible background element the panel depends on: animation-place-2 fixed landmark",
+       "role_number": 3
       }
-     ]
+     ],
+     "story_beat": "tilted reaction, decision starts",
+     "composition": "tilted close face, bubble clear of eyes",
+     "continuity_link": "reaction pushes the lead to move",
+     "camera_purpose": "shock and choice in one face",
+     "face_px_at_800": 230,
+     "emotional_turn": true,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "straddle-top",
+      "w": 336,
+      "h": 190,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Pip",
+      "subject_motion": "tilted reaction, decision starts",
+      "scene": "animation-place-2 - Paper Boat Storm beat 2: Nia becomes the wind by letting go (close shot)",
+      "spatial_framing": "close shot, panel 640x650 at 800 width",
+      "camera": "shock and choice in one face"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
     },
     {
      "id": "P06",
@@ -414,7 +554,11 @@
      "bubbles": [],
      "sfx": {
       "text": "hum",
-      "placement": "in-art"
+      "placement": "gutter-before",
+      "source_next_panel": true,
+      "size_band": "small",
+      "size_px": 40,
+      "source": "the visible sound source in the next panel"
      },
      "offset": "left",
      "border": "thin-black",
@@ -450,23 +594,44 @@
        "kind": "character",
        "subject": "Nia",
        "view": "three-quarter",
-       "why": "Nia in frame at the three-quarter angle shown"
+       "why": "Nia in frame at the three-quarter angle shown",
+       "role_number": 1
       },
       {
        "ref": "animation-place-2@v1#exterior-day",
        "kind": "place",
        "subject": "animation-place-2",
        "view": "exterior-day",
-       "why": "the day exterior view shown in this shot"
+       "why": "the day exterior view shown in this shot",
+       "role_number": 2
       },
       {
        "ref": "animation-place-2#animation-place-2 fixed landmark",
        "kind": "prop",
        "subject": "animation-place-2 fixed landmark",
        "view": "close-up",
-       "why": "visible background element the panel depends on: animation-place-2 fixed landmark"
+       "why": "visible background element the panel depends on: animation-place-2 fixed landmark",
+       "role_number": 3
       }
-     ]
+     ],
+     "story_beat": "detail insert, sound before source",
+     "composition": "detail crop, sound-first SFX before source panel",
+     "continuity_link": "cause shown before effect lands",
+     "camera_purpose": "detail and sound carry the turn",
+     "face_px_at_800": 0,
+     "caption": null,
+     "bubble_space": {
+      "reserved": false,
+      "reason": "silent or sound beat, no lettering in this panel"
+     },
+     "panel_spec": {
+      "subject": "Nia",
+      "subject_motion": "detail insert, sound before source",
+      "scene": "animation-place-2 - Paper Boat Storm beat 2: Nia becomes the wind by letting go (detail shot)",
+      "spatial_framing": "detail shot, panel 420x380 at 800 width",
+      "camera": "detail and sound carry the turn"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
     }
    ]
   },
@@ -496,7 +661,28 @@
       "Nia@v1"
      ],
      "place_id": "animation-place-3",
-     "bubbles": [],
+     "bubbles": [
+      {
+       "speaker": "Nia",
+       "type": "oval",
+       "text": "Wind is turning.",
+       "words": 3,
+       "lines": 1,
+       "w": 239,
+       "placement": "straddle-top",
+       "tail_target": "Nia",
+       "tail_to": "mouth",
+       "reading_order": 1,
+       "register": "speech",
+       "h": 114,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "triangle",
+       "tail_length_px": 42,
+       "tail_base_px": 26,
+       "tail_tip_gap_px": 24
+      }
+     ],
      "sfx": null,
      "offset": "right",
      "border": "thin-black",
@@ -533,28 +719,32 @@
        "kind": "character",
        "subject": "Pip",
        "view": "three-quarter",
-       "why": "Pip in frame at the three-quarter angle shown"
+       "why": "Pip in frame at the three-quarter angle shown",
+       "role_number": 1
       },
       {
        "ref": "Nia@v1#three-quarter",
        "kind": "character",
        "subject": "Nia",
        "view": "three-quarter",
-       "why": "Nia in frame at the three-quarter angle shown"
+       "why": "Nia in frame at the three-quarter angle shown",
+       "role_number": 2
       },
       {
        "ref": "animation-place-3@v1#exterior-day",
        "kind": "place",
        "subject": "animation-place-3",
        "view": "exterior-day",
-       "why": "the day exterior view shown in this shot"
+       "why": "the day exterior view shown in this shot",
+       "role_number": 3
       },
       {
        "ref": "animation-place-3#animation-place-3 fixed landmark",
        "kind": "prop",
        "subject": "animation-place-3 fixed landmark",
        "view": "close-up",
-       "why": "visible background element the panel depends on: animation-place-3 fixed landmark"
+       "why": "visible background element the panel depends on: animation-place-3 fixed landmark",
+       "role_number": 4
       }
      ],
      "transition": {
@@ -566,7 +756,28 @@
        "animation-place-3 fixed landmark"
       ],
       "establishing_beat": "wide establishing view of animation-place-3 on arrival, animation-place-3 fixed landmark in frame"
-     }
+     },
+     "story_beat": "two-shot, terms are named",
+     "composition": "inset medium two-shot, bubble above heads",
+     "continuity_link": "bargain terms cause the price panel",
+     "camera_purpose": "stage both speakers readable",
+     "face_px_at_800": 150,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "straddle-top",
+      "w": 239,
+      "h": 144,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Pip, Nia",
+      "subject_motion": "two-shot, terms are named",
+      "scene": "animation-place-3 - Paper Boat Storm beat 3: Nia becomes the wind by letting go (medium shot)",
+      "spatial_framing": "medium shot, panel 620x520 at 800 width",
+      "camera": "stage both speakers readable"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
     },
     {
      "id": "P08",
@@ -594,21 +805,39 @@
        "text": "Rain is coming.",
        "words": 3,
        "lines": 1,
-       "w": 520,
-       "placement": "art",
+       "w": 239,
+       "placement": "straddle-top",
        "tail_target": "Nia",
-       "reading_order": 1
+       "tail_to": "mouth",
+       "reading_order": 1,
+       "register": "speech",
+       "h": 114,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "triangle",
+       "tail_length_px": 42,
+       "tail_base_px": 26,
+       "tail_tip_gap_px": 24
       },
       {
        "speaker": "Pip",
-       "type": "dotted",
+       "type": "dashed",
        "text": "Let go, Pip.",
        "words": 3,
        "lines": 1,
-       "w": 520,
-       "placement": "white",
+       "w": 239,
+       "placement": "in-panel-top",
        "tail_target": "Pip",
-       "reading_order": 2
+       "tail_to": "mouth",
+       "reading_order": 2,
+       "register": "whisper",
+       "h": 114,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "triangle",
+       "tail_length_px": 42,
+       "tail_base_px": 26,
+       "tail_tip_gap_px": 24
       }
      ],
      "sfx": null,
@@ -646,30 +875,55 @@
        "kind": "character",
        "subject": "Pip",
        "view": "three-quarter",
-       "why": "Pip in frame at the three-quarter angle shown"
+       "why": "Pip in frame at the three-quarter angle shown",
+       "role_number": 1
       },
       {
        "ref": "Nia@v1#three-quarter",
        "kind": "character",
        "subject": "Nia",
        "view": "three-quarter",
-       "why": "Nia in frame at the three-quarter angle shown"
+       "why": "Nia in frame at the three-quarter angle shown",
+       "role_number": 2
       },
       {
        "ref": "animation-place-3@v1#exterior-day",
        "kind": "place",
        "subject": "animation-place-3",
        "view": "exterior-day",
-       "why": "the day exterior view shown in this shot"
+       "why": "the day exterior view shown in this shot",
+       "role_number": 3
       },
       {
        "ref": "animation-place-3#animation-place-3 fixed landmark",
        "kind": "prop",
        "subject": "animation-place-3 fixed landmark",
        "view": "close-up",
-       "why": "visible background element the panel depends on: animation-place-3 fixed landmark"
+       "why": "visible background element the panel depends on: animation-place-3 fixed landmark",
+       "role_number": 4
       }
-     ]
+     ],
+     "story_beat": "dialogue exchange, price stated",
+     "composition": "full-width medium, two bubbles staggered top-down",
+     "continuity_link": "price causes the thought that follows",
+     "camera_purpose": "exchange with clear reading order",
+     "face_px_at_800": 150,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "straddle-top",
+      "w": 239,
+      "h": 258,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Pip, Nia",
+      "subject_motion": "dialogue exchange, price stated",
+      "scene": "animation-place-3 - Paper Boat Storm beat 3: Nia becomes the wind by letting go (medium shot)",
+      "spatial_framing": "medium shot, panel 800x900 at 800 width",
+      "camera": "exchange with clear reading order"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
     },
     {
      "id": "P09",
@@ -691,14 +945,27 @@
      "bubbles": [
       {
        "speaker": "Pip",
-       "type": "black-fuzzy",
+       "type": "scalloped-cloud",
        "text": "We made the dock.",
        "words": 4,
        "lines": 1,
-       "w": 520,
-       "placement": "white",
+       "w": 239,
+       "placement": "gutter-below",
        "tail_target": "Pip",
-       "reading_order": 1
+       "tail_to": "head",
+       "reading_order": 1,
+       "fill": "black",
+       "text_color": "white",
+       "register": "quiet-thought",
+       "h": 114,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "dotted-chain",
+       "tail_circles_px": [
+        18,
+        12,
+        8
+       ]
       }
      ],
      "sfx": null,
@@ -736,23 +1003,48 @@
        "subject": "Pip",
        "view": "three-quarter",
        "why": "Pip in frame at the three-quarter angle shown with the neutral expression shown",
-       "expression": "neutral"
+       "expression": "neutral",
+       "role_number": 1
       },
       {
        "ref": "animation-place-3@v1#exterior-day",
        "kind": "place",
        "subject": "animation-place-3",
        "view": "exterior-day",
-       "why": "the day exterior view shown in this shot"
+       "why": "the day exterior view shown in this shot",
+       "role_number": 2
       },
       {
        "ref": "animation-place-3#animation-place-3 fixed landmark",
        "kind": "prop",
        "subject": "animation-place-3 fixed landmark",
        "view": "close-up",
-       "why": "visible background element the panel depends on: animation-place-3 fixed landmark"
+       "why": "visible background element the panel depends on: animation-place-3 fixed landmark",
+       "role_number": 3
       }
-     ]
+     ],
+     "story_beat": "thought panel, cost understood",
+     "composition": "fade panel close face, cloud thought in panel",
+     "continuity_link": "understanding causes the peak reveal",
+     "camera_purpose": "inner turn at emotional face size",
+     "face_px_at_800": 230,
+     "emotional_turn": true,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "white-gutter",
+      "w": 239,
+      "h": 144,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Pip",
+      "subject_motion": "thought panel, cost understood",
+      "scene": "animation-place-3 - Paper Boat Storm beat 3: Nia becomes the wind by letting go (close shot)",
+      "spatial_framing": "close shot, panel 700x700 at 800 width",
+      "camera": "inner turn at emotional face size"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
     }
    ]
   },
@@ -825,28 +1117,32 @@
        "kind": "character",
        "subject": "Pip",
        "view": "full-body",
-       "why": "Pip in frame at the full-body angle shown"
+       "why": "Pip in frame at the full-body angle shown",
+       "role_number": 1
       },
       {
        "ref": "Nia@v1#full-body",
        "kind": "character",
        "subject": "Nia",
        "view": "full-body",
-       "why": "Nia in frame at the full-body angle shown"
+       "why": "Nia in frame at the full-body angle shown",
+       "role_number": 2
       },
       {
        "ref": "animation-place-4@v1#exterior-day",
        "kind": "place",
        "subject": "animation-place-4",
        "view": "exterior-day",
-       "why": "the day exterior view shown in this shot"
+       "why": "the day exterior view shown in this shot",
+       "role_number": 3
       },
       {
        "ref": "animation-place-4#animation-place-4 fixed landmark",
        "kind": "prop",
        "subject": "animation-place-4 fixed landmark",
        "view": "close-up",
-       "why": "visible background element the panel depends on: animation-place-4 fixed landmark"
+       "why": "visible background element the panel depends on: animation-place-4 fixed landmark",
+       "role_number": 4
       }
      ],
      "transition": {
@@ -858,7 +1154,26 @@
        "animation-place-4 fixed landmark"
       ],
       "establishing_beat": "wide establishing view of animation-place-4 on arrival, animation-place-4 fixed landmark in frame"
-     }
+     },
+     "story_beat": "tall peak reveal, power shown",
+     "composition": "borderless tall panel, reveal in lower forty percent",
+     "continuity_link": "reveal forces the final choice",
+     "camera_purpose": "scale and threat in one image",
+     "face_px_at_800": 90,
+     "establishing": true,
+     "caption": null,
+     "bubble_space": {
+      "reserved": false,
+      "reason": "silent or sound beat, no lettering in this panel"
+     },
+     "panel_spec": {
+      "subject": "Pip, Nia",
+      "subject_motion": "tall peak reveal, power shown",
+      "scene": "animation-place-4 - Paper Boat Storm beat 4: Nia becomes the wind by letting go (wide shot)",
+      "spatial_framing": "wide shot, panel 800x1400 at 800 width",
+      "camera": "scale and threat in one image"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
     },
     {
      "id": "P11",
@@ -869,7 +1184,7 @@
      "gap_intent": "quick",
      "shot": "ecu",
      "angle": "eye",
-     "subjects": 1,
+     "subjects": 2,
      "characters": [
       "Pip",
       "Nia"
@@ -885,11 +1200,20 @@
        "type": "jagged",
        "text": "Paper cannot climb water.",
        "words": 4,
-       "lines": 1,
-       "w": 520,
-       "placement": "white",
+       "lines": 2,
+       "w": 336,
+       "placement": "in-panel-top",
        "tail_target": "Nia",
-       "reading_order": 1
+       "tail_to": "mouth",
+       "reading_order": 1,
+       "register": "shout",
+       "h": 160,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "triangle",
+       "tail_length_px": 42,
+       "tail_base_px": 26,
+       "tail_tip_gap_px": 24
       }
      ],
      "sfx": null,
@@ -928,7 +1252,8 @@
        "subject": "Pip",
        "view": "three-quarter",
        "why": "Pip in frame at the three-quarter angle shown with the neutral expression shown",
-       "expression": "neutral"
+       "expression": "neutral",
+       "role_number": 1
       },
       {
        "ref": "Nia@v1#three-quarter",
@@ -936,23 +1261,48 @@
        "subject": "Nia",
        "view": "three-quarter",
        "why": "Nia in frame at the three-quarter angle shown with the shock expression shown",
-       "expression": "shock"
+       "expression": "shock",
+       "role_number": 2
       },
       {
        "ref": "animation-place-4@v1#exterior-day",
        "kind": "place",
        "subject": "animation-place-4",
        "view": "exterior-day",
-       "why": "the day exterior view shown in this shot"
+       "why": "the day exterior view shown in this shot",
+       "role_number": 3
       },
       {
        "ref": "animation-place-4#animation-place-4 fixed landmark",
        "kind": "prop",
        "subject": "animation-place-4 fixed landmark",
        "view": "close-up",
-       "why": "visible background element the panel depends on: animation-place-4 fixed landmark"
+       "why": "visible background element the panel depends on: animation-place-4 fixed landmark",
+       "role_number": 4
       }
-     ]
+     ],
+     "story_beat": "cliffhanger choice, unresolved",
+     "composition": "extreme close face, spiky shout in panel",
+     "continuity_link": "choice left open for next episode",
+     "camera_purpose": "end on face and question",
+     "face_px_at_800": 270,
+     "emotional_turn": true,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "straddle-top",
+      "w": 336,
+      "h": 190,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Pip, Nia",
+      "subject_motion": "cliffhanger choice, unresolved",
+      "scene": "animation-place-4 - Paper Boat Storm beat 4: Nia becomes the wind by letting go (ecu shot)",
+      "spatial_framing": "ecu shot, panel 800x700 at 800 width",
+      "camera": "end on face and question"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
     }
    ]
   }
@@ -963,7 +1313,14 @@
   "question": "can Pip reach the cloud dock before rain?",
   "change": "Nia becomes the wind by letting go",
   "ending_type": "emotional",
-  "recap_panels": 0
+  "recap_panels": 0,
+  "ending": "the episode ends on the declared emotional beat, paid honestly in the final panels",
+  "causality": [
+   "Mina works alone in the rain because nobody else will mend what the street breaks",
+   "The spirit offers a mend but names a memory as the price",
+   "Mina tries to bargain therefore the spirit shows what hiding costs",
+   "Mina pays openly because the street matters more than pride"
+  ]
  },
  "setting_profile": "mythic",
  "style_lock": "cel",
@@ -992,12 +1349,8 @@
    "duration_s": 2.5,
    "action": "boat climbs waterfall, sail snaps",
    "camera": "low tracking up",
-   "id": "V01",
-   "characters": [
-    "Pip"
-   ],
    "place_id": "animation-place-1",
-   "situation": "boat climbs waterfall, sail snaps",
+   "situation": "Paper Boat Storm beat 1: a paper boat sails up a waterfall (wide shot)",
    "background_elements": [
     {
      "element": "animation-place-1 fixed landmark",
@@ -1020,17 +1373,8 @@
     "layout": "fixed layout from the animation-place-1 place sheet"
    },
    "place_reference_attached": "animation-place-1@v1",
-   "character_references_attached": [
-    "Pip@v1"
-   ],
+   "character_references_attached": [],
    "reference_selection": [
-    {
-     "ref": "Pip@v1#three-quarter",
-     "kind": "character",
-     "subject": "Pip",
-     "view": "three-quarter",
-     "why": "Pip in frame at the three-quarter angle shown"
-    },
     {
      "ref": "animation-place-1@v1#exterior-day",
      "kind": "place",
@@ -1045,18 +1389,18 @@
      "view": "close-up",
      "why": "visible background element the panel depends on: animation-place-1 fixed landmark"
     }
-   ]
+   ],
+   "characters": [],
+   "sheets_attached": [],
+   "angle": "high",
+   "id": "V01"
   },
   {
    "duration_s": 3,
    "action": "rain chase, Nia lets go",
    "camera": "wide pull back",
-   "id": "V02",
-   "characters": [
-    "Pip"
-   ],
    "place_id": "animation-place-1",
-   "situation": "rain chase, Nia lets go",
+   "situation": "Paper Boat Storm beat 1: a paper boat sails up a waterfall (wide shot)",
    "background_elements": [
     {
      "element": "animation-place-1 fixed landmark",
@@ -1079,17 +1423,8 @@
     "layout": "fixed layout from the animation-place-1 place sheet"
    },
    "place_reference_attached": "animation-place-1@v1",
-   "character_references_attached": [
-    "Pip@v1"
-   ],
+   "character_references_attached": [],
    "reference_selection": [
-    {
-     "ref": "Pip@v1#three-quarter",
-     "kind": "character",
-     "subject": "Pip",
-     "view": "three-quarter",
-     "why": "Pip in frame at the three-quarter angle shown"
-    },
     {
      "ref": "animation-place-1@v1#exterior-day",
      "kind": "place",
@@ -1104,7 +1439,11 @@
      "view": "close-up",
      "why": "visible background element the panel depends on: animation-place-1 fixed landmark"
     }
-   ]
+   ],
+   "characters": [],
+   "sheets_attached": [],
+   "angle": "high",
+   "id": "V02"
   }
  ],
  "places": [
@@ -1371,5 +1710,251 @@
   "animation-place-3",
   "animation-place-4"
  ],
- "place_library_complete": true
+ "place_library_complete": true,
+ "production_stage": "plan",
+ "batch_allowed": false,
+ "scaling_allowed": false,
+ "series_lock": {
+  "version": 1,
+  "file": "world/series-lock.md",
+  "form_preset": "borderless-cinematic",
+  "style_lock": "cel",
+  "lettering_system_id": "lettering-v1",
+  "locked_before_batch": true
+ },
+ "lettering": {
+  "preset": "nano-default",
+  "system_id": "lettering-v1",
+  "mode": "text-free-post",
+  "dialogue_locked_before_layout": true,
+  "script_ref": "script/dialogue-script.md",
+  "scale": "nano-default",
+  "font": {
+   "name": "Patrick Hand",
+   "fallback": "Comic Neue, sans-serif",
+   "licence": "SIL OFL 1.1",
+   "fallback_licence": "SIL OFL 1.1",
+   "licence_checked": true,
+   "checked_date": "2026-12-31"
+  },
+  "caption_font": {
+   "name": "Source Serif 4",
+   "fallback": "Georgia, serif",
+   "licence": "SIL OFL 1.1",
+   "fallback_licence": "SIL OFL 1.1",
+   "licence_checked": true,
+   "checked_date": "2026-12-31"
+  },
+  "sizes_px_at_800": {
+   "dialogue": 36,
+   "whisper": 34,
+   "shout": 54,
+   "caption": 40,
+   "sfx_small": 40,
+   "sfx_medium": 72,
+   "sfx_peak": 130
+  },
+  "shapes": [
+   "oval",
+   "spike-rim",
+   "scalloped-cloud",
+   "jagged",
+   "black-fuzzy",
+   "system-oval",
+   "vote-oval",
+   "dashed",
+   "wavy",
+   "angular"
+  ],
+  "registers": {
+   "speech": "oval",
+   "urgent-thought": "spike-rim",
+   "quiet-thought": "scalloped-cloud",
+   "shout": "jagged",
+   "despair": "black-fuzzy",
+   "system": "system-oval",
+   "vote": "vote-oval",
+   "whisper": "dashed",
+   "weak": "wavy",
+   "device": "angular"
+  },
+  "placement": "straddle-top-first",
+  "caption_mode": "bare-gutter",
+  "caption_alignment": "center",
+  "page_gutter": "light",
+  "bubble_width_px": [
+   220,
+   680
+  ],
+  "bubble_aspect": [
+   1.25,
+   2.3
+  ],
+  "padding_px": {
+   "side_min": 40,
+   "vertical_min": 28
+  },
+  "tail": {
+   "form": "stubby-triangle",
+   "length_px": [
+    28,
+    60
+   ],
+   "base_px": [
+    18,
+    36
+   ],
+   "tip_gap_px": [
+    12,
+    45
+   ],
+   "cross_faces": false,
+   "cross_tails": false,
+   "cross_bubbles": false
+  },
+  "reading_order": "top-bottom",
+  "colours": {
+   "page": "#ffffff",
+   "bubble_fill": "#ffffff",
+   "bubble_border": "#14181f",
+   "text": "#14181f",
+   "caption_ink": "#14181f",
+   "system_fill": "#d7dde6",
+   "despair_fill": "#14181f",
+   "despair_text": "#ffffff",
+   "sfx_ink": "#14181f"
+  },
+  "contrast_min_ratio": 4.5
+ },
+ "rendering_lock": {
+  "style": "cel",
+  "single_style": true,
+  "forbidden_drift": [
+   "rendering drift away from the locked style",
+   "glossy or painterly slide unless that is the locked style",
+   "lettering style change between batches"
+  ],
+  "lock_change": "regenerate-not-patch",
+  "patch_policy": "minor-fixes-only"
+ },
+ "gates": {
+  "sample_segment": {
+   "status": "pending",
+   "file": "",
+   "generator": "generator-a",
+   "auditor": "auditor-b",
+   "date": "",
+   "phone_width_checked": false,
+   "exact_text_diff": "",
+   "locked_base": "cel"
+  },
+  "episode_gate": {
+   "status": "pending",
+   "file": "",
+   "generator": "generator-a",
+   "auditor": "auditor-b",
+   "date": "",
+   "phone_width_checked": false,
+   "exact_text_diff": "",
+   "locked_base": "cel"
+  },
+  "inserts_declared": false,
+  "reaudit_after_inserts": false
+ },
+ "story": {
+  "premise": "A young keeper wants the broken thing mended before night, but pride hides the real cost, so she must ask for help or lose the place she protects (animation dry plan: Paper Boat Storm (animation plan)).",
+  "theme": "Asking for help is not losing; hiding the price is.",
+  "feeling": "Quiet relief after a hard, honest choice.",
+  "lead": {
+   "name": "Mina",
+   "want": "get the torn umbrella mended before the rain returns",
+   "need": "admit she cannot carry every repair alone",
+   "flaw": "pride from being left to cope alone; she hides need until it breaks",
+   "price": "a memory she wanted to keep, or the trust of the one who offered help"
+  },
+  "episode_sentence": {
+   "who": "Mina",
+   "wants": "the umbrella mended before night",
+   "blocked_by": "the spirit's price and her own pride",
+   "changes": "she chooses to pay openly instead of hiding the cost",
+   "open_question": "which memory did she actually give up?"
+  },
+  "beats": [
+   {
+    "id": "B1",
+    "text": "Mina works alone in the rain because nobody else will mend what the street breaks",
+    "cause_link": "opening",
+    "cause_from": ""
+   },
+   {
+    "id": "B2",
+    "text": "The spirit offers a mend but names a memory as the price",
+    "cause_link": "but",
+    "cause_from": "B1"
+   },
+   {
+    "id": "B3",
+    "text": "Mina tries to bargain therefore the spirit shows what hiding costs",
+    "cause_link": "therefore",
+    "cause_from": "B2"
+   },
+   {
+    "id": "B4",
+    "text": "Mina pays openly because the street matters more than pride",
+    "cause_link": "because",
+    "cause_from": "B3"
+   }
+  ],
+  "threads": [
+   {
+    "id": "T1",
+    "kind": "setup",
+    "setup_episode": "episode-01",
+    "payoff_episode": "episode-03",
+    "status": "planted"
+   },
+   {
+    "id": "T2",
+    "kind": "subplot-b",
+    "setup_episode": "episode-01",
+    "payoff_episode": "episode-02",
+    "status": "open-declared"
+   }
+  ],
+  "retell": {
+   "author": "plan-author",
+   "auditors": [
+    {
+     "age": 10,
+     "auditor": "retell-auditor-10 (simulated)",
+     "score": 5,
+     "confusion": []
+    },
+    {
+     "age": 15,
+     "auditor": "retell-auditor-15 (simulated)",
+     "score": 5,
+     "confusion": []
+    },
+    {
+     "age": 20,
+     "auditor": "retell-auditor-20 (simulated)",
+     "score": 5,
+     "confusion": []
+    }
+   ],
+   "mute_test": {
+    "status": "pass",
+    "auditor": "mute-auditor (simulated)"
+   },
+   "text_only_test": {
+    "status": "pass",
+    "auditor": "text-auditor (simulated)"
+   },
+   "combined_relay": {
+    "status": "pass",
+    "auditor": "relay-auditor (simulated)"
+   }
+  }
+ }
 }

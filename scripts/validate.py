@@ -5,6 +5,8 @@ review or publishing.
 Usage:
     python3 scripts/validate.py path/to/episode-folder
     python3 scripts/validate.py path/to/library-folder
+    python3 scripts/validate.py --checklist path/to/episode-folder
+        (same checks, failures as a fix list grouped by gate)
 
 Exit code 0 means every check passed. Each failure is printed in plain
 words so a person or an agent can fix exactly that thing. Bad input
@@ -96,15 +98,16 @@ AUDIT_STATUS_RE = re.compile(r"^(not audited|pass|fail)\b", re.IGNORECASE)
 PUBLISH_STATUS_RE = re.compile(r"^(unpublished|published|scheduled)\b",
                                re.IGNORECASE)
 DATE_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
-SKILL_VERSION = "1.2.0"
+SKILL_VERSION = "1.3.0"
 # Episodes pinned to these skill versions validate; anything else needs
 # the migration note in references/versioning-release.md first.
-SUPPORTED_SKILL_VERSIONS = {"1.1.0", "1.1.1", "1.2.0"}
+SUPPORTED_SKILL_VERSIONS = {"1.1.0", "1.1.1", "1.2.0", "1.3.0"}
 # Episode length classes (SKILL.md locks): name -> (floor, ceiling).
 LENGTH_CLASSES = {"indie": (20, 40), "standard": (40, 60),
                   "full-story": (48, 64), "long-drama": (60, 76)}
 MAX_EPISODE_PANELS = 76
-WAIVER_RULES = {"ending", "silent", "dialogue", "length"}
+WAIVER_RULES = {"ending", "silent", "dialogue", "length",
+                "caption-ratio", "group-wide"}
 # Publish licence allowlist (references/resource-library.md +
 # publish-gates.md): unknown or invented licence names fail closed.
 # Blocked tags win first, so CC BY-NC never rides the CC BY allowance.
@@ -203,10 +206,109 @@ PANEL_GEOMETRY = {  # type: (w_min, w_max, h_min, h_max)
     "C": (800, 800, 600, 950), "D": (380, 560, 300, 600),
     "E": (560, 800, 500, 850), "F": (800, 800, 1150, 1500),
     "G": (560, 800, 500, 950), "H": (0, 0, 0, 0)}
-GAP_BANDS = {"quick": (120, 200), "normal": (300, 550),
-             "pause": (550, 700), "scene": (600, 1000)}
-BUBBLE_TYPES = {"oval", "spiky", "jagged", "black-fuzzy", "dotted"}
-WHITE_BUBBLES = {"spiky", "jagged", "black-fuzzy"}
+# Gutter = story time, px at 800 delivery width. Research bands
+# (references/research-reader-creator-evidence.md, accessed
+# 2026-12-31): continuous/cut/beat/breath/contemplation/scene/reveal.
+# quick/normal/pause are house aliases kept for older plans; the
+# intent named in the plan decides which band applies.
+GAP_BANDS = {"continuous": (30, 50), "cut": (67, 119),
+             "beat": (120, 206), "quick": (120, 200),
+             "breath": (207, 326), "normal": (300, 550),
+             "contemplation": (327, 599), "pause": (550, 700),
+             "scene": (600, 1000), "reveal": (600, 1100)}
+# Lettering law: the DEFAULT preset for every webtoon is
+# nano-default (design reference section 2 owns it), extracted from
+# the owner's Nano Tech segments as a VISUAL/STRUCTURE example only
+# (form, bubbles/capsules, panel rhythm, rendering, lettering) --
+# never as a storyline/story-building model; story comes from
+# references/story-first.md. Geometry is fixed; colours and font
+# adapt to the series LOCK. Shape = register, one shape per
+# register, never reused for two registers. Rounded-rectangle
+# speech pills and rectangle caption boxes are banned; caption is
+# bare text in the gutter by default (capsule only as the badged
+# adapted fallback for a dark/full-bleed LOCK page).
+REGISTER_SHAPES = {
+    "speech": "oval", "urgent-thought": "spike-rim",
+    "quiet-thought": "scalloped-cloud", "shout": "jagged",
+    "despair": "black-fuzzy", "system": "system-oval",
+    "vote": "vote-oval", "whisper": "dashed", "weak": "wavy",
+    "device": "angular"}
+BUBBLE_TYPES = set(REGISTER_SHAPES.values())
+LEGACY_BUBBLE_TYPES = {
+    "spiky": "jagged (shout) or spike-rim (urgent thought); "
+             "shape = register in the nano-default preset",
+    "cloud": "scalloped-cloud (quiet thought)",
+    "dotted": "dashed (whisper)",
+    "rounded-rect": "oval (rounded-rect speech pills are banned)",
+    "rounded_rect": "oval (rounded-rect speech pills are banned)",
+    "pill": "oval (rounded-rect speech pills are banned)",
+    "rectangle": "bare gutter caption text (no caption box in "
+                 "the nano-default preset)",
+    "rect": "bare gutter caption text (no caption box)",
+}
+BUBBLE_PLACEMENTS = {"straddle-top", "in-panel-top", "gutter-above",
+                     "gutter-below", "gutter"}
+# Registers that live alone in the gutter (read before/below the
+# panel they belong to); speech straddles the panel top edge first.
+GUTTER_REGISTERS = {"urgent-thought", "quiet-thought", "despair",
+                    "system", "vote"}
+NO_TAIL_REGISTERS = {"urgent-thought", "vote"}
+SFX_SIZE_BANDS = {"small": (34, 52), "medium": (56, 90),
+                  "peak": (100, 170)}
+CAPTION_KINDS = {"time", "place", "law", "narration", "off-camera",
+                 "clock"}
+LETTERING_MODES = {"text-free-post", "integrated-in-art"}
+PRODUCTION_STAGES = {"plan", "sample", "batch", "episode", "scaling"}
+BUBBLE_SPACE_ZONES = {"straddle-top", "top-left", "top-center",
+                      "top-right", "upper-left", "upper-right",
+                      "lower-left", "lower-right", "white-gutter",
+                      "gutter-above", "gutter-below", "none"}
+TAIL_TO_BY_REGISTER = {"quiet-thought": "head",
+                       "urgent-thought": "head",
+                       "despair": "head", "device": "device"}
+EPISODE_STATUSES = ["draft", "story-locked", "sample", "generated",
+                    "audited", "approved", "published"]
+CLOCK_RE = re.compile(r"\b\d{1,2}:\d{2}\b")
+# SFX is a sound, not a caption in disguise: at most 4 words
+# ("SLAM", "rip-rip-rip", "distant bell tolls" is already 3).
+MAX_SFX_WORDS = 4
+# Composition/story_beat text that contradicts the in-panel
+# placement lock (design section 2): naming a banned placement in
+# the plan prose fails even when the structured fields claim
+# in-panel. A negated mention ("no pill, oval in panel") is a ban
+# being obeyed, not a contradiction, and passes.
+BANNED_PLACEMENT_RES = [
+    ("pill", re.compile(r"\bpills?\b", re.IGNORECASE)),
+    ("floating in white",
+     re.compile(r"\bfloating in (?:the )?white\b", re.IGNORECASE)),
+    ("rectangle caption",
+     re.compile(r"\brectangle caption\b", re.IGNORECASE)),
+    ("rounded rect",
+     re.compile(r"\brounded[- ]rect(?:angle)?s?\b", re.IGNORECASE)),
+]
+_NEGATIONS = {"no", "not", "never", "without", "banned",
+              "forbidden", "avoid", "avoids", "ban"}
+
+
+def _identity_tokens(value):
+    """Identity tokens: case, punctuation, spaces, and separators
+    stripped, so gen-a / Gen-A. / gen_a are one identity."""
+    return re.findall(r"[a-z0-9]+", str(value or "").lower())
+
+
+def _same_identity(a, b):
+    """True when two named identities are the same person/agent,
+    including alias dressing: equal after normalization, or one
+    token set a subset of the other ("gen-a" vs "gen-a (neutral
+    auditor)" / "auditor-gen-a"). A neutral auditor must be a
+    different identity, not the generator with a title added."""
+    ta, tb = _identity_tokens(a), _identity_tokens(b)
+    if not ta or not tb:
+        return False
+    if "".join(ta) == "".join(tb):
+        return True
+    sa, sb = set(ta), set(tb)
+    return sa <= sb or sb <= sa
 
 # Adaptive genre profiles (references/adaptive-genre-profiles.md).
 # Ranges are house settings from reader/creator research, not platform
@@ -1267,7 +1369,10 @@ def _check_place_items(items, kind, place_by_id, character_by_name,
         _check_legacy_refs(item, where, kind, characters, place_id,
                            entry, character_by_name, result)
         state = item.get("place_state") or item.get("state")
-        reason = item.get("story_beat") or item.get("change_reason") \
+        # story_beat is the panel beat (required on every panel);
+        # only an explicit change_reason justifies a place_state
+        # change, otherwise every panel would self-justify.
+        reason = item.get("change_reason") \
             or item.get("place_change_reason")
         state_ok = isinstance(state, dict)
         if not state_ok:
@@ -1623,24 +1728,100 @@ def _check_place_items(items, kind, place_by_id, character_by_name,
             prev_place = place_id
 
 
-def _check_profile(plan, panels, result, label):
-    """Genre-profile + episode-job checks. Only when plan declares them;
-    template and SKILL.md require them for new plans."""
-    before = len(result.failures)
-    profile_name = plan.get("genre_profile")
-    job = plan.get("episode_job")
-    if job is not None and not isinstance(job, dict):
-        result.fail("%s episode_job must be an object with question, "
-                    "change, ending_type, recap_panels, not %r"
-                    % (label, job))
-        job = {}
-    job = job or {}
-    if profile_name is None and not job:
-        result.fail("%s needs genre_profile + episode_job (STOP gate)" % label)
-        return
     # Structured waivers only: exact rule name, real reason,
     # compensation, and a named approver. A keyword-stuffed note
     # ("ending silent dialogue") waives nothing.
+
+def _is_number(value):
+    return (isinstance(value, (int, float))
+            and not isinstance(value, bool))
+
+
+def _real_date(value):
+    """True only for a real YYYY-MM-DD date inside the value."""
+    match = DATE_RE.search(str(value or ""))
+    if not match:
+        return False
+    import datetime
+    try:
+        datetime.date.fromisoformat(match.group(0))
+    except ValueError:
+        return False
+    return True
+
+
+def _hex_rgb(value):
+    match = re.fullmatch(r"#([0-9a-fA-F]{6})", str(value or ""))
+    if not match:
+        return None
+    raw = match.group(1)
+    return tuple(int(raw[i:i + 2], 16) / 255 for i in (0, 2, 4))
+
+
+def _contrast_ratio(foreground, background):
+    """WCAG contrast ratio between two #rrggbb colours, or None."""
+    pair = [_hex_rgb(foreground), _hex_rgb(background)]
+    if None in pair:
+        return None
+    lum = []
+    for rgb in pair:
+        lin = [c / 12.92 if c <= 0.03928
+               else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]
+        lum.append(0.2126 * lin[0] + 0.7152 * lin[1]
+                   + 0.0722 * lin[2])
+    hi, lo = max(lum), min(lum)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def _image_dimensions(path):
+    """(width, height, format) from PNG/JPEG/WebP magic bytes and
+    headers, stdlib only; None when the bytes are not a real image
+    of a supported kind (a text file named .png returns None)."""
+    try:
+        data = Path(path).read_bytes()[:262144]
+    except OSError:
+        return None
+    if data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) >= 24 \
+            and data[12:16] == b"IHDR":
+        return (int.from_bytes(data[16:20], "big"),
+                int.from_bytes(data[20:24], "big"), "png")
+    if data[:3] == b"\xff\xd8\xff":
+        i = 2
+        while i + 9 < len(data):
+            if data[i] != 0xFF:
+                return None
+            marker = data[i + 1]
+            if marker in (0xC0, 0xC1, 0xC2):
+                return (int.from_bytes(data[i + 7:i + 9], "big"),
+                        int.from_bytes(data[i + 5:i + 7], "big"),
+                        "jpeg")
+            length = int.from_bytes(data[i + 2:i + 4], "big")
+            if length < 2:
+                return None
+            i += 2 + length
+        return None
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP" \
+            and len(data) >= 30:
+        chunk = data[12:16]
+        if chunk == b"VP8X":
+            return (1 + int.from_bytes(data[24:27], "little"),
+                    1 + int.from_bytes(data[27:30], "little"),
+                    "webp")
+        if chunk == b"VP8L" and data[20] == 0x2F:
+            bits = int.from_bytes(data[21:25], "little")
+            return ((bits & 0x3FFF) + 1,
+                    ((bits >> 14) & 0x3FFF) + 1, "webp")
+        if chunk == b"VP8 " and data[23:26] == b"\x9d\x01\x2a":
+            return (int.from_bytes(data[26:28], "little") & 0x3FFF,
+                    int.from_bytes(data[28:30], "little") & 0x3FFF,
+                    "webp")
+    return None
+
+
+def _waived_rules(plan, result, label):
+    """Structured waivers only: exact rule name, real reason,
+    compensation, and a named approver. A keyword-stuffed note
+    ("ending silent dialogue") waives nothing."""
     waived = set()
     notes_raw = plan.get("adaptation_notes")
     if notes_raw is not None and not isinstance(notes_raw, list):
@@ -1661,15 +1842,823 @@ def _check_profile(plan, panels, result, label):
                         % (label, note, sorted(WAIVER_RULES)))
         else:
             waived.add(note["rule"])
+    # The length waiver also travels as one structured object
+    # (divide_episodes.py flags; metadata length_waiver). Honour
+    # that form here too, so plan, metadata, and divide agree:
+    # a structured length waiver waives the ceiling everywhere,
+    # a malformed one waives nothing anywhere.
+    length_waiver = plan.get("length_waiver")
+    if length_waiver is not None:
+        if isinstance(length_waiver, dict) \
+                and len(str(length_waiver.get("reason") or "")) > 25 \
+                and length_waiver.get("compensation") \
+                and length_waiver.get("approved_by"):
+            waived.add("length")
+        else:
+            result.fail("%s length_waiver is not a structured waiver: "
+                        "{reason over 25 characters, compensation, "
+                        "approved_by} required; a malformed waiver "
+                        "waives nothing" % label)
+    return waived
+
+
+def _check_gate_artifact(gate, result, label, name, required_pass,
+                         base_dir=None, expected_base=None):
+    """One sample/episode gate artifact. A PASS needs a file that
+    exists (resolved relative to base_dir: the episode folder, or
+    the plan file's folder for a plan-only check), a real date,
+    phone-width check, zero exact-text diff, and an auditor who is
+    not the generator, alias dressing included. A named file that
+    does not exist fails at any status: a fabricated artifact path
+    is not an artifact. Pending is honest; pending is not a pass."""
+    if not isinstance(gate, dict):
+        result.fail("%s gates.%s must be an object {status, file, "
+                    "generator, auditor, date, phone_width_checked, "
+                    "exact_text_diff}; the gate is a STOP with an "
+                    "artifact, not prose" % (label, name))
+        return False
+    status = str(gate.get("status") or "").lower()
+    if status not in ("pending", "pass", "fail"):
+        result.fail("%s gates.%s.status %r must be pending, pass, or "
+                    "fail" % (label, name, gate.get("status")))
+        return False
+    generator = str(gate.get("generator") or "").strip()
+    auditor = str(gate.get("auditor") or "").strip()
+    if generator and auditor and _same_identity(generator, auditor):
+        result.fail("%s gates.%s auditor and generator are the same "
+                    "identity (%r vs %r; punctuation, case, spaces, "
+                    "and added titles like 'neutral auditor' do not "
+                    "make a second person); neutral auditor != "
+                    "generator, self-audit misses its own drift"
+                    % (label, name, generator, auditor))
+    gate_file = gate.get("file")
+    if gate_file:
+        if not isinstance(gate_file, str) \
+                or Path(gate_file).is_absolute():
+            result.fail("%s gates.%s.file %r must be a relative path "
+                        "to the artifact inside the series workspace"
+                        % (label, name, gate_file))
+        elif base_dir is not None \
+                and not (Path(base_dir) / gate_file).is_file():
+            result.fail("%s gates.%s.file %s does not exist "
+                        "(resolved relative to %s); a gate PASS "
+                        "judges a real artifact file, a fabricated "
+                        "path is not an artifact"
+                        % (label, name, gate_file, base_dir))
+    if status == "pass":
+        if not gate.get("file"):
+            result.fail("%s gates.%s PASS needs the artifact file it "
+                        "judged" % (label, name))
+        if not generator or not auditor:
+            result.fail("%s gates.%s PASS needs generator and auditor "
+                        "named (auditor != generator)" % (label, name))
+        if not _real_date(gate.get("date")):
+            result.fail("%s gates.%s PASS needs a real date "
+                        "(YYYY-MM-DD)" % (label, name))
+        if gate.get("phone_width_checked") is not True:
+            result.fail("%s gates.%s PASS needs phone_width_checked "
+                        "true (390px placement/tail/reading-order "
+                        "audit)" % (label, name))
+        if str(gate.get("exact_text_diff") or "").lower() != "zero":
+            result.fail("%s gates.%s PASS needs exact_text_diff "
+                        "'zero' against the locked script"
+                        % (label, name))
+        # The sample gate judges the LOCKED base by name, never a
+        # clean-flat default assumed for every series: a painterly
+        # or anime lock passes against its own named base.
+        locked_base = str(gate.get("locked_base") or "").strip()
+        if not _meaningful(locked_base, 3):
+            result.fail("%s gates.%s PASS needs locked_base naming "
+                        "the locked rendering base it judged (the "
+                        "series LOCK style, not a clean-flat "
+                        "default)" % (label, name))
+        elif expected_base and locked_base != expected_base:
+            result.fail("%s gates.%s locked_base %r != locked "
+                        "style %r; the sample gate checks the "
+                        "locked base by name"
+                        % (label, name, locked_base, expected_base))
+    elif required_pass:
+        result.fail("%s STOP gate: gates.%s is %s, not PASS; no "
+                    "batch/scaling past an unpassed gate"
+                    % (label, name, status))
+    return status == "pass"
+
+
+def _check_locks_and_gates(plan, panels, result, label, base_dir=None,
+                           folder_mode=False):
+    """Series LOCK sheet + lettering law + rendering lock + sample /
+    episode STOP gates (SKILL.md governing order, design section 2).
+    Machine subset only: a PASS here never claims art quality."""
+    before = len(result.failures)
+    stage = plan.get("production_stage")
+    if stage not in PRODUCTION_STAGES:
+        result.fail("%s production_stage %r must be one of %s; gates "
+                    "bind to the stage (sample PASS before batch, "
+                    "one episode PASS before scaling)"
+                    % (label, stage, sorted(PRODUCTION_STAGES)))
+        stage = "plan"
+    lock = plan.get("series_lock")
+    if not isinstance(lock, dict):
+        result.fail("%s series_lock is required: one LOCK sheet per "
+                    "series (templates/series-lock.md) copied verbatim "
+                    "into every prompt; patched per-file locks are "
+                    "how lettering/style drift" % label)
+        lock = {}
+    if not _is_int(lock.get("version")) or lock.get("version", 0) < 1:
+        result.fail("%s series_lock.version must be a whole number "
+                    ">= 1; a lock change is a new version plus sample "
+                    "re-pass, never a mid-episode patch" % label)
+    if not lock.get("file") or _is_placeholder(lock.get("file")):
+        result.fail("%s series_lock.file must name the LOCK sheet "
+                    "file in the series workspace" % label)
+    elif folder_mode and base_dir is not None:
+        # Folder validation: the LOCK sheet is a real file in the
+        # episode folder (world/series-lock.md), not a named path.
+        # Plan-only checks skip this: a standalone plan may be
+        # checked before its workspace exists.
+        if not isinstance(lock["file"], str) \
+                or Path(lock["file"]).is_absolute() \
+                or not (Path(base_dir) / lock["file"]).is_file():
+            result.fail("%s series_lock.file %s does not exist in "
+                        "the episode folder; the LOCK sheet must be "
+                        "a real file (world/series-lock.md), a "
+                        "fabricated path locks nothing"
+                        % (label, lock.get("file")))
+    if lock.get("locked_before_batch") is not True:
+        result.fail("%s series_lock.locked_before_batch must be true; "
+                    "locks settle before batch generation" % label)
+    preset = plan.get("form_preset")
+    if isinstance(preset, str) and lock.get("form_preset") != preset:
+        result.fail("%s series_lock.form_preset %r != plan "
+                    "form_preset %r; one form lock per series"
+                    % (label, lock.get("form_preset"), preset))
+    if lock.get("style_lock") != plan.get("style_lock"):
+        result.fail("%s series_lock.style_lock %r != plan style_lock "
+                    "%r; one style lock per series"
+                    % (label, lock.get("style_lock"),
+                       plan.get("style_lock")))
+    # --- lettering law ---
+    lettering = plan.get("lettering")
+    if not isinstance(lettering, dict):
+        result.fail("%s lettering lock is required (one lettering "
+                    "system per series in the LOCK sheet): mode, "
+                    "named font + fallback + licence, sizes, shapes, "
+                    "in-panel placement, tail rule" % label)
+        lettering = {}
+    if lettering.get("system_id") != lock.get("lettering_system_id") \
+            or not lettering.get("system_id"):
+        result.fail("%s lettering.system_id %r must match "
+                    "series_lock.lettering_system_id %r; one "
+                    "lettering system per series, never per batch"
+                    % (label, lettering.get("system_id"),
+                       lock.get("lettering_system_id")))
+    mode = lettering.get("mode")
+    if mode not in LETTERING_MODES:
+        result.fail("%s lettering.mode %r must be text-free-post "
+                    "(default: text-free art, lettering as a post "
+                    "layer) or integrated-in-art (only if the sample "
+                    "proves exact text)" % (label, mode))
+    if lettering.get("dialogue_locked_before_layout") is not True:
+        result.fail("%s lettering.dialogue_locked_before_layout must "
+                    "be true; dialogue locks BEFORE layout so bubble "
+                    "space is reserved, not squeezed in after art"
+                    % label)
+    if not lettering.get("script_ref") \
+            or _is_placeholder(lettering.get("script_ref")):
+        result.fail("%s lettering.script_ref must name the locked "
+                    "dialogue script the lettering diffs against"
+                    % label)
+    font = lettering.get("font")
+    if not isinstance(font, dict):
+        result.fail("%s lettering.font lock is required before batch: "
+                    "{name, fallback, licence, fallback_licence, "
+                    "licence_checked, checked_date}; an unnamed font "
+                    "is how lettering changes between batches" % label)
+        font = {}
+    for field in ("name", "fallback", "licence", "fallback_licence"):
+        if not font.get(field) or _is_placeholder(font.get(field)):
+            result.fail("%s lettering.font.%s is required (named font "
+                        "+ fallback + licence locked before batch)"
+                        % (label, field))
+    licence = str(font.get("licence") or "").strip()
+    if licence and (LICENCE_BLOCKED_RE.search(licence.upper())
+                    or not any(pat.fullmatch(licence)
+                               for pat in LICENCE_ALLOWED_RES)):
+        result.fail("%s lettering.font.licence %r is not on the "
+                    "allowlist (SIL OFL 1.1, Apache License 2.0, "
+                    "MIT License, Blambot indie licence, original); "
+                    "check the font licence before batch"
+                    % (label, licence))
+    fallback_licence = str(font.get("fallback_licence") or "").strip()
+    if fallback_licence and (
+            LICENCE_BLOCKED_RE.search(fallback_licence.upper())
+            or not any(pat.fullmatch(fallback_licence)
+                       for pat in LICENCE_ALLOWED_RES)):
+        result.fail("%s lettering.font.fallback_licence %r is not on "
+                    "the allowlist; the fallback font's licence is "
+                    "checked too, a fallback that cannot ship is "
+                    "not a fallback" % (label, fallback_licence))
+    if font.get("licence_checked") is not True \
+            or not _real_date(font.get("checked_date")):
+        result.fail("%s lettering.font needs licence_checked true "
+                    "with a real checked_date (YYYY-MM-DD)" % label)
+    # Caption face is its own LOCK pick (serif default in the
+    # preset), licensed like the dialogue face; caption font drift
+    # inside an episode is a named Nano flaw, not a style.
+    caption_font = lettering.get("caption_font")
+    if not isinstance(caption_font, dict):
+        result.fail("%s lettering.caption_font lock is required "
+                    "{name, fallback, licence, fallback_licence, "
+                    "licence_checked, checked_date}; one caption "
+                    "face per series, no drift" % label)
+        caption_font = {}
+    for field in ("name", "fallback", "licence", "fallback_licence"):
+        if not caption_font.get(field) \
+                or _is_placeholder(caption_font.get(field)):
+            result.fail("%s lettering.caption_font.%s is required"
+                        % (label, field))
+    for key in ("licence", "fallback_licence"):
+        value = str(caption_font.get(key) or "").strip()
+        if value and (LICENCE_BLOCKED_RE.search(value.upper())
+                      or not any(pat.fullmatch(value)
+                                 for pat in LICENCE_ALLOWED_RES)):
+            result.fail("%s lettering.caption_font.%s %r is not "
+                        "on the allowlist" % (label, key, value))
+    if caption_font.get("licence_checked") is not True \
+            or not _real_date(caption_font.get("checked_date")):
+        result.fail("%s lettering.caption_font needs "
+                    "licence_checked true with a real checked_date"
+                    % label)
+    # --- nano-default preset geometry (fixed; LOCK adapts only
+    # colours/font) ---
+    if lettering.get("preset") != "nano-default":
+        result.fail("%s lettering.preset %r must be nano-default; "
+                    "it is the DEFAULT lettering preset for all "
+                    "webtoons (visual/structure example only, "
+                    "never a story model). A geometry change is "
+                    "a new preset with its own plate + approval, "
+                    "not a per-series variant"
+                    % (label, lettering.get("preset")))
+    sizes = lettering.get("sizes_px_at_800")
+    if not isinstance(sizes, dict):
+        result.fail("%s lettering.sizes_px_at_800 is required "
+                    "{dialogue, whisper, shout, caption, "
+                    "sfx_small, sfx_medium, sfx_peak} at 800px"
+                    % label)
+        sizes = {}
+    # No text below 34px nominal at 800 (390px phone floor);
+    # widen the bubble or split the line, never shrink the font.
+    size_bands = {"dialogue": (34, 38), "whisper": (34, 38),
+                  "shout": (46, 60), "caption": (36, 42),
+                  "sfx_small": (34, 52), "sfx_medium": (56, 90),
+                  "sfx_peak": (100, 170)}
+    dialogue = sizes.get("dialogue")
+    for role, (lo, hi) in size_bands.items():
+        value = sizes.get(role)
+        if not _is_number(value) or not lo <= value <= hi \
+                or (role == "shout" and _is_number(dialogue)
+                    and value <= dialogue):
+            result.fail("%s lettering %s size %r outside %d-%dpx "
+                        "at 800 for the nano-default preset%s"
+                        % (label, role, value, lo, hi,
+                           " and larger than dialogue"
+                           if role == "shout" else ""))
+    shapes = lettering.get("shapes")
+    if not isinstance(shapes, list) or not shapes:
+        result.fail("%s lettering.shapes must list the locked "
+                    "register shapes %s"
+                    % (label, sorted(BUBBLE_TYPES)))
+        shapes = []
+    for shape in shapes:
+        if shape in LEGACY_BUBBLE_TYPES:
+            result.fail("%s lettering.shapes holds banned/legacy "
+                        "shape %r; use %s"
+                        % (label, shape, LEGACY_BUBBLE_TYPES[shape]))
+        elif shape not in BUBBLE_TYPES:
+            result.fail("%s lettering.shapes shape %r is not in "
+                        "the nano-default register vocabulary"
+                        % (label, shape))
+    registers = lettering.get("registers")
+    if not isinstance(registers, dict) or not registers:
+        result.fail("%s lettering.registers must map register -> "
+                    "shape (shape = register, one shape per "
+                    "register)" % label)
+        registers = {}
+    seen_shapes = {}
+    for register, shape in registers.items():
+        if REGISTER_SHAPES.get(register) != shape:
+            result.fail("%s lettering.registers[%r] %r must be %r; "
+                        "register shapes are fixed geometry, "
+                        "colours/font adapt to the LOCK"
+                        % (label, register, shape,
+                           REGISTER_SHAPES.get(register)))
+        if shape in seen_shapes:
+            result.fail("%s lettering.registers reuses shape %r "
+                        "for %s and %s; one shape per register, "
+                        "never two registers one shape"
+                        % (label, shape, seen_shapes[shape],
+                           register))
+        seen_shapes[shape] = register
+    used = {b.get("type") for x in panels
+            for b in (x.get("bubbles") or []) if isinstance(b, dict)}
+    for shape in sorted(str(t) for t in used - set(shapes)):
+        result.fail("%s bubble shape %s is used but not in the "
+                    "locked lettering.shapes; shape meaning is "
+                    "locked per series" % (label, shape))
+    if lettering.get("placement") != "straddle-top-first":
+        result.fail("%s lettering.placement must be "
+                    "straddle-top-first (speech oval straddling "
+                    "the panel top edge over empty background, "
+                    "then in-panel top-third, then gutter above)"
+                    % label)
+    if lettering.get("bubble_width_px") != [220, 680]:
+        result.fail("%s lettering.bubble_width_px %r must be "
+                    "[220, 680]; width follows text, clamped"
+                    % (label, lettering.get("bubble_width_px")))
+    if lettering.get("bubble_aspect") != [1.25, 2.3]:
+        result.fail("%s lettering.bubble_aspect %r must be "
+                    "[1.25, 2.3]; smooth horizontal oval, wider "
+                    "than tall" % (label,
+                                   lettering.get("bubble_aspect")))
+    padding = lettering.get("padding_px")
+    if not isinstance(padding, dict) \
+            or padding.get("side_min") != 40 \
+            or padding.get("vertical_min") != 28:
+        result.fail("%s lettering.padding_px %r must be "
+                    "{side_min: 40, vertical_min: 28}"
+                    % (label, padding))
+    tail = lettering.get("tail")
+    if not isinstance(tail, dict):
+        result.fail("%s lettering.tail rule is required "
+                    "{form, length_px, base_px, tip_gap_px, "
+                    "cross_faces, cross_tails, cross_bubbles}"
+                    % label)
+        tail = {}
+    if tail.get("form") != "stubby-triangle" \
+            or tail.get("length_px") != [28, 60] \
+            or tail.get("base_px") != [18, 36] \
+            or tail.get("tip_gap_px") != [12, 45]:
+        result.fail("%s lettering.tail must be stubby-triangle "
+                    "length 28-60, base 18-36, tip stopping "
+                    "12-45px short of the head (indicating, "
+                    "never touching)" % label)
+    if tail.get("cross_faces") is not False \
+            or tail.get("cross_tails") is not False \
+            or tail.get("cross_bubbles") is not False:
+        result.fail("%s lettering.tail cross_faces/cross_tails/"
+                    "cross_bubbles must be false; tails never "
+                    "cross faces, tails, or bubbles" % label)
+    if lettering.get("reading_order") != "top-bottom":
+        result.fail("%s lettering.reading_order must be "
+                    "top-bottom (caption, straddle bubble, "
+                    "in-panel left-before-right, SFX at source, "
+                    "gutter beat, next panel)" % label)
+    caption_mode = lettering.get("caption_mode")
+    if caption_mode not in ("bare-gutter", "capsule"):
+        result.fail("%s lettering.caption_mode %r must be "
+                    "bare-gutter (default: bare text in the "
+                    "gutter, no box/capsule) or capsule (badged "
+                    "adapted fallback, dark/full-bleed LOCK "
+                    "only)" % (label, caption_mode))
+    elif caption_mode == "capsule" and \
+            lettering.get("page_gutter") not in ("dark",
+                                                 "full-bleed"):
+        result.fail("%s lettering.caption_mode capsule needs "
+                    "page_gutter dark or full-bleed in the LOCK; "
+                    "the capsule is an ADAPTED fallback, not "
+                    "Nano geometry, and a light gutter takes "
+                    "bare caption text" % label)
+    if lettering.get("caption_alignment") not in ("center",
+                                                  "panel-edge-left"):
+        result.fail("%s lettering.caption_alignment %r must be "
+                    "center or panel-edge-left, one per series, "
+                    "never mixed in an episode"
+                    % (label, lettering.get("caption_alignment")))
+    contrast = lettering.get("contrast_min_ratio")
+    if not _is_number(contrast) or contrast < 4.5:
+        result.fail("%s lettering.contrast_min_ratio %r must be "
+                    "at least 4.5" % (label, contrast))
+    colours = lettering.get("colours")
+    if not isinstance(colours, dict):
+        result.fail("%s lettering.colours is required {page, "
+                    "bubble_fill, bubble_border, text, "
+                    "caption_ink, system_fill, despair_fill, "
+                    "despair_text, sfx_ink} as #rrggbb; colours "
+                    "adapt to the LOCK, geometry does not"
+                    % label)
+        colours = {}
+    for field in ("page", "bubble_fill", "bubble_border", "text",
+                  "caption_ink", "system_fill", "despair_fill",
+                  "despair_text", "sfx_ink"):
+        if _hex_rgb(colours.get(field)) is None:
+            result.fail("%s lettering.colours.%s %r must be a "
+                        "#rrggbb LOCK colour"
+                        % (label, field, colours.get(field)))
+    for fg, bg, what in (("text", "bubble_fill", "bubble text"),
+                         ("caption_ink", "page", "caption"),
+                         ("despair_text", "despair_fill",
+                          "despair text"),
+                         ("text", "system_fill", "system text")):
+        ratio = _contrast_ratio(colours.get(fg), colours.get(bg))
+        if ratio is not None and ratio < 4.5:
+            result.fail("%s lettering %s contrast %.2f:1 under "
+                        "4.5:1 (%s on %s); LOCK colours adapt, "
+                        "contrast does not"
+                        % (label, what, ratio, colours.get(fg),
+                           colours.get(bg)))
+    if colours.get("system_fill") == colours.get("bubble_fill") \
+            and colours.get("system_fill"):
+        result.fail("%s lettering.colours.system_fill equals "
+                    "bubble_fill; system voice must read distinct "
+                    "from speech at thumbnail size" % label)
+    if colours.get("despair_fill") == colours.get("bubble_fill") \
+            and colours.get("despair_fill"):
+        result.fail("%s lettering.colours.despair_fill equals "
+                    "bubble_fill; despair must read distinct "
+                    "from speech at thumbnail size" % label)
+    # --- rendering lock ---
+    rendering = plan.get("rendering_lock")
+    if not isinstance(rendering, dict):
+        result.fail("%s rendering_lock is required: one style lock "
+                    "per series, lock change = regenerate, patch/"
+                    "overlay only for defined minor fixes" % label)
+        rendering = {}
+    if rendering.get("style") != plan.get("style_lock"):
+        result.fail("%s rendering_lock.style %r != style_lock %r; "
+                    "one rendering lock per series"
+                    % (label, rendering.get("style"),
+                       plan.get("style_lock")))
+    if rendering.get("single_style") is not True:
+        result.fail("%s rendering_lock.single_style must be true; "
+                    "blending two rendering locks in one episode "
+                    "is drift" % label)
+    if not rendering.get("forbidden_drift"):
+        result.fail("%s rendering_lock.forbidden_drift must name "
+                    "what drift is banned away from the lock" % label)
+    if rendering.get("lock_change") != "regenerate-not-patch":
+        result.fail("%s rendering_lock.lock_change must be "
+                    "regenerate-not-patch; changing the lock means "
+                    "new lock version + regenerate + sample "
+                    "re-pass, never patching old panels into the "
+                    "new look" % label)
+    if rendering.get("patch_policy") != "minor-fixes-only":
+        result.fail("%s rendering_lock.patch_policy must be "
+                    "minor-fixes-only (crop, lettering/SFX replace, "
+                    "colour balance, small-prop inpaint, tail fix); "
+                    "patch/overlay restyling is banned" % label)
+    # --- STOP gates with artifacts ---
+    gates = plan.get("gates")
+    if not isinstance(gates, dict):
+        result.fail("%s gates object is required {sample_segment, "
+                    "episode_gate}; sample PASS before batch, one "
+                    "episode PASS before scaling/swarm/inserts"
+                    % label)
+        gates = {}
+    sample_pass = _check_gate_artifact(
+        gates.get("sample_segment"), result, label, "sample_segment",
+        required_pass=stage in ("batch", "episode", "scaling"),
+        base_dir=base_dir,
+        expected_base=plan.get("style_lock"))
+    episode_pass = _check_gate_artifact(
+        gates.get("episode_gate"), result, label, "episode_gate",
+        required_pass=stage == "scaling", base_dir=base_dir,
+        expected_base=plan.get("style_lock"))
+    if mode == "integrated-in-art" and stage in ("batch", "episode",
+                                                 "scaling") \
+            and not sample_pass:
+        result.fail("%s integrated-in-art lettering needs the sample "
+                    "segment to prove exact text first; default is "
+                    "text-free art + post lettering layer" % label)
+    if plan.get("batch_allowed") is True and not sample_pass:
+        result.fail("%s batch_allowed true but sample segment has "
+                    "no neutral PASS; STOP before batch" % label)
+    if plan.get("scaling_allowed") is True and not episode_pass:
+        result.fail("%s scaling_allowed true but one episode has "
+                    "no neutral PASS; STOP before scaling/swarm/"
+                    "inserts" % label)
+    if gates.get("inserts_declared") and stage == "scaling" \
+            and gates.get("reaudit_after_inserts") is not True:
+        result.fail("%s inserts into an audited episode need "
+                    "reaudit_after_inserts true (fresh reaudit "
+                    "from segment 1)" % label)
+    if len(result.failures) == before:
+        result.ok("%s series LOCK + lettering/rendering locks + "
+                  "stage gates (%s)" % (label, stage))
+
+
+MOOD_ADJECTIVES = {"epic", "moody", "sad", "happy", "beautiful",
+                   "stunning", "dramatic", "emotional", "tense",
+                   "atmospheric", "cinematic-feeling"}
+
+
+def _check_story(plan, result, label="segment plan"):
+    """Story-first gate (references/story-first.md): premise,
+    theme/feeling, want/need/flaw/price, episode sentence, cause
+    chain, thread ledger, retell/mute/text-only/combined relay.
+    Machine subset: it checks the record exists and is coherent;
+    it never claims the story is good."""
+    before = len(result.failures)
+    story = plan.get("story") if isinstance(plan, dict) else None
+    if not isinstance(story, dict):
+        result.fail("%s story lock is required before form: story "
+                    "{premise, theme, feeling, lead, "
+                    "episode_sentence, beats, threads, retell} "
+                    "(references/story-first.md); no sheets or art "
+                    "before story lock" % label)
+        return False
+    for field, floor in (("premise", 40), ("theme", 20),
+                         ("feeling", 20)):
+        if not _meaningful(story.get(field), floor) or \
+                len(str(story.get(field) or "").split()) < 4 or \
+                _is_placeholder(story.get(field)):
+            result.fail("%s story.%s must be one plain meaningful "
+                        "sentence, not %r" % (label, field,
+                                              story.get(field)))
+    lead = story.get("lead")
+    if not isinstance(lead, dict):
+        result.fail("%s story.lead {name, want, need, flaw, price} "
+                    "is required" % label)
+        lead = {}
+    for field in ("name", "want", "need", "flaw", "price"):
+        floor = 3 if field == "name" else 15
+        if not _meaningful(lead.get(field), floor) or \
+                (field != "name" and len(
+                    str(lead.get(field) or "").split()) < 3) or \
+                _is_placeholder(lead.get(field)):
+            result.fail("%s story.lead.%s is required (want drives "
+                        "plot, need drives change, flaw blocks need, "
+                        "price is what choice costs)"
+                        % (label, field))
+    sent = story.get("episode_sentence")
+    if not isinstance(sent, dict):
+        result.fail("%s story.episode_sentence {who, wants, "
+                    "blocked_by, changes, open_question} is "
+                    "required" % label)
+        sent = {}
+    for field in ("who", "wants", "blocked_by", "changes",
+                  "open_question"):
+        floor = 3 if field == "who" else 12
+        if not _meaningful(sent.get(field), floor) or \
+                (field != "who" and len(
+                    str(sent.get(field) or "").split()) < 3) or \
+                _is_placeholder(sent.get(field)):
+            result.fail("%s story.episode_sentence.%s is required; "
+                        "who wants what, blocked by what, what "
+                        "changes, what question stays open"
+                        % (label, field))
+    beats = story.get("beats")
+    if not isinstance(beats, list) or len(beats) < 3:
+        result.fail("%s story.beats needs at least 3 beats with "
+                    "cause links (because/therefore/but); and-then "
+                    "chains fail" % label)
+        beats = beats if isinstance(beats, list) else []
+    prev_id = None
+    for beat in beats:
+        if not isinstance(beat, dict):
+            result.fail("%s story beat %r must be an object"
+                        % (label, beat))
+            continue
+        bid = beat.get("id")
+        link = str(beat.get("cause_link") or "").strip().lower()
+        if link in ("and-then", "and then", "then", "and"):
+            result.fail("%s story beat %s cause_link %r is "
+                        "and-then; beats connect with because, "
+                        "therefore, or but, never and-then"
+                        % (label, bid, beat.get("cause_link")))
+        elif prev_id is None:
+            if link not in ("opening", "because", "therefore",
+                            "but"):
+                result.fail("%s story beat %s cause_link %r must "
+                            "be opening for the first beat"
+                            % (label, bid, beat.get("cause_link")))
+        elif link not in ("because", "therefore", "but"):
+            result.fail("%s story beat %s cause_link %r must be "
+                        "because, therefore, or but"
+                        % (label, bid, beat.get("cause_link")))
+        if prev_id is not None and beat.get("cause_from") != prev_id:
+            result.fail("%s story beat %s cause_from %r must name "
+                        "the previous beat %r; shuffleable beats "
+                        "have no causality"
+                        % (label, bid, beat.get("cause_from"),
+                           prev_id))
+        if not _meaningful(beat.get("text"), 25) or \
+                len(str(beat.get("text") or "").split()) < 5:
+            result.fail("%s story beat %s needs text naming the "
+                        "try, complication, and price"
+                        % (label, bid))
+        prev_id = bid
+    threads = story.get("threads")
+    if not isinstance(threads, list) or not threads:
+        result.fail("%s story.threads ledger is required: setup/"
+                    "payoff pairs and subplots (B + max 2)"
+                    % label)
+        threads = threads if isinstance(threads, list) else []
+    subplot_b = subplot_c = 0
+    for thread in threads:
+        if not isinstance(thread, dict):
+            result.fail("%s story thread %r must be an object"
+                        % (label, thread))
+            continue
+        kind = thread.get("kind")
+        if kind == "subplot-b":
+            subplot_b += 1
+        elif kind == "subplot-c":
+            subplot_c += 1
+        elif kind not in ("setup", "payoff"):
+            result.fail("%s story thread %s kind %r must be setup, "
+                        "payoff, subplot-b, or subplot-c"
+                        % (label, thread.get("id"), kind))
+        if kind in ("setup", "payoff", "subplot-b", "subplot-c"):
+            if not thread.get("setup_episode") or \
+                    not thread.get("payoff_episode"):
+                result.fail("%s story thread %s setup/payoff must "
+                            "be paired: setup_episode and "
+                            "payoff_episode both named; orphan "
+                            "setups and unplanted payoffs fail"
+                            % (label, thread.get("id")))
+        if thread.get("status") not in ("planted", "paid",
+                                        "open-declared"):
+            result.fail("%s story thread %s status %r must be "
+                        "planted, paid, or open-declared"
+                        % (label, thread.get("id"),
+                           thread.get("status")))
+    if subplot_b > 1 or subplot_c > 2:
+        result.fail("%s story subplots exceed B + 2 cap (B=%d, "
+                    "C=%d); cut or merge threads"
+                    % (label, subplot_b, subplot_c))
+    retell = story.get("retell")
+    if not isinstance(retell, dict):
+        result.fail("%s story.retell {author, auditors, mute_test, "
+                    "text_only_test, combined_relay} is required; "
+                    "blind retell at ages 10/15/20 by auditors "
+                    "who are not the author" % label)
+        retell = {}
+    author = str(retell.get("author") or "").strip()
+    if not author:
+        result.fail("%s story.retell.author is required so auditor "
+                    "independence can be checked" % label)
+    auditors = retell.get("auditors")
+    if not isinstance(auditors, list):
+        auditors = []
+    ages = {}
+    for entry in auditors:
+        if isinstance(entry, dict) and _is_int(entry.get("age")):
+            ages[entry["age"]] = entry
+    for age in (10, 15, 20):
+        entry = ages.get(age)
+        if entry is None:
+            result.fail("%s story.retell needs an age-%d blind "
+                        "retell auditor with a score"
+                        % (label, age))
+            continue
+        auditor = str(entry.get("auditor") or "").strip()
+        if not auditor or (author and _same_identity(author,
+                                                     auditor)):
+            result.fail("%s story.retell age-%d auditor %r must "
+                        "differ from author %r; auditor != author"
+                        % (label, age, auditor, author))
+        score = entry.get("score")
+        if not _is_number(score) or not 0 <= score <= 5:
+            result.fail("%s story.retell age-%d score %r must be "
+                        "0-5" % (label, age, score))
+        elif score < 4:
+            result.fail("%s story.retell age-%d score %s under 4/5; "
+                        "fix signposts and retell again"
+                        % (label, age, score))
+        confusion = entry.get("confusion") or []
+        if not isinstance(confusion, list):
+            confusion = [confusion]
+        for item in confusion:
+            if isinstance(item, dict):
+                if not item.get("resolved"):
+                    result.fail("%s story.retell age-%d unresolved "
+                                "confusion %r; unresolved "
+                                "confusion is a FAIL"
+                                % (label, age, item.get("text")))
+            elif str(item).strip():
+                result.fail("%s story.retell age-%d unresolved "
+                            "confusion %r; record it resolved "
+                            "with its fix or it fails"
+                            % (label, age, item))
+    for test_name in ("mute_test", "text_only_test",
+                      "combined_relay"):
+        test = retell.get(test_name)
+        if not isinstance(test, dict) or \
+                str(test.get("status") or "").lower() != "pass":
+            result.fail("%s story.retell.%s must record status "
+                        "pass with an auditor; mute, text-only, "
+                        "and combined relay are story gates"
+                        % (label, test_name))
+        elif author and _same_identity(
+                author, str(test.get("auditor") or "")):
+            result.fail("%s story.retell.%s auditor must differ "
+                        "from author" % (label, test_name))
+    if len(result.failures) == before:
+        result.ok("%s story lock: premise, episode sentence, cause "
+                  "chain, thread ledger, retell 10/15/20 + relay"
+                  % label)
+    return len(result.failures) == before
+
+
+def _check_panel_specs(panels, result, label="segment plan"):
+    """5-aspect panel spec + visual-cause lint + reference role
+    numbering. Method ideas restated in plain words; see CREDITS
+    for sources and licences."""
+    for panel in panels:
+        pid = panel.get("id")
+        spec = panel.get("panel_spec")
+        if not isinstance(spec, dict):
+            result.fail("%s panel %s panel_spec is required "
+                        "{subject, subject_motion, scene, "
+                        "spatial_framing, camera}; explicit "
+                        "'n/a: reason' allowed, silent omission "
+                        "fails" % (label, pid))
+        else:
+            for aspect in ("subject", "subject_motion", "scene",
+                           "spatial_framing", "camera"):
+                value = spec.get(aspect)
+                if not _meaningful(value, 3) or \
+                        _is_placeholder(value):
+                    result.fail("%s panel %s panel_spec.%s is "
+                                "required (or 'n/a: reason')"
+                                % (label, pid, aspect))
+                elif str(value).strip().lower().startswith("n/a") \
+                        and len(str(value).strip()) < 10:
+                    result.fail("%s panel %s panel_spec.%s n/a "
+                                "needs a reason" % (label, pid,
+                                                    aspect))
+        prose = " ".join(str(panel.get(k) or "") for k in
+                         ("story_beat", "composition",
+                          "camera_purpose")).lower()
+        mood = sorted(w for w in MOOD_ADJECTIVES
+                      if re.search(r"\b%s\b" % re.escape(w), prose))
+        if mood and not _meaningful(panel.get("visual_cause"), 10):
+            result.fail("%s panel %s uses mood adjective(s) %s "
+                        "without visual_cause; name the concrete "
+                        "choices that cause the feeling (shot, "
+                        "light, palette, panel height, gutter, "
+                        "silence)" % (label, pid, ", ".join(mood)))
+        selection = panel.get("reference_selection")
+        if isinstance(selection, list) and selection:
+            numbers = [entry.get("role_number")
+                       for entry in selection
+                       if isinstance(entry, dict)]
+            if numbers != list(range(1, len(selection) + 1)):
+                result.fail("%s panel %s reference_selection "
+                            "role_number must run 1..%d in order; "
+                            "every attached image is numbered "
+                            "with one job" % (label, pid,
+                                              len(selection)))
+
+
+def _check_profile(plan, panels, result, label, waived=None):
+    """Genre-profile + episode-job checks. Only when plan declares them;
+    template and SKILL.md require them for new plans."""
+    before = len(result.failures)
+    profile_name = plan.get("genre_profile")
+    job = plan.get("episode_job")
+    if job is not None and not isinstance(job, dict):
+        result.fail("%s episode_job must be an object with question, "
+                    "change, ending_type, recap_panels, not %r"
+                    % (label, job))
+        job = {}
+    job = job or {}
+    if profile_name is None and not job:
+        result.fail("%s needs genre_profile + episode_job (STOP gate)" % label)
+        return
+    if waived is None:
+        waived = _waived_rules(plan, result, label)
     notes = waived
     if profile_name not in GENRE_PROFILES:
         result.fail("%s genre_profile %r is not one of %s"
                     % (label, profile_name, sorted(GENRE_PROFILES)))
         return
     prof = GENRE_PROFILES[profile_name]
-    if not job.get("question") or not job.get("change") or "TODO" in str(job.get("question")):
-        result.fail("%s episode_job needs question + change; an episode "
+    # Meaningful-text floors: nonsense one-word question/change
+    # used to pass on presence alone (ops audit). Question,
+    # change, ending, and causality beats are structured story
+    # fields with floors like the sheets.
+    if not _meaningful(job.get("question"), 15) \
+            or len(str(job.get("question") or "").split()) < 4 \
+            or not _meaningful(job.get("change"), 15) \
+            or len(str(job.get("change") or "").split()) < 3:
+        result.fail("%s episode_job needs a meaningful question "
+                    "(4+ words) + change (3+ words); an episode "
                     "where nothing changes is filler" % label)
+    if not _meaningful(job.get("ending"), 25) \
+            or len(str(job.get("ending") or "").split()) < 5:
+        result.fail("%s episode_job.ending must say in a real "
+                    "sentence how the ending lands (5+ words), "
+                    "not only ending_type" % label)
+    causality = job.get("causality")
+    if not isinstance(causality, list) or len(causality) < 3 \
+            or any(not _meaningful(v, 20)
+                   or len(str(v).split()) < 4
+                   for v in causality):
+        result.fail("%s episode_job.causality needs 3+ "
+                    "meaningful because/therefore/but beats "
+                    "(4+ words each); causality is structured, "
+                    "not prose-only" % label)
     ending = job.get("ending_type")
     if ending not in ENDING_TYPES:
         result.fail("%s episode_job.ending_type %r not in %s"
@@ -1688,7 +2677,10 @@ def _check_profile(plan, panels, result, label):
                     "reminder only, never replayed panels"
                     % (label, recap, len(panels)))
     if panels:
-        silent = sum(1 for x in panels if not x.get("bubbles"))
+        # Silent means no bubbles, no caption, no SFX: a caption
+        # panel is not silence (caption-heavy plans hid there).
+        silent = sum(1 for x in panels if not x.get("bubbles")
+                     and not x.get("caption") and not x.get("sfx"))
         if silent / len(panels) < prof["min_silent_ratio"] \
                 and "silent" not in notes:
             result.fail("%s %s profile silent ratio %d/%d under %.0f%%; "
@@ -1699,6 +2691,18 @@ def _check_profile(plan, panels, result, label):
                     for x in panels
                     for b in (x.get("bubbles") or [])
                     if isinstance(b, dict))
+        words += sum(len(str((x.get("caption") or {}).get("text")
+                             or "").split())
+                     for x in panels
+                     if isinstance(x.get("caption"), dict))
+        # SFX words count too: narration smuggled into sfx.text
+        # is still words on the page (and capped per panel).
+        words += sum(len(str(v.get("text") or "").split())
+                     for x in panels
+                     for v in (x.get("sfx")
+                               if isinstance(x.get("sfx"), list)
+                               else [x.get("sfx")])
+                     if isinstance(v, dict))
         if words / len(panels) > prof["max_words_per_panel"] \
                 and "dialogue" not in notes:
             result.fail("%s %s profile dialogue %.1f words/panel over "
@@ -1708,7 +2712,11 @@ def _check_profile(plan, panels, result, label):
     for field, allowed in (("setting_profile", SETTING_PROFILES),
                            ("style_lock", STYLE_LOCKS), ("medium", MEDIUMS)):
         v = plan.get(field)
-        if v is not None and v not in allowed:
+        if v is None:
+            result.fail("%s %s is required; genre/setting/style/"
+                        "medium are four locked axes, style is one "
+                        "lock per series" % (label, field))
+        elif v not in allowed:
             result.fail("%s %s %r not in %s" % (label, field, v, sorted(allowed)))
     secondary = plan.get("secondary_profiles") or []
     if not isinstance(secondary, list):
@@ -1882,7 +2890,8 @@ def _resolve_embedded_registries(plan, result, label, place_entries,
 def _check_form_plan(plan, result, label="segment plan",
                      place_entries=None, character_entries=None,
                      base_dirs=(), planned_places=None,
-                     library_complete=None, path_mode="strict"):
+                     library_complete=None, path_mode="strict",
+                     base_dir=None, folder_mode=False):
     """Anti-stiff + place/character-reference checks on panels_detail
     and on video/animation/generation shots. Returns True if the plan
     had panel detail (shots alone do not satisfy the panel gate).
@@ -2048,6 +3057,12 @@ def _check_form_plan(plan, result, label="segment plan",
         result.fail("%s needs at least 2 detail inserts (type D)" % label)
     if not ({"F", "G"} & set(types)):
         result.fail("%s needs a tall peak (F) or fade/memory (G) panel" % label)
+    waived = _waived_rules(plan, result, label)
+    _check_locks_and_gates(plan, panels, result, label,
+                           base_dir=base_dir,
+                           folder_mode=folder_mode)
+    _check_story(plan, result, label)
+    _check_panel_specs(panels, result, label)
     bubble_types = set(); seg_pause=[]
     for seg in segments:
         detail = seg.get("panels_detail") if isinstance(seg, dict) else []
@@ -2095,12 +3110,52 @@ def _check_form_plan(plan, result, label="segment plan",
             if x is not panels[-1]:
                 result.fail("%s panel %s gap %r (%s) outside its band %s"
                             % (label, pid, gap, intent, GAP_BANDS.get(intent)))
+        # Anti-"tagged AI image" test: every panel must prove it is a
+        # story panel, not a pretty picture with a tag. Missing any
+        # field is a FAIL, not a style opinion.
+        for field in ("story_beat", "composition", "continuity_link",
+                      "camera_purpose"):
+            if not isinstance(x.get(field), str) \
+                    or len(x[field].strip()) < 8:
+                result.fail("%s panel %s missing %s; anti-tagged-AI-"
+                            "image test fails (story_beat, composition, "
+                            "continuity_link, bubble_space, "
+                            "camera_purpose are all required)"
+                            % (label, pid, field))
+        for field in ("story_beat", "composition"):
+            text = x.get(field)
+            if not isinstance(text, str):
+                continue
+            for phrase, pattern in BANNED_PLACEMENT_RES:
+                for match in pattern.finditer(text):
+                    before_words = _identity_tokens(
+                        text[:match.start()])[-3:]
+                    if _NEGATIONS & set(before_words):
+                        continue  # naming the ban to obey it
+                    result.fail(
+                        "%s panel %s %s says %r, which contradicts "
+                        "the nano-default placement lock (no pill, no "
+                        "floating in white, no rectangle caption, "
+                        "no rounded rect; speech straddles the "
+                        "panel top edge, caption is bare gutter "
+                        "text); structured placement cannot "
+                        "claim the preset while the plan "
+                        "prose stages a banned placement"
+                        % (label, pid, field, phrase))
         chars = x.get("characters") or []
         if not isinstance(chars, list) or \
                 not all(isinstance(c, str) for c in chars):
             result.fail("%s panel %s characters must be a list of "
                         "names" % (label, pid))
             chars = []
+        if len(chars) != len(set(chars)):
+            result.fail("%s panel %s characters list duplicates a "
+                        "character; counts are derived, not padded"
+                        % (label, pid))
+        if x.get("subjects") != len(chars):
+            result.fail("%s panel %s subjects %r != %d named "
+                        "characters; subjects cannot hide a crowd"
+                        % (label, pid, x.get("subjects"), len(chars)))
         sheets = x.get("sheets_attached") or []
         if not isinstance(sheets, list):
             result.fail("%s panel %s sheets_attached must be a list; "
@@ -2113,6 +3168,7 @@ def _check_form_plan(plan, result, label="segment plan",
                             "sheets_attached entry; list only "
                             "in-frame character sheets at the "
                             "registry version" % (label, pid, c))
+        shot = x.get("shot")
         bubbles = x.get("bubbles") or []
         if not isinstance(bubbles, list) or \
                 not all(isinstance(b, dict) for b in bubbles):
@@ -2130,57 +3186,510 @@ def _check_form_plan(plan, result, label="segment plan",
                         "1..%d in reading sequence; dialogue order "
                         "must be unambiguous" % (label, pid,
                                                  len(bubbles)))
-        panel_words = sum(len(str(b.get("text") or "").split())
-                          for b in bubbles if isinstance(b, dict))
-        if panel_words > 18:
-            result.fail("%s panel %s has %d dialogue words; max 18 "
-                        "per panel for readable pacing"
-                        % (label, pid, panel_words))
+        # Character-count / face-size floors (face gate is an
+        # inferred house gate, labelled as such in the references:
+        # speaking face >=120px, emotional >=200px at 800).
+        if shot in ("ecu", "close", "medium", "detail") \
+                and len(chars) > 3:
+            result.fail("%s panel %s has %d named characters in a "
+                        "%s shot; max 3 named characters in "
+                        "close/medium (group wide is establishing "
+                        "only)" % (label, pid, len(chars), shot))
+        if shot == "wide" and len(chars) > 3 and bubbles \
+                and "group-wide" not in waived:
+            result.fail("%s panel %s group wide shot carries "
+                        "dialogue with %d named characters; group "
+                        "wide is establishing with no dialogue, or "
+                        "record a structured group-wide waiver"
+                        % (label, pid, len(chars)))
+        if shot == "wide" and len(chars) > 3 \
+                and x.get("establishing") is not True \
+                and "group-wide" not in waived:
+            result.fail("%s panel %s group wide shot is not marked "
+                        "establishing; wide group panels establish "
+                        "place, they do not carry the scene"
+                        % (label, pid))
+        if t == "H" and (chars or bubbles):
+            result.fail("%s panel %s type H is the narration-alone "
+                        "beat: no art panel, no speech bubbles, one "
+                        "bare gutter caption only" % (label, pid))
+        face = x.get("face_px_at_800")
+        if bubbles and (not _is_int(face) or face < 120):
+            result.fail("%s panel %s speaking face %r under 120px "
+                        "at 800 (inferred face gate); crop closer, "
+                        "do not caption over a tiny face"
+                        % (label, pid, face))
+        if x.get("emotional_turn") is True \
+                and (not _is_int(face) or face < 200):
+            result.fail("%s panel %s emotional-turn face %r under "
+                        "200px at 800 (inferred face gate); the "
+                        "reaction must read at phone 390px"
+                        % (label, pid, face))
+        # Caption (nano-default): BARE text in the gutter by
+        # default, no box/capsule; capsule only when the LOCK
+        # page is dark/full-bleed (badged adapted fallback).
+        # Law/place/time only, 1-2 lines, clearance >=56px.
+        caption = x.get("caption")
+        if caption is not None and not isinstance(caption, dict):
+            result.fail("%s panel %s caption must be one object or "
+                        "null (max 1 caption per panel)"
+                        % (label, pid))
+            caption = None
+        caption_words = 0
+        if isinstance(caption, dict):
+            caption_words = len(str(caption.get("text") or "").split())
+            lock_mode = (plan.get("lettering") or {}).get(
+                "caption_mode") or "bare-gutter"
+            if caption.get("mode") != lock_mode:
+                result.fail("%s panel %s caption mode %r != LOCK "
+                            "caption_mode %r; never mix bare + "
+                            "capsule captions in one series"
+                            % (label, pid, caption.get("mode"),
+                               lock_mode))
+            if lock_mode == "bare-gutter" \
+                    and caption.get("shape") != "bare":
+                result.fail("%s panel %s caption shape %r must be "
+                            "bare; caption is bare text in the "
+                            "white gutter, no box, no capsule, "
+                            "no rectangle" % (label, pid,
+                                              caption.get("shape")))
+            if lock_mode == "capsule" \
+                    and caption.get("shape") != "capsule":
+                result.fail("%s panel %s caption shape %r must be "
+                            "capsule under a dark/full-bleed LOCK "
+                            "(adapted fallback, badged as such)"
+                            % (label, pid, caption.get("shape")))
+            if caption.get("kind") not in CAPTION_KINDS:
+                result.fail("%s panel %s caption kind %r not in %s"
+                            % (label, pid, caption.get("kind"),
+                               sorted(CAPTION_KINDS)))
+            if caption_words > 12:
+                result.fail("%s panel %s caption is %d words; "
+                            "caption max 12 words, cut it or show "
+                            "it in art" % (label, pid, caption_words))
+            if caption.get("words") is not None \
+                    and caption.get("words") != caption_words:
+                result.fail("%s panel %s caption words %r != actual "
+                            "%d; word counts are derived"
+                            % (label, pid, caption.get("words"),
+                               caption_words))
+            if not _is_int(caption.get("lines")) \
+                    or not 1 <= caption["lines"] <= 2:
+                result.fail("%s panel %s caption lines %r outside "
+                            "1-2; split a long caption, never "
+                            "shrink it to one long line"
+                            % (label, pid, caption.get("lines")))
+            if caption.get("placement") not in ("gutter-above",
+                                                "gutter-below"):
+                result.fail("%s panel %s caption placement %r "
+                            "must be gutter-above (set-up) or "
+                            "gutter-below (verdict); caption "
+                            "lives in open gutter space, never "
+                            "inside the art"
+                            % (label, pid, caption.get("placement")))
+            if not _is_number(caption.get("clearance_px")) \
+                    or caption["clearance_px"] < 56:
+                result.fail("%s panel %s caption clearance_px %r "
+                            "under 56; the caption is its own "
+                            "beat, clear of the panel edge"
+                            % (label, pid,
+                               caption.get("clearance_px")))
+            lock_align = (plan.get("lettering") or {}).get(
+                "caption_alignment")
+            if caption.get("alignment") not in ("center",
+                                                "panel-edge-left") \
+                    or (lock_align
+                        and caption.get("alignment") != lock_align):
+                result.fail("%s panel %s caption alignment %r "
+                            "must match the LOCK alignment %r; "
+                            "never mix alignments in one episode"
+                            % (label, pid, caption.get("alignment"),
+                               lock_align))
+            if caption.get("kind") == "clock" \
+                    and caption.get("time_change") is not True:
+                result.fail("%s panel %s clock caption without a "
+                            "time change; clock captions only on "
+                            "time change, never as decoration"
+                            % (label, pid))
+            if CLOCK_RE.search(str(caption.get("text") or "")) \
+                    and caption.get("time_change") is not True:
+                result.fail("%s panel %s caption shows a clock time "
+                            "but time_change is not true; clock "
+                            "captions only on time change"
+                            % (label, pid))
+        if t == "H" and not isinstance(caption, dict):
+            result.fail("%s panel %s H narration-alone beat needs "
+                        "exactly one bare gutter caption"
+                        % (label, pid))
+        # Bubbles (nano-default): shape = register, width
+        # text-driven clamped 220-680, aspect 1.25-2.3, padding
+        # side >=40 / vertical >=28, stubby triangle tail
+        # stopping short of the head, target named per bubble.
         for b in bubbles:
             bubble_types.add(b.get("type"))
-            if b.get("type") not in BUBBLE_TYPES:
-                result.fail("%s panel %s bubble type %r unknown" % (label, pid, b.get("type")))
-            if b.get("type") in WHITE_BUBBLES and b.get("placement") != "white":
-                result.fail("%s panel %s %s bubble must sit alone in white"
-                            % (label, pid, b.get("type")))
+            btype = b.get("type")
+            register = b.get("register")
+            if register not in REGISTER_SHAPES:
+                result.fail("%s panel %s bubble register %r not "
+                            "in %s; shape = register"
+                            % (label, pid, register,
+                               sorted(REGISTER_SHAPES)))
+            elif btype in LEGACY_BUBBLE_TYPES:
+                result.fail("%s panel %s bubble type %r is "
+                            "banned/legacy; use %s"
+                            % (label, pid, btype,
+                               LEGACY_BUBBLE_TYPES[btype]))
+            elif btype != REGISTER_SHAPES[register]:
+                result.fail("%s panel %s bubble type %r does not "
+                            "match register %r (must be %r); one "
+                            "shape per register, wrong register "
+                            "once = segment FAIL"
+                            % (label, pid, btype, register,
+                               REGISTER_SHAPES[register]))
+            placement = b.get("placement")
+            if placement not in BUBBLE_PLACEMENTS:
+                result.fail("%s panel %s bubble placement %r "
+                            "must be straddle-top, in-panel-top, "
+                            "gutter-above, gutter-below, or gutter"
+                            % (label, pid, placement))
+            elif register == "speech" and placement not in (
+                    "straddle-top", "in-panel-top",
+                    "gutter-above") and not b.get("overheard"):
+                result.fail("%s panel %s speech bubble placement "
+                            "%r; speech straddles the panel top "
+                            "edge first (gutter speech only as a "
+                            "scripted overheard beat)"
+                            % (label, pid, placement))
+            elif register in GUTTER_REGISTERS and placement not in (
+                    "gutter", "gutter-above", "gutter-below",
+                    "in-panel-top"):
+                result.fail("%s panel %s %s bubble placement %r; "
+                            "thought/system/vote registers live "
+                            "alone in the gutter or panel top"
+                            % (label, pid, register, placement))
             actual_words = len(str(b.get("text") or "").split())
-            if actual_words > 12 or (_is_int(b.get("lines"))
-                                     and b["lines"] > 4):
-                result.fail("%s panel %s bubble over 12 words / 4 lines; split with white" % (label, pid))
+            if actual_words > 35:
+                result.fail("%s panel %s bubble is %d words; hard "
+                            "ceiling 35 words per bubble, split "
+                            "across panels" % (label, pid,
+                                                actual_words))
+            elif actual_words > 20 and "dialogue" not in waived:
+                result.fail("%s panel %s bubble flagged at %d "
+                            "words (target <=14, flag >20, hard "
+                            "<=35); split it or record a structured "
+                            "dialogue waiver" % (label, pid,
+                                                 actual_words))
+            if not _is_int(b.get("lines")) or not 1 <= b["lines"] <= 4:
+                result.fail("%s panel %s bubble lines %r outside "
+                            "1-4; split long lines, never shrink "
+                            "type" % (label, pid, b.get("lines")))
             if not str(b.get("text") or "").strip():
-                result.fail("%s panel %s bubble has no text" % (label, pid))
-            if len(str(b.get("text") or "")) > 80:
-                result.fail("%s panel %s bubble over 80 characters; "
-                            "split with white for phone readability"
+                result.fail("%s panel %s bubble has no text"
                             % (label, pid))
-            if actual_words / max(1, b["lines"] if _is_int(b.get("lines"))
-                               and b["lines"] > 0 else 1) > 8:
-                result.fail("%s panel %s bubble over 8 words per "
-                            "line; narrow lines read faster on phone"
-                            % (label, pid))
-            if b.get("words") is not None and b.get("words") != actual_words:
-                result.fail("%s panel %s bubble words %r != actual %d; word counts are derived, not declared" % (label, pid, b.get("words"), actual_words))
-            if b.get("w") is not None and not (_is_int(b["w"])
-                                               and 450 <= b["w"] <= 680):
-                result.fail("%s panel %s bubble width %r outside 450-680" % (label, pid, b.get("w")))
+            if b.get("words") is not None \
+                    and b.get("words") != actual_words:
+                result.fail("%s panel %s bubble words %r != "
+                            "actual %d; word counts are derived, "
+                            "not declared" % (label, pid,
+                                              b.get("words"),
+                                              actual_words))
+            if not _is_int(b.get("w")) or not 220 <= b["w"] <= 680:
+                result.fail("%s panel %s bubble width %r outside "
+                            "220-680 at 800 canvas; width follows "
+                            "text, clamped" % (label, pid, b.get("w")))
+            if not _is_int(b.get("h")) or b["h"] < 80:
+                result.fail("%s panel %s bubble height %r too "
+                            "small; height = lines x line-height "
+                            "+ vertical padding" % (label, pid,
+                                                   b.get("h")))
+            elif _is_int(b.get("w")) and b["h"]:
+                aspect = b["w"] / b["h"]
+                floor = 1.0 if (_is_int(b.get("lines"))
+                                and b["lines"] >= 3) else 1.25
+                if not floor <= aspect <= 2.3:
+                    result.fail("%s panel %s bubble aspect %.2f "
+                                "outside %.2f-2.3; smooth "
+                                "horizontal oval, wider than tall "
+                                "(near-round only for 3+ short "
+                                "stacked lines)"
+                                % (label, pid, aspect, floor))
+            if not _is_number(b.get("padding_side_px")) \
+                    or b["padding_side_px"] < 40:
+                result.fail("%s panel %s bubble padding_side_px "
+                            "%r under 40; text never touches the "
+                            "rim, widen the bubble"
+                            % (label, pid, b.get("padding_side_px")))
+            if not _is_number(b.get("padding_vertical_px")) \
+                    or b["padding_vertical_px"] < 28:
+                result.fail("%s panel %s bubble "
+                            "padding_vertical_px %r under 28"
+                            % (label, pid,
+                               b.get("padding_vertical_px")))
             if not b.get("tail_target"):
-                result.fail("%s panel %s bubble has no tail_target" % (label, pid))
-            elif b["tail_target"] not in (b.get("speaker"), "none-overheard"):
-                result.fail("%s panel %s tail_target %r is not its speaker" % (label, pid, b["tail_target"]))
-            if b.get("speaker") and chars and b["speaker"] not in chars and b.get("tail_target") != "none-overheard":
-                result.fail("%s panel %s speaker %s not in panel characters" % (label, pid, b["speaker"]))
+                result.fail("%s panel %s bubble has no tail_target; "
+                            "the script names the tail target per "
+                            "bubble" % (label, pid))
+            elif register not in ("system", "vote") \
+                    and b["tail_target"] != b.get("speaker"):
+                result.fail("%s panel %s tail_target %r is not "
+                            "its speaker; tail_target names who "
+                            "the tail aims at"
+                            % (label, pid, b["tail_target"]))
+            want_tail_to = TAIL_TO_BY_REGISTER.get(register,
+                                                   "mouth")
+            if b.get("tail_to") != want_tail_to:
+                result.fail("%s panel %s bubble tail_to %r must "
+                            "be %s (speech to mouth/head area, "
+                            "thought to head, device to device)"
+                            % (label, pid, b.get("tail_to"),
+                               want_tail_to))
+            tail_kind = b.get("tail_kind")
+            if register in NO_TAIL_REGISTERS:
+                if tail_kind not in ("none", None):
+                    result.fail("%s panel %s %s bubble tail_kind "
+                                "%r must be none; urgent thought "
+                                "and vote pairs carry no tail"
+                                % (label, pid, register, tail_kind))
+            elif register == "quiet-thought":
+                if tail_kind not in ("dotted-chain", "none"):
+                    result.fail("%s panel %s quiet-thought "
+                                "tail_kind %r must be dotted-chain "
+                                "(shrinking circles to the thinker) "
+                                "or none alone in the gutter"
+                                % (label, pid, tail_kind))
+                elif tail_kind == "dotted-chain" and \
+                        b.get("tail_circles_px") != [18, 12, 8]:
+                    result.fail("%s panel %s quiet-thought "
+                                "tail_circles_px %r must be "
+                                "[18, 12, 8] shrinking toward the "
+                                "thinker" % (label, pid,
+                                             b.get("tail_circles_px")))
+            elif register == "system":
+                if tail_kind not in ("triangle", "none"):
+                    result.fail("%s panel %s system bubble "
+                                "tail_kind %r must be triangle or "
+                                "none" % (label, pid, tail_kind))
+            else:
+                if tail_kind != "triangle":
+                    result.fail("%s panel %s bubble tail_kind %r "
+                                "must be triangle; one straight "
+                                "stubby triangle per speech/shout "
+                                "bubble" % (label, pid, tail_kind))
+            if tail_kind == "triangle":
+                for field, lo, hi in (("tail_length_px", 28, 60),
+                                      ("tail_base_px", 18, 36),
+                                      ("tail_tip_gap_px", 12, 45)):
+                    value = b.get(field)
+                    if not _is_number(value) \
+                            or not lo <= value <= hi:
+                        result.fail("%s panel %s bubble %s %r "
+                                    "outside %d-%d; stubby tail "
+                                    "stops short of the head, "
+                                    "indicating, never touching"
+                                    % (label, pid, field, value,
+                                       lo, hi))
+            if register == "vote" and \
+                    str(b.get("text") or "") != \
+                    str(b.get("text") or "").upper():
+                result.fail("%s panel %s vote bubble text must "
+                            "be ALL-CAPS bold choice text"
+                            % (label, pid))
+            if b.get("speaker") and b["speaker"] not in chars \
+                    and register not in ("device", "system") \
+                    and not b.get("overheard") \
+                    and placement not in ("gutter",
+                                          "gutter-above",
+                                          "gutter-below"):
+                result.fail("%s panel %s speaker %s not in panel "
+                            "characters" % (label, pid,
+                                            b["speaker"]))
+            if register == "device" and not b.get("device"):
+                result.fail("%s panel %s device bubble needs "
+                            "device named (phone/radio/TV/robot)"
+                            % (label, pid))
+        # Reading order across caption + bubbles: unique, sequential.
+        orders = []
+        if isinstance(caption, dict):
+            orders.append(caption.get("reading_order"))
+        orders += [b.get("reading_order") for b in bubbles]
+        if orders and orders != list(range(1, len(orders) + 1)):
+            result.fail("%s panel %s reading_order %r must run "
+                            "1..%d top-to-bottom; height decides "
+                            "reading order" % (label, pid, orders,
+                                                len(orders)))
+        # Reserved bubble space: dialogue locked before layout
+        # means the space is planned (straddle zone / gutter beat
+        # included), clear of faces, big enough.
+        space = x.get("bubble_space")
+        if not isinstance(space, dict):
+            result.fail("%s panel %s missing bubble_space; "
+                            "reserved bubble space is required per "
+                            "panel (dialogue locked before layout)"
+                            % (label, pid))
+        else:
+            has_text = bool(bubbles) or isinstance(caption, dict)
+            if has_text:
+                if space.get("reserved") is not True:
+                    result.fail("%s panel %s bubble_space.reserved "
+                                    "must be true where text sits; "
+                                    "reserve the space before art"
+                                    % (label, pid))
+                zone = space.get("zone")
+                if zone not in BUBBLE_SPACE_ZONES or zone == "none":
+                    result.fail("%s panel %s bubble_space.zone %r "
+                                    "must name where text sits "
+                                    "(straddle-top/top/upper/lower/"
+                                    "white-gutter)"
+                                    % (label, pid, zone))
+                gutter_only = has_text and not any(
+                    b.get("placement") in ("straddle-top",
+                                           "in-panel-top")
+                    for b in bubbles)
+                if gutter_only and zone not in (
+                        "white-gutter", "gutter-above",
+                        "gutter-below"):
+                    result.fail("%s panel %s bubble_space.zone %r "
+                                    "but its text sits in the "
+                                    "gutter; reserve the gutter beat"
+                                    % (label, pid, zone))
+                if space.get("clear_of_faces") is not True:
+                    result.fail("%s panel %s bubble_space."
+                                    "clear_of_faces must be true; "
+                                    "lettering never covers a face"
+                                    % (label, pid))
+                text_widths = [b.get("w") for b in bubbles
+                               if _is_int(b.get("w"))]
+                if isinstance(caption, dict) \
+                        and _is_int(caption.get("w")):
+                    text_widths.append(caption["w"])
+                if text_widths and (not _is_int(space.get("w"))
+                                    or space["w"] < max(text_widths)):
+                    result.fail("%s panel %s bubble_space width %r "
+                                    "smaller than its widest text "
+                                    "%d; reserved space must fit "
+                                    "the bubbles" % (label, pid,
+                                                     space.get("w"),
+                                                     max(text_widths)))
+                if not _is_int(space.get("h")) or space["h"] < 60:
+                    result.fail("%s panel %s bubble_space height "
+                                    "%r too small for lettering; "
+                                    "reserve real height"
+                                    % (label, pid, space.get("h")))
+            else:
+                if space.get("reserved") is not False \
+                        or not space.get("reason"):
+                    result.fail("%s panel %s bubble_space on a "
+                                    "text-free panel must be "
+                                    "{reserved: false, reason: ...}; "
+                                    "silence is written, not blank"
+                                    % (label, pid))
+        # SFX (nano-default): hand-lettered on art beside its
+        # visible source, size by volume band, lowercase small /
+        # ALL-CAPS peak, one per source, max 2 per panel (plan
+        # field is one object or a list of up to two).
+        sfx_raw = x.get("sfx")
+        sfx_items = sfx_raw if isinstance(sfx_raw, list) else \
+            ([sfx_raw] if sfx_raw is not None else [])
+        if sfx_raw is not None and not all(
+                isinstance(v, dict) for v in sfx_items):
+            result.fail("%s panel %s sfx must be one object, a "
+                            "list of up to two, or null"
+                            % (label, pid))
+            sfx_items = [v for v in sfx_items
+                         if isinstance(v, dict)]
+        if len(sfx_items) > 2:
+            result.fail("%s panel %s has %d SFX; max 2 per panel, "
+                            "one per visible source"
+                            % (label, pid, len(sfx_items)))
+        for sfx in sfx_items:
+            sfx_words = len(str(sfx.get("text") or "").split())
+            if not sfx.get("text"):
+                result.fail("%s panel %s sfx needs exact text "
+                            "from the script" % (label, pid))
+            elif sfx_words > MAX_SFX_WORDS:
+                result.fail("%s panel %s sfx is %d words; sfx max "
+                            "%d words, SFX is a sound not "
+                            "narration in disguise (caption "
+                            "budget cannot be bypassed through "
+                            "sfx.text; use a caption or dialogue "
+                            "bubble)" % (label, pid, sfx_words,
+                                         MAX_SFX_WORDS))
+            if sfx.get("placement") not in (
+                    "in-panel-at-source", "gutter-before"):
+                result.fail("%s panel %s sfx placement %r must "
+                                    "be in-panel-at-source (beside "
+                                    "its visible source) or "
+                                    "gutter-before (sound first, "
+                                    "source next panel)"
+                                    % (label, pid,
+                                       sfx.get("placement")))
+            if sfx.get("placement") == "gutter-before" \
+                    and sfx.get("source_next_panel") is not True:
+                result.fail("%s panel %s sound-first sfx needs "
+                                    "source_next_panel true; sound "
+                                    "before source, never after"
+                                    % (label, pid))
+            band = sfx.get("size_band")
+            if band not in SFX_SIZE_BANDS:
+                result.fail("%s panel %s sfx size_band %r must "
+                            "be small, medium, or peak"
+                            % (label, pid, band))
+            elif not _is_number(sfx.get("size_px")) or not \
+                    SFX_SIZE_BANDS[band][0] <= sfx["size_px"] \
+                    <= SFX_SIZE_BANDS[band][1]:
+                result.fail("%s panel %s sfx size_px %r outside "
+                            "%s band %d-%d at 800; SFX readable "
+                            "at 390px, never shrunk"
+                            % (label, pid, sfx.get("size_px"),
+                               band, SFX_SIZE_BANDS[band][0],
+                               SFX_SIZE_BANDS[band][1]))
+            if not _meaningful(sfx.get("source"), 8):
+                result.fail("%s panel %s sfx needs source naming "
+                            "the visible sound source it sits "
+                            "beside; no SFX without a source"
+                            % (label, pid))
+            text = str(sfx.get("text") or "")
+            if band == "peak" and text != text.upper():
+                result.fail("%s panel %s peak sfx %r must be "
+                            "ALL-CAPS (large/violent sound)"
+                            % (label, pid, text))
+            if band == "small" and text == text.upper() \
+                    and any(c.isalpha() for c in text):
+                result.fail("%s panel %s small sfx %r must be "
+                            "lowercase (small/soft sound)"
+                            % (label, pid, text))
         power = x.get("power")
         if power and not (isinstance(power, dict) and power.get("cost")
                           and power.get("state_change")):
             result.fail("%s panel %s power beat needs cost + state_change" % (label, pid))
-    white_moment = any(b.get("placement") == "white" for x in panels
-                       for b in (x.get("bubbles") or [])
-                       if isinstance(b, dict))
-    if "H" not in types and not white_moment:
-        result.fail("%s needs an H overheard or white-bubble moment; sound before source builds curiosity" % label)
+    vote_bubbles = [b for x in panels
+                    for b in (x.get("bubbles") or [])
+                    if isinstance(b, dict)
+                    and b.get("register") == "vote"]
+    if vote_bubbles and len(vote_bubbles) != 2:
+        result.fail("%s vote register needs an equal pair of "
+                    "choice ovals side by side in the gutter "
+                    "(found %d); a lone vote bubble is not a "
+                    "choice" % (label, len(vote_bubbles)))
+    elif len(vote_bubbles) == 2 and \
+            vote_bubbles[0].get("w") != vote_bubbles[1].get("w"):
+        result.fail("%s vote pair widths %r/%r must be equal; "
+                    "paired equal size, read left then right"
+                    % (label, vote_bubbles[0].get("w"),
+                       vote_bubbles[1].get("w")))
+    narration_moment = "H" in types or any(
+        isinstance(v, dict)
+        and v.get("placement") == "gutter-before"
+        for x in panels
+        for v in (x.get("sfx") if isinstance(x.get("sfx"), list)
+                  else [x.get("sfx")]))
+    if not narration_moment:
+        result.fail("%s needs an H narration-alone beat or a "
+                    "sound-first SFX moment; the gutter holds "
+                    "caption/thought/system/vote beats and "
+                    "sound-first SFX, read top-to-bottom"
+                    % label)
     for x in panels:
-        if x.get("type") == "H" and not any(b.get("type") in ("jagged", "spiky") and b.get("placement") == "white" for b in (x.get("bubbles") or []) if isinstance(b, dict)):
-            result.fail("%s H panel %s needs jagged/spiky bubbles in white before speakers appear" % (label, x.get("id")))
         if not x.get("shot"):
             result.fail("%s panel %s has no shot; framing must be declared" % (label, x.get("id")))
         ri = x.get("repeat_intent")
@@ -2213,7 +3722,32 @@ def _check_form_plan(plan, result, label="segment plan",
         if len(set(gaps)) == 1 and not b.get("repeat_intent"):
             result.fail("%s panels %s-%s equal gaps %s 3x in a row (uniform gutter)"
                         % (label, a.get("id"), c.get("id"), gaps[0]))
-    _check_profile(plan, panels, result, label)
+    if len(panels) >= 6:
+        gap_values = {x.get("gap_after_px") for x in panels}
+        if len(gap_values) < 3:
+            result.fail("%s uniform gutters: only %d distinct gap "
+                        "values; gutter is story time and must vary "
+                        "(continuous/cut/beat/breath/scene)"
+                        % (label, len(gap_values)))
+        heights = {x.get("h") for x in panels if x.get("type") != "H"}
+        if len(heights) < 3:
+            result.fail("%s uniform panels: only %d distinct panel "
+                        "heights; panel size is importance and must "
+                        "vary" % (label, len(heights)))
+    dialogue_panels = sum(1 for x in panels if x.get("bubbles"))
+    caption_panels = sum(1 for x in panels if x.get("caption"))
+    silent_panels = sum(1 for x in panels if not x.get("bubbles")
+                        and not x.get("caption") and not x.get("sfx"))
+    if panels and dialogue_panels / len(panels) < 0.5 \
+            and "caption-ratio" not in waived:
+        result.fail("%s caption+silence ratio too high: dialogue "
+                    "panels %d/%d under 50%% (caption panels %d, "
+                    "silent %d); captions narrating over silent "
+                    "panels is the caption-heavy failure, or record "
+                    "a structured caption-ratio waiver"
+                    % (label, dialogue_panels, len(panels),
+                       caption_panels, silent_panels))
+    _check_profile(plan, panels, result, label, waived)
     if len(result.failures) == before:
         result.ok("%s form A-H anti-stiff (%d panels, %d types)"
                   % (label, len(panels), len(set(types))))
@@ -2288,12 +3822,285 @@ def _check_asset_manifest(series, meta, result):
                         % asset.get("name"))
 
 
+
+def _meaningful_person(value):
+    """A named approver/person: real name, never 'x' or junk."""
+    return _meaningful(value, 3) and len(
+        str(value).strip()) >= 3
+
+
+def _check_sample_gate_record(meta, result, required):
+    """metadata.sample_gate {segment, verdict, by, generator,
+    date, locked_base}: the sample-segment record. Required PASS
+    before an audit PASS counts; the gate judges the locked base
+    by name, never a clean-flat default."""
+    gate = meta.get("sample_gate")
+    if gate is None:
+        if required:
+            result.fail("sample gate: metadata.sample_gate record "
+                        "is required {segment, verdict, by, "
+                        "generator, date, locked_base}; a sample "
+                        "PASS must be recorded before audit pass")
+        return False
+    if not isinstance(gate, dict):
+        result.fail("metadata.sample_gate must be an object "
+                    "{segment, verdict, by, generator, date, "
+                    "locked_base}")
+        return False
+    verdict = str(gate.get("verdict") or "").lower()
+    if verdict not in ("pending", "pass", "fail"):
+        result.fail("metadata.sample_gate.verdict %r must be "
+                    "pending, pass, or fail" % gate.get("verdict"))
+        return False
+    if verdict == "pass":
+        if not _meaningful(gate.get("segment"), 3):
+            result.fail("sample gate PASS needs segment naming "
+                        "the sample segment judged")
+        by = str(gate.get("by") or "").strip()
+        generator = str(gate.get("generator") or "").strip()
+        if not _meaningful_person(by) \
+                or not _meaningful_person(generator):
+            result.fail("sample gate PASS needs by + generator "
+                        "named (auditor != generator)")
+        elif _same_identity(by, generator):
+            result.fail("sample gate by and generator are the "
+                        "same identity (%r vs %r); neutral "
+                        "auditor != generator" % (by, generator))
+        if not _real_date(gate.get("date")):
+            result.fail("sample gate PASS needs a real date "
+                        "(YYYY-MM-DD)")
+        if not _meaningful(gate.get("locked_base"), 3):
+            result.fail("sample gate PASS needs locked_base "
+                        "naming the locked rendering base judged, "
+                        "not a clean-flat default")
+    elif required:
+        result.fail("sample gate: sample_gate verdict is %s, not "
+                    "pass; sample PASS is required before audit "
+                    "pass / batch" % verdict)
+    return verdict == "pass"
+
+
+def _check_companions(meta, result, required):
+    """companions_used[]: which companion skills actually ran,
+    with versions when known. Empty list = none ran, honestly."""
+    companions = meta.get("companions_used")
+    if companions is None:
+        if required:
+            result.fail("metadata.companions_used is required "
+                        "(list, empty when no companion ran); an "
+                        "agent must be able to prove a companion "
+                        "ran, never claim one that did not")
+        return
+    if not isinstance(companions, list):
+        result.fail("metadata.companions_used must be a list")
+        return
+    for entry in companions:
+        if isinstance(entry, dict):
+            if not _meaningful(entry.get("name"), 3) \
+                    or _is_placeholder(entry):
+                result.fail("companions_used entry %r needs a "
+                            "meaningful name (and version when "
+                            "known)" % (entry,))
+        elif not _meaningful(entry, 3) or _is_placeholder(entry):
+            result.fail("companions_used entry %r must name the "
+                        "companion skill that ran" % (entry,))
+
+
+def _check_render_proof(series, meta, result, required):
+    """Render proof is real images: magic bytes + minimum width
+    per view (phone 390 / tablet 768 / desktop 1280). A text file
+    named .png fails; code inspection is not render proof."""
+    proof = meta.get("render_proof")
+    if proof is not None and not isinstance(proof, dict):
+        result.fail("metadata.render_proof must be an object "
+                    "{phone, tablet, desktop}")
+        return
+    proof = proof or {}
+    for view, min_w in (("phone", 390), ("tablet", 768),
+                        ("desktop", 1280)):
+        rel = proof.get(view)
+        if not rel:
+            if required:
+                result.fail("publish gate: render_proof.%s "
+                            "screenshot missing; code inspection "
+                            "is not render proof" % view)
+            continue
+        path = series / str(rel)
+        if Path(str(rel)).is_absolute() or not path.is_file():
+            result.fail("render_proof.%s file does not exist: %s"
+                        % (view, rel))
+            continue
+        dims = _image_dimensions(path)
+        if dims is None:
+            result.fail("render_proof.%s %s is not a real "
+                        "PNG/JPEG/WebP image (magic bytes "
+                        "checked); a text file named .png is "
+                        "not a screenshot" % (view, rel))
+        elif dims[0] < min_w or dims[1] < 100:
+            result.fail("render_proof.%s is %dx%d, under the "
+                        "%dpx-wide minimum for that view; "
+                        "screenshot at the real viewport"
+                        % (view, dims[0], dims[1], min_w))
+
+
+def _check_status_machine(series, meta, result):
+    """Handoff state machine: status draft -> story-locked ->
+    sample -> generated -> audited -> approved -> published.
+    Each transition needs its evidence and a revision_log entry;
+    no jump to published in one edit. Structure demos carry a
+    valid status but are exempt from evidence (labelled demo)."""
+    demo = bool(meta.get("structure_demo"))
+    status = meta.get("status")
+    publish = str(meta.get("publish_status") or "").lower()
+    audit = str(meta.get("audit_status") or "").lower()
+    publishing = publish.startswith(("published", "scheduled"))
+    if status is None:
+        if not demo:
+            result.fail("metadata.status is required, one of %s; "
+                        "the handoff state machine records where "
+                        "the episode actually is"
+                        % " -> ".join(EPISODE_STATUSES))
+        status = "draft"
+    if status not in EPISODE_STATUSES:
+        result.fail("metadata.status %r must be one of %s"
+                    % (status, EPISODE_STATUSES))
+        return
+    index = EPISODE_STATUSES.index(status)
+    # revision_log: validated entries, chain proves no jump.
+    log = meta.get("revision_log")
+    if log is None:
+        if not demo:
+            result.fail("metadata.revision_log is required "
+                        "(list of {date, from_status, to_status, "
+                        "by, note}); the audit trail is validated, "
+                        "not decorative")
+        log = []
+    if not isinstance(log, list):
+        result.fail("metadata.revision_log must be a list")
+        log = []
+    transitions = []
+    last_date = None
+    for entry in log:
+        if not isinstance(entry, dict):
+            result.fail("revision_log entry %r must be an object "
+                        "{date, from_status, to_status, by, note}"
+                        % (entry,))
+            continue
+        frm, to = entry.get("from_status"), entry.get("to_status")
+        if frm not in EPISODE_STATUSES \
+                or to not in EPISODE_STATUSES:
+            result.fail("revision_log entry %r has unknown "
+                        "from/to status" % (entry,))
+            continue
+        step = EPISODE_STATUSES.index(to) \
+            - EPISODE_STATUSES.index(frm)
+        if step not in (0, 1):
+            result.fail("revision_log transition %s -> %s jumps "
+                        "the state machine; move one state at a "
+                        "time with its evidence" % (frm, to))
+        if not _real_date(entry.get("date")):
+            result.fail("revision_log entry %s -> %s needs a "
+                        "real date" % (frm, to))
+        else:
+            import datetime
+            when = datetime.date.fromisoformat(
+                DATE_RE.search(str(entry["date"])).group(0))
+            if last_date and when < last_date:
+                result.fail("revision_log dates run backwards "
+                            "at %s -> %s" % (frm, to))
+            last_date = when
+        if not _meaningful_person(entry.get("by")):
+            result.fail("revision_log entry %s -> %s needs by "
+                        "naming who moved it" % (frm, to))
+        if not _meaningful(entry.get("note"), 10):
+            result.fail("revision_log entry %s -> %s needs a "
+                        "note naming the evidence" % (frm, to))
+        if step == 1:
+            transitions.append((frm, to))
+    if not demo:
+        expected = [(EPISODE_STATUSES[i], EPISODE_STATUSES[i + 1])
+                    for i in range(index)]
+        pos = 0
+        for trans in transitions:
+            if pos < len(expected) and trans == expected[pos]:
+                pos += 1
+        if pos < len(expected):
+            result.fail("status %s has no revision_log chain "
+                        "through %s; no jump to %s without each "
+                        "transition recorded with evidence"
+                        % (status,
+                           " -> ".join(EPISODE_STATUSES[:index + 1]),
+                           status))
+    if publishing and status != "published" and not demo:
+        result.fail("publish gate: publish_status %r but status "
+                    "is %r; move through the state machine to "
+                    "published, never jump"
+                    % (meta.get("publish_status"), status))
+    if status == "published" and not publishing:
+        result.fail("status published but publish_status is %r; "
+                    "the two records must agree"
+                    % meta.get("publish_status"))
+    audited = index >= EPISODE_STATUSES.index("audited")
+    approved = index >= EPISODE_STATUSES.index("approved")
+    sample_required = (not demo) and (
+        audited or audit.startswith("pass") or publishing
+        or index >= EPISODE_STATUSES.index("sample"))
+    _check_sample_gate_record(meta, result, sample_required)
+    _check_companions(meta, result, required=not demo)
+    if audited and not audit.startswith("pass"):
+        result.fail("status %s needs audit_status pass with "
+                    "date; audited means the blind audit passed"
+                    % status)
+    _check_render_proof(series, meta, result,
+                        required=(approved or publishing)
+                        and not demo)
+    if (approved or publishing) and not demo:
+        approver = meta.get("owner_approver")
+        if not _meaningful_person(approver):
+            result.fail("publish gate: owner_approver must name "
+                        "the owner who approves (a named "
+                        "approver field, never 'x')")
+        approved_by = meta.get("owner_approved_by")
+        if not _meaningful_person(approved_by):
+            result.fail("publish gate: owner_approved_by must "
+                        "name who approved, matching "
+                        "owner_approver")
+        elif _meaningful_person(approver) and not _same_identity(
+                str(approver), str(approved_by)):
+            result.fail("publish gate: owner_approved_by %r is "
+                        "not the named owner_approver %r"
+                        % (approved_by, approver))
+        owner_date = str(meta.get("owner_approved_date") or "")
+        match = DATE_RE.search(owner_date)
+        if not match:
+            result.fail("publish gate: owner_approved_date "
+                        "(YYYY-MM-DD) is required")
+        else:
+            import datetime
+            try:
+                when = datetime.date.fromisoformat(match.group(0))
+            except ValueError:
+                result.fail("publish gate: owner_approved_date "
+                            "%s is not a real date"
+                            % match.group(0))
+            else:
+                if when > datetime.date.today():
+                    result.fail("publish gate: "
+                                "owner_approved_date %s is in "
+                                "the future; approval must "
+                                "already be given" % match.group(0))
+
 def _check_metadata(series, result):
     before = len(result.failures)
     meta = _load_json(series / "metadata.json", result, "metadata")
     if meta is None:
         return None
-    missing = [f for f in METADATA_FIELDS
+    # video_planned: false closes video honestly; no video_plan
+    # path is required (an empty string records "no video").
+    required = [f for f in METADATA_FIELDS
+                if not (f == "video_plan"
+                        and meta.get("video_planned") is False)]
+    missing = [f for f in required
                if meta.get(f) in (None, "", [])]
     if missing:
         result.fail("metadata is missing field(s): " + ", ".join(missing))
@@ -2339,10 +4146,24 @@ def _check_metadata(series, result):
                     "migration note in references/versioning-release.md"
                     % (skill_version, SKILL_VERSION,
                        ", ".join(sorted(SUPPORTED_SKILL_VERSIONS))))
+    # The ceiling honours a structured length waiver recorded in
+    # metadata (adaptation_notes rule "length", or a length_waiver
+    # object), exactly as the plan check does: one rule, both
+    # places, no contradiction where the plan passes and the
+    # metadata fails the same approved episode.
+    meta_waived = set()
+    if meta.get("adaptation_notes") is not None \
+            or meta.get("length_waiver") is not None:
+        meta_waived = _waived_rules(meta, result, "metadata")
     if _is_int(meta.get("panels")) \
-            and meta["panels"] > MAX_EPISODE_PANELS:
+            and meta["panels"] > MAX_EPISODE_PANELS \
+            and "length" not in meta_waived:
         result.fail("metadata panels %d is over the %d-panel "
-                    "single-episode ceiling; divide the episode"
+                    "single-episode ceiling; divide the episode "
+                    "or record a structured length waiver in "
+                    "metadata (adaptation_notes rule 'length' or "
+                    "length_waiver, with reason, compensation, "
+                    "approved_by)"
                     % (meta["panels"], MAX_EPISODE_PANELS))
     for field in METADATA_FIELDS:
         if _is_placeholder(meta.get(field)):
@@ -2350,7 +4171,8 @@ def _check_metadata(series, result):
                         "placeholder: %r" % (field, meta.get(field)))
     for field in METADATA_PATH_FIELDS:
         value = meta.get(field)
-        if value is None:
+        if value is None or (field == "video_plan" and value == ""
+                             and meta.get("video_planned") is False):
             continue
         if not isinstance(value, str):
             result.fail("metadata %s must be a file path, not %r"
@@ -2383,41 +4205,37 @@ def _check_metadata(series, result):
             result.fail("publish gate: %r but audit_status is %r; published unaudited work is how defects ship" % (publish, audit))
         if meta.get("structure_demo"):
             result.fail("publish gate: structure demo cannot be published")
-        proof = meta.get("render_proof")
-        proof = proof if isinstance(proof, dict) else {}
-        for view in ("phone", "tablet", "desktop"):
-            rel = proof.get(view)
-            if not rel or not (series / str(rel)).is_file():
-                result.fail("publish gate: render_proof.%s screenshot missing; code inspection is not render proof" % view)
-        owner_date = str(meta.get("owner_approved_date") or "")
-        owner_match = DATE_RE.search(owner_date)
-        if not meta.get("owner_approved_by") or not owner_match:
-            result.fail("publish gate: owner_approved_by + "
-                        "owner_approved_date (YYYY-MM-DD) are required; "
-                        "nothing publishes without the owner's approval")
-        else:
-            import datetime
-            try:
-                approved = datetime.date.fromisoformat(
-                    owner_match.group(0))
-            except ValueError:
-                result.fail("publish gate: owner_approved_date %s is "
-                            "not a real date" % owner_match.group(0))
-            else:
-                # Approval cannot be dated in the future; a
-                # scheduled episode still needs approval already
-                # given, dated today or earlier.
-                if approved > datetime.date.today():
-                    result.fail("publish gate: owner_approved_date "
-                                "%s is in the future; owner approval "
-                                "must already be given (today or "
-                                "earlier)" % owner_match.group(0))
+        # Render proof (real images, min widths), named owner
+        # approver, and the status state machine are checked in
+        # _check_status_machine below.
         disclosure = str(meta.get("ai_disclosure") or "").strip()
         if len(disclosure) < 40 or len(disclosure.split()) < 8:
             result.fail("publish gate: ai_disclosure must say in plain "
                         "words what AI made and what a person made "
                         "(a full sentence, not a token)")
         _check_asset_manifest(series, meta, result)
+        # Sample + episode STOP gates travel in metadata so publish
+        # cannot skip them: sample neutral PASS before batch, one
+        # episode neutral PASS before scaling/publishing.
+        gates = meta.get("gates")
+        if not isinstance(gates, dict):
+            result.fail("publish gate: metadata gates {sample_segment, "
+                        "episode_gate} are required; sample PASS "
+                        "before batch, one episode PASS before "
+                        "scaling/publishing")
+        else:
+            plan_style = (_silent_json(
+                series / "segment-plan.json") or {}).get(
+                    "style_lock")
+            _check_gate_artifact(gates.get("sample_segment"), result,
+                                 "publish gate", "sample_segment",
+                                 required_pass=True, base_dir=series,
+                                 expected_base=plan_style)
+            _check_gate_artifact(gates.get("episode_gate"), result,
+                                 "publish gate", "episode_gate",
+                                 required_pass=True, base_dir=series,
+                                 expected_base=plan_style)
+    _check_status_machine(series, meta, result)
     if aud.startswith(("pass", "fail")):
         m = DATE_RE.search(aud)
         if m:
@@ -2600,6 +4418,21 @@ def _check_division(series, meta, result):
             result.mode = "demo"
         else:
             result.fail("STOP gate: episode has no panels_detail segment plan (segment-plan.json); anti-stiff/genre checks cannot be skipped")
+    has_detail = _check_form_plan(plan, result, "episode plan",
+                                  base_dir=series,
+                                  folder_mode=True)
+    if not has_detail:
+        seg_path = series / "segment-plan.json"
+        if seg_path.is_file():
+            seg_plan = _load_json(seg_path, result, "segment plan")
+            has_detail = bool(seg_plan) and _check_form_plan(
+                seg_plan, result, "segment plan", base_dir=series,
+                folder_mode=True)
+        if not has_detail:
+            if (meta or {}).get("structure_demo"):
+                result.mode = "demo"
+            else:
+                result.fail("STOP gate: episode has no panels_detail segment plan (segment-plan.json); anti-stiff/genre checks cannot be skipped")
     if math_ok and total != summed:
         result.fail("division math: segment panels sum to %s but "
                     "total_panels is %s" % (summed, total))
@@ -3202,11 +5035,70 @@ def _check_criteria_plates_audit(series, meta, result):
                 result.fail("blind audit must name Auditor: and "
                             "Generator: (the auditor never generated "
                             "what they judge)")
-            elif auditor.group(1).strip().lower() == \
-                    generator.group(1).strip().lower():
+            elif _same_identity(auditor.group(1),
+                                generator.group(1)):
                 result.fail("blind audit auditor and generator are "
-                            "the same (%s); self-audit misses its own "
-                            "drift" % auditor.group(1).strip())
+                            "the same identity (%r vs %r; alias "
+                            "dressing does not make a second "
+                            "person); self-audit misses its own "
+                            "drift" % (auditor.group(1).strip(),
+                                       generator.group(1).strip()))
+            # Audit CONTENT, not only verdict: unticked items,
+            # empty retell/criteria, missing ids all fail. An
+            # audit that claims pass/fail must show its work.
+            unticked = [ln.strip() for ln in text.splitlines()
+                        if ln.strip().startswith("- [ ]")]
+            for item in unticked:
+                result.fail("blind audit checklist item not "
+                            "done: " + item)
+            for field in ("Generator ID", "Auditor ID"):
+                match = re.search(r"^%s:\s*(.+)$" % field, text,
+                                  re.MULTILINE | re.IGNORECASE)
+                if not match or not _meaningful_person(
+                        match.group(1)):
+                    result.fail("blind audit must record %s: "
+                                "(auditor/generator ids are "
+                                "recorded, not only names)"
+                                % field)
+            gen_id = re.search(r"^Generator ID:\s*(.+)$", text,
+                               re.MULTILINE | re.IGNORECASE)
+            aud_id = re.search(r"^Auditor ID:\s*(.+)$", text,
+                               re.MULTILINE | re.IGNORECASE)
+            if gen_id and aud_id and _same_identity(
+                    gen_id.group(1), aud_id.group(1)):
+                result.fail("blind audit auditor ID and "
+                            "generator ID are the same identity; "
+                            "same person under two names is not "
+                            "a blind audit")
+            def _section(name):
+                match = re.search(
+                    r"^#{1,3}\s*[^\n]*%s[^\n]*\n(.*?)(?=^#{1,3}\s|\Z)"
+                    % name, text,
+                    re.MULTILINE | re.IGNORECASE | re.DOTALL)
+                return match.group(1) if match else ""
+            retell = _section("retell")
+            if len(retell.split()) < 40 or _is_placeholder(retell):
+                result.fail("blind audit retell section must be "
+                            "a real blind retell (40+ words, "
+                            "who/where/want/cause/consequence), "
+                            "not empty or placeholder")
+            criteria_body = _section("criteria")
+            if len(criteria_body.split()) < 20 \
+                    or _is_placeholder(criteria_body):
+                result.fail("blind audit criteria section must "
+                            "score the reader criteria per "
+                            "segment (20+ words of real scores), "
+                            "not empty or placeholder")
+            for check in ("H1", "H2", "H3", "H4", "H5", "H6"):
+                if not re.search(r"- \[[xX]\][^\n]*\b%s\b"
+                                 % check, text):
+                    result.fail("blind audit lettering check %s "
+                                "must be present and ticked "
+                                "(H1 tail target, H2 register, "
+                                "H3 reading order, H4 no face "
+                                "covered, H5 390px legibility, "
+                                "H6 caption law/place/time)"
+                                % check)
             verdict = re.search(r"verdict:?\s*\**\s*(PASS|FAIL)\b",
                                 text, re.IGNORECASE)
             if not verdict:
@@ -3293,6 +5185,115 @@ def _check_reader(series, meta, segment_files, result):
                   "reading order")
 
 
+
+def _check_story_files(series, meta, result):
+    """Story-first enforced on files: intake.md + world/
+    story-bible.md must exist, non-placeholder, with real
+    content floors. Deleting them FAILs episode validation;
+    story is not prose-only guidance."""
+    before = len(result.failures)
+    for rel, label, floor in (
+            ("intake.md", "intake", 60),
+            ("world/story-bible.md", "story bible", 80)):
+        path = series / rel
+        if not path.is_file():
+            result.fail("%s is missing (%s); story lock comes "
+                        "before form, sheets, or art, and the "
+                        "validator reads it" % (label, rel))
+            continue
+        text = _read_text(path, result, label)
+        if text is None:
+            continue
+        if _is_placeholder(text):
+            result.fail("%s still holds TODO/EXAMPLE "
+                        "placeholders (%s)" % (label, rel))
+        words = re.findall(r"[A-Za-z']+", text)
+        if len(words) < floor:
+            result.fail("%s holds only %d words of real content "
+                        "(need %d+); a stub is not a story lock"
+                        % (label, len(words), floor))
+        elif len(set(w.lower() for w in words)) / len(words) < 0.35:
+            result.fail("%s is filler: %d words but few unique; "
+                        "write the real story lock"
+                        % (label, len(words)))
+    intake = series / "intake.md"
+    if intake.is_file():
+        text = intake.read_text(encoding="utf-8",
+                                errors="ignore").lower()
+        if "rights" not in text:
+            result.fail("intake.md must record rights status; "
+                        "a quality pass is never a rights pass")
+    if len(result.failures) == before:
+        result.ok("story files present: intake + story bible "
+                  "with real content (story-first enforced)")
+
+
+def _script_exact_texts(series):
+    """Exact-text lines from the dialogue script: **Name:** line,
+    Caption: text, SFX: text. Returns list or None."""
+    script = series / "script" / "dialogue-script.md"
+    if not script.is_file():
+        return None
+    texts = []
+    for line in script.read_text(encoding="utf-8",
+                                 errors="ignore").splitlines():
+        match = re.search(r"\*\*[^*:\n]+:\*\*\s*(.+?)\s*$",
+                          line)
+        if match:
+            texts.append(match.group(1).strip())
+            continue
+        match = re.search(r"\b(?:Caption|SFX):\s*(.+?)\s*$",
+                          line)
+        if match:
+            texts.append(match.group(1).strip())
+    return texts
+
+
+def _check_script_plan_diff(series, meta, result):
+    """Derived diff: plan bubble/caption/SFX texts == script
+    exact-text lines, as multisets. An extra script line or an
+    unscripted plan line FAILs; exact text is not checklist-only."""
+    plan = _silent_json(series / "segment-plan.json")
+    if not plan:
+        return
+    panels, _shots = _plan_items(plan)
+    if not panels:
+        return
+    script_texts = _script_exact_texts(series)
+    if script_texts is None:
+        return
+    plan_texts = []
+    for panel in panels:
+        for bubble in panel.get("bubbles") or []:
+            if isinstance(bubble, dict):
+                plan_texts.append(str(bubble.get("text")
+                                      or "").strip())
+        caption = panel.get("caption")
+        if isinstance(caption, dict):
+            plan_texts.append(str(caption.get("text")
+                                  or "").strip())
+        sfx = panel.get("sfx")
+        for item in (sfx if isinstance(sfx, list) else [sfx]):
+            if isinstance(item, dict):
+                plan_texts.append(str(item.get("text")
+                                      or "").strip())
+    from collections import Counter
+    missing = Counter(script_texts) - Counter(plan_texts)
+    extra = Counter(plan_texts) - Counter(script_texts)
+    for text, count in sorted(missing.items()):
+        result.fail("script/plan text diff: script line %r x%d "
+                    "is not lettered in the plan; plan bubble "
+                    "texts must equal script lines"
+                    % (text, count))
+    for text, count in sorted(extra.items()):
+        result.fail("script/plan text diff: plan text %r x%d "
+                    "is not in the locked script; no unscripted "
+                    "text anywhere" % (text, count))
+    if not missing and not extra:
+        result.ok("script/plan exact-text diff zero (%d lines)"
+                  % len(plan_texts))
+
+
 def _validate_episode(series, result, library_episode=False):
     meta = _check_metadata(series, result)
     if (meta or {}).get("structure_demo"):
@@ -3309,6 +5310,24 @@ def _validate_episode(series, result, library_episode=False):
                   used_places={item.get("place_id") for item in items
                                if item.get("place_id")})
     _check_continuity(series, result)
+    state_path = series / "production-state.json"
+    if state_path.is_file():
+        state = _load_json(state_path, result, "production state")
+        if isinstance(state, dict):
+            if state.get("stage") not in PRODUCTION_STAGES:
+                result.fail("production-state stage %r must be "
+                            "one of %s; checkpoint state binds to "
+                            "the stage gates"
+                            % (state.get("stage"),
+                               sorted(PRODUCTION_STAGES)))
+            if not isinstance(state.get("completed_segments"),
+                              list):
+                result.fail("production-state completed_segments "
+                            "must be a list of finished segment "
+                            "ids; resume checks the checkpoint "
+                            "first")
+    _check_story_files(series, meta, result)
+    _check_script_plan_diff(series, meta, result)
     _check_criteria_plates_audit(series, meta, result)
     _check_reader(series, meta, segment_files, result)
     return meta
@@ -3453,7 +5472,8 @@ def validate_series(series_dir):
         plan = _load_json(series, result, "segment plan")
         if plan is not None and not _check_form_plan(
                 plan, result, base_dirs=[series.resolve().parent],
-                path_mode="workspace"):
+                path_mode="workspace",
+                base_dir=series.resolve().parent):
             result.fail("segment plan has no panels_detail; plan panels "
                         "before generating (see templates/segment-plan.json)")
         return result
@@ -3467,11 +5487,65 @@ def validate_series(series_dir):
     return result
 
 
+CHECKLIST_GROUPS = [
+    ("Story first (intake, bible, story lock)",
+     ("intake", "story bible", "story.", "story lock",
+      "episode_job", "retell")),
+    ("Lettering (nano-default preset)",
+     ("lettering", "bubble", "caption", "sfx", "tail",
+      "padding", "register", "contrast", "script/plan")),
+    ("Characters, places, references",
+     ("character", "place", "sheet", "registry", "reference",
+      "cast", "speaker", "pin")),
+    ("Form and plan",
+     ("panel", "segment", "gutter", "gap", "uniform", "stiff",
+      "form", "genre", "profile", "division", "hook")),
+    ("Audit and gates",
+     ("audit", "gate", "sample", "auditor", "generator",
+      "continuity", "criteria")),
+    ("Status, publish, render proof",
+     ("status", "revision_log", "publish", "render_proof",
+      "owner", "manifest", "licence", "disclosure",
+      "companions")),
+    ("Reader and metadata",
+     ("reader", "library", "metadata", "link", "cover")),
+]
+
+
+def checklist_report(result):
+    """Ordered fix list grouped by gate, for a fresh scaffold
+    whose first validate is honest but long."""
+    lines = ["Fix list, grouped by gate (fix top group first):"]
+    remaining = list(result.failures)
+    for title, keys in CHECKLIST_GROUPS:
+        group = [f for f in remaining
+                 if any(k in f.lower() for k in keys)
+                 and not (title.startswith("Story")
+                          and "blind audit" in f.lower())]
+        remaining = [f for f in remaining if f not in group]
+        if group:
+            lines.append("")
+            lines.append("## %s (%d)" % (title, len(group)))
+            lines += ["- [ ] " + f for f in group]
+    if remaining:
+        lines.append("")
+        lines.append("## Other (%d)" % len(remaining))
+        lines += ["- [ ] " + f for f in remaining]
+    if not result.failures:
+        lines.append("Nothing to fix.")
+    label = result.report().splitlines()[-1]
+    lines.append("")
+    lines.append(label)
+    return "\n".join(lines)
+
+
 def main(argv=None):
-    argv = sys.argv[1:] if argv is None else argv
+    argv = list(sys.argv[1:] if argv is None else argv)
+    checklist = "--checklist" in argv
+    argv = [a for a in argv if a != "--checklist"]
     if len(argv) != 1:
-        print("usage: python3 scripts/validate.py path/to/episode-or-"
-              "library-folder")
+        print("usage: python3 scripts/validate.py [--checklist] "
+              "path/to/episode-or-library-folder")
         return 2
     try:
         result = validate_series(argv[0])
@@ -3487,7 +5561,8 @@ def main(argv=None):
               % (argv[0], type(exc).__name__, exc))
         print("RESULT: FAIL (0 passed, 1 failed)")
         return 1
-    print(result.report())
+    print(checklist_report(result) if checklist
+          else result.report())
     return 0 if result.passed else 1
 
 

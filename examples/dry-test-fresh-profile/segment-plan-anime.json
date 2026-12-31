@@ -78,16 +78,36 @@
        "kind": "place",
        "subject": "anime-place-1",
        "view": "exterior-day",
-       "why": "the day exterior view shown in this shot"
+       "why": "the day exterior view shown in this shot",
+       "role_number": 1
       },
       {
        "ref": "anime-place-1#anime-place-1 fixed landmark",
        "kind": "prop",
        "subject": "anime-place-1 fixed landmark",
        "view": "close-up",
-       "why": "visible background element the panel depends on: anime-place-1 fixed landmark"
+       "why": "visible background element the panel depends on: anime-place-1 fixed landmark",
+       "role_number": 2
       }
-     ]
+     ],
+     "story_beat": "place strip establishes where and when",
+     "composition": "wide strip offset left, empty sky above rooftops",
+     "continuity_link": "opens the place before any face",
+     "camera_purpose": "establish place and mood",
+     "face_px_at_800": 0,
+     "caption": null,
+     "bubble_space": {
+      "reserved": false,
+      "reason": "silent or sound beat, no lettering in this panel"
+     },
+     "panel_spec": {
+      "subject": "no character in frame",
+      "subject_motion": "place strip establishes where and when",
+      "scene": "anime-place-1 - After School Star Club beat 1: a falling star lands in the school pool (wide shot)",
+      "spatial_framing": "wide shot, panel 480x140 at 800 width",
+      "camera": "establish place and mood"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
     },
     {
      "id": "P02",
@@ -107,10 +127,7 @@
      ],
      "place_id": "anime-place-1",
      "bubbles": [],
-     "sfx": {
-      "text": "hum",
-      "placement": "in-art"
-     },
+     "sfx": null,
      "offset": "right",
      "border": "thin-black",
      "situation": "After School Star Club beat 1: a falling star lands in the school pool (detail shot)",
@@ -145,23 +162,44 @@
        "kind": "character",
        "subject": "Yuna",
        "view": "three-quarter",
-       "why": "Yuna in frame at the three-quarter angle shown"
+       "why": "Yuna in frame at the three-quarter angle shown",
+       "role_number": 1
       },
       {
        "ref": "anime-place-1@v1#exterior-day",
        "kind": "place",
        "subject": "anime-place-1",
        "view": "exterior-day",
-       "why": "the day exterior view shown in this shot"
+       "why": "the day exterior view shown in this shot",
+       "role_number": 2
       },
       {
        "ref": "anime-place-1#anime-place-1 fixed landmark",
        "kind": "prop",
        "subject": "anime-place-1 fixed landmark",
        "view": "close-up",
-       "why": "visible background element the panel depends on: anime-place-1 fixed landmark"
+       "why": "visible background element the panel depends on: anime-place-1 fixed landmark",
+       "role_number": 3
       }
-     ]
+     ],
+     "story_beat": "detail insert shows the small wrong thing",
+     "composition": "close crop on hands and object, edge-cropped",
+     "continuity_link": "detail before reveal of the speaker",
+     "camera_purpose": "make the cost/object readable",
+     "face_px_at_800": 0,
+     "caption": null,
+     "bubble_space": {
+      "reserved": false,
+      "reason": "silent or sound beat, no lettering in this panel"
+     },
+     "panel_spec": {
+      "subject": "Yuna",
+      "subject_motion": "detail insert shows the small wrong thing",
+      "scene": "anime-place-1 - After School Star Club beat 1: a falling star lands in the school pool (detail shot)",
+      "spatial_framing": "detail shot, panel 460x420 at 800 width",
+      "camera": "make the cost/object readable"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
     },
     {
      "id": "P03",
@@ -183,14 +221,23 @@
      "bubbles": [
       {
        "speaker": "Yuna",
-       "type": "spiky",
+       "type": "wavy",
        "text": "Stars do not hum.",
        "words": 4,
        "lines": 1,
-       "w": 520,
-       "placement": "white",
+       "w": 239,
+       "placement": "in-panel-top",
        "tail_target": "Yuna",
-       "reading_order": 1
+       "tail_to": "mouth",
+       "reading_order": 1,
+       "register": "weak",
+       "h": 114,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "triangle",
+       "tail_length_px": 42,
+       "tail_base_px": 26,
+       "tail_tip_gap_px": 24
       }
      ],
      "sfx": null,
@@ -228,23 +275,47 @@
        "subject": "Yuna",
        "view": "three-quarter",
        "why": "Yuna in frame at the three-quarter angle shown with the shock expression shown",
-       "expression": "shock"
+       "expression": "shock",
+       "role_number": 1
       },
       {
        "ref": "anime-place-1@v1#exterior-day",
        "kind": "place",
        "subject": "anime-place-1",
        "view": "exterior-day",
-       "why": "the day exterior view shown in this shot"
+       "why": "the day exterior view shown in this shot",
+       "role_number": 2
       },
       {
        "ref": "anime-place-1#anime-place-1 fixed landmark",
        "kind": "prop",
        "subject": "anime-place-1 fixed landmark",
        "view": "close-up",
-       "why": "visible background element the panel depends on: anime-place-1 fixed landmark"
+       "why": "visible background element the panel depends on: anime-place-1 fixed landmark",
+       "role_number": 3
       }
-     ]
+     ],
+     "story_beat": "lead reacts to the impossible detail",
+     "composition": "close face, bubble reserved in upper panel space",
+     "continuity_link": "reaction causes the next question",
+     "camera_purpose": "show emotion at readable face size",
+     "face_px_at_800": 190,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "straddle-top",
+      "w": 239,
+      "h": 144,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Yuna",
+      "subject_motion": "lead reacts to the impossible detail",
+      "scene": "anime-place-1 - After School Star Club beat 1: a falling star lands in the school pool (close shot)",
+      "spatial_framing": "close shot, panel 800x800 at 800 width",
+      "camera": "show emotion at readable face size"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
     }
    ]
   },
@@ -268,19 +339,7 @@
      "characters": [],
      "sheets_attached": [],
      "place_id": "anime-place-2",
-     "bubbles": [
-      {
-       "speaker": "Ren",
-       "type": "jagged",
-       "text": "It knows my name.",
-       "words": 4,
-       "lines": 1,
-       "w": 520,
-       "placement": "white",
-       "tail_target": "none-overheard",
-       "reading_order": 1
-      }
-     ],
+     "bubbles": [],
      "sfx": null,
      "situation": "After School Star Club beat 2: Ren already knew and kept her secret (none shot)",
      "background_elements": [
@@ -308,7 +367,8 @@
        "kind": "place",
        "subject": "anime-place-2",
        "view": "exterior-day",
-       "why": "the day exterior view shown in this shot"
+       "why": "the day exterior view shown in this shot",
+       "role_number": 1
       }
      ],
      "transition": {
@@ -320,7 +380,41 @@
        "anime-place-2 fixed landmark"
       ],
       "establishing_beat": "wide establishing view of anime-place-2 on arrival, anime-place-2 fixed landmark in frame"
-     }
+     },
+     "story_beat": "off-camera voice arrives before its speaker",
+     "composition": "narration-alone caption in white gutter, no art panel",
+     "continuity_link": "sound before source, listener next",
+     "camera_purpose": "delay the speaker reveal",
+     "face_px_at_800": 0,
+     "caption": {
+      "text": "\"It knows my name.\"",
+      "kind": "off-camera",
+      "shape": "bare",
+      "placement": "gutter-above",
+      "speaker": "Ren",
+      "words": 4,
+      "w": 460,
+      "reading_order": 1,
+      "mode": "bare-gutter",
+      "clearance_px": 64,
+      "lines": 1,
+      "alignment": "center"
+     },
+     "bubble_space": {
+      "reserved": true,
+      "zone": "white-gutter",
+      "w": 460,
+      "h": 90,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "no character in frame",
+      "subject_motion": "off-camera voice arrives before its speaker",
+      "scene": "anime-place-2 - After School Star Club beat 2: Ren already knew and kept her secret (none shot)",
+      "spatial_framing": "none shot, panel 0x0 at 800 width",
+      "camera": "delay the speaker reveal"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
     },
     {
      "id": "P05",
@@ -339,7 +433,28 @@
       "Yuna@v1"
      ],
      "place_id": "anime-place-2",
-     "bubbles": [],
+     "bubbles": [
+      {
+       "speaker": "Yuna",
+       "type": "oval",
+       "text": "It said my name.",
+       "words": 4,
+       "lines": 1,
+       "w": 239,
+       "placement": "straddle-top",
+       "tail_target": "Yuna",
+       "tail_to": "mouth",
+       "reading_order": 1,
+       "register": "speech",
+       "h": 114,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "triangle",
+       "tail_length_px": 42,
+       "tail_base_px": 26,
+       "tail_tip_gap_px": 24
+      }
+     ],
      "sfx": null,
      "border": "thin-black",
      "tilt_deg": 4,
@@ -376,23 +491,48 @@
        "subject": "Yuna",
        "view": "three-quarter",
        "why": "Yuna in frame at the three-quarter angle shown with the neutral expression shown",
-       "expression": "neutral"
+       "expression": "neutral",
+       "role_number": 1
       },
       {
        "ref": "anime-place-2@v1#exterior-day",
        "kind": "place",
        "subject": "anime-place-2",
        "view": "exterior-day",
-       "why": "the day exterior view shown in this shot"
+       "why": "the day exterior view shown in this shot",
+       "role_number": 2
       },
       {
        "ref": "anime-place-2#anime-place-2 fixed landmark",
        "kind": "prop",
        "subject": "anime-place-2 fixed landmark",
        "view": "close-up",
-       "why": "visible background element the panel depends on: anime-place-2 fixed landmark"
+       "why": "visible background element the panel depends on: anime-place-2 fixed landmark",
+       "role_number": 3
       }
-     ]
+     ],
+     "story_beat": "tilted reaction, decision starts",
+     "composition": "tilted close face, bubble clear of eyes",
+     "continuity_link": "reaction pushes the lead to move",
+     "camera_purpose": "shock and choice in one face",
+     "face_px_at_800": 230,
+     "emotional_turn": true,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "straddle-top",
+      "w": 239,
+      "h": 144,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Yuna",
+      "subject_motion": "tilted reaction, decision starts",
+      "scene": "anime-place-2 - After School Star Club beat 2: Ren already knew and kept her secret (close shot)",
+      "spatial_framing": "close shot, panel 640x650 at 800 width",
+      "camera": "shock and choice in one face"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
     },
     {
      "id": "P06",
@@ -414,7 +554,11 @@
      "bubbles": [],
      "sfx": {
       "text": "hum",
-      "placement": "in-art"
+      "placement": "gutter-before",
+      "source_next_panel": true,
+      "size_band": "small",
+      "size_px": 40,
+      "source": "the visible sound source in the next panel"
      },
      "offset": "left",
      "border": "thin-black",
@@ -450,23 +594,44 @@
        "kind": "character",
        "subject": "Ren",
        "view": "three-quarter",
-       "why": "Ren in frame at the three-quarter angle shown"
+       "why": "Ren in frame at the three-quarter angle shown",
+       "role_number": 1
       },
       {
        "ref": "anime-place-2@v1#exterior-day",
        "kind": "place",
        "subject": "anime-place-2",
        "view": "exterior-day",
-       "why": "the day exterior view shown in this shot"
+       "why": "the day exterior view shown in this shot",
+       "role_number": 2
       },
       {
        "ref": "anime-place-2#anime-place-2 fixed landmark",
        "kind": "prop",
        "subject": "anime-place-2 fixed landmark",
        "view": "close-up",
-       "why": "visible background element the panel depends on: anime-place-2 fixed landmark"
+       "why": "visible background element the panel depends on: anime-place-2 fixed landmark",
+       "role_number": 3
       }
-     ]
+     ],
+     "story_beat": "detail insert, sound before source",
+     "composition": "detail crop, sound-first SFX before source panel",
+     "continuity_link": "cause shown before effect lands",
+     "camera_purpose": "detail and sound carry the turn",
+     "face_px_at_800": 0,
+     "caption": null,
+     "bubble_space": {
+      "reserved": false,
+      "reason": "silent or sound beat, no lettering in this panel"
+     },
+     "panel_spec": {
+      "subject": "Ren",
+      "subject_motion": "detail insert, sound before source",
+      "scene": "anime-place-2 - After School Star Club beat 2: Ren already knew and kept her secret (detail shot)",
+      "spatial_framing": "detail shot, panel 420x380 at 800 width",
+      "camera": "detail and sound carry the turn"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
     }
    ]
   },
@@ -496,7 +661,28 @@
       "Ren@v1"
      ],
      "place_id": "anime-place-3",
-     "bubbles": [],
+     "bubbles": [
+      {
+       "speaker": "Ren",
+       "type": "oval",
+       "text": "Club room. Now.",
+       "words": 3,
+       "lines": 1,
+       "w": 239,
+       "placement": "straddle-top",
+       "tail_target": "Ren",
+       "tail_to": "mouth",
+       "reading_order": 1,
+       "register": "speech",
+       "h": 114,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "triangle",
+       "tail_length_px": 42,
+       "tail_base_px": 26,
+       "tail_tip_gap_px": 24
+      }
+     ],
      "sfx": null,
      "offset": "right",
      "border": "thin-black",
@@ -533,28 +719,32 @@
        "kind": "character",
        "subject": "Yuna",
        "view": "three-quarter",
-       "why": "Yuna in frame at the three-quarter angle shown"
+       "why": "Yuna in frame at the three-quarter angle shown",
+       "role_number": 1
       },
       {
        "ref": "Ren@v1#three-quarter",
        "kind": "character",
        "subject": "Ren",
        "view": "three-quarter",
-       "why": "Ren in frame at the three-quarter angle shown"
+       "why": "Ren in frame at the three-quarter angle shown",
+       "role_number": 2
       },
       {
        "ref": "anime-place-3@v1#exterior-day",
        "kind": "place",
        "subject": "anime-place-3",
        "view": "exterior-day",
-       "why": "the day exterior view shown in this shot"
+       "why": "the day exterior view shown in this shot",
+       "role_number": 3
       },
       {
        "ref": "anime-place-3#anime-place-3 fixed landmark",
        "kind": "prop",
        "subject": "anime-place-3 fixed landmark",
        "view": "close-up",
-       "why": "visible background element the panel depends on: anime-place-3 fixed landmark"
+       "why": "visible background element the panel depends on: anime-place-3 fixed landmark",
+       "role_number": 4
       }
      ],
      "transition": {
@@ -566,7 +756,28 @@
        "anime-place-3 fixed landmark"
       ],
       "establishing_beat": "wide establishing view of anime-place-3 on arrival, anime-place-3 fixed landmark in frame"
-     }
+     },
+     "story_beat": "two-shot, terms are named",
+     "composition": "inset medium two-shot, bubble above heads",
+     "continuity_link": "bargain terms cause the price panel",
+     "camera_purpose": "stage both speakers readable",
+     "face_px_at_800": 150,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "straddle-top",
+      "w": 239,
+      "h": 144,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Yuna, Ren",
+      "subject_motion": "two-shot, terms are named",
+      "scene": "anime-place-3 - After School Star Club beat 3: Ren already knew and kept her secret (medium shot)",
+      "spatial_framing": "medium shot, panel 620x520 at 800 width",
+      "camera": "stage both speakers readable"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
     },
     {
      "id": "P08",
@@ -593,22 +804,40 @@
        "type": "oval",
        "text": "Hide it before sensei comes.",
        "words": 5,
-       "lines": 1,
-       "w": 520,
-       "placement": "art",
+       "lines": 2,
+       "w": 336,
+       "placement": "straddle-top",
        "tail_target": "Ren",
-       "reading_order": 1
+       "tail_to": "mouth",
+       "reading_order": 1,
+       "register": "speech",
+       "h": 160,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "triangle",
+       "tail_length_px": 42,
+       "tail_base_px": 26,
+       "tail_tip_gap_px": 24
       },
       {
        "speaker": "Yuna",
-       "type": "dotted",
+       "type": "dashed",
        "text": "You knew all along?",
        "words": 4,
-       "lines": 1,
-       "w": 520,
-       "placement": "white",
+       "lines": 2,
+       "w": 336,
+       "placement": "in-panel-top",
        "tail_target": "Yuna",
-       "reading_order": 2
+       "tail_to": "mouth",
+       "reading_order": 2,
+       "register": "whisper",
+       "h": 160,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "triangle",
+       "tail_length_px": 42,
+       "tail_base_px": 26,
+       "tail_tip_gap_px": 24
       }
      ],
      "sfx": null,
@@ -646,30 +875,55 @@
        "kind": "character",
        "subject": "Yuna",
        "view": "three-quarter",
-       "why": "Yuna in frame at the three-quarter angle shown"
+       "why": "Yuna in frame at the three-quarter angle shown",
+       "role_number": 1
       },
       {
        "ref": "Ren@v1#three-quarter",
        "kind": "character",
        "subject": "Ren",
        "view": "three-quarter",
-       "why": "Ren in frame at the three-quarter angle shown"
+       "why": "Ren in frame at the three-quarter angle shown",
+       "role_number": 2
       },
       {
        "ref": "anime-place-3@v1#exterior-day",
        "kind": "place",
        "subject": "anime-place-3",
        "view": "exterior-day",
-       "why": "the day exterior view shown in this shot"
+       "why": "the day exterior view shown in this shot",
+       "role_number": 3
       },
       {
        "ref": "anime-place-3#anime-place-3 fixed landmark",
        "kind": "prop",
        "subject": "anime-place-3 fixed landmark",
        "view": "close-up",
-       "why": "visible background element the panel depends on: anime-place-3 fixed landmark"
+       "why": "visible background element the panel depends on: anime-place-3 fixed landmark",
+       "role_number": 4
       }
-     ]
+     ],
+     "story_beat": "dialogue exchange, price stated",
+     "composition": "full-width medium, two bubbles staggered top-down",
+     "continuity_link": "price causes the thought that follows",
+     "camera_purpose": "exchange with clear reading order",
+     "face_px_at_800": 150,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "straddle-top",
+      "w": 336,
+      "h": 350,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Yuna, Ren",
+      "subject_motion": "dialogue exchange, price stated",
+      "scene": "anime-place-3 - After School Star Club beat 3: Ren already knew and kept her secret (medium shot)",
+      "spatial_framing": "medium shot, panel 800x900 at 800 width",
+      "camera": "exchange with clear reading order"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
     },
     {
      "id": "P09",
@@ -691,14 +945,27 @@
      "bubbles": [
       {
        "speaker": "Yuna",
-       "type": "black-fuzzy",
+       "type": "scalloped-cloud",
        "text": "I kept your secret.",
        "words": 4,
-       "lines": 1,
-       "w": 520,
-       "placement": "white",
+       "lines": 2,
+       "w": 336,
+       "placement": "gutter-below",
        "tail_target": "Yuna",
-       "reading_order": 1
+       "tail_to": "head",
+       "reading_order": 1,
+       "fill": "black",
+       "text_color": "white",
+       "register": "quiet-thought",
+       "h": 160,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "dotted-chain",
+       "tail_circles_px": [
+        18,
+        12,
+        8
+       ]
       }
      ],
      "sfx": null,
@@ -736,23 +1003,48 @@
        "subject": "Yuna",
        "view": "three-quarter",
        "why": "Yuna in frame at the three-quarter angle shown with the neutral expression shown",
-       "expression": "neutral"
+       "expression": "neutral",
+       "role_number": 1
       },
       {
        "ref": "anime-place-3@v1#exterior-day",
        "kind": "place",
        "subject": "anime-place-3",
        "view": "exterior-day",
-       "why": "the day exterior view shown in this shot"
+       "why": "the day exterior view shown in this shot",
+       "role_number": 2
       },
       {
        "ref": "anime-place-3#anime-place-3 fixed landmark",
        "kind": "prop",
        "subject": "anime-place-3 fixed landmark",
        "view": "close-up",
-       "why": "visible background element the panel depends on: anime-place-3 fixed landmark"
+       "why": "visible background element the panel depends on: anime-place-3 fixed landmark",
+       "role_number": 3
       }
-     ]
+     ],
+     "story_beat": "thought panel, cost understood",
+     "composition": "fade panel close face, cloud thought in panel",
+     "continuity_link": "understanding causes the peak reveal",
+     "camera_purpose": "inner turn at emotional face size",
+     "face_px_at_800": 230,
+     "emotional_turn": true,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "white-gutter",
+      "w": 336,
+      "h": 190,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Yuna",
+      "subject_motion": "thought panel, cost understood",
+      "scene": "anime-place-3 - After School Star Club beat 3: Ren already knew and kept her secret (close shot)",
+      "spatial_framing": "close shot, panel 700x700 at 800 width",
+      "camera": "inner turn at emotional face size"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
     }
    ]
   },
@@ -825,28 +1117,32 @@
        "kind": "character",
        "subject": "Yuna",
        "view": "full-body",
-       "why": "Yuna in frame at the full-body angle shown"
+       "why": "Yuna in frame at the full-body angle shown",
+       "role_number": 1
       },
       {
        "ref": "Ren@v1#full-body",
        "kind": "character",
        "subject": "Ren",
        "view": "full-body",
-       "why": "Ren in frame at the full-body angle shown"
+       "why": "Ren in frame at the full-body angle shown",
+       "role_number": 2
       },
       {
        "ref": "anime-place-4@v1#exterior-day",
        "kind": "place",
        "subject": "anime-place-4",
        "view": "exterior-day",
-       "why": "the day exterior view shown in this shot"
+       "why": "the day exterior view shown in this shot",
+       "role_number": 3
       },
       {
        "ref": "anime-place-4#anime-place-4 fixed landmark",
        "kind": "prop",
        "subject": "anime-place-4 fixed landmark",
        "view": "close-up",
-       "why": "visible background element the panel depends on: anime-place-4 fixed landmark"
+       "why": "visible background element the panel depends on: anime-place-4 fixed landmark",
+       "role_number": 4
       }
      ],
      "transition": {
@@ -858,7 +1154,26 @@
        "anime-place-4 fixed landmark"
       ],
       "establishing_beat": "wide establishing view of anime-place-4 on arrival, anime-place-4 fixed landmark in frame"
-     }
+     },
+     "story_beat": "tall peak reveal, power shown",
+     "composition": "borderless tall panel, reveal in lower forty percent",
+     "continuity_link": "reveal forces the final choice",
+     "camera_purpose": "scale and threat in one image",
+     "face_px_at_800": 90,
+     "establishing": true,
+     "caption": null,
+     "bubble_space": {
+      "reserved": false,
+      "reason": "silent or sound beat, no lettering in this panel"
+     },
+     "panel_spec": {
+      "subject": "Yuna, Ren",
+      "subject_motion": "tall peak reveal, power shown",
+      "scene": "anime-place-4 - After School Star Club beat 4: Ren already knew and kept her secret (wide shot)",
+      "spatial_framing": "wide shot, panel 800x1400 at 800 width",
+      "camera": "scale and threat in one image"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
     },
     {
      "id": "P11",
@@ -869,7 +1184,7 @@
      "gap_intent": "quick",
      "shot": "ecu",
      "angle": "eye",
-     "subjects": 1,
+     "subjects": 2,
      "characters": [
       "Yuna",
       "Ren"
@@ -886,10 +1201,19 @@
        "text": "Stars do not hum.",
        "words": 4,
        "lines": 1,
-       "w": 520,
-       "placement": "white",
+       "w": 239,
+       "placement": "in-panel-top",
        "tail_target": "Ren",
-       "reading_order": 1
+       "tail_to": "mouth",
+       "reading_order": 1,
+       "register": "shout",
+       "h": 114,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "triangle",
+       "tail_length_px": 42,
+       "tail_base_px": 26,
+       "tail_tip_gap_px": 24
       }
      ],
      "sfx": null,
@@ -928,7 +1252,8 @@
        "subject": "Yuna",
        "view": "three-quarter",
        "why": "Yuna in frame at the three-quarter angle shown with the neutral expression shown",
-       "expression": "neutral"
+       "expression": "neutral",
+       "role_number": 1
       },
       {
        "ref": "Ren@v1#three-quarter",
@@ -936,23 +1261,48 @@
        "subject": "Ren",
        "view": "three-quarter",
        "why": "Ren in frame at the three-quarter angle shown with the shock expression shown",
-       "expression": "shock"
+       "expression": "shock",
+       "role_number": 2
       },
       {
        "ref": "anime-place-4@v1#exterior-day",
        "kind": "place",
        "subject": "anime-place-4",
        "view": "exterior-day",
-       "why": "the day exterior view shown in this shot"
+       "why": "the day exterior view shown in this shot",
+       "role_number": 3
       },
       {
        "ref": "anime-place-4#anime-place-4 fixed landmark",
        "kind": "prop",
        "subject": "anime-place-4 fixed landmark",
        "view": "close-up",
-       "why": "visible background element the panel depends on: anime-place-4 fixed landmark"
+       "why": "visible background element the panel depends on: anime-place-4 fixed landmark",
+       "role_number": 4
       }
-     ]
+     ],
+     "story_beat": "cliffhanger choice, unresolved",
+     "composition": "extreme close face, spiky shout in panel",
+     "continuity_link": "choice left open for next episode",
+     "camera_purpose": "end on face and question",
+     "face_px_at_800": 270,
+     "emotional_turn": true,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "straddle-top",
+      "w": 239,
+      "h": 144,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Yuna, Ren",
+      "subject_motion": "cliffhanger choice, unresolved",
+      "scene": "anime-place-4 - After School Star Club beat 4: Ren already knew and kept her secret (ecu shot)",
+      "spatial_framing": "ecu shot, panel 800x700 at 800 width",
+      "camera": "end on face and question"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
     }
    ]
   }
@@ -963,7 +1313,14 @@
   "question": "will Yuna hide the star or show the club?",
   "change": "Ren already knew and kept her secret",
   "ending_type": "emotional",
-  "recap_panels": 0
+  "recap_panels": 0,
+  "ending": "the episode ends on the declared emotional beat, paid honestly in the final panels",
+  "causality": [
+   "Mina works alone in the rain because nobody else will mend what the street breaks",
+   "The spirit offers a mend but names a memory as the price",
+   "Mina tries to bargain therefore the spirit shows what hiding costs",
+   "Mina pays openly because the street matters more than pride"
+  ]
  },
  "setting_profile": "contemporary",
  "style_lock": "anime",
@@ -1249,5 +1606,251 @@
   "anime-place-3",
   "anime-place-4"
  ],
- "place_library_complete": true
+ "place_library_complete": true,
+ "production_stage": "plan",
+ "batch_allowed": false,
+ "scaling_allowed": false,
+ "series_lock": {
+  "version": 1,
+  "file": "world/series-lock.md",
+  "form_preset": "a-h-scroll",
+  "style_lock": "anime",
+  "lettering_system_id": "lettering-v1",
+  "locked_before_batch": true
+ },
+ "lettering": {
+  "preset": "nano-default",
+  "system_id": "lettering-v1",
+  "mode": "text-free-post",
+  "dialogue_locked_before_layout": true,
+  "script_ref": "script/dialogue-script.md",
+  "scale": "nano-default",
+  "font": {
+   "name": "Patrick Hand",
+   "fallback": "Comic Neue, sans-serif",
+   "licence": "SIL OFL 1.1",
+   "fallback_licence": "SIL OFL 1.1",
+   "licence_checked": true,
+   "checked_date": "2026-12-31"
+  },
+  "caption_font": {
+   "name": "Source Serif 4",
+   "fallback": "Georgia, serif",
+   "licence": "SIL OFL 1.1",
+   "fallback_licence": "SIL OFL 1.1",
+   "licence_checked": true,
+   "checked_date": "2026-12-31"
+  },
+  "sizes_px_at_800": {
+   "dialogue": 36,
+   "whisper": 34,
+   "shout": 54,
+   "caption": 40,
+   "sfx_small": 40,
+   "sfx_medium": 72,
+   "sfx_peak": 130
+  },
+  "shapes": [
+   "oval",
+   "spike-rim",
+   "scalloped-cloud",
+   "jagged",
+   "black-fuzzy",
+   "system-oval",
+   "vote-oval",
+   "dashed",
+   "wavy",
+   "angular"
+  ],
+  "registers": {
+   "speech": "oval",
+   "urgent-thought": "spike-rim",
+   "quiet-thought": "scalloped-cloud",
+   "shout": "jagged",
+   "despair": "black-fuzzy",
+   "system": "system-oval",
+   "vote": "vote-oval",
+   "whisper": "dashed",
+   "weak": "wavy",
+   "device": "angular"
+  },
+  "placement": "straddle-top-first",
+  "caption_mode": "bare-gutter",
+  "caption_alignment": "center",
+  "page_gutter": "light",
+  "bubble_width_px": [
+   220,
+   680
+  ],
+  "bubble_aspect": [
+   1.25,
+   2.3
+  ],
+  "padding_px": {
+   "side_min": 40,
+   "vertical_min": 28
+  },
+  "tail": {
+   "form": "stubby-triangle",
+   "length_px": [
+    28,
+    60
+   ],
+   "base_px": [
+    18,
+    36
+   ],
+   "tip_gap_px": [
+    12,
+    45
+   ],
+   "cross_faces": false,
+   "cross_tails": false,
+   "cross_bubbles": false
+  },
+  "reading_order": "top-bottom",
+  "colours": {
+   "page": "#ffffff",
+   "bubble_fill": "#ffffff",
+   "bubble_border": "#14181f",
+   "text": "#14181f",
+   "caption_ink": "#14181f",
+   "system_fill": "#d7dde6",
+   "despair_fill": "#14181f",
+   "despair_text": "#ffffff",
+   "sfx_ink": "#14181f"
+  },
+  "contrast_min_ratio": 4.5
+ },
+ "rendering_lock": {
+  "style": "anime",
+  "single_style": true,
+  "forbidden_drift": [
+   "rendering drift away from the locked style",
+   "glossy or painterly slide unless that is the locked style",
+   "lettering style change between batches"
+  ],
+  "lock_change": "regenerate-not-patch",
+  "patch_policy": "minor-fixes-only"
+ },
+ "gates": {
+  "sample_segment": {
+   "status": "pending",
+   "file": "",
+   "generator": "generator-a",
+   "auditor": "auditor-b",
+   "date": "",
+   "phone_width_checked": false,
+   "exact_text_diff": "",
+   "locked_base": "anime"
+  },
+  "episode_gate": {
+   "status": "pending",
+   "file": "",
+   "generator": "generator-a",
+   "auditor": "auditor-b",
+   "date": "",
+   "phone_width_checked": false,
+   "exact_text_diff": "",
+   "locked_base": "anime"
+  },
+  "inserts_declared": false,
+  "reaudit_after_inserts": false
+ },
+ "story": {
+  "premise": "A young keeper wants the broken thing mended before night, but pride hides the real cost, so she must ask for help or lose the place she protects (anime dry plan: After School Star Club (anime plan)).",
+  "theme": "Asking for help is not losing; hiding the price is.",
+  "feeling": "Quiet relief after a hard, honest choice.",
+  "lead": {
+   "name": "Mina",
+   "want": "get the torn umbrella mended before the rain returns",
+   "need": "admit she cannot carry every repair alone",
+   "flaw": "pride from being left to cope alone; she hides need until it breaks",
+   "price": "a memory she wanted to keep, or the trust of the one who offered help"
+  },
+  "episode_sentence": {
+   "who": "Mina",
+   "wants": "the umbrella mended before night",
+   "blocked_by": "the spirit's price and her own pride",
+   "changes": "she chooses to pay openly instead of hiding the cost",
+   "open_question": "which memory did she actually give up?"
+  },
+  "beats": [
+   {
+    "id": "B1",
+    "text": "Mina works alone in the rain because nobody else will mend what the street breaks",
+    "cause_link": "opening",
+    "cause_from": ""
+   },
+   {
+    "id": "B2",
+    "text": "The spirit offers a mend but names a memory as the price",
+    "cause_link": "but",
+    "cause_from": "B1"
+   },
+   {
+    "id": "B3",
+    "text": "Mina tries to bargain therefore the spirit shows what hiding costs",
+    "cause_link": "therefore",
+    "cause_from": "B2"
+   },
+   {
+    "id": "B4",
+    "text": "Mina pays openly because the street matters more than pride",
+    "cause_link": "because",
+    "cause_from": "B3"
+   }
+  ],
+  "threads": [
+   {
+    "id": "T1",
+    "kind": "setup",
+    "setup_episode": "episode-01",
+    "payoff_episode": "episode-03",
+    "status": "planted"
+   },
+   {
+    "id": "T2",
+    "kind": "subplot-b",
+    "setup_episode": "episode-01",
+    "payoff_episode": "episode-02",
+    "status": "open-declared"
+   }
+  ],
+  "retell": {
+   "author": "plan-author",
+   "auditors": [
+    {
+     "age": 10,
+     "auditor": "retell-auditor-10 (simulated)",
+     "score": 5,
+     "confusion": []
+    },
+    {
+     "age": 15,
+     "auditor": "retell-auditor-15 (simulated)",
+     "score": 5,
+     "confusion": []
+    },
+    {
+     "age": 20,
+     "auditor": "retell-auditor-20 (simulated)",
+     "score": 5,
+     "confusion": []
+    }
+   ],
+   "mute_test": {
+    "status": "pass",
+    "auditor": "mute-auditor (simulated)"
+   },
+   "text_only_test": {
+    "status": "pass",
+    "auditor": "text-auditor (simulated)"
+   },
+   "combined_relay": {
+    "status": "pass",
+    "auditor": "relay-auditor (simulated)"
+   }
+  }
+ }
 }

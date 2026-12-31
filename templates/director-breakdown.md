@@ -16,6 +16,8 @@ never changes words.
   between them: leave, route landmark, arrive/enter, establishing
   panel; follows top-view maps/routes, no teleporting):
 - Named silence beats (wide white gap, no sound effect):
+- Light-as-emotion map (one dominant feeling per scene):
+- Named silence beats (wide gutter, no bubbles/caption/SFX):
 - Hero frames:
 - Transition vocabulary (keep it limited):
 
@@ -78,5 +80,6 @@ TODO: but/therefore chain checked scene by scene. No "and then" jumps.
       the panel's situation / place_state crowd defines it
 - [ ] Place-state changes each have a story beat or captioned skip
 - [ ] Reveal timing planned; first visible clue after each pause named
+- [ ] Dialogue locked before layout; bubble_space reserved per panel
 - [ ] Layout guide attached for complex geometry, or boxes stated
 - [ ] No planning marks or labels planned into final art

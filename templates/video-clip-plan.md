@@ -61,3 +61,13 @@ scarce.
 - [ ] One generation per planned clip; fixes in edit first
 - [ ] Motion synced to dialogue; no slideshow
 - [ ] Owner approves final cut before any upload
+
+## Motion design per clip (handoff fields)
+
+| id | motion verb (impact/directional/reveal/organic/mechanical) | ease (out enter / in exit / in-out move) | build-breathe-resolve timing | transition meaning | audio layers |
+|---|---|---|---|---|---|
+| V01 | TODO | TODO | TODO | TODO | dialogue / music / ambient / effects |
+
+No motion verb means the shot is not designed. Exit speed and
+direction match the next clip's entry. Stillness after motion is
+a choice, recorded, not a default.

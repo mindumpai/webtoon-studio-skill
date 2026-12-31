@@ -1,8 +1,17 @@
-# Genre, world, style, medium: four separate axes
+# Genre, world, style, medium: four separate axes (axes owner)
 
-A series is not one label. Lock four axes at intake, because each
-controls different checks and mixing them is how a fantasy plan gets
-judged as drama and passes with no world rules.
+Single-owner file: this file owns the setting/style/medium axes
+only. Genre density/ending is owned by adaptive-genre-profiles.md;
+rendering and lettering rules by
+design-structure-lettering-writing.md; conflicts follow the ONE
+governing order in SKILL.md.
+
+A series is not one label. Lock four axes at intake in the LOCK
+sheet, because each controls different checks and mixing them is
+how a fantasy plan gets judged as drama and passes with no world
+rules. Style is one lock per series: painterly or cinematic is a
+lock choice made before the sample, never drift or a mid-episode
+patch.
 
 | Axis | Field | Values | Controls |
 |---|---|---|---|

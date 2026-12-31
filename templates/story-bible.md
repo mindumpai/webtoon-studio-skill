@@ -1,20 +1,43 @@
 # Story bible: TODO series title
 
-The owner's world law in this file beats older bibles, research, and
-proposals. Proposals stay labelled "proposed, awaiting pick" until the
-owner chooses. Record conflict winners here; mark losers superseded.
+Conflicts follow the ONE governing order in SKILL.md: owner pick,
+then the series LOCK sheet (world/series-lock.md), then STOP gates.
+Proposals stay labelled "proposed, awaiting pick" until the owner
+chooses. Record conflict winners on the LOCK sheet; mark losers
+superseded.
+
+
+## Story lock (before sheets, places, panels, or generation)
+
+Owner: references/story-first.md. All fields filled and retell
+gates passed before any sheet or art work starts.
+
+- Premise (one plain sentence): TODO person wants goal, but flaw
+  or world forces price, so they must learn need or lose stake.
+- Theme: TODO. Feeling the reader leaves with: TODO.
+- Ending image: TODO. Opening image it answers: TODO.
+- Lead card: want TODO / need TODO / flaw (wound + false belief)
+  TODO / price TODO / arc type TODO.
+- Five stages, season: normal, break, try-and-pay, choice, new
+  normal: TODO one line each. Arc and episode rows live in
+  beat-sheet.md per arc/episode.
+- Subplots: B story TODO; C-runners (max 2) TODO.
+- Thread ledger: thread-ledger.md, audited both ways.
+- Retell audit: retell-audit.md, ages 10/15/20, confusion list
+  resolved, mute / text-only / combined relay recorded.
+- Human-touch specifics: lived detail, inconvenient habit,
+  relationship shorthand, wrong-but-understandable decision.
 
 ## World in one line
 
 TODO
 
-## Locks (copied from intake, held every episode)
+## Locks (governing copy: world/series-lock.md)
 
-- Form law:
-- Style law:
-- Episode length class:
-- Ending type:
-- Language pipeline:
+The LOCK sheet governs; this section is a pointer, not a second
+lock. LOCK version in force: TODO. Form, style/rendering,
+lettering law, caption budget, length ceiling, and language all
+live there, copied verbatim into every prompt.
 
 ## Geography map
 
@@ -83,3 +106,4 @@ TODO: content bans, readable logos or pseudo-text, drift to audit
       close-ups/angle views/day-night variants, situation notes
 - [ ] Light stated as a visual cause, one feeling per scene
 - [ ] Scale relations (character, door, object) consistent
+- [ ] LOCK sheet version matches segment plan locks

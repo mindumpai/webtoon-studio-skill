@@ -29,6 +29,16 @@ own profile, not against one universal shape.
 
 Conflict order stays: owner pick, world law, form law, style law,
 then profile, then guide heuristics.
+Single-owner file: this file owns genre density, silent ratio,
+dialogue load, and ending type only. Conflicts follow the ONE
+governing order in SKILL.md; a genre profile never overrides the
+LOCK sheet, STOP gates, form geometry, or lettering law. Profile
+settings are flexible within those laws; deviations need a
+structured waiver in `adaptation_notes` ({rule, reason,
+compensation, approved_by}), never silent drift. Silent means no
+bubbles, no caption, and no SFX; dialogue panels are at least 50%
+of an episode unless a structured caption-ratio waiver is recorded
+(sparse horror below is the honest waiver case).
 
 ## Decision matrix (pick profile by what episode 1 delivers)
 
@@ -78,7 +88,10 @@ small absurd escalation; hard cliffhanger only with adaptation note
 Fewer panels, darkness/negative space, long pause/scene gaps,
 delayed reveal, ordinary place then small wrong detail, repeated
 approach, partial reveal, reaction, final wrong detail. Sparse
-dialogue; silent ratio at least 40%. Ending image scare, door
+dialogue; silent ratio at least 40%, which cannot also meet the
+50% dialogue-panel floor, so horror plans record a structured
+caption-ratio waiver with compensation (readable close faces,
+off-camera caption before the reveal). Ending image scare, door
 opened, figure closer. Scare must reveal rule, identity, cost, or
 proximity, never shock alone.
 
@@ -107,16 +120,20 @@ Segment plan carries:
   (empty change = filler, FAIL); ending_type from taxonomy
   (danger|revelation|dilemma|interrupted|twist|emotional|soft);
   recap_panels <= 15% of total.
-- `adaptation_notes`: list of deliberate deviations + reason.
-  A deviation with a note is adaptation; without a note it is drift.
+- `adaptation_notes`: structured waivers only, {rule, reason,
+  compensation, approved_by}, rule exactly one of ending, silent,
+  dialogue, length, caption-ratio, group-wide. A keyword note
+  waives nothing.
 
 ## How the agent applies this
 
 1. Intake: ask genre promise, audience, update cadence, ending
    preference; read back profile pick for confirmation.
 2. Plan episode job and ending type before paneling.
-3. Panel with profile density/gap/dialogue settings inside form law.
-4. Validate: form anti-stiff + profile ranges + episode job.
+3. Panel with profile density/dialogue settings inside the LOCK
+   sheet, form geometry, and lettering law.
+4. Validate: locks, form, lettering, profile ranges, episode job,
+   and stage gates.
 5. Neutral audit checks promise delivery and change, not only art.
 6. Next episode pays the ending question in panels 1-3, visual
    reminder only, then raises the next question.

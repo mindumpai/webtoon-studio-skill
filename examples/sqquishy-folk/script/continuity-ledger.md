@@ -29,13 +29,13 @@ cliffhanger state is the next episode's opening state.
 
 ## Risk list
 Identity drift in alternate forms, dryness sign consistency, bubble
-tails in white-space overheard panels.
+tails in-panel; off-camera voice as H caption.
 
 ## Checklist
 - [x] Cast identity matches sheets and registry, no sheet-less speaker
 - [x] Geography and screen-direction locks honoured
 - [x] Prop state chains unbroken, counts fixed
-- [x] Time and light changes captioned, captions unambiguous
+- [x] Time/light state ledgered; captions within budget, unambiguous
 - [x] Wardrobe and form states match segment by segment
 - [x] Hard bans respected, no logos or pseudo-text
 - [x] State changes ledgered and carried into the next episode

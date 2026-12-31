@@ -1,0 +1,1738 @@
+{
+ "form_preset": "a-h-scroll",
+ "canvas": {
+  "w": 800,
+  "segment_h": 3200,
+  "page": "white"
+ },
+ "ending": "cliffhanger",
+ "hook": {
+  "panels": [
+   1,
+   3
+  ],
+  "image": "keeper's hand on the last bell rope at dusk",
+  "open_question": "will Mina ring the last bell on time?"
+ },
+ "cliffhanger": {
+  "panels": [
+   10,
+   11
+  ],
+  "unresolved": "Jonah asks Mina to break the last-crossing rule before the bell ends",
+  "resolution": false
+ },
+ "title": "The Last Ferry Bell - Episode 1",
+ "segments": [
+  {
+   "file": "webtoon/01.png",
+   "beat": "hook: rain falls upward over night market",
+   "cause": "storm bell rings",
+   "consequence": "Mina sees impossible drip",
+   "panels": 3,
+   "panels_detail": [
+    {
+     "id": "P01",
+     "type": "A",
+     "w": 480,
+     "h": 140,
+     "gap_after_px": 420,
+     "gap_intent": "normal",
+     "shot": "wide",
+     "angle": "high",
+     "subjects": 0,
+     "characters": [],
+     "sheets_attached": [],
+     "place_id": "ferry-dock",
+     "bubbles": [],
+     "sfx": null,
+     "offset": "left",
+     "border": "thin-black",
+     "situation": "ferry dock scene at dusk",
+     "background_elements": [
+      {
+       "element": "bell post",
+       "relevance": "anchors the panel at the ferry dock so the place reads the same in every panel"
+      },
+      {
+       "element": "river",
+       "relevance": "shows the crossing Mina controls and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "dusk",
+      "weather": "clear",
+      "damage": "none",
+      "props": [
+       "bell post",
+       "ferry rope"
+      ],
+      "crowd": "keeper and one traveller only",
+      "layout": "bell post left, hut behind, river right, crossings left to right"
+     },
+     "place_reference_attached": "ferry-dock@v1",
+     "character_references_attached": [],
+     "reference_selection": [
+      {
+       "ref": "ferry-dock@v1#exterior-night",
+       "kind": "place",
+       "subject": "ferry-dock",
+       "view": "exterior-night",
+       "why": "the dusk exterior night view shown in this shot",
+       "role_number": 1
+      },
+      {
+       "ref": "ferry-dock#bell post",
+       "kind": "prop",
+       "subject": "bell post",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: bell post",
+       "role_number": 2
+      }
+     ],
+     "story_beat": "place strip establishes where and when",
+     "composition": "wide strip offset left, empty sky above rooftops",
+     "continuity_link": "opens the place before any face",
+     "camera_purpose": "establish place and mood",
+     "face_px_at_800": 0,
+     "caption": null,
+     "bubble_space": {
+      "reserved": false,
+      "reason": "silent or sound beat, no lettering in this panel"
+     },
+     "panel_spec": {
+      "subject": "no character in frame",
+      "subject_motion": "place strip establishes where and when",
+      "scene": "ferry-dock - hook: rain falls upward over night market (wide shot)",
+      "spatial_framing": "wide shot, panel 480x140 at 800 width",
+      "camera": "establish place and mood"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+    },
+    {
+     "id": "P02",
+     "type": "D",
+     "w": 460,
+     "h": 420,
+     "gap_after_px": 180,
+     "gap_intent": "quick",
+     "shot": "detail",
+     "angle": "eye",
+     "subjects": 1,
+     "characters": [
+      "Mina"
+     ],
+     "sheets_attached": [
+      "Mina@v1"
+     ],
+     "place_id": "ferry-dock",
+     "bubbles": [],
+     "sfx": null,
+     "offset": "right",
+     "border": "thin-black",
+     "situation": "ferry dock scene at dusk",
+     "background_elements": [
+      {
+       "element": "bell post",
+       "relevance": "anchors the panel at the ferry dock so the place reads the same in every panel"
+      },
+      {
+       "element": "river",
+       "relevance": "shows the crossing Mina controls and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "dusk",
+      "weather": "clear",
+      "damage": "none",
+      "props": [
+       "bell post",
+       "ferry rope"
+      ],
+      "crowd": "keeper and one traveller only",
+      "layout": "bell post left, hut behind, river right, crossings left to right"
+     },
+     "place_reference_attached": "ferry-dock@v1",
+     "character_references_attached": [
+      "Mina@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Mina@v1#three-quarter",
+       "kind": "character",
+       "subject": "Mina",
+       "view": "three-quarter",
+       "why": "Mina in frame at the three-quarter angle shown",
+       "role_number": 1
+      },
+      {
+       "ref": "ferry-dock@v1#exterior-night",
+       "kind": "place",
+       "subject": "ferry-dock",
+       "view": "exterior-night",
+       "why": "the dusk exterior night view shown in this shot",
+       "role_number": 2
+      },
+      {
+       "ref": "ferry-dock#bell post",
+       "kind": "prop",
+       "subject": "bell post",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: bell post",
+       "role_number": 3
+      }
+     ],
+     "story_beat": "detail insert shows the small wrong thing",
+     "composition": "close crop on hands and object, edge-cropped",
+     "continuity_link": "detail before reveal of the speaker",
+     "camera_purpose": "make the cost/object readable",
+     "face_px_at_800": 0,
+     "caption": null,
+     "bubble_space": {
+      "reserved": false,
+      "reason": "silent or sound beat, no lettering in this panel"
+     },
+     "panel_spec": {
+      "subject": "Mina",
+      "subject_motion": "detail insert shows the small wrong thing",
+      "scene": "ferry-dock - hook: rain falls upward over night market (detail shot)",
+      "spatial_framing": "detail shot, panel 460x420 at 800 width",
+      "camera": "make the cost/object readable"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+    },
+    {
+     "id": "P03",
+     "type": "C",
+     "w": 800,
+     "h": 800,
+     "gap_after_px": 550,
+     "gap_intent": "normal",
+     "shot": "close",
+     "angle": "eye",
+     "subjects": 1,
+     "characters": [
+      "Mina"
+     ],
+     "sheets_attached": [
+      "Mina@v1"
+     ],
+     "place_id": "ferry-dock",
+     "bubbles": [
+      {
+       "speaker": "Mina",
+       "type": "wavy",
+       "text": "Last bell of the season.",
+       "words": 5,
+       "lines": 2,
+       "w": 336,
+       "placement": "in-panel-top",
+       "tail_target": "Mina",
+       "tail_to": "mouth",
+       "reading_order": 1,
+       "register": "weak",
+       "h": 160,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "triangle",
+       "tail_length_px": 42,
+       "tail_base_px": 26,
+       "tail_tip_gap_px": 24
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black",
+     "situation": "ferry dock scene at dusk",
+     "background_elements": [
+      {
+       "element": "bell post",
+       "relevance": "anchors the panel at the ferry dock so the place reads the same in every panel"
+      },
+      {
+       "element": "river",
+       "relevance": "shows the crossing Mina controls and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "dusk",
+      "weather": "clear",
+      "damage": "none",
+      "props": [
+       "bell post",
+       "ferry rope"
+      ],
+      "crowd": "keeper and one traveller only",
+      "layout": "bell post left, hut behind, river right, crossings left to right"
+     },
+     "place_reference_attached": "ferry-dock@v1",
+     "character_references_attached": [
+      "Mina@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Mina@v1#three-quarter",
+       "kind": "character",
+       "subject": "Mina",
+       "view": "three-quarter",
+       "why": "Mina in frame at the three-quarter angle shown with the shock expression shown",
+       "expression": "shock",
+       "role_number": 1
+      },
+      {
+       "ref": "ferry-dock@v1#exterior-night",
+       "kind": "place",
+       "subject": "ferry-dock",
+       "view": "exterior-night",
+       "why": "the dusk exterior night view shown in this shot",
+       "role_number": 2
+      },
+      {
+       "ref": "ferry-dock#bell post",
+       "kind": "prop",
+       "subject": "bell post",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: bell post",
+       "role_number": 3
+      }
+     ],
+     "story_beat": "lead reacts to the impossible detail",
+     "composition": "close face, bubble reserved in upper panel space",
+     "continuity_link": "reaction causes the next question",
+     "camera_purpose": "show emotion at readable face size",
+     "face_px_at_800": 190,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "straddle-top",
+      "w": 336,
+      "h": 190,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Mina",
+      "subject_motion": "lead reacts to the impossible detail",
+      "scene": "ferry-dock - hook: rain falls upward over night market (close shot)",
+      "spatial_framing": "close shot, panel 800x800 at 800 width",
+      "camera": "show emotion at readable face size"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+    }
+   ]
+  },
+  {
+   "file": "webtoon/02.png",
+   "beat": "overheard spirit, tilted shock, torn umbrella detail",
+   "cause": "voice from ferry dock",
+   "consequence": "Mina follows sound",
+   "panels": 3,
+   "panels_detail": [
+    {
+     "id": "P04",
+     "type": "H",
+     "w": 0,
+     "h": 0,
+     "gap_after_px": 300,
+     "gap_intent": "normal",
+     "shot": "none",
+     "angle": "none",
+     "subjects": 0,
+     "characters": [],
+     "sheets_attached": [],
+     "place_id": "ferry-dock",
+     "bubbles": [],
+     "sfx": null,
+     "situation": "ferry dock scene at dusk",
+     "background_elements": [
+      {
+       "element": "bell post",
+       "relevance": "anchors the panel at the ferry dock so the place reads the same in every panel"
+      },
+      {
+       "element": "river",
+       "relevance": "shows the crossing Mina controls and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "dusk",
+      "weather": "clear",
+      "damage": "none",
+      "props": [
+       "bell post",
+       "ferry rope"
+      ],
+      "crowd": "keeper and one traveller only",
+      "layout": "bell post left, hut behind, river right, crossings left to right"
+     },
+     "place_reference_attached": "ferry-dock@v1",
+     "character_references_attached": [],
+     "reference_selection": [
+      {
+       "ref": "ferry-dock@v1#exterior-night",
+       "kind": "place",
+       "subject": "ferry-dock",
+       "view": "exterior-night",
+       "why": "the dusk exterior night view shown in this shot",
+       "role_number": 1
+      }
+     ],
+     "story_beat": "off-camera voice arrives before its speaker",
+     "composition": "narration-alone caption in white gutter, no art panel",
+     "continuity_link": "sound before source, listener next",
+     "camera_purpose": "delay the speaker reveal",
+     "face_px_at_800": 0,
+     "caption": {
+      "text": "\"Wait. Please wait.\"",
+      "kind": "off-camera",
+      "shape": "bare",
+      "placement": "gutter-above",
+      "speaker": "Jonah",
+      "words": 3,
+      "w": 460,
+      "reading_order": 1,
+      "mode": "bare-gutter",
+      "clearance_px": 64,
+      "lines": 1,
+      "alignment": "center"
+     },
+     "bubble_space": {
+      "reserved": true,
+      "zone": "white-gutter",
+      "w": 460,
+      "h": 90,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "no character in frame",
+      "subject_motion": "off-camera voice arrives before its speaker",
+      "scene": "ferry-dock - overheard spirit, tilted shock, torn umbrella detail (none shot)",
+      "spatial_framing": "none shot, panel 0x0 at 800 width",
+      "camera": "delay the speaker reveal"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+    },
+    {
+     "id": "P05",
+     "type": "E",
+     "w": 640,
+     "h": 650,
+     "gap_after_px": 200,
+     "gap_intent": "quick",
+     "shot": "close",
+     "angle": "low",
+     "subjects": 1,
+     "characters": [
+      "Mina"
+     ],
+     "sheets_attached": [
+      "Mina@v1"
+     ],
+     "place_id": "ferry-dock",
+     "bubbles": [
+      {
+       "speaker": "Mina",
+       "type": "oval",
+       "text": "The rule is the rule.",
+       "words": 5,
+       "lines": 2,
+       "w": 336,
+       "placement": "straddle-top",
+       "tail_target": "Mina",
+       "tail_to": "mouth",
+       "reading_order": 1,
+       "register": "speech",
+       "h": 160,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "triangle",
+       "tail_length_px": 42,
+       "tail_base_px": 26,
+       "tail_tip_gap_px": 24
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black",
+     "tilt_deg": 4,
+     "situation": "ferry dock scene at dusk",
+     "background_elements": [
+      {
+       "element": "bell post",
+       "relevance": "anchors the panel at the ferry dock so the place reads the same in every panel"
+      },
+      {
+       "element": "river",
+       "relevance": "shows the crossing Mina controls and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "dusk",
+      "weather": "clear",
+      "damage": "none",
+      "props": [
+       "bell post",
+       "ferry rope"
+      ],
+      "crowd": "keeper and one traveller only",
+      "layout": "bell post left, hut behind, river right, crossings left to right"
+     },
+     "place_reference_attached": "ferry-dock@v1",
+     "character_references_attached": [
+      "Mina@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Mina@v1#three-quarter",
+       "kind": "character",
+       "subject": "Mina",
+       "view": "three-quarter",
+       "why": "Mina in frame at the three-quarter angle shown with the neutral expression shown",
+       "expression": "neutral",
+       "role_number": 1
+      },
+      {
+       "ref": "ferry-dock@v1#exterior-night",
+       "kind": "place",
+       "subject": "ferry-dock",
+       "view": "exterior-night",
+       "why": "the dusk exterior night view shown in this shot",
+       "role_number": 2
+      },
+      {
+       "ref": "ferry-dock#bell post",
+       "kind": "prop",
+       "subject": "bell post",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: bell post",
+       "role_number": 3
+      }
+     ],
+     "story_beat": "tilted reaction, decision starts",
+     "composition": "tilted close face, bubble clear of eyes",
+     "continuity_link": "reaction pushes the lead to move",
+     "camera_purpose": "shock and choice in one face",
+     "face_px_at_800": 230,
+     "emotional_turn": true,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "straddle-top",
+      "w": 336,
+      "h": 190,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Mina",
+      "subject_motion": "tilted reaction, decision starts",
+      "scene": "ferry-dock - overheard spirit, tilted shock, torn umbrella detail (close shot)",
+      "spatial_framing": "close shot, panel 640x650 at 800 width",
+      "camera": "shock and choice in one face"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+    },
+    {
+     "id": "P06",
+     "type": "D",
+     "w": 420,
+     "h": 380,
+     "gap_after_px": 600,
+     "gap_intent": "pause",
+     "shot": "detail",
+     "angle": "high",
+     "subjects": 1,
+     "characters": [
+      "Jonah"
+     ],
+     "sheets_attached": [
+      "Jonah@v1"
+     ],
+     "place_id": "ferry-dock",
+     "bubbles": [],
+     "sfx": {
+      "text": "rope creak",
+      "placement": "gutter-before",
+      "source_next_panel": true,
+      "size_band": "small",
+      "size_px": 40,
+      "source": "the bell rope creaking in the next panel"
+     },
+     "offset": "left",
+     "border": "thin-black",
+     "situation": "ferry dock scene at dusk",
+     "background_elements": [
+      {
+       "element": "bell post",
+       "relevance": "anchors the panel at the ferry dock so the place reads the same in every panel"
+      },
+      {
+       "element": "river",
+       "relevance": "shows the crossing Mina controls and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "dusk",
+      "weather": "clear",
+      "damage": "none",
+      "props": [
+       "bell post",
+       "ferry rope"
+      ],
+      "crowd": "keeper and one traveller only",
+      "layout": "bell post left, hut behind, river right, crossings left to right"
+     },
+     "place_reference_attached": "ferry-dock@v1",
+     "character_references_attached": [
+      "Jonah@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Jonah@v1#three-quarter",
+       "kind": "character",
+       "subject": "Jonah",
+       "view": "three-quarter",
+       "why": "Jonah in frame at the three-quarter angle shown",
+       "role_number": 1
+      },
+      {
+       "ref": "ferry-dock@v1#exterior-night",
+       "kind": "place",
+       "subject": "ferry-dock",
+       "view": "exterior-night",
+       "why": "the dusk exterior night view shown in this shot",
+       "role_number": 2
+      },
+      {
+       "ref": "ferry-dock#bell post",
+       "kind": "prop",
+       "subject": "bell post",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: bell post",
+       "role_number": 3
+      }
+     ],
+     "story_beat": "detail insert, sound before source",
+     "composition": "detail crop, sound-first SFX before source panel",
+     "continuity_link": "cause shown before effect lands",
+     "camera_purpose": "detail and sound carry the turn",
+     "face_px_at_800": 0,
+     "caption": null,
+     "bubble_space": {
+      "reserved": false,
+      "reason": "silent or sound beat, no lettering in this panel"
+     },
+     "panel_spec": {
+      "subject": "Jonah",
+      "subject_motion": "detail insert, sound before source",
+      "scene": "ferry-dock - overheard spirit, tilted shock, torn umbrella detail (detail shot)",
+      "spatial_framing": "detail shot, panel 420x380 at 800 width",
+      "camera": "detail and sound carry the turn"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+    }
+   ]
+  },
+  {
+   "file": "webtoon/03.png",
+   "beat": "inset ferry dock, bargain dialogue, memory fade",
+   "cause": "spirit shows torn canopy",
+   "consequence": "price named: one memory",
+   "panels": 3,
+   "panels_detail": [
+    {
+     "id": "P07",
+     "type": "B",
+     "w": 620,
+     "h": 520,
+     "gap_after_px": 320,
+     "gap_intent": "normal",
+     "shot": "medium",
+     "angle": "eye",
+     "subjects": 2,
+     "characters": [
+      "Mina",
+      "Jonah"
+     ],
+     "sheets_attached": [
+      "Mina@v1",
+      "Jonah@v1"
+     ],
+     "place_id": "ferry-dock",
+     "bubbles": [
+      {
+       "speaker": "Jonah",
+       "type": "oval",
+       "text": "Medicine. For the far bank.",
+       "words": 5,
+       "lines": 1,
+       "w": 239,
+       "placement": "straddle-top",
+       "tail_target": "Jonah",
+       "tail_to": "mouth",
+       "reading_order": 1,
+       "register": "speech",
+       "h": 114,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "triangle",
+       "tail_length_px": 42,
+       "tail_base_px": 26,
+       "tail_tip_gap_px": 24
+      }
+     ],
+     "sfx": null,
+     "offset": "right",
+     "border": "thin-black",
+     "situation": "ferry dock scene at dusk",
+     "background_elements": [
+      {
+       "element": "bell post",
+       "relevance": "anchors the panel at the ferry dock so the place reads the same in every panel"
+      },
+      {
+       "element": "river",
+       "relevance": "shows the crossing Mina controls and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "dusk",
+      "weather": "clear",
+      "damage": "none",
+      "props": [
+       "bell post",
+       "ferry rope"
+      ],
+      "crowd": "keeper and one traveller only",
+      "layout": "bell post left, hut behind, river right, crossings left to right"
+     },
+     "place_reference_attached": "ferry-dock@v1",
+     "character_references_attached": [
+      "Mina@v1",
+      "Jonah@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Mina@v1#three-quarter",
+       "kind": "character",
+       "subject": "Mina",
+       "view": "three-quarter",
+       "why": "Mina in frame at the three-quarter angle shown",
+       "role_number": 1
+      },
+      {
+       "ref": "Jonah@v1#three-quarter",
+       "kind": "character",
+       "subject": "Jonah",
+       "view": "three-quarter",
+       "why": "Jonah in frame at the three-quarter angle shown",
+       "role_number": 2
+      },
+      {
+       "ref": "ferry-dock@v1#exterior-night",
+       "kind": "place",
+       "subject": "ferry-dock",
+       "view": "exterior-night",
+       "why": "the dusk exterior night view shown in this shot",
+       "role_number": 3
+      },
+      {
+       "ref": "ferry-dock#bell post",
+       "kind": "prop",
+       "subject": "bell post",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: bell post",
+       "role_number": 4
+      }
+     ],
+     "transition": {
+      "from": "ferry-dock",
+      "to": "ferry-dock",
+      "route": "follow the mapped route from ferry-dock past ferry-dock fixed landmark into ferry dock",
+      "landmarks": [
+       "ferry-dock fixed landmark",
+       "ferry dock fixed landmark"
+      ],
+      "establishing_beat": "wide establishing view of ferry dock on arrival, ferry dock fixed landmark in frame"
+     },
+     "story_beat": "two-shot, terms are named",
+     "composition": "inset medium two-shot, bubble above heads",
+     "continuity_link": "bargain terms cause the price panel",
+     "camera_purpose": "stage both speakers readable",
+     "face_px_at_800": 150,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "straddle-top",
+      "w": 239,
+      "h": 144,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Mina, Jonah",
+      "subject_motion": "two-shot, terms are named",
+      "scene": "ferry dock - inset ferry dock, bargain dialogue, memory fade (medium shot)",
+      "spatial_framing": "medium shot, panel 620x520 at 800 width",
+      "camera": "stage both speakers readable"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+    },
+    {
+     "id": "P08",
+     "type": "C",
+     "w": 800,
+     "h": 900,
+     "gap_after_px": 180,
+     "gap_intent": "quick",
+     "shot": "medium",
+     "angle": "profile",
+     "subjects": 2,
+     "characters": [
+      "Mina",
+      "Jonah"
+     ],
+     "sheets_attached": [
+      "Mina@v1",
+      "Jonah@v1"
+     ],
+     "place_id": "ferry-dock",
+     "bubbles": [
+      {
+       "speaker": "Jonah",
+       "type": "oval",
+       "text": "Then it crosses tonight.",
+       "words": 4,
+       "lines": 2,
+       "w": 336,
+       "placement": "straddle-top",
+       "tail_target": "Jonah",
+       "tail_to": "mouth",
+       "reading_order": 1,
+       "register": "speech",
+       "h": 160,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "triangle",
+       "tail_length_px": 42,
+       "tail_base_px": 26,
+       "tail_tip_gap_px": 24
+      },
+      {
+       "speaker": "Mina",
+       "type": "dashed",
+       "text": "You would break it?",
+       "words": 4,
+       "lines": 1,
+       "w": 239,
+       "placement": "in-panel-top",
+       "tail_target": "Mina",
+       "tail_to": "mouth",
+       "reading_order": 2,
+       "register": "whisper",
+       "h": 114,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "triangle",
+       "tail_length_px": 42,
+       "tail_base_px": 26,
+       "tail_tip_gap_px": 24
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black",
+     "situation": "ferry dock scene at dusk",
+     "background_elements": [
+      {
+       "element": "bell post",
+       "relevance": "anchors the panel at the ferry dock so the place reads the same in every panel"
+      },
+      {
+       "element": "river",
+       "relevance": "shows the crossing Mina controls and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "dusk",
+      "weather": "clear",
+      "damage": "none",
+      "props": [
+       "bell post",
+       "ferry rope"
+      ],
+      "crowd": "keeper and one traveller only",
+      "layout": "bell post left, hut behind, river right, crossings left to right"
+     },
+     "place_reference_attached": "ferry-dock@v1",
+     "character_references_attached": [
+      "Mina@v1",
+      "Jonah@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Mina@v1#three-quarter",
+       "kind": "character",
+       "subject": "Mina",
+       "view": "three-quarter",
+       "why": "Mina in frame at the three-quarter angle shown",
+       "role_number": 1
+      },
+      {
+       "ref": "Jonah@v1#three-quarter",
+       "kind": "character",
+       "subject": "Jonah",
+       "view": "three-quarter",
+       "why": "Jonah in frame at the three-quarter angle shown",
+       "role_number": 2
+      },
+      {
+       "ref": "ferry-dock@v1#exterior-night",
+       "kind": "place",
+       "subject": "ferry-dock",
+       "view": "exterior-night",
+       "why": "the dusk exterior night view shown in this shot",
+       "role_number": 3
+      },
+      {
+       "ref": "ferry-dock#bell post",
+       "kind": "prop",
+       "subject": "bell post",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: bell post",
+       "role_number": 4
+      }
+     ],
+     "story_beat": "dialogue exchange, price stated",
+     "composition": "full-width medium, two bubbles staggered top-down",
+     "continuity_link": "price causes the thought that follows",
+     "camera_purpose": "exchange with clear reading order",
+     "face_px_at_800": 150,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "straddle-top",
+      "w": 336,
+      "h": 304,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Mina, Jonah",
+      "subject_motion": "dialogue exchange, price stated",
+      "scene": "ferry dock - inset ferry dock, bargain dialogue, memory fade (medium shot)",
+      "spatial_framing": "medium shot, panel 800x900 at 800 width",
+      "camera": "exchange with clear reading order"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+    },
+    {
+     "id": "P09",
+     "type": "G",
+     "w": 700,
+     "h": 700,
+     "gap_after_px": 550,
+     "gap_intent": "normal",
+     "shot": "close",
+     "angle": "eye",
+     "subjects": 1,
+     "characters": [
+      "Mina"
+     ],
+     "sheets_attached": [
+      "Mina@v1"
+     ],
+     "place_id": "ferry-dock",
+     "bubbles": [
+      {
+       "speaker": "Mina",
+       "type": "scalloped-cloud",
+       "text": "Not for pride. Not again.",
+       "words": 5,
+       "lines": 2,
+       "w": 336,
+       "placement": "gutter-below",
+       "tail_target": "Mina",
+       "tail_to": "head",
+       "reading_order": 1,
+       "fill": "black",
+       "text_color": "white",
+       "register": "quiet-thought",
+       "h": 160,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "dotted-chain",
+       "tail_circles_px": [
+        18,
+        12,
+        8
+       ]
+      }
+     ],
+     "sfx": null,
+     "border": "fade",
+     "situation": "ferry dock scene at dusk",
+     "background_elements": [
+      {
+       "element": "bell post",
+       "relevance": "anchors the panel at the ferry dock so the place reads the same in every panel"
+      },
+      {
+       "element": "river",
+       "relevance": "shows the crossing Mina controls and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "dusk",
+      "weather": "clear",
+      "damage": "none",
+      "props": [
+       "bell post",
+       "ferry rope"
+      ],
+      "crowd": "keeper and one traveller only",
+      "layout": "bell post left, hut behind, river right, crossings left to right"
+     },
+     "place_reference_attached": "ferry-dock@v1",
+     "character_references_attached": [
+      "Mina@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Mina@v1#three-quarter",
+       "kind": "character",
+       "subject": "Mina",
+       "view": "three-quarter",
+       "why": "Mina in frame at the three-quarter angle shown with the neutral expression shown",
+       "expression": "neutral",
+       "role_number": 1
+      },
+      {
+       "ref": "ferry-dock@v1#exterior-night",
+       "kind": "place",
+       "subject": "ferry-dock",
+       "view": "exterior-night",
+       "why": "the dusk exterior night view shown in this shot",
+       "role_number": 2
+      },
+      {
+       "ref": "ferry-dock#bell post",
+       "kind": "prop",
+       "subject": "bell post",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: bell post",
+       "role_number": 3
+      }
+     ],
+     "transition": {
+      "from": "ferry-dock",
+      "to": "ferry-dock",
+      "route": "follow the mapped route from ferry dock past ferry dock fixed landmark into ferry-dock",
+      "landmarks": [
+       "ferry dock fixed landmark",
+       "ferry-dock fixed landmark"
+      ],
+      "establishing_beat": "wide establishing view of ferry-dock on arrival, ferry-dock fixed landmark in frame"
+     },
+     "story_beat": "thought panel, cost understood",
+     "composition": "fade panel close face, cloud thought in panel",
+     "continuity_link": "understanding causes the peak reveal",
+     "camera_purpose": "inner turn at emotional face size",
+     "face_px_at_800": 230,
+     "emotional_turn": true,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "white-gutter",
+      "w": 336,
+      "h": 190,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Mina",
+      "subject_motion": "thought panel, cost understood",
+      "scene": "ferry-dock - inset ferry dock, bargain dialogue, memory fade (close shot)",
+      "spatial_framing": "close shot, panel 700x700 at 800 width",
+      "camera": "inner turn at emotional face size"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+    }
+   ]
+  },
+  {
+   "file": "webtoon/04.png",
+   "beat": "tall peak spirit reveal, cliffhanger choice",
+   "cause": "canopy opens over market",
+   "consequence": "Mina must choose, unresolved",
+   "panels": 2,
+   "panels_detail": [
+    {
+     "id": "P10",
+     "type": "F",
+     "w": 800,
+     "h": 1400,
+     "gap_after_px": 550,
+     "gap_intent": "pause",
+     "shot": "wide",
+     "angle": "low",
+     "subjects": 2,
+     "characters": [
+      "Mina",
+      "Jonah"
+     ],
+     "sheets_attached": [
+      "Mina@v1",
+      "Jonah@v1"
+     ],
+     "place_id": "ferry-dock",
+     "bubbles": [],
+     "sfx": null,
+     "border": "none",
+     "reveal_lower_pct": 40,
+     "power": {
+      "user": "Jonah",
+      "form": "rain canopy",
+      "cost": "one memory",
+      "state_change": "rain stops over market"
+     },
+     "situation": "ferry dock scene at dusk",
+     "background_elements": [
+      {
+       "element": "bell post",
+       "relevance": "anchors the panel at the ferry dock so the place reads the same in every panel"
+      },
+      {
+       "element": "river",
+       "relevance": "shows the crossing Mina controls and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "dusk",
+      "weather": "clear",
+      "damage": "none",
+      "props": [
+       "bell post",
+       "ferry rope"
+      ],
+      "crowd": "keeper and one traveller only",
+      "layout": "bell post left, hut behind, river right, crossings left to right"
+     },
+     "place_reference_attached": "ferry-dock@v1",
+     "character_references_attached": [
+      "Mina@v1",
+      "Jonah@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Mina@v1#full-body",
+       "kind": "character",
+       "subject": "Mina",
+       "view": "full-body",
+       "why": "Mina in frame at the full-body angle shown",
+       "role_number": 1
+      },
+      {
+       "ref": "Jonah@v1#full-body",
+       "kind": "character",
+       "subject": "Jonah",
+       "view": "full-body",
+       "why": "Jonah in frame at the full-body angle shown",
+       "role_number": 2
+      },
+      {
+       "ref": "ferry-dock@v1#exterior-night",
+       "kind": "place",
+       "subject": "ferry-dock",
+       "view": "exterior-night",
+       "why": "the dusk exterior night view shown in this shot",
+       "role_number": 3
+      },
+      {
+       "ref": "ferry-dock#bell post",
+       "kind": "prop",
+       "subject": "bell post",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: bell post",
+       "role_number": 4
+      }
+     ],
+     "transition": {
+      "from": "ferry-dock",
+      "to": "ferry-dock",
+      "route": "follow the mapped route from ferry-dock past ferry-dock fixed landmark into ferry-dock",
+      "landmarks": [
+       "ferry-dock fixed landmark",
+       "ferry-dock fixed landmark"
+      ],
+      "establishing_beat": "wide establishing view of ferry-dock on arrival, ferry-dock fixed landmark in frame"
+     },
+     "story_beat": "tall peak reveal, power shown",
+     "composition": "borderless tall panel, reveal in lower forty percent",
+     "continuity_link": "reveal forces the final choice",
+     "camera_purpose": "scale and threat in one image",
+     "face_px_at_800": 90,
+     "establishing": true,
+     "caption": null,
+     "bubble_space": {
+      "reserved": false,
+      "reason": "silent or sound beat, no lettering in this panel"
+     },
+     "panel_spec": {
+      "subject": "Mina, Jonah",
+      "subject_motion": "tall peak reveal, power shown",
+      "scene": "ferry-dock - tall peak spirit reveal, cliffhanger choice (wide shot)",
+      "spatial_framing": "wide shot, panel 800x1400 at 800 width",
+      "camera": "scale and threat in one image"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+    },
+    {
+     "id": "P11",
+     "type": "C",
+     "w": 800,
+     "h": 700,
+     "gap_after_px": 120,
+     "gap_intent": "quick",
+     "shot": "ecu",
+     "angle": "eye",
+     "subjects": 2,
+     "characters": [
+      "Mina",
+      "Jonah"
+     ],
+     "sheets_attached": [
+      "Mina@v1",
+      "Jonah@v1"
+     ],
+     "place_id": "ferry-dock",
+     "bubbles": [
+      {
+       "speaker": "Jonah",
+       "type": "jagged",
+       "text": "Ring it late. I will answer.",
+       "words": 6,
+       "lines": 2,
+       "w": 336,
+       "placement": "in-panel-top",
+       "tail_target": "Jonah",
+       "tail_to": "mouth",
+       "reading_order": 1,
+       "register": "shout",
+       "h": 160,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "triangle",
+       "tail_length_px": 42,
+       "tail_base_px": 26,
+       "tail_tip_gap_px": 24
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black",
+     "situation": "ferry dock scene at dusk",
+     "background_elements": [
+      {
+       "element": "bell post",
+       "relevance": "anchors the panel at the ferry dock so the place reads the same in every panel"
+      },
+      {
+       "element": "river",
+       "relevance": "shows the crossing Mina controls and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "dusk",
+      "weather": "clear",
+      "damage": "none",
+      "props": [
+       "bell post",
+       "ferry rope"
+      ],
+      "crowd": "keeper and one traveller only",
+      "layout": "bell post left, hut behind, river right, crossings left to right"
+     },
+     "place_reference_attached": "ferry-dock@v1",
+     "character_references_attached": [
+      "Mina@v1",
+      "Jonah@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Mina@v1#three-quarter",
+       "kind": "character",
+       "subject": "Mina",
+       "view": "three-quarter",
+       "why": "Mina in frame at the three-quarter angle shown with the neutral expression shown",
+       "expression": "neutral",
+       "role_number": 1
+      },
+      {
+       "ref": "Jonah@v1#three-quarter",
+       "kind": "character",
+       "subject": "Jonah",
+       "view": "three-quarter",
+       "why": "Jonah in frame at the three-quarter angle shown with the shock expression shown",
+       "expression": "shock",
+       "role_number": 2
+      },
+      {
+       "ref": "ferry-dock@v1#exterior-night",
+       "kind": "place",
+       "subject": "ferry-dock",
+       "view": "exterior-night",
+       "why": "the dusk exterior night view shown in this shot",
+       "role_number": 3
+      },
+      {
+       "ref": "ferry-dock#bell post",
+       "kind": "prop",
+       "subject": "bell post",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: bell post",
+       "role_number": 4
+      }
+     ],
+     "story_beat": "cliffhanger choice, unresolved",
+     "composition": "extreme close face, spiky shout in panel",
+     "continuity_link": "choice left open for next episode",
+     "camera_purpose": "end on face and question",
+     "face_px_at_800": 270,
+     "emotional_turn": true,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "straddle-top",
+      "w": 336,
+      "h": 190,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Mina, Jonah",
+      "subject_motion": "cliffhanger choice, unresolved",
+      "scene": "ferry-dock - tall peak spirit reveal, cliffhanger choice (ecu shot)",
+      "spatial_framing": "ecu shot, panel 800x700 at 800 width",
+      "camera": "end on face and question"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+    }
+   ]
+  }
+ ],
+ "total_panels": 11,
+ "genre_profile": "drama",
+ "episode_job": {
+  "question": "will Mina break her own last-crossing rule for Jonah?",
+  "change": "Mina rings late on purpose and owns the choice",
+  "ending_type": "dilemma",
+  "recap_panels": 0,
+  "ending": "the episode ends on the bell still swinging after the late crossing, cost owned openly",
+  "causality": [
+   "Mina prepares the last bell alone because the season ends at dusk tonight",
+   "Jonah arrives late but his satchel holds winter medicine for the far bank",
+   "Mina refuses by the rule therefore Jonah shows her the medicine bottles",
+   "Mina rings late on purpose because people matter more than a clean record"
+  ]
+ },
+ "places": [
+  {
+   "place_id": "ferry-dock",
+   "name": "ferry dock",
+   "sheet": "places/sheets/ferry-dock.md",
+   "status": "locked",
+   "version": 1,
+   "fixed_elements": [
+    "bell post",
+    "hut",
+    "river",
+    "far bank landing"
+   ],
+   "state": {
+    "time": "dusk",
+    "weather": "clear",
+    "damage": "none",
+    "props": [
+     "bell post",
+     "ferry rope"
+    ],
+    "crowd": "keeper and one traveller only",
+    "layout": "bell post left, hut behind, river right, crossings left to right"
+   },
+   "library": {
+    "top_view_map": "places/library/ferry-dock-library.md#top-view-map",
+    "close_ups": [
+     "places/library/ferry-dock-library.md#close-ups"
+    ],
+    "angle_views": [
+     "places/library/ferry-dock-library.md#angle-views",
+     "places/library/ferry-dock-library.md#angle-views-reverse"
+    ],
+    "interior": {
+     "not_applicable": "open-air place; no interior view appears in the story"
+    },
+    "exterior": "places/library/ferry-dock-library.md#exterior",
+    "day_variant": "places/library/ferry-dock-library.md#day-variant",
+    "night_variant": "places/library/ferry-dock-library.md#night-variant"
+   },
+   "situations": [
+    "ferry dock scene at dusk"
+   ],
+   "detail_elements": [
+    "bell post",
+    "hut",
+    "river",
+    "far bank landing",
+    "ferry rope"
+   ],
+   "planned_variants": [
+    "day",
+    "night"
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "identity_block": "Mina, adult woman, tall and broad-shouldered, deep teal work coat with brass buttons, grey-streaked black hair in a low braid, round brass bell-key on a cord at her waist, calm heavy movements.",
+   "name": "Mina",
+   "palette": [
+    "#14555a",
+    "#c9a227",
+    "#2b2b2b"
+   ],
+   "role": "lead, ferry keeper",
+   "sheet": "characters/sheets/mina.md",
+   "status": "locked",
+   "version": 1,
+   "voice": "low, unhurried, few words",
+   "main": true,
+   "reference_pack": {
+    "front": "characters/references/mina/reference-pack.md#front",
+    "side": "characters/references/mina/reference-pack.md#side",
+    "back": "characters/references/mina/reference-pack.md#back",
+    "three_quarter": "characters/references/mina/reference-pack.md#three-quarter",
+    "close_face": "characters/references/mina/reference-pack.md#close-face",
+    "full_body": "characters/references/mina/reference-pack.md#full-body",
+    "expressions": [
+     "neutral",
+     "joy",
+     "anger",
+     "grief",
+     "shock",
+     "fear"
+    ],
+    "poses_actions": [
+     "idle",
+     "signature action",
+     "weakened"
+    ],
+    "scale_vs_others": "Mina at locked height and mass against the rest of the cast lineup",
+    "outfit_variants": [
+     "locked outfit from the character sheet"
+    ],
+    "signature_details": [
+     "signature details locked on the sheet"
+    ],
+    "do_drift": [
+     "expression and pose variation within the pack"
+    ],
+    "dont_drift": [
+     "no change to silhouette, palette, or signature details"
+    ]
+   }
+  },
+  {
+   "identity_block": "Jonah, adult man, slight and quick, rust-red scarf, patched brown satchel held with both hands, short curly hair, fast light movements with springy overshoot.",
+   "name": "Jonah",
+   "palette": [
+    "#a63d2a",
+    "#6b4a2f",
+    "#e8dcc8"
+   ],
+   "role": "support, late traveller",
+   "sheet": "characters/sheets/jonah.md",
+   "status": "locked",
+   "version": 1,
+   "voice": "quick, breathless, apologetic",
+   "main": false,
+   "reference_pack": {
+    "front": "characters/references/jonah/reference-pack.md#front",
+    "side": "characters/references/jonah/reference-pack.md#side",
+    "back": "characters/references/jonah/reference-pack.md#back",
+    "three_quarter": "characters/references/jonah/reference-pack.md#three-quarter",
+    "close_face": "characters/references/jonah/reference-pack.md#close-face",
+    "full_body": "characters/references/jonah/reference-pack.md#full-body",
+    "expressions": [
+     "neutral",
+     "joy",
+     "anger",
+     "grief",
+     "shock",
+     "fear"
+    ],
+    "poses_actions": [
+     "idle",
+     "signature action",
+     "weakened"
+    ],
+    "scale_vs_others": "Jonah at locked height and mass against the rest of the cast lineup",
+    "outfit_variants": [
+     "locked outfit from the character sheet"
+    ],
+    "signature_details": [
+     "signature details locked on the sheet"
+    ],
+    "do_drift": [
+     "expression and pose variation within the pack"
+    ],
+    "dont_drift": [
+     "no change to silhouette, palette, or signature details"
+    ]
+   }
+  }
+ ],
+ "planned_places": [
+  "ferry-dock"
+ ],
+ "place_library_complete": true,
+ "setting_profile": "mythic",
+ "style_lock": "flat",
+ "medium": "scroll",
+ "production_stage": "plan",
+ "batch_allowed": false,
+ "scaling_allowed": false,
+ "series_lock": {
+  "version": 1,
+  "file": "world/series-lock.md",
+  "form_preset": "a-h-scroll",
+  "style_lock": "flat",
+  "lettering_system_id": "lettering-v1",
+  "locked_before_batch": true
+ },
+ "lettering": {
+  "preset": "nano-default",
+  "system_id": "lettering-v1",
+  "mode": "text-free-post",
+  "dialogue_locked_before_layout": true,
+  "script_ref": "script/dialogue-script.md",
+  "scale": "nano-default",
+  "font": {
+   "name": "Patrick Hand",
+   "fallback": "Comic Neue, sans-serif",
+   "licence": "SIL OFL 1.1",
+   "fallback_licence": "SIL OFL 1.1",
+   "licence_checked": true,
+   "checked_date": "2026-12-31"
+  },
+  "caption_font": {
+   "name": "Source Serif 4",
+   "fallback": "Georgia, serif",
+   "licence": "SIL OFL 1.1",
+   "fallback_licence": "SIL OFL 1.1",
+   "licence_checked": true,
+   "checked_date": "2026-12-31"
+  },
+  "sizes_px_at_800": {
+   "dialogue": 36,
+   "whisper": 34,
+   "shout": 54,
+   "caption": 40,
+   "sfx_small": 40,
+   "sfx_medium": 72,
+   "sfx_peak": 130
+  },
+  "shapes": [
+   "oval",
+   "spike-rim",
+   "scalloped-cloud",
+   "jagged",
+   "black-fuzzy",
+   "system-oval",
+   "vote-oval",
+   "dashed",
+   "wavy",
+   "angular"
+  ],
+  "registers": {
+   "speech": "oval",
+   "urgent-thought": "spike-rim",
+   "quiet-thought": "scalloped-cloud",
+   "shout": "jagged",
+   "despair": "black-fuzzy",
+   "system": "system-oval",
+   "vote": "vote-oval",
+   "whisper": "dashed",
+   "weak": "wavy",
+   "device": "angular"
+  },
+  "placement": "straddle-top-first",
+  "caption_mode": "bare-gutter",
+  "caption_alignment": "center",
+  "page_gutter": "light",
+  "bubble_width_px": [
+   220,
+   680
+  ],
+  "bubble_aspect": [
+   1.25,
+   2.3
+  ],
+  "padding_px": {
+   "side_min": 40,
+   "vertical_min": 28
+  },
+  "tail": {
+   "form": "stubby-triangle",
+   "length_px": [
+    28,
+    60
+   ],
+   "base_px": [
+    18,
+    36
+   ],
+   "tip_gap_px": [
+    12,
+    45
+   ],
+   "cross_faces": false,
+   "cross_tails": false,
+   "cross_bubbles": false
+  },
+  "reading_order": "top-bottom",
+  "colours": {
+   "page": "#ffffff",
+   "bubble_fill": "#ffffff",
+   "bubble_border": "#14181f",
+   "text": "#14181f",
+   "caption_ink": "#14181f",
+   "system_fill": "#d7dde6",
+   "despair_fill": "#14181f",
+   "despair_text": "#ffffff",
+   "sfx_ink": "#14181f"
+  },
+  "contrast_min_ratio": 4.5
+ },
+ "rendering_lock": {
+  "style": "flat",
+  "single_style": true,
+  "forbidden_drift": [
+   "rendering drift away from the locked style",
+   "glossy or painterly slide unless that is the locked style",
+   "lettering style change between batches"
+  ],
+  "lock_change": "regenerate-not-patch",
+  "patch_policy": "minor-fixes-only"
+ },
+ "gates": {
+  "sample_segment": {
+   "status": "pass",
+   "file": "webtoon/blind-audit.md",
+   "generator": "generator-rin",
+   "auditor": "auditor-sam",
+   "date": "2026-12-30",
+   "phone_width_checked": true,
+   "exact_text_diff": "zero",
+   "locked_base": "flat"
+  },
+  "episode_gate": {
+   "status": "pass",
+   "file": "webtoon/blind-audit.md",
+   "generator": "generator-rin",
+   "auditor": "auditor-sam",
+   "date": "2026-12-31",
+   "phone_width_checked": true,
+   "exact_text_diff": "zero",
+   "locked_base": "flat"
+  },
+  "inserts_declared": false,
+  "reaudit_after_inserts": false
+ },
+ "story": {
+  "premise": "Ferry keeper Mina must ring the last bell of the season at dusk, but late traveller Jonah begs one crossing with winter medicine in his satchel, so Mina must choose the rule she keeps or the person in front of her.",
+  "theme": "A rule kept without mercy stops protecting anyone.",
+  "feeling": "Quiet relief after a hard, honest choice.",
+  "lead": {
+   "name": "Mina",
+   "want": "ring the last bell on time and close the season cleanly",
+   "need": "admit the rule exists to serve people, not replace judgement",
+   "flaw": "she hides behind the rule because breaking it once cost her dearly",
+   "price": "her clean record as keeper, or Jonah's medicine arriving too late"
+  },
+  "episode_sentence": {
+   "who": "Mina",
+   "wants": "to close the season by the rule",
+   "blocked_by": "Jonah's late arrival and the medicine in his satchel",
+   "changes": "she rings late on purpose and owns the choice openly",
+   "open_question": "what will the harbour master do when he hears?"
+  },
+  "beats": [
+   {
+    "id": "B1",
+    "text": "Mina prepares the last bell alone because the season ends at dusk tonight",
+    "cause_link": "opening",
+    "cause_from": ""
+   },
+   {
+    "id": "B2",
+    "text": "Jonah arrives late but his satchel holds winter medicine for the far bank",
+    "cause_link": "but",
+    "cause_from": "B1"
+   },
+   {
+    "id": "B3",
+    "text": "Mina refuses by the rule therefore Jonah shows her the medicine bottles",
+    "cause_link": "therefore",
+    "cause_from": "B2"
+   },
+   {
+    "id": "B4",
+    "text": "Mina rings late on purpose because people matter more than a clean record",
+    "cause_link": "because",
+    "cause_from": "B3"
+   }
+  ],
+  "threads": [
+   {
+    "id": "T1",
+    "kind": "setup",
+    "setup_episode": "episode-01",
+    "payoff_episode": "episode-03",
+    "status": "planted"
+   },
+   {
+    "id": "T2",
+    "kind": "subplot-b",
+    "setup_episode": "episode-01",
+    "payoff_episode": "episode-02",
+    "status": "open-declared"
+   }
+  ],
+  "retell": {
+   "author": "plan-author",
+   "auditors": [
+    {
+     "age": 10,
+     "auditor": "retell-auditor-10 (simulated)",
+     "score": 5,
+     "confusion": []
+    },
+    {
+     "age": 15,
+     "auditor": "retell-auditor-15 (simulated)",
+     "score": 5,
+     "confusion": []
+    },
+    {
+     "age": 20,
+     "auditor": "retell-auditor-20 (simulated)",
+     "score": 5,
+     "confusion": []
+    }
+   ],
+   "mute_test": {
+    "status": "pass",
+    "auditor": "mute-auditor (simulated)"
+   },
+   "text_only_test": {
+    "status": "pass",
+    "auditor": "text-auditor (simulated)"
+   },
+   "combined_relay": {
+    "status": "pass",
+    "auditor": "relay-auditor (simulated)"
+   }
+  }
+ }
+}

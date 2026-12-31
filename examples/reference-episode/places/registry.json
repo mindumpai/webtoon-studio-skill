@@ -1,0 +1,63 @@
+{
+  "registry_version": 1,
+  "places": [
+    {
+      "place_id": "ferry-dock",
+      "name": "ferry dock",
+      "sheet": "places/sheets/ferry-dock.md",
+      "status": "locked",
+      "version": 1,
+      "fixed_elements": [
+        "bell post",
+        "hut",
+        "river",
+        "far bank landing"
+      ],
+      "state": {
+        "time": "dusk",
+        "weather": "clear",
+        "damage": "none",
+        "props": [
+          "bell post",
+          "ferry rope"
+        ],
+        "crowd": "keeper and one traveller only",
+        "layout": "bell post left, hut behind, river right, crossings left to right"
+      },
+      "library": {
+        "top_view_map": "places/library/ferry-dock-library.md#top-view-map",
+        "close_ups": [
+          "places/library/ferry-dock-library.md#close-ups"
+        ],
+        "angle_views": [
+          "places/library/ferry-dock-library.md#angle-views",
+          "places/library/ferry-dock-library.md#angle-views-reverse"
+        ],
+        "interior": {
+          "not_applicable": "open-air place; no interior view appears in the story"
+        },
+        "exterior": "places/library/ferry-dock-library.md#exterior",
+        "day_variant": "places/library/ferry-dock-library.md#day-variant",
+        "night_variant": "places/library/ferry-dock-library.md#night-variant"
+      },
+      "situations": [
+        "ferry dock scene at dusk"
+      ],
+      "detail_elements": [
+        "bell post",
+        "hut",
+        "river",
+        "far bank landing",
+        "ferry rope"
+      ],
+      "planned_variants": [
+        "day",
+        "night"
+      ]
+    }
+  ],
+  "library_complete": true,
+  "planned_places": [
+    "ferry-dock"
+  ]
+}

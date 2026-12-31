@@ -1,5 +1,5 @@
 {
- "form_preset": "sqquishy-a-h",
+ "form_preset": "a-h-scroll",
  "canvas": {
   "w": 800,
   "segment_h": 3200,
@@ -56,11 +56,20 @@
        "type": "oval",
        "text": "Do not open it tonight.",
        "words": 5,
-       "lines": 1,
-       "w": 520,
-       "placement": "art",
+       "lines": 2,
+       "w": 336,
+       "placement": "straddle-top",
        "tail_target": "Girl",
-       "reading_order": 1
+       "tail_to": "mouth",
+       "reading_order": 1,
+       "register": "speech",
+       "h": 160,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "triangle",
+       "tail_length_px": 42,
+       "tail_base_px": 26,
+       "tail_tip_gap_px": 24
       }
      ],
      "sfx": null,
@@ -98,30 +107,55 @@
        "kind": "character",
        "subject": "Girl",
        "view": "three-quarter",
-       "why": "Girl in frame at the three-quarter angle shown"
+       "why": "Girl in frame at the three-quarter angle shown",
+       "role_number": 1
       },
       {
        "ref": "Boy@v1#three-quarter",
        "kind": "character",
        "subject": "Boy",
        "view": "three-quarter",
-       "why": "Boy in frame at the three-quarter angle shown"
+       "why": "Boy in frame at the three-quarter angle shown",
+       "role_number": 2
       },
       {
        "ref": "market-lane@v1#exterior-day",
        "kind": "place",
        "subject": "market-lane",
        "view": "exterior-day",
-       "why": "the day exterior view shown in this shot"
+       "why": "the day exterior view shown in this shot",
+       "role_number": 3
       },
       {
        "ref": "market-lane#market-lane fixed landmark",
        "kind": "prop",
        "subject": "market-lane fixed landmark",
        "view": "close-up",
-       "why": "visible background element the panel depends on: market-lane fixed landmark"
+       "why": "visible background element the panel depends on: market-lane fixed landmark",
+       "role_number": 4
       }
-     ]
+     ],
+     "story_beat": "same rooftop talk beat repeated",
+     "composition": "same medium two-shot, same framing every panel",
+     "continuity_link": "no cause or consequence between panels",
+     "camera_purpose": "same framing repeated without purpose change",
+     "face_px_at_800": 150,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "straddle-top",
+      "w": 336,
+      "h": 190,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Girl, Boy",
+      "subject_motion": "same rooftop talk beat repeated",
+      "scene": "market-lane - rooftop talk (medium shot)",
+      "spatial_framing": "medium shot, panel 800x800 at 800 width",
+      "camera": "same framing repeated without purpose change"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
     },
     {
      "id": "P02",
@@ -148,11 +182,20 @@
        "type": "oval",
        "text": "Do not open it tonight.",
        "words": 5,
-       "lines": 1,
-       "w": 520,
-       "placement": "art",
+       "lines": 2,
+       "w": 336,
+       "placement": "straddle-top",
        "tail_target": "Girl",
-       "reading_order": 1
+       "tail_to": "mouth",
+       "reading_order": 1,
+       "register": "speech",
+       "h": 160,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "triangle",
+       "tail_length_px": 42,
+       "tail_base_px": 26,
+       "tail_tip_gap_px": 24
       }
      ],
      "sfx": null,
@@ -190,30 +233,55 @@
        "kind": "character",
        "subject": "Girl",
        "view": "three-quarter",
-       "why": "Girl in frame at the three-quarter angle shown"
+       "why": "Girl in frame at the three-quarter angle shown",
+       "role_number": 1
       },
       {
        "ref": "Boy@v1#three-quarter",
        "kind": "character",
        "subject": "Boy",
        "view": "three-quarter",
-       "why": "Boy in frame at the three-quarter angle shown"
+       "why": "Boy in frame at the three-quarter angle shown",
+       "role_number": 2
       },
       {
        "ref": "market-lane@v1#exterior-day",
        "kind": "place",
        "subject": "market-lane",
        "view": "exterior-day",
-       "why": "the day exterior view shown in this shot"
+       "why": "the day exterior view shown in this shot",
+       "role_number": 3
       },
       {
        "ref": "market-lane#market-lane fixed landmark",
        "kind": "prop",
        "subject": "market-lane fixed landmark",
        "view": "close-up",
-       "why": "visible background element the panel depends on: market-lane fixed landmark"
+       "why": "visible background element the panel depends on: market-lane fixed landmark",
+       "role_number": 4
       }
-     ]
+     ],
+     "story_beat": "same rooftop talk beat repeated",
+     "composition": "same medium two-shot, same framing every panel",
+     "continuity_link": "no cause or consequence between panels",
+     "camera_purpose": "same framing repeated without purpose change",
+     "face_px_at_800": 150,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "straddle-top",
+      "w": 336,
+      "h": 190,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Girl, Boy",
+      "subject_motion": "same rooftop talk beat repeated",
+      "scene": "market-lane - rooftop talk (medium shot)",
+      "spatial_framing": "medium shot, panel 800x800 at 800 width",
+      "camera": "same framing repeated without purpose change"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
     },
     {
      "id": "P03",
@@ -240,11 +308,20 @@
        "type": "oval",
        "text": "Do not open it tonight.",
        "words": 5,
-       "lines": 1,
-       "w": 520,
-       "placement": "art",
+       "lines": 2,
+       "w": 336,
+       "placement": "straddle-top",
        "tail_target": "Girl",
-       "reading_order": 1
+       "tail_to": "mouth",
+       "reading_order": 1,
+       "register": "speech",
+       "h": 160,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "triangle",
+       "tail_length_px": 42,
+       "tail_base_px": 26,
+       "tail_tip_gap_px": 24
       }
      ],
      "sfx": null,
@@ -282,30 +359,55 @@
        "kind": "character",
        "subject": "Girl",
        "view": "three-quarter",
-       "why": "Girl in frame at the three-quarter angle shown"
+       "why": "Girl in frame at the three-quarter angle shown",
+       "role_number": 1
       },
       {
        "ref": "Boy@v1#three-quarter",
        "kind": "character",
        "subject": "Boy",
        "view": "three-quarter",
-       "why": "Boy in frame at the three-quarter angle shown"
+       "why": "Boy in frame at the three-quarter angle shown",
+       "role_number": 2
       },
       {
        "ref": "market-lane@v1#exterior-day",
        "kind": "place",
        "subject": "market-lane",
        "view": "exterior-day",
-       "why": "the day exterior view shown in this shot"
+       "why": "the day exterior view shown in this shot",
+       "role_number": 3
       },
       {
        "ref": "market-lane#market-lane fixed landmark",
        "kind": "prop",
        "subject": "market-lane fixed landmark",
        "view": "close-up",
-       "why": "visible background element the panel depends on: market-lane fixed landmark"
+       "why": "visible background element the panel depends on: market-lane fixed landmark",
+       "role_number": 4
       }
-     ]
+     ],
+     "story_beat": "same rooftop talk beat repeated",
+     "composition": "same medium two-shot, same framing every panel",
+     "continuity_link": "no cause or consequence between panels",
+     "camera_purpose": "same framing repeated without purpose change",
+     "face_px_at_800": 150,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "straddle-top",
+      "w": 336,
+      "h": 190,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Girl, Boy",
+      "subject_motion": "same rooftop talk beat repeated",
+      "scene": "market-lane - rooftop talk (medium shot)",
+      "spatial_framing": "medium shot, panel 800x800 at 800 width",
+      "camera": "same framing repeated without purpose change"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
     },
     {
      "id": "P04",
@@ -332,11 +434,20 @@
        "type": "oval",
        "text": "Do not open it tonight.",
        "words": 5,
-       "lines": 1,
-       "w": 520,
-       "placement": "art",
+       "lines": 2,
+       "w": 336,
+       "placement": "straddle-top",
        "tail_target": "Girl",
-       "reading_order": 1
+       "tail_to": "mouth",
+       "reading_order": 1,
+       "register": "speech",
+       "h": 160,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "triangle",
+       "tail_length_px": 42,
+       "tail_base_px": 26,
+       "tail_tip_gap_px": 24
       }
      ],
      "sfx": null,
@@ -374,30 +485,55 @@
        "kind": "character",
        "subject": "Girl",
        "view": "three-quarter",
-       "why": "Girl in frame at the three-quarter angle shown"
+       "why": "Girl in frame at the three-quarter angle shown",
+       "role_number": 1
       },
       {
        "ref": "Boy@v1#three-quarter",
        "kind": "character",
        "subject": "Boy",
        "view": "three-quarter",
-       "why": "Boy in frame at the three-quarter angle shown"
+       "why": "Boy in frame at the three-quarter angle shown",
+       "role_number": 2
       },
       {
        "ref": "market-lane@v1#exterior-day",
        "kind": "place",
        "subject": "market-lane",
        "view": "exterior-day",
-       "why": "the day exterior view shown in this shot"
+       "why": "the day exterior view shown in this shot",
+       "role_number": 3
       },
       {
        "ref": "market-lane#market-lane fixed landmark",
        "kind": "prop",
        "subject": "market-lane fixed landmark",
        "view": "close-up",
-       "why": "visible background element the panel depends on: market-lane fixed landmark"
+       "why": "visible background element the panel depends on: market-lane fixed landmark",
+       "role_number": 4
       }
-     ]
+     ],
+     "story_beat": "same rooftop talk beat repeated",
+     "composition": "same medium two-shot, same framing every panel",
+     "continuity_link": "no cause or consequence between panels",
+     "camera_purpose": "same framing repeated without purpose change",
+     "face_px_at_800": 150,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "straddle-top",
+      "w": 336,
+      "h": 190,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Girl, Boy",
+      "subject_motion": "same rooftop talk beat repeated",
+      "scene": "market-lane - rooftop talk (medium shot)",
+      "spatial_framing": "medium shot, panel 800x800 at 800 width",
+      "camera": "same framing repeated without purpose change"
+     },
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
     }
    ]
   }
@@ -408,7 +544,8 @@
   "question": "what will she choose?",
   "change": "choice made, cost paid",
   "ending_type": "dilemma",
-  "recap_panels": 0
+  "recap_panels": 0,
+  "ending": "the episode ends on the declared dilemma beat, paid honestly in the final panels"
  },
  "places": [
   {
@@ -552,5 +689,158 @@
  "planned_places": [
   "market-lane"
  ],
- "place_library_complete": true
+ "place_library_complete": true,
+ "setting_profile": "contemporary",
+ "style_lock": "flat",
+ "medium": "scroll",
+ "production_stage": "plan",
+ "batch_allowed": false,
+ "scaling_allowed": false,
+ "series_lock": {
+  "version": 1,
+  "file": "world/series-lock.md",
+  "form_preset": "a-h-scroll",
+  "style_lock": "flat",
+  "lettering_system_id": "lettering-v1",
+  "locked_before_batch": true
+ },
+ "lettering": {
+  "preset": "nano-default",
+  "system_id": "lettering-v1",
+  "mode": "text-free-post",
+  "dialogue_locked_before_layout": true,
+  "script_ref": "script/dialogue-script.md",
+  "scale": "nano-default",
+  "font": {
+   "name": "Patrick Hand",
+   "fallback": "Comic Neue, sans-serif",
+   "licence": "SIL OFL 1.1",
+   "fallback_licence": "SIL OFL 1.1",
+   "licence_checked": true,
+   "checked_date": "2026-12-31"
+  },
+  "caption_font": {
+   "name": "Source Serif 4",
+   "fallback": "Georgia, serif",
+   "licence": "SIL OFL 1.1",
+   "fallback_licence": "SIL OFL 1.1",
+   "licence_checked": true,
+   "checked_date": "2026-12-31"
+  },
+  "sizes_px_at_800": {
+   "dialogue": 36,
+   "whisper": 34,
+   "shout": 54,
+   "caption": 40,
+   "sfx_small": 40,
+   "sfx_medium": 72,
+   "sfx_peak": 130
+  },
+  "shapes": [
+   "oval",
+   "spike-rim",
+   "scalloped-cloud",
+   "jagged",
+   "black-fuzzy",
+   "system-oval",
+   "vote-oval",
+   "dashed",
+   "wavy",
+   "angular"
+  ],
+  "registers": {
+   "speech": "oval",
+   "urgent-thought": "spike-rim",
+   "quiet-thought": "scalloped-cloud",
+   "shout": "jagged",
+   "despair": "black-fuzzy",
+   "system": "system-oval",
+   "vote": "vote-oval",
+   "whisper": "dashed",
+   "weak": "wavy",
+   "device": "angular"
+  },
+  "placement": "straddle-top-first",
+  "caption_mode": "bare-gutter",
+  "caption_alignment": "center",
+  "page_gutter": "light",
+  "bubble_width_px": [
+   220,
+   680
+  ],
+  "bubble_aspect": [
+   1.25,
+   2.3
+  ],
+  "padding_px": {
+   "side_min": 40,
+   "vertical_min": 28
+  },
+  "tail": {
+   "form": "stubby-triangle",
+   "length_px": [
+    28,
+    60
+   ],
+   "base_px": [
+    18,
+    36
+   ],
+   "tip_gap_px": [
+    12,
+    45
+   ],
+   "cross_faces": false,
+   "cross_tails": false,
+   "cross_bubbles": false
+  },
+  "reading_order": "top-bottom",
+  "colours": {
+   "page": "#ffffff",
+   "bubble_fill": "#ffffff",
+   "bubble_border": "#14181f",
+   "text": "#14181f",
+   "caption_ink": "#14181f",
+   "system_fill": "#d7dde6",
+   "despair_fill": "#14181f",
+   "despair_text": "#ffffff",
+   "sfx_ink": "#14181f"
+  },
+  "contrast_min_ratio": 4.5
+ },
+ "rendering_lock": {
+  "style": "flat",
+  "single_style": true,
+  "forbidden_drift": [
+   "rendering drift away from the locked style",
+   "glossy or painterly slide unless that is the locked style",
+   "lettering style change between batches"
+  ],
+  "lock_change": "regenerate-not-patch",
+  "patch_policy": "minor-fixes-only"
+ },
+ "gates": {
+  "sample_segment": {
+   "status": "pending",
+   "file": "",
+   "generator": "generator-a",
+   "auditor": "auditor-b",
+   "date": "",
+   "phone_width_checked": false,
+   "exact_text_diff": "",
+   "locked_base": "flat"
+  },
+  "episode_gate": {
+   "status": "pending",
+   "file": "",
+   "generator": "generator-a",
+   "auditor": "auditor-b",
+   "date": "",
+   "phone_width_checked": false,
+   "exact_text_diff": "",
+   "locked_base": "flat"
+  },
+  "inserts_declared": false,
+  "reaudit_after_inserts": false
+ }
 }

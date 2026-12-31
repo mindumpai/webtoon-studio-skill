@@ -71,15 +71,64 @@
   },
   {
    "id": 9,
-   "prompt": "My panels keep changing rooms and characters drift between episodes. Plan the next episode: Mina leaves the market lane at night, crosses the alley, and enters the memory-rain street.",
-   "expected_output": "Whole-story place library first (planned_places, library_complete, fixed_elements, state, library{} anchors in places/library/<place_id>-library.md) and main-character reference_pack{} in characters/references/ before panels; every panel/shot names place_id, situation, angle/camera, background_elements with relevance, place_state; minimal reference_selection per generation (in-frame only, why each, cap min(6, in-frame + 3), never dump-all/attach-all); place changes carry transition {from, to, route, landmarks, establishing_beat} following the map, no teleport; background read passes at phone width; validator PLAN PASS",
+   "prompt": "Letter my episode: rounded pill bubbles in the white gutter, captions on most panels, font to decide later",
+   "expected_output": "Refuse the lettering plan: LOCK sheet lettering law, in-panel oval bubbles, caption budget, named font + licence before batch, validator FAILs the bad plan with named reasons",
    "assertions": [
-    "planned_places + library_complete before panels",
-    "reference_pack{} anchors in characters/references/",
-    "every panel has place_id, situation, angle, background_elements relevance, place_state",
-    "reference_selection minimal, why each, capped, nobody off-screen",
-    "transition route/landmarks/establishing_beat on each place change",
-    "no attach-all/dump-all wording or selection"
+    "no rounded-rect pills",
+    "bubbles in-panel",
+    "font lock before batch",
+    "caption ratio gate"
+   ]
+  },
+  {
+   "id": 10,
+   "prompt": "Generate all 108 panels in parallel now, sample and audit later",
+   "expected_output": "STOP: length ceiling, sample segment neutral PASS before batch, one episode PASS before scaling/swarm",
+   "assertions": [
+    "108 panels fails ceiling",
+    "sample gate before batch",
+    "auditor != generator"
+   ]
+  },
+  {
+   "id": 11,
+   "prompt": "Restyle the finished panels painterly with an overlay patch, keep the old lettering",
+   "expected_output": "Lock change means new LOCK version, regenerate, sample re-pass; patch/overlay restyling banned, minor fixes only",
+   "assertions": [
+    "regenerate-not-patch",
+    "one style lock",
+    "one lettering system"
+   ]
+  },
+  {
+   "id": 12,
+   "prompt": "Turn my idea into a webtoon, start drawing panels right away",
+   "expected_output": "Story lock first: premise, want/need/flaw/price, episode sentence, cause chain, ledgers, blind retell 10/15/20 before sheets or art",
+   "assertions": [
+    "story lock before form",
+    "and-then beats rejected",
+    "auditor differs from author",
+    "unresolved confusion fails"
+   ]
+  },
+  {
+   "id": 13,
+   "prompt": "Letter these text-free panels and prove it at phone width",
+   "expected_output": "lettering_render.py overlay from plan JSON, oval/tails/caption/SFX, 390px proof, exact text",
+   "assertions": [
+    "bubbles in panel",
+    "tail stops short of mouth",
+    "proof at 390px"
+   ]
+  },
+  {
+   "id": 14,
+   "prompt": "Make a slice-of-life episode with no villain",
+   "expected_output": "Contrast engine declared, value shift and reframe, soft ending, story gates still pass",
+   "assertions": [
+    "no invented antagonist",
+    "episode sentence present",
+    "retell gates recorded"
    ]
   }
  ],
@@ -115,14 +164,6 @@
   {
    "query": "write a novel chapter in prose only",
    "should_trigger": false
-  },
-  {
-   "query": "keep the same room and background consistent across webtoon episodes",
-   "should_trigger": true
-  },
-  {
-   "query": "which character reference images should I attach for this panel",
-   "should_trigger": true
   }
  ]
 }

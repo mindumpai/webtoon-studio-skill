@@ -6,21 +6,59 @@ Never claim a checklist gate passed without the named person's check.
 
 ## Enforced by the validator (fail closed, derived not declared)
 
-- Published/scheduled needs audit PASS + date, phone/tablet/desktop
-  render-proof screenshots, `owner_approved_by` +
-  `owner_approved_date`, plain `ai_disclosure`, and an
-  `asset_manifest` licence log (below).
+- Published/scheduled needs audit PASS + date, sample-segment and
+  one-episode gate PASS artifacts in metadata `gates` (file that
+  exists in the episode folder, generator, auditor != generator
+  as an identity with alias dressing stripped, real date,
+  phone-width check, exact-text diff zero; in folder validation
+  the plan's `series_lock.file` must exist too, and a plan-only
+  gate file resolves relative to the plan file or fails),
+  phone/tablet/desktop render-proof
+  screenshots (real images: magic bytes + min widths
+  390/768/1280; a text file named .png fails), named
+  `owner_approver` matching `owner_approved_by` +
+  `owner_approved_date`, plain
+  `ai_disclosure`, and an `asset_manifest` licence log (below).
+  Sample PASS binds before batch and episode PASS before scaling
+  in the segment plan stage gates as well.
 - Counts are derived: segment panels vs `panels_detail`, bubble word
   counts from bubble text, panel ids unique, pins exactly the whole
   cast (cast + mentioned-only), sheet sections with real content.
 - Waivers are structured only: `{rule, reason, compensation,
   approved_by}` with rule exactly one of ending/silent/dialogue/
-  length. Keyword notes waive nothing.
+  length/caption-ratio/group-wide. Keyword notes waive nothing.
+- Lettering/rendering locks: one LOCK sheet per series mirrored in
+  the plan; nano-default preset geometry (register shapes, oval
+  aspect/width/padding, stubby tail stopping short, bare gutter
+  caption with capsule only on a dark LOCK, SFX size bands,
+  contrast computed from LOCK colours); text-free art + post
+  lettering by default (integrated only with sample exact-text
+  proof); named dialogue + caption fonts with fallbacks +
+  allowlisted licences checked before batch; banned-placement
+  phrases in composition/story_beat prose fail by name; caption
+  budget and clock rule, SFX at most 4 words counted in
+  words/panel, reserved bubble_space, face/character floors,
+  anti-tagged-panel fields.
+- Handoff state machine: metadata `status` draft ->
+  story-locked -> sample -> generated -> audited -> approved ->
+  published, one step at a time, each transition evidenced and
+  entered in a validated `revision_log`; no jump to published.
+  `sample_gate` PASS (segment, by != generator, date,
+  locked_base naming the locked rendering base) is required
+  before an audit PASS counts. Blind audit content is checked:
+  unticked items, empty retell/criteria, missing generator/
+  auditor ids, and unticked H1-H6 lettering checks all fail.
+  Intake + story bible are read by the validator; deleting
+  them fails. Plan bubble/caption/SFX texts diff against the
+  locked script exact-text lines. `companions_used[]` records
+  which companion skills actually ran.
 - Sheet attached to every panel: every panel character needs a
   `sheets_attached` entry; speakers must be in the panel.
 - Length ceiling (ceiling-only): declared length class ceiling
   binds every episode, the floor does not; over 76 panels in one
-  episode fails without an approved length waiver.
+  episode fails without an approved structured length waiver,
+  honoured consistently in the plan and in metadata
+  (`adaptation_notes` rule `length` or a `length_waiver` object).
   divide_episodes.py splits above the class ceiling and stops on an
   explicit --per-episode over the ceiling without a waiver.
 - Every bad case found in review becomes a permanent test fixture
@@ -60,14 +98,16 @@ Record each in the blind audit with Auditor and Generator named
 - [ ] Scene-state ledger: props, wardrobe, geography, time/light
       state per segment matches `script/continuity-ledger.md`;
       adjacent-panel diff checked, unscripted changes are fails.
-- [ ] Letter separately: dialogue lettered from the script with a
-      real font, then verbatim diff of every bubble/caption/SFX
-      against the script, including signs and screens.
+- [ ] Lettering: dialogue locked before layout, lettered from the
+      script with the locked named font (post layer by default),
+      verbatim diff of every bubble/caption/SFX against the script
+      including signs and screens; design section 4 phone checklist
+      (placement, tails, reading order) passed at 390px.
 - [ ] Mute/speaker test at 390px: with text covered, every speaker
       is identifiable from tail, mouth, and staging alone.
-- [ ] Gutter map: each gap's intent (quick/normal/pause/scene)
-      matches its pixels and the story time it claims; reveals sit
-      below the fold.
+- [ ] Gutter map: each gap's intent (continuous/cut/beat/breath/
+      contemplation/scene/reveal, or house aliases) matches its
+      pixels and the story time it claims; reveals sit below the fold.
 - [ ] Hands, anatomy, identity drift in pixels, art quality: human
       audit at 100% and phone size. The validator cannot judge
       these; never claim it did.

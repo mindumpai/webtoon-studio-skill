@@ -2,7 +2,11 @@
 
 Checked 2026-12-31. Recheck licence and terms before commercial use;
 a link here is a lead, not a rights pass. Log every asset actually
-used in `templates/resource-ledger.md` (source, licence, date).
+used in the per-episode asset manifest (source, licence, date).
+The locked dialogue font is an asset too: named font + fallback +
+allowlisted licence spellings for both faces below (default source
+Google Fonts OFL families), checked date recorded in the
+LOCK sheet and plan before batch.
 
 ## Platform and format (official)
 - WEBTOON CANVAS specs via Clip Studio guide: 800x1280 slices,
@@ -45,6 +49,28 @@ only where shown: `CC0` / `CC0 1.0`, `CC BY` / `CC BY 4.0`,
 `original` / `original own work`. Bare `MIT` and `Apache-2.0`
 fail closed; use the full spellings above. NC, ND, and GPL-only
 licences block commercial publishing.
+
+## Licence source URLs (checked 2026-12-31)
+
+One row per allowlisted licence: read the source, then log the
+asset with its own source URL + checked date in the manifest.
+Recheck before commercial use; terms change.
+
+| Licence spelling | Source URL | Checked |
+|---|---|---|
+| `CC0 1.0` | https://creativecommons.org/publicdomain/zero/1.0/ | 2026-12-31 |
+| `CC BY 4.0` | https://creativecommons.org/licenses/by/4.0/ | 2026-12-31 |
+| `CC BY-SA 4.0` | https://creativecommons.org/licenses/by-sa/4.0/ | 2026-12-31 |
+| `SIL OFL 1.1` | https://openfontlicense.org/ (font's own OFL file governs; Google Fonts families ship it) | 2026-12-31 |
+| `MIT License` | https://opensource.org/license/mit | 2026-12-31 |
+| `Apache License 2.0` | https://www.apache.org/licenses/LICENSE-2.0 | 2026-12-31 |
+| `Pexels License` | https://www.pexels.com/license/ | 2026-12-31 |
+| `Clip Studio Assets terms` | https://assets.clip-studio.com/en-us/information/terms (per-material terms govern) | 2026-12-31 |
+| `Blambot indie licence` | https://www.blambot.com/ (licence page per font governs) | 2026-12-31 |
+| `Wapopo export terms` | https://www.wapopo.com/ (export terms per asset govern) | 2026-12-31 |
+| `NASA media use guidelines` | https://www.nasa.gov/nasa-brand-center/merchandise-approvals/ | 2026-12-31 |
+| `public domain` | per-work source (for example Project Gutenberg above); country + translation rights checked per work | 2026-12-31 |
+| `original own work` | own production record in the episode manifest | 2026-12-31 |
 
 ## Boxes (structure to fill, not content to copy)
 - Character box: silhouette, palette, motif, sheet, voice, flaw/wound.
