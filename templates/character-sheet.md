@@ -2,6 +2,8 @@
 
 Status: proposed / locked by owner on TODO / superseded by TODO
 Version: 1
+Registry version: 1
+Workspace: characters/sheets/ (shared, reused every episode)
 
 ## Brief
 
@@ -57,3 +59,10 @@ movement signature. Copy it exactly into every generation.
 - [ ] Stress test: new pose from the identity block only
 - [ ] Originality check against references and idea libraries
 - [ ] Owner pick recorded above; registry row added
+
+## Reuse and version history
+
+- Used in episodes: TODO list; attach this exact version every time
+- v1: TODO date, owner pick, what locked
+- Change rule: new version file/section + registry_version bump +
+  owner pick; keep superseded sheet, never rewrite history in place

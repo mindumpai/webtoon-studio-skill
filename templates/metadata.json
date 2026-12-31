@@ -1,1 +1,26 @@
-{"audit_status":"not audited / pass / fail, with date","cast":["TODO Name"],"cover":"webtoon/cover.webp","credits":"TODO idea-library credit, adaptation note, licence notes","director":"script/director-breakdown.md","episode_number":1,"mentioned_only":[],"panels":12,"publish_status":"unpublished","revision_log":[],"script":"script/dialogue-script.md","segments":3,"slug":"todo-series-slug","synopsis":"TODO 2-3 lines, no spoilers beyond the hook.","title":"TODO episode title","video_plan":"video/clip-plan.md"}
+{
+  "audit_status": "not audited / pass / fail, with date",
+  "cast": [
+    "TODO Name"
+  ],
+  "cover": "webtoon/cover.webp",
+  "credits": "TODO idea-library credit, adaptation note, licence notes",
+  "director": "script/director-breakdown.md",
+  "episode_number": 1,
+  "mentioned_only": [],
+  "panels": 12,
+  "publish_status": "unpublished",
+  "revision_log": [],
+  "script": "script/dialogue-script.md",
+  "segments": 3,
+  "slug": "todo-series-slug",
+  "synopsis": "TODO 2-3 lines, no spoilers beyond the hook.",
+  "title": "TODO episode title",
+  "video_plan": "video/clip-plan.md",
+  "character_registry": "characters/registry.json",
+  "character_registry_version": 1,
+  "character_versions": {
+    "TODO Name": 1
+  },
+  "skill_version": "1.1.0"
+}

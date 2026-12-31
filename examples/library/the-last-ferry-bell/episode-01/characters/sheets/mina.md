@@ -19,3 +19,22 @@ Sheet contents: turnaround, 8 expressions, poses (idle, hauling rope,
 ringing bell), palette values, do/don't drift panel, cast lineup with
 phone-shrink and grayscale versions. Checks passed: silhouette,
 phone, grayscale, same-face, stress test, originality, owner pick.
+
+## Detailed sheet contents
+
+Turnaround front/side/back/three-quarter; 8 expressions; poses idle,
+locomotion, extremes, signature action, weakened/alternate form;
+detail callouts eyes/surface/accessory; palette exact values in
+registry; construction height/mass vs anchor; do/don't drift panel;
+cast lineup true scale, phone-shrink, grayscale. Movement signature,
+voice, flaw/desire, home, relationships, wardrobe/props, power or
+ability limits where the genre uses them, forbidden drift list.
+
+Checks: black-silhouette naming, 390px phone, 64px avatar, grayscale,
+same-face/recolour, stress test from identity block only, originality,
+owner pick locked before any panel.
+
+## Version history
+
+- v1: locked for reuse across all episodes; attach exact v1 sheet to
+  every generation. Change = new version + registry bump, keep v1.

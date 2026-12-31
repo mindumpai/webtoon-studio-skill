@@ -538,3 +538,49 @@ class GateEnforcement(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CharacterSheetsFirstAndVersioning(unittest.TestCase):
+    """E rule: all detailed sheets first, workspace reuse, versioned."""
+    def _copy(self, tmp):
+        import shutil
+        series = Path(tmp) / "s"; shutil.copytree(MINI, series); return series
+    def test_version_files_match(self):
+        v = (REPO / "VERSION").read_text().strip()
+        self.assertIn("version: " + v, (REPO / "SKILL.md").read_text())
+        self.assertIn("## [%s]" % v, (REPO / "CHANGELOG.md").read_text())
+        self.assertIn("everybody reviews", (REPO / "references" /
+                      "versioning-release.md").read_text())
+    def test_unlocked_or_thin_sheet_fails(self):
+        import tempfile, json
+        with tempfile.TemporaryDirectory() as tmp:
+            s = self._copy(tmp)
+            reg = s / "characters" / "registry.json"
+            d = json.loads(reg.read_text()); d["characters"][0]["status"] = "proposed"
+            reg.write_text(json.dumps(d))
+            self.assertIn("not locked", "\n".join(validate_series(s).failures))
+            d["characters"][0]["status"] = "locked"; reg.write_text(json.dumps(d))
+            sheet = s / d["characters"][0]["sheet"]
+            sheet.write_text("# Mina\nVersion: 1\nBrief only.\n")
+            self.assertIn("not detailed", "\n".join(validate_series(s).failures))
+    def test_version_pin_mismatch_fails(self):
+        import tempfile, json
+        with tempfile.TemporaryDirectory() as tmp:
+            s = self._copy(tmp); mp = s / "metadata.json"
+            m = json.loads(mp.read_text()); m["character_versions"]["Mina"] = 99
+            mp.write_text(json.dumps(m))
+            self.assertIn("pin for Mina", "\n".join(validate_series(s).failures))
+    def test_library_episodes_share_character_workspace(self):
+        import tempfile, json
+        from scaffold_series import scaffold_library, add_episode
+        with tempfile.TemporaryDirectory() as tmp:
+            lib = Path(tmp) / "lib"; scaffold_library(lib, title="Lib")
+            add_episode(lib, "My Series", 1); add_episode(lib, "My Series", 2)
+            shared = lib / "my-series" / "characters" / "registry.json"
+            self.assertTrue(shared.is_file())
+            for n in (1, 2):
+                ep = lib / "my-series" / ("episode-%02d" % n)
+                self.assertFalse((ep / "characters").exists())
+                meta = json.loads((ep / "metadata.json").read_text())
+                self.assertEqual(meta["character_registry"],
+                                 "../characters/registry.json")

@@ -1,22 +1,29 @@
 {
- "audit_status": "pass (demo audit, 2026-12-30)",
- "cast": [
-  "Mina",
-  "Jonah"
- ],
- "cover": "webtoon/cover.svg",
- "credits": "Original story written for this repo. Synthetic segment art for structure demo.",
- "director": "script/director-breakdown.md",
- "episode_number": 2,
- "mentioned_only": [],
- "panels": 12,
- "publish_status": "unpublished",
- "revision_log": [],
- "script": "script/dialogue-script.md",
- "segments": 3,
- "slug": "the-last-ferry-bell",
- "synopsis": "Dawn after the crossing. The bell still has not rung, and the keeper must decide what the rule is for now.",
- "title": "The Last Ferry Bell - Episode 2",
- "video_plan": "video/clip-plan.md",
- "structure_demo": true
+  "audit_status": "pass (demo audit, 2026-12-30)",
+  "cast": [
+    "Mina",
+    "Jonah"
+  ],
+  "cover": "webtoon/cover.svg",
+  "credits": "Original story written for this repo. Synthetic segment art for structure demo.",
+  "director": "script/director-breakdown.md",
+  "episode_number": 2,
+  "mentioned_only": [],
+  "panels": 12,
+  "publish_status": "unpublished",
+  "revision_log": [],
+  "script": "script/dialogue-script.md",
+  "segments": 3,
+  "slug": "the-last-ferry-bell",
+  "synopsis": "Dawn after the crossing. The bell still has not rung, and the keeper must decide what the rule is for now.",
+  "title": "The Last Ferry Bell - Episode 2",
+  "video_plan": "video/clip-plan.md",
+  "structure_demo": true,
+  "character_registry": "characters/registry.json",
+  "character_registry_version": 1,
+  "character_versions": {
+    "Mina": 1,
+    "Jonah": 1
+  },
+  "skill_version": "1.1.0"
 }
