@@ -1,7 +1,7 @@
 ---
 name: webtoon
-version: 1.3.0
-description: Build, plan, fix, or audit a vertical-scroll webtoon/manhwa episode from any story, any genre (romance, action, fantasy, sci-fi, horror, comedy, drama, anime style, animation). Use whenever someone says comic from my story, storyboard my panels, fix stiff panels, story structure and clarity, character sheet consistency, place/background consistency, lettering/bubbles (nano-default preset), episode plan, or webtoon library/reader, even if they do not say webtoon. Story-first lock with blind retell gates, one series LOCK sheet (form, style, lettering law), anti-stiff segment plan validator, sample/episode STOP gates, blind audit, publish gate. Self-contained; companions optional. Not for print page comics or copying existing art/dialogue. Free tools, original work only.
+version: 1.4.0
+description: Build, plan, fix, or audit a vertical-scroll webtoon/manhwa episode from any story, any genre (romance, action, fantasy, sci-fi, horror, comedy, drama, anime style, animation). Use whenever someone says comic from my story, storyboard my panels, fix stiff panels, story structure and clarity, character sheet consistency, place/background consistency, lettering/bubbles (nano-default preset), episode plan, or webtoon library/reader, even if they do not say webtoon. Five-skill story tournament for every new story idea (five options, owner chooses), story-first lock with blind retell gates, one series LOCK sheet (form, style, lettering law), anti-stiff segment plan validator, sample/episode STOP gates, blind audit, publish gate. Self-contained except the five story-tournament skills for a new story idea; other companions optional. Not for print page comics or copying existing art/dialogue. Free tools, original work only.
 ---
 
 # Webtoon
@@ -30,10 +30,10 @@ When anything disagrees, the winner is, in order:
    caption budget, length class + ceiling, language. One lock per
    series; changing it means a new lock version, regenerate, and a
    fresh sample PASS. Never patch a lock mid-episode or per batch.
-3. **The STOP gates below** (intake -> sheets -> dialogue locked ->
+3. **The STOP gates below** (intake -> story tournament -> story lock -> sheets -> dialogue locked ->
    plan validates -> sample neutral PASS -> batch -> one episode
    neutral PASS -> scaling -> owner -> publish).
-4. **Single-owner references**: story-first owns story structure and clarity (premise, cause chain, ledgers, retell/relay gates) and locks before form; form-grammar owns panel geometry,
+4. **Single-owner references**: story-skill-tournament owns the five-option story choice for a new story idea (install the five story skills, same prompt, five workers, rank, owner chooses) and runs before the story lock; story-first owns story structure and clarity (premise, cause chain, ledgers, retell/relay gates) and locks before form; form-grammar owns panel geometry,
    spacing, and anti-stiff variation only;
    design-structure-lettering-writing owns rendering, lettering,
    and writing quality only; adaptive-genre-profiles owns genre
@@ -66,13 +66,39 @@ wins for cast data.
 A gate that fails is a STOP, not advice. Fix that step; do not
 generate past it and hope. This skill is self-contained: every
 gate below can be run with only this skill and its scripts.
-Companion skills are optional enhancements, never requirements.
+Companion skills are optional enhancements, never requirements,
+with one exception: the five story-tournament skills in STOP
+gate 2 are required for a new story idea (install first safely,
+or labelled method-only for a named safety/host reason reported
+to the owner).
 
-1. **Intake + LOCK.** No generation before intake questions are
+1. **Intake + LOCK.** For a new story idea, form/style/lettering
+   locks written here are provisional until the owner chooses the
+   story in gate 2; finalise the LOCK sheet after that choice.
+   No generation before intake questions are
    answered or delegated, reference roles are read back and
    confirmed, and the series LOCK sheet is written
    (references/intake-questions.md, templates/series-lock.md).
-2. **STORY LOCK BEFORE FORM, SHEETS, OR ART.** Premise in one
+2. **FIVE-OPTION STORY TOURNAMENT FOR EVERY NEW STORY IDEA.**
+   Owner rule (2026-12-31): when a new story or series idea is
+   introduced, install the five story skills first (oh-story,
+   webnovel-writer, shuohao-skills, zenstory drama-skills,
+   screenwriting-skills; licence + code safety check read-only
+   before install, never run untrusted repo code blindly, no paid
+   generation; a skill that cannot install safely is used
+   method-only from its official docs and labelled so, never faked
+   as installed), give five separate workers the same common
+   prompt, one skill each, blind to each other and to existing
+   story files, same output format, rank on hook, clarity,
+   character, causality, cliffhangers, local truth, and ending,
+   present all five short versions plus ranking, and the owner
+   chooses one. Always five different options. No sheets, panels,
+   or generation before the choice. Record the choice and why in
+   the story bible. Full registry, install routes, licences, and
+   procedure: references/story-skill-tournament.md. An episode
+   inside an already locked story does not re-run it; a new
+   series, reboot, or owner-called new direction does.
+3. **STORY LOCK BEFORE FORM, SHEETS, OR ART.** Premise in one
    plain sentence, theme and feeling, lead want/need/flaw/price,
    five stages at season/arc/episode scale, but/therefore cause
    chain (and-then fails, shuffle test), setup-payoff and subplot
@@ -86,19 +112,19 @@ Companion skills are optional enhancements, never requirements.
    `scripts/story_check.py`. Unresolved confusion is a FAIL.
    Length flexes; causes, crisis choice, price, and payoffs never
    get crammed or cut to fit.
-3. **CHARACTER SHEETS, WHOLE CAST.** Before episode division,
+4. **CHARACTER SHEETS, WHOLE CAST.** Before episode division,
    panel planning, or any generation, a detailed sheet for EVERY
    character (lead, support, recurring, speaking, mentioned-only
    who may appear) in the shared series workspace (`characters/`,
    never copied per episode), with a differentiation map and
    stress tests (references/characters-consistency.md). Main
    characters also get a reference pack; per generation attach
-   only the minimal sufficient selected set (gate 8). New
+   only the minimal sufficient selected set (STOP gate 9). New
    character later = stop, sheet + registry first. No sheet, no
    panel, no exceptions. Minor characters take the fast path: a
    short but complete locked sheet + pin before they are named
    or appear; fast path is never no sheet.
-4. **PLACE/BACKGROUND LIBRARY, WHOLE STORY.** Before episode
+5. **PLACE/BACKGROUND LIBRARY, WHOLE STORY.** Before episode
    production, inventory EVERY background and room the whole
    planned story uses and complete the shared `places/` library
    (top-view map, close-ups, angle views, interior/exterior,
@@ -108,7 +134,7 @@ Companion skills are optional enhancements, never requirements.
    complete against the outline before panels. New place later =
    stop, map + views + sheet + registry first. No place library
    entry, no panel, no exceptions.
-5. **Dialogue locks BEFORE layout.** Exact dialogue, captions,
+6. **Dialogue locks BEFORE layout.** Exact dialogue, captions,
    and SFX lock in the script first; the plan reserves
    `bubble_space` per panel, clear of faces, before art exists.
    Lettering is the nano-default preset for every webtoon
@@ -118,7 +144,7 @@ Companion skills are optional enhancements, never requirements.
    renders the overlay and a 390px proof), integrated in-art
    only if the sample proves exact text. Named dialogue +
    caption fonts, fallbacks, and licences lock before batch.
-6. **Plan validates.** No generation before a segment plan with
+7. **Plan validates.** No generation before a segment plan with
    panels_detail passes `scripts/validate.py`: story lock,
    5-aspect panel spec, visual-cause lint, LOCK/lettering/
    rendering locks, anti-stiff form, genre profile + episode_job,
@@ -126,7 +152,7 @@ Companion skills are optional enhancements, never requirements.
    nano-default bubble law, sample/episode STOP gates. Uniform
    panels, rounded-rect speech pills, rectangle caption boxes,
    missing bubble_space, caption-heavy plans: FAIL, fix the plan.
-7. **Sample, then episode, then scale.** One sample segment
+8. **Sample, then episode, then scale.** One sample segment
    (dialogue panel, close-up, caption, SFX, group staging) passes
    a neutral auditor who is not the generator before batch; the
    plan records the artifact (`gates.sample_segment`, with
@@ -140,14 +166,14 @@ Companion skills are optional enhancements, never requirements.
    without a structured approved length waiver. Checkpoint
    production state (`production-state.json`) on entering a stage
    and after each finished segment; resume checks it first.
-8. **REFERENCE SELECTION PER GENERATION, MINIMAL SUFFICIENT SET.**
+9. **REFERENCE SELECTION PER GENERATION, MINIMAL SUFFICIENT SET.**
    Attach only in-frame characters at the needed
    angle/expression/outfit, the one place view shown, and relevant
    props, each numbered with one role and a why-needed line
    (`reference_selection[].role_number`). Cap: in-frame
    characters + 3, absolute ceiling 6, tool limit wins. Dump-all
    attachment is a defect. No written selection, no generation.
-9. **Publish gate + status state machine.** Owner approves
+10. **Publish gate + status state machine.** Owner approves
    before upload. Episode `status` moves one step at a time:
    draft -> story-locked -> sample -> generated -> audited ->
    approved -> published, each step evidenced and entered in
@@ -162,25 +188,26 @@ Companion skills are optional enhancements, never requirements.
    (templates/task-packet.md); the full stage map with inputs,
    outputs, and gates is references/openmontage-stage-map.md.
 
-One numbered pipeline. Read top-down: story lock (step 2)
+One numbered pipeline. Read top-down: story tournament (step 2) and story lock (step 3)
 comes before sheets, division, form, and generation. An agent
 that starts at form or generation has skipped the story and
 sheet gates. The STOP gates above bind at their steps; this
-table is the only step numbering in this skill.
+table is the only step numbering in this skill; STOP gates above are a separate gate numbering and are always cited as STOP gate N.
 
 | Step | Reference | Template |
 |---|---|---|
 | 1 Intake + series LOCK sheet | references/intake-questions.md, intake-story.md | templates/intake.md, series-lock.md |
-| 2 Story lock (before form/sheets/art) | references/story-first.md | templates/story-bible.md, beat-sheet.md, thread-ledger.md, retell-audit.md |
-| 3 Characters + places (whole cast, whole world) | references/characters-consistency.md, backgrounds-world.md | templates/character-sheet.md, character-registry.json, place-sheet.md, place-registry.json, situation-reference.md, background-plate.md |
-| 4 Episode division | references/episodes-division.md | templates/episode-plan.json |
-| 5 Form, genre, world axes | references/form-grammar-anti-stiff.md, adaptive-genre-profiles.md, genre-world-profiles.md | templates/segment-plan.json, world-rules.md |
-| 6 Director, dialogue, lettering lock | references/director-dialogue.md, design-structure-lettering-writing.md | templates/director-breakdown.md, dialogue-script.md |
-| 7 Sample, generation, QC | references/generation-qc.md | templates/segment-plan.json, task-packet.md |
-| 8 Continuity, reader criteria, blind audit | references/continuity-audit.md | templates/continuity-ledger.md, reader-criteria.md, blind-audit.md |
-| 9 Reader and library | references/reader-library.md | templates/library.json, library.html (scaffold makes reader + library page) |
-| 10 Metadata, status, video handoff | references/metadata-video-free-tools.md, openmontage-stage-map.md | templates/metadata.json, video-clip-plan.md |
-| 11 Publish gates (owner, rights, disclosure) | references/publish-gates.md | templates/asset-manifest.json |
+| 2 Story tournament (new story idea) | references/story-skill-tournament.md | templates/story-tournament-record.md |
+| 3 Story lock (before form/sheets/art) | references/story-first.md | templates/story-bible.md, beat-sheet.md, thread-ledger.md, retell-audit.md |
+| 4 Characters + places (whole cast, whole world) | references/characters-consistency.md, backgrounds-world.md | templates/character-sheet.md, character-registry.json, place-sheet.md, place-registry.json, situation-reference.md, background-plate.md |
+| 5 Episode division | references/episodes-division.md | templates/episode-plan.json |
+| 6 Form, genre, world axes | references/form-grammar-anti-stiff.md, adaptive-genre-profiles.md, genre-world-profiles.md | templates/segment-plan.json, world-rules.md |
+| 7 Director, dialogue, lettering lock | references/director-dialogue.md, design-structure-lettering-writing.md | templates/director-breakdown.md, dialogue-script.md |
+| 8 Sample, generation, QC | references/generation-qc.md | templates/segment-plan.json, task-packet.md |
+| 9 Continuity, reader criteria, blind audit | references/continuity-audit.md | templates/continuity-ledger.md, reader-criteria.md, blind-audit.md |
+| 10 Reader and library | references/reader-library.md | templates/library.json, library.html (scaffold makes reader + library page) |
+| 11 Metadata, status, video handoff | references/metadata-video-free-tools.md, openmontage-stage-map.md | templates/metadata.json, video-clip-plan.md |
+| 12 Publish gates (owner, rights, disclosure) | references/publish-gates.md | templates/asset-manifest.json |
 
 Support references (read when the step needs them, no step
 number of their own): resource library
@@ -211,10 +238,11 @@ relevant Nano plate (17-20) for the segment's lettering/form
 problem beside the locked sheets. Plates teach structure and
 never override the LOCK sheet or gates.
 
-## Companion skills (optional, never required)
+## Companion skills (optional, except the five tournament skills)
 
-This skill is self-contained. A fresh agent with only this skill
-can run every gate: story lock, sheets, place library, plan,
+This skill is self-contained except the five story-tournament
+skills for a new story idea. A fresh agent with only this skill
+can run every other gate: story lock, sheets, place library, plan,
 generation method, lettering render, audit, reader build.
 Companion skills, if installed, may deepen a step; absence
 changes nothing about the gates. Never claim a companion ran when
@@ -234,6 +262,8 @@ sheet or gates, and unrecorded companion use is a defect.
 | `base-webtoon-style` | Named preset (`base-cel`) | One style preset among intake choices, never default law | Verbatim style block source when locked |
 | `webtoon_storyboard` | Absorbed | Storyboard grammar in form/director references | Series-specific notes only |
 | `sqquishy_webtoon_form` + `sqquishy_webtoon_style` | Series preset only | Sequence templates and adaptation rule, generalised | Sqquishy Folk episodes only, never other series |
+
+| `oh-story`, `webnovel-writer`, `shuohao-skills`, `zenstory drama-skills`, `screenwriting-skills` | Required for a new story idea (STOP gate 2) | Tournament method in references/story-skill-tournament.md; no code/text copied | Five-option story tournament only; record in `companions_used[]` and the tournament record |
 
 The validator catches structure, counts, pins, and gates; it
 cannot judge art quality, identity drift in pixels, or auditor
@@ -256,7 +286,7 @@ owner's approval.
 
 ## Parameters and locks
 
-Set these once at intake, write them in the series LOCK sheet
+Set these at intake (visual locks provisional for a new story idea until the owner chooses in the tournament, then finalise), write them in the series LOCK sheet
 (templates/series-lock.md), mirror them in the segment plan
 (`series_lock`, `lettering`, `rendering_lock`), and copy the LOCK
 sheet verbatim into every generation and lettering prompt. An
@@ -378,7 +408,16 @@ thing never audits it.
    segment). Fill the intake template and lock the parameters above.
    Gate: locks written down, rights status known, open choices listed
    for the owner instead of guessed.
-2. **Story lock (before form).** references/story-first.md owns
+2. **Story tournament (new story idea).** references/story-skill-tournament.md
+   owns this step: install the five story skills first safely
+   (or labelled method-only), same common prompt to five separate
+   blind workers, one skill each, rank, owner reads all five and
+   chooses one. Gate: tournament record filled
+   (templates/story-tournament-record.md) with the owner's choice
+   and why, and the series LOCK sheet finalised from the
+   provisional intake locks. No sheets, panels, or generation
+   before this gate.
+3. **Story lock (before form).** references/story-first.md owns
    this step: premise sentence, theme/feeling, want/need/flaw/
    price, five stages at season/arc/episode scale, but/therefore
    cause chain with shuffle test, setup-payoff and subplot
@@ -391,7 +430,7 @@ thing never audits it.
    confusion list resolved, mute + text-only + combined relay
    recorded; `scripts/story_check.py` passes. No sheets or art
    before this gate.
-3. **Characters and places first (whole cast, whole world).** From
+4. **Characters and places first (whole cast, whole world).** From
    the story cast and place lists, create detailed versioned sheets
    for every character and every recurring place, plus a situation
    note for each recurring situation, in the shared series
@@ -405,8 +444,8 @@ thing never audits it.
    `characters/references/<slug>/reference-pack.md` and tracked as
    `reference_pack{}` in the registry. The pack is a library to select from,
    not an attachment bundle: per generation, attach only the
-   minimal sufficient set (STOP gate 8). Places get the same treatment:
-   the whole-story background library (STOP gate 4) is built here too,
+   minimal sufficient set (STOP gate 9). Places get the same treatment:
+   the whole-story background library (STOP gate 5) is built here too,
    before episodes, not scene by scene during production.
    (Sheet/place layout plates 09-10, selection plate 16.)
    Places detail: Small mapped world, reused
@@ -430,7 +469,7 @@ thing never audits it.
    full (exact registered name or whole words; a substring does
    not trace), each with a meaningful relevance phrase; a
    `place_state` change needs a `story_beat` naming what changed.
-4. **Episode division.** Segment map first: segment, panels, beat,
+5. **Episode division.** Segment map first: segment, panels, beat,
    cause, consequence. 3-4 panels per segment, 5 at most. Panel numbers
    run continuously (P01, P02, ...) and are the shared reference for
    script, director file, criteria, audit, and metadata. Gate:
@@ -443,14 +482,14 @@ thing never audits it.
    metadata pins `character_registry_version` + `character_versions`.
    Gate: silhouette, phone-width, grayscale, same-face checks pass;
    validator registry/sheet/version checks pass.
-5. **Form, genre, world axes.** Form preset geometry
+6. **Form, genre, world axes.** Form preset geometry
    (form-grammar owns panel geometry/spacing), genre profile
    density/silent/ending, setting/style/medium axes lock here;
    deviations need a structured waiver. Gate: segment plan
    geometry and profile fields validate; anti-stiff variation
    is planned, not hoped for. (Form plates 03-04, 13-14.)
 
-6. **Director breakdown, dialogue, and communication.** Every panel
+7. **Director breakdown, dialogue, and communication.** Every panel
    row carries the plan fields by name: `place_id`, `situation`,
    `angle`, `shot`, `characters`, `background_elements`,
    `place_state`, `panel_spec` (5-aspect), `visual_cause`,
@@ -466,7 +505,7 @@ thing never audits it.
    tail aims unambiguously at its speaker. Gate: eyelines land,
    reveal timing is planned, dialogue locked, bubble_space
    reserved per panel, no unscripted text anywhere.
-7. **Sample, generation, QC, lettering gate.** Before batching, one sample
+8. **Sample, generation, QC, lettering gate.** Before batching, one sample
    segment (group panel, close-up, caption, dialogue, SFX) passes
    references/design-structure-lettering-writing.md under a neutral
    auditor who is not the generator: the one rendering lock held
@@ -485,7 +524,7 @@ thing never audits it.
    first; batch drift is never audited in afterwards as
    acceptable. At generation, attach the relevant Nano visual
    plate (17-20) for the segment's form/lettering problem.
-8. **Continuity, reader criteria, blind audit.** Ledger written in
+9. **Continuity, reader criteria, blind audit.** Ledger written in
    parallel with the script, before generation. Reader criteria
    written without seeing finished art. A neutral auditor who did
    not generate the episode reads it blind at phone width, then
@@ -497,7 +536,7 @@ thing never audits it.
    calibration plates: 11 good / 12 bad own-work segments, 08
    phone-width proof. Gate: one episode PASS recorded before
    scaling, swarm, inserts, or episode 2; must-fixes closed.
-9. **Reader and library.** One scroll page per library; cover first,
+10. **Reader and library.** One scroll page per library; cover first,
    then segments in reading order. A library folder holds webtoons and
    their episode folders; its page links webtoon -> episodes in order
    -> each episode reader. Create and grow it with the scaffold script
@@ -507,7 +546,7 @@ thing never audits it.
    horizontal scroll, or broken images; every link resolves and runs
    in order (`scripts/validate.py` checks reader order, cover first,
    and library links/order on the whole library folder).
-10. **Metadata, status, video handoff.** One metadata file per episode that the reader and
+11. **Metadata, status, video handoff.** One metadata file per episode that the reader and
    library consume. Canonical paths only. Metadata ready does not mean
    published. Gate: validate.py passes.
    Video detail: Audio first,
@@ -517,9 +556,9 @@ thing never audits it.
     governing clip plan, totals
     stated, owner approves the final cut before any upload.
 
-11. **Publish.** Owner approves before upload; status moves
+12. **Publish.** Owner approves before upload; status moves
    approved -> published with render proof, named approver,
-   disclosure, and licence manifest (STOP gate 9). Nothing
+   disclosure, and licence manifest (STOP gate 10). Nothing
    publishes on a quality pass alone; rights are their own gate.
 
 ## Canonical schema (one schema)

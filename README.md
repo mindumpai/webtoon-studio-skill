@@ -1,13 +1,15 @@
 # Webtoon Skill
 
-Version: 1.3.0, unreleased (see `VERSION` + `CHANGELOG.md`;
+Version: 1.4.0, unreleased (see `VERSION` + `CHANGELOG.md`;
 tag/release only after review, fixes, test/compare, and merge.
 Rebased onto main v1.2.0 (626f141, place/character merged);
-story/lettering v1.3.0 kept alongside it. Not pushed, not merged,
-pending other-agent review.)
+story/lettering v1.3.0 merged as PR #9; v1.4.0 adds the
+five-skill story tournament, pending review/merge.)
 
 Build a vertical-scroll webtoon end to end from any story: intake,
-story lock first (premise, want/need/flaw/price, cause chain,
+five-skill story tournament for every new story idea (install the
+five story skills, same prompt, five blind options, rank, owner
+chooses; references/story-skill-tournament.md), story lock first (premise, want/need/flaw/price, cause chain,
 ledgers, blind retell at ages 10/15/20), episode division,
 characters and their reference packs, the
 whole-story place/background library, director breakdown, dialogue
@@ -22,7 +24,7 @@ shapes, bare gutter captions, stubby tails; dialogue locked before
 layout, reserved bubble space, text-free art + post lettering by
 default, named dialogue + caption fonts with licences checked, SFX
 at most 4 words), length class and ceiling,
-all chosen once at intake and then held. Changing a lock means a
+chosen at intake (visual locks provisional until the owner picks the story in the tournament) and then held. Changing a lock means a
 new LOCK version, regenerate, and a fresh sample PASS; patching old
 panels into a new look is banned. Sample segment neutral PASS
 before batch; one episode neutral PASS before scaling. Free tools
@@ -42,15 +44,18 @@ the counting and checking.
 
 Requirements: Python 3 for the scripts. Standard library only
 (PNG lettering composite optionally uses Pillow and says so
-plainly), no accounts, no paid tools. Self-contained: companion
-skills are optional enhancements, never requirements.
+plainly), no accounts, no paid tools. Self-contained except the five story-tournament skills for a new
+story idea; other companion skills are optional enhancements.
 
 ## Quickstart
 
 First run intake (references/intake-questions.md): answer or delegate
 the questions, confirm what each reference is for, write the series
 LOCK sheet (templates/series-lock.md; form preset a-h-scroll is the
-genre-neutral default). Lock the story before form
+genre-neutral default; visual locks provisional until the story is
+chosen). For a new story idea, run the five-skill story tournament
+(references/story-skill-tournament.md) and let the owner choose one
+of five options. Then lock the story before form
 (references/story-first.md), lock dialogue before layout, then plan
 panels with reserved bubble space and check the plan before
 generating:
@@ -170,7 +175,7 @@ annotated superseded: its gutter bubbles and legacy shapes fail
 fantasy, sci-fi, anime, comedy, horror, slice, and animation,
 each with story fields; stiff-bad must fail.
 
-A real run goes: scaffold, fill intake, lock the story (retell
+A real run goes: scaffold, fill intake, five-skill story tournament (owner chooses one of five), finalise the LOCK sheet, lock the story (retell
 gates pass), lock form/style/length,
 create detailed character sheets plus a many-angle reference pack
 for every main character, and build the whole-story place/background
