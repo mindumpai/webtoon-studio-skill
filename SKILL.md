@@ -95,7 +95,7 @@ instead of pretending the companion ran.
 | `base-webtoon-style` | the series locks the default base art style | 1 Intake / style lock | write the style lock in the story bible from references/design-structure-lettering-writing.md |
 | `webtoon_storyboard` | storyboard, panel rhythm, scroll-reveal planning before generation/video | 3-4 Division/form | templates/segment-plan.json + form grammar; validator anti-stiff checks still apply |
 | `sqquishy_webtoon_form` + `sqquishy_webtoon_style` | Sqquishy Folk series only (form + style locks for that world) | Sqquishy episodes | never apply to other series; use this skill's genre-neutral preset |
-| long-form webtoon skills (owner-installed) | episodes over the standard class, season arcs | 3 Division | divide_episodes.py --length-class + length ceiling in validator; over 76 panels in one episode fails without an approved length waiver |
+| `build-scroll-webtoon` (long-form generation) + `webtoon_storyboard` (season/division planning) | episodes over the standard class, season arcs | 3 Division, 7b Generation | divide_episodes.py --length-class (ceiling bounds, splits above it) + length ceiling in validator; over 76 panels in one episode fails without a structured approved length waiver; without these companions long-form quality is unproven, sample gate mandatory |
 
 What fails without companions: character drift (no reusable-design
 method), stiff or unreadable long-form segments (no scroll-generation
@@ -138,12 +138,14 @@ in every generation prompt block. An episode never blends two locks.
   segments; platform slices may be 800x1280).
 - **Episode length class.** Indie 20-40 panels, standard serial 40-60,
   full story in one episode about 56, long drama up to about 66-76.
-  Length is a parameter, not a constant, and the class ceiling is
-  enforced: over 76 panels in one episode fails validation without a
-  structured approved length waiver. Divide with
-  `scripts/divide_episodes.py --length-class <class>` (a long single
-  episode is never split silently; splitting needs explicit
-  --per-episode).
+  Length is a parameter, not a constant, and classes are
+  ceiling-only: the ceiling is enforced (the floor is guidance, a
+  shorter episode is fine), over 76 panels in one episode fails
+  validation without a structured approved length waiver. Divide
+  with `scripts/divide_episodes.py --length-class <class>`: the
+  class ceiling bounds every episode and splits above it, an
+  explicit --per-episode over the ceiling stops without a waiver,
+  and a long single episode is never split silently.
 - **Genre profile.** romance/action/comedy/horror/drama/slice/fantasy/sci-fi/anime/animation/thriller/mystery by
   what episode 1 delivers (decision matrix in adaptive profiles);
   secondary flavours scenes only. Density, dialogue load, silent

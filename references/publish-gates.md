@@ -18,11 +18,22 @@ Never claim a checklist gate passed without the named person's check.
   length. Keyword notes waive nothing.
 - Sheet attached to every panel: every panel character needs a
   `sheets_attached` entry; speakers must be in the panel.
-- Length ceiling: declared length class binds; over 76 panels in one
+- Length ceiling (ceiling-only): declared length class ceiling
+  binds every episode, the floor does not; over 76 panels in one
   episode fails without an approved length waiver.
+  divide_episodes.py splits above the class ceiling and stops on an
+  explicit --per-episode over the ceiling without a waiver.
 - Every bad case found in review becomes a permanent test fixture
-  (`tests/test_pr5_review_fixes.py`); a fixed bypass that can return
-  silently is not fixed.
+  (`tests/test_pr5_review_fixes.py`, `tests/test_pr6_review_fixes.py`);
+  a fixed bypass that can return silently is not fixed.
+- Licence allowlist: CC0, CC BY, CC BY-SA, OFL, or a named stock
+  licence from the resource library (Pexels, Clip Studio Assets,
+  Blambot indie, Wapopo, NASA media, public domain). Unknown or
+  invented licence names fail closed; NC/ND/GPL-only blocks publish.
+  `owner_approved_date` and asset `date_checked` must be real dates.
+  Sheets hold exactly one `Version: N` line and registry sheet paths
+  are unique per character. `skill_version` pin is required;
+  `ai_disclosure` is a plain full sentence.
 
 ## Per-episode asset/licence manifest (rights log)
 
@@ -59,6 +70,11 @@ Record each in the blind audit with Auditor and Generator named
       hand-drawn for generated work.
 - [ ] Auditor independence: auditor did not generate, letter, or
       fix the episode they judge; reaudit from segment 1 after fixes.
+- [ ] Waiver approvers: the validator checks a waiver is structured
+      and names an `approved_by`, but it cannot verify that person
+      really approved it. The owner/auditor checklist owns that
+      check: confirm every waiver `approved_by` is the real approver
+      before publish.
 
 ## Honest limits
 

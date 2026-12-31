@@ -81,6 +81,17 @@ LENGTH_CLASSES = {"indie": (20, 40), "standard": (40, 60),
                   "full-story": (48, 64), "long-drama": (60, 76)}
 MAX_EPISODE_PANELS = 76
 WAIVER_RULES = {"ending", "silent", "dialogue", "length"}
+# Publish licence allowlist (references/resource-library.md +
+# publish-gates.md): unknown or invented licence names fail closed.
+# Blocked tags win first, so CC BY-NC never rides the CC BY allowance.
+LICENCE_BLOCKED_RE = re.compile(r"\b(NC|ND|GPL)\b|GPL-")
+LICENCE_ALLOWED_RES = [re.compile(pat, re.IGNORECASE) for pat in (
+    r"\bCC0\b", r"\bCC BY(?:-SA)?\b", r"\bOFL\b",
+    r"\bApache(?: License)? 2\.0\b", r"\bMIT License\b",
+    r"\bpublic domain\b", r"\bPexels\b",
+    r"\bClip Studio Assets\b", r"\bBlambot indie\b",
+    r"\bWapopo\b", r"\bNASA media\b",
+    r"^original(?: own work)?$")]
 
 
 class Result:
@@ -324,7 +335,8 @@ def _check_profile(plan, panels, result, label):
         shots = plan.get("animation_shots") or []
         if not shots or any(not (isinstance(x, dict) and x.get("duration_s") and x.get("action") and x.get("camera")) for x in shots):
             result.fail("%s animation needs animation_shots with duration_s, action, camera; panels alone do not validate motion" % label)
-    # Length class is a ceiling, not prose. Declared class binds the
+    # Length class is ceiling-only, not prose: the ceiling binds, the
+    # floor does not (a shorter episode is fine). Declared class binds the
     # episode; over the long-drama ceiling always needs a split or a
     # structured approved length waiver.
     declared = plan.get("total_panels")
@@ -570,7 +582,9 @@ def _check_form_plan(plan, result, label="segment plan"):
 def _check_asset_manifest(series, meta, result):
     """Per-episode licence manifest gate. Third-party assets are never
     bundled with the skill; every used asset is logged with licence,
-    date checked, and attribution. NC/ND/GPL-only/no-licence = fail."""
+    date checked, and attribution. Licence must be on the allowlist
+    (CC0/CC BY/CC BY-SA/OFL/named stock terms); invented or unknown
+    licence names, NC/ND/GPL-only, and no-licence all fail closed."""
     rel = meta.get("asset_manifest")
     if not rel or not isinstance(rel, str):
         result.fail("publish gate: asset_manifest path is required "
@@ -605,13 +619,27 @@ def _check_asset_manifest(series, meta, result):
             if not asset.get(field):
                 result.fail("asset manifest entry %r is missing %s"
                             % (asset.get("name"), field))
-        licence = str(asset.get("licence") or "").upper()
-        if any(tag in licence for tag in ("NC", "ND", "GPL")) \
-                or licence in ("", "FREE", "UNKNOWN"):
-            result.fail("asset %r licence %r blocks commercial "
-                        "publishing (NC/ND/GPL-only/no licence); "
-                        "replace it with an original or CC0/CC BY asset"
+        licence = str(asset.get("licence") or "")
+        if LICENCE_BLOCKED_RE.search(licence.upper()) \
+                or not any(pat.search(licence)
+                           for pat in LICENCE_ALLOWED_RES):
+            result.fail("asset %r licence %r is not on the publish "
+                        "allowlist (CC0, CC BY, CC BY-SA, OFL, or a "
+                        "named stock licence from the resource "
+                        "library); unknown or invented licence names "
+                        "fail closed, and NC/ND/GPL-only blocks "
+                        "commercial publishing. Replace it with an "
+                        "original or allowlisted asset"
                         % (asset.get("name"), asset.get("licence")))
+        checked = str(asset.get("date_checked") or "")
+        m = DATE_RE.search(checked)
+        if m:
+            import datetime
+            try:
+                datetime.date.fromisoformat(m.group(0))
+            except ValueError:
+                result.fail("asset %r date_checked %s is not a real "
+                            "date" % (asset.get("name"), m.group(0)))
         if asset.get("standalone_redistribution"):
             result.fail("asset %r claims standalone redistribution; "
                         "third-party assets are used in-panel only, "
@@ -642,6 +670,14 @@ def _check_metadata(series, result):
             isinstance(cast, list)
             and all(isinstance(c, str) and c for c in cast)):
         result.fail("metadata cast must be a list of character names")
+    elif isinstance(cast, list) and len(cast) != len(set(cast)):
+        result.fail("metadata cast has duplicate character names; "
+                    "each character appears once")
+    mentioned_dup = meta.get("mentioned_only")
+    if isinstance(mentioned_dup, list) \
+            and len(mentioned_dup) != len(set(mentioned_dup)):
+        result.fail("metadata mentioned_only has duplicate character "
+                    "names; each character appears once")
     mentioned = meta.get("mentioned_only", [])
     if not (isinstance(mentioned, list)
             and all(isinstance(c, str) and c for c in mentioned)):
@@ -649,8 +685,13 @@ def _check_metadata(series, result):
                     "character names (minor characters still need a "
                     "locked sheet + pin before they appear)")
     skill_version = meta.get("skill_version")
-    if skill_version is not None \
-            and skill_version not in SUPPORTED_SKILL_VERSIONS:
+    if skill_version is None:
+        result.fail("metadata skill_version is required (pin the "
+                    "skill version this episode was made with, e.g. "
+                    "%r); legacy episodes add the pin after the "
+                    "migration check in "
+                    "references/versioning-release.md" % SKILL_VERSION)
+    elif skill_version not in SUPPORTED_SKILL_VERSIONS:
         result.fail("metadata skill_version %r is not supported by "
                     "validator %s (supported: %s); follow the "
                     "migration note in references/versioning-release.md"
@@ -707,14 +748,24 @@ def _check_metadata(series, result):
             rel = proof.get(view)
             if not rel or not (series / str(rel)).is_file():
                 result.fail("publish gate: render_proof.%s screenshot missing; code inspection is not render proof" % view)
-        if not meta.get("owner_approved_by") \
-                or not DATE_RE.search(str(meta.get("owner_approved_date") or "")):
+        owner_date = str(meta.get("owner_approved_date") or "")
+        owner_match = DATE_RE.search(owner_date)
+        if not meta.get("owner_approved_by") or not owner_match:
             result.fail("publish gate: owner_approved_by + "
                         "owner_approved_date (YYYY-MM-DD) are required; "
                         "nothing publishes without the owner's approval")
-        if not str(meta.get("ai_disclosure") or "").strip():
-            result.fail("publish gate: ai_disclosure is required; say "
-                        "plainly what AI made and what a person made")
+        else:
+            import datetime
+            try:
+                datetime.date.fromisoformat(owner_match.group(0))
+            except ValueError:
+                result.fail("publish gate: owner_approved_date %s is "
+                            "not a real date" % owner_match.group(0))
+        disclosure = str(meta.get("ai_disclosure") or "").strip()
+        if len(disclosure) < 40 or len(disclosure.split()) < 8:
+            result.fail("publish gate: ai_disclosure must say in plain "
+                        "words what AI made and what a person made "
+                        "(a full sentence, not a token)")
         _check_asset_manifest(series, meta, result)
     if aud.startswith(("pass", "fail")):
         m = DATE_RE.search(aud)
@@ -876,6 +927,15 @@ def _check_detailed_sheet(name, text, result):
                         "labels are not a sheet"
                         % (name, heading.title(),
                            _section_words(body), floor))
+        else:
+            words = re.findall(r"[a-z']+", body.lower())
+            if words and len(set(words)) / len(words) < 0.35:
+                result.fail("character sheet %s section '## %s' is "
+                            "filler: %d words but only %d unique; "
+                            "repeated words are not detail, write the "
+                            "real labelled facts"
+                            % (name, heading.title(), len(words),
+                               len(set(words))))
     contents = next((b.lower() for h, b in sections.items()
                      if h.startswith("sheet contents")), "")
     for need in SHEET_CONTENT_WORDS:
@@ -940,6 +1000,7 @@ def _check_registry(series, meta, result, library_episode=False):
         result.fail("character registry characters must be a non-empty list")
         return
     names, registered_sheets, by_name = [], set(), {}
+    sheet_owners = {}
     for entry in entries:
         if not isinstance(entry, dict):
             result.fail("registry entry must be an object, not %r" % (entry,))
@@ -972,6 +1033,12 @@ def _check_registry(series, meta, result, library_episode=False):
                             "(no absolute paths, no ../ traversal)"
                             % (name, sheet))
                 continue
+            if sheet_path in sheet_owners:
+                result.fail("character sheet %s is shared by %s and "
+                            "%s; registry sheet paths must be unique "
+                            "per character, one sheet file each"
+                            % (sheet, sheet_owners[sheet_path], name))
+            sheet_owners[sheet_path] = name
             registered_sheets.add(sheet_path.name)
             if not sheet_path.is_file():
                 result.fail("character sheet does not exist for %s: %s"
@@ -985,9 +1052,15 @@ def _check_registry(series, meta, result, library_episode=False):
                                 "TODO/EXAMPLE placeholders" % name)
                 # Anchored to the sheet's own Version line; a
                 # "Registry version:" line elsewhere must not match.
-                vm = re.search(r"^Version:\s*(\d+)\s*$", text,
-                               re.MULTILINE)
-                if not vm or int(vm.group(1)) != entry.get("version"):
+                version_lines = re.findall(
+                    r"^Version:\s*(\d+)\s*$", text, re.MULTILINE)
+                if len(version_lines) != 1:
+                    result.fail("character sheet %s must hold exactly "
+                                "one 'Version: N' line (found %d); "
+                                "duplicate version lines hide drift"
+                                % (name, len(version_lines)))
+                vm = version_lines[0] if version_lines else None
+                if vm is None or int(vm) != entry.get("version"):
                     result.fail("character sheet %s version does not "
                                 "match registry version %r (sheet needs "
                                 "its own 'Version: N' line)"

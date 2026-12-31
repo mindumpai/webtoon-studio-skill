@@ -20,6 +20,14 @@ merged commit, never from an unreviewed branch.
   ceiling; divide_episodes never splits a long episode silently.
 - SKILL table reordered to workflow order (sheets before form/
   generation); companion-skills routing added with fallbacks.
+- Igris PR6 re-review bypasses, each with a permanent test
+  (`tests/test_pr6_review_fixes.py`): divide_episodes length class
+  now bounds (splits above the ceiling, explicit --per-episode over
+  the ceiling stops without a structured length waiver); publish
+  licence allowlist (invented licences fail closed) and real-date
+  owner approval; exactly one sheet `Version: N` line and unique
+  registry sheet paths; filler-word sheets, duplicate cast names,
+  missing `skill_version`, and token AI disclosures fail.
 
 ## [1.1.0] - 2026-12-31
 

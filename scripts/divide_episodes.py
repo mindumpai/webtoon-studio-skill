@@ -33,12 +33,21 @@ Usage:
 A long single episode is never split silently: over 56 panels you must
 either name the intake length class (long-drama keeps up to 76 in one
 episode) or pass --per-episode explicitly to split.
+
+Length classes are ceiling-only: the class ceiling bounds every
+episode (indie 76 panels splits at the 40 ceiling, never one 76-panel
+episode), and a shorter episode under the floor is fine. An explicit
+--per-episode over the class ceiling, or over 76 at all, needs a
+structured length waiver (--length-waiver-reason over 25 characters,
+--length-waiver-compensation, --length-waiver-approved-by), matching
+the validator. A class never only widens.
 """
 import argparse
 import json
 import math
 
 MAX_PANELS_PER_SEGMENT = 5
+MAX_EPISODE_PANELS = 76
 LENGTH_CLASSES = {"indie": (20, 40), "standard": (40, 60),
                   "full-story": (48, 64), "long-drama": (60, 76)}
 
@@ -65,8 +74,16 @@ def divide_panels(total_panels, panels_per_segment=4):
     return _spread(total_panels, segments)
 
 
+def _valid_length_waiver(waiver):
+    return isinstance(waiver, dict) \
+        and len(str(waiver.get("reason") or "")) > 25 \
+        and bool(waiver.get("compensation")) \
+        and bool(waiver.get("approved_by"))
+
+
 def plan_episodes(total_panels=None, total_beats=None, panels_per_beat=2,
-                  panels_per_episode=56, panels_per_segment=4):
+                  panels_per_episode=56, panels_per_segment=4,
+                  length_waiver=None):
     """Plan a whole story: list of episodes, each with its segments.
 
     Returns [{"episode": 1, "panels": 56, "segments": [4, 4, ...]}, ...]
@@ -81,6 +98,13 @@ def plan_episodes(total_panels=None, total_beats=None, panels_per_beat=2,
         raise ValueError("total_panels must be at least 1")
     if panels_per_episode < 1:
         raise ValueError("panels_per_episode must be at least 1")
+    if panels_per_episode > MAX_EPISODE_PANELS \
+            and not _valid_length_waiver(length_waiver):
+        raise ValueError(
+            "panels_per_episode %d is over the %d-panel single-episode "
+            "ceiling; split it or record a structured length waiver "
+            "{reason over 25 characters, compensation, approved_by}"
+            % (panels_per_episode, MAX_EPISODE_PANELS))
     count = math.ceil(total_panels / panels_per_episode)
     return [
         {"episode": i + 1, "panels": panels,
@@ -97,18 +121,33 @@ def main(argv=None):
     parser.add_argument("--per-episode", type=int, default=None,
                         help="target panels per episode (explicit split)")
     parser.add_argument("--length-class", choices=sorted(LENGTH_CLASSES),
-                        help="intake length class; keeps one episode "
-                             "up to its ceiling")
+                        help="intake length class; its ceiling bounds "
+                             "every episode (ceiling-only, no floor)")
+    parser.add_argument("--length-waiver-reason",
+                        help="structured length waiver: why one episode "
+                             "must pass the ceiling (over 25 characters)")
+    parser.add_argument("--length-waiver-compensation",
+                        help="structured length waiver: what compensates")
+    parser.add_argument("--length-waiver-approved-by",
+                        help="structured length waiver: who approved it")
     parser.add_argument("--per-segment", type=int, default=4,
                         help="target panels per segment (default 4, max 5)")
     args = parser.parse_args(argv)
     total = args.panels
     if total is None and args.beats is not None:
         total = args.beats * args.panels_per_beat
+    waiver = None
+    if args.length_waiver_reason or args.length_waiver_compensation \
+            or args.length_waiver_approved_by:
+        waiver = {"reason": args.length_waiver_reason,
+                  "compensation": args.length_waiver_compensation,
+                  "approved_by": args.length_waiver_approved_by}
+    ceiling = LENGTH_CLASSES[args.length_class][1] \
+        if args.length_class else None
     if args.per_episode is None:
-        if args.length_class:
-            ceiling = LENGTH_CLASSES[args.length_class][1]
-            args.per_episode = max(ceiling, total or ceiling)
+        if ceiling is not None:
+            # The class ceiling bounds: split above it, never widen.
+            args.per_episode = ceiling
         elif total is not None and total > 56:
             print("STOP: %d panels is over the 56-panel default. A "
                   "long single episode is never split silently: pass "
@@ -118,12 +157,32 @@ def main(argv=None):
             return 2
         else:
             args.per_episode = 56
+    if ceiling is not None and args.per_episode > ceiling \
+            and not _valid_length_waiver(waiver):
+        print("STOP: --per-episode %d is over the %s length-class "
+              "ceiling of %d panels. The class bounds every episode; "
+              "split at the ceiling or record a structured length "
+              "waiver (--length-waiver-reason, "
+              "--length-waiver-compensation, "
+              "--length-waiver-approved-by)."
+              % (args.per_episode, args.length_class, ceiling))
+        return 2
+    if args.per_episode > MAX_EPISODE_PANELS \
+            and not _valid_length_waiver(waiver):
+        print("STOP: --per-episode %d is over the %d-panel "
+              "single-episode ceiling. Split it or record a "
+              "structured length waiver (--length-waiver-reason over "
+              "25 characters, --length-waiver-compensation, "
+              "--length-waiver-approved-by), matching the validator."
+              % (args.per_episode, MAX_EPISODE_PANELS))
+        return 2
     try:
         plan = plan_episodes(total_panels=args.panels,
                              total_beats=args.beats,
                              panels_per_beat=args.panels_per_beat,
                              panels_per_episode=args.per_episode,
-                             panels_per_segment=args.per_segment)
+                             panels_per_segment=args.per_segment,
+                             length_waiver=waiver)
     except ValueError as exc:
         print("STOP: %s. Give --panels N or --beats N with numbers of "
               "1 or more, and --per-segment between 1 and %d."

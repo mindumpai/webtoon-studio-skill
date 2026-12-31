@@ -22,7 +22,8 @@ Publish the skill as a version from now on.
 
 ## Migration for existing series
 
-Episodes pin `skill_version`. The validator supports 1.1.0 and
+Episodes must pin `skill_version` (required, not optional; a
+missing pin fails). The validator supports 1.1.0 and
 1.1.1; anything else fails plainly instead of validating clean
 against rules it was never checked under. To migrate an older
 series: (1) move character sheets into one shared `characters/`
