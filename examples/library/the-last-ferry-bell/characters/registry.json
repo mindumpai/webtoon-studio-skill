@@ -1,0 +1,103 @@
+{
+  "characters": [
+    {
+      "identity_block": "Mina, adult woman, tall and broad-shouldered, deep teal work coat with brass buttons, grey-streaked black hair in a low braid, round brass bell-key on a cord at her waist, calm heavy movements.",
+      "name": "Mina",
+      "palette": [
+        "#14555a",
+        "#c9a227",
+        "#2b2b2b"
+      ],
+      "role": "lead, ferry keeper",
+      "sheet": "characters/sheets/mina.md",
+      "status": "locked",
+      "version": 1,
+      "voice": "low, unhurried, few words",
+      "main": true,
+      "reference_pack": {
+        "front": "characters/references/mina/reference-pack.md#front",
+        "side": "characters/references/mina/reference-pack.md#side",
+        "back": "characters/references/mina/reference-pack.md#back",
+        "three_quarter": "characters/references/mina/reference-pack.md#three-quarter",
+        "close_face": "characters/references/mina/reference-pack.md#close-face",
+        "full_body": "characters/references/mina/reference-pack.md#full-body",
+        "expressions": [
+          "neutral",
+          "joy",
+          "anger",
+          "grief",
+          "shock",
+          "fear"
+        ],
+        "poses_actions": [
+          "idle",
+          "signature action",
+          "weakened"
+        ],
+        "scale_vs_others": "Mina at locked height and mass against the rest of the cast lineup",
+        "outfit_variants": [
+          "locked outfit from the character sheet"
+        ],
+        "signature_details": [
+          "signature details locked on the sheet"
+        ],
+        "do_drift": [
+          "expression and pose variation within the pack"
+        ],
+        "dont_drift": [
+          "no change to silhouette, palette, or signature details"
+        ]
+      }
+    },
+    {
+      "identity_block": "Jonah, adult man, slight and quick, rust-red scarf, patched brown satchel held with both hands, short curly hair, fast light movements with springy overshoot.",
+      "name": "Jonah",
+      "palette": [
+        "#a63d2a",
+        "#6b4a2f",
+        "#e8dcc8"
+      ],
+      "role": "support, late traveller",
+      "sheet": "characters/sheets/jonah.md",
+      "status": "locked",
+      "version": 1,
+      "voice": "quick, breathless, apologetic",
+      "main": false,
+      "reference_pack": {
+        "front": "characters/references/jonah/reference-pack.md#front",
+        "side": "characters/references/jonah/reference-pack.md#side",
+        "back": "characters/references/jonah/reference-pack.md#back",
+        "three_quarter": "characters/references/jonah/reference-pack.md#three-quarter",
+        "close_face": "characters/references/jonah/reference-pack.md#close-face",
+        "full_body": "characters/references/jonah/reference-pack.md#full-body",
+        "expressions": [
+          "neutral",
+          "joy",
+          "anger",
+          "grief",
+          "shock",
+          "fear"
+        ],
+        "poses_actions": [
+          "idle",
+          "signature action",
+          "weakened"
+        ],
+        "scale_vs_others": "Jonah at locked height and mass against the rest of the cast lineup",
+        "outfit_variants": [
+          "locked outfit from the character sheet"
+        ],
+        "signature_details": [
+          "signature details locked on the sheet"
+        ],
+        "do_drift": [
+          "expression and pose variation within the pack"
+        ],
+        "dont_drift": [
+          "no change to silhouette, palette, or signature details"
+        ]
+      }
+    }
+  ],
+  "registry_version": 1
+}

@@ -85,8 +85,13 @@ peak. Entering: exterior -> door detail+SFX -> interior -> speaker.
 Overheard: bubbles in white -> listener detail (feet halt) ->
 listener face -> speakers. Emotion before action, detail before
 reveal, sound before source. Show arrive/enter/meet/decide/leave;
-nobody teleports. A bit more detail so nothing is guessed, not text
-dumps: caption only place/time/law.
+nobody teleports. Scene change = establishing panel (landmark
+readable) after a route beat, sized to the map distance. A bit more
+detail so nothing is guessed, not text dumps: caption only
+place/time/law. These sequences are checked by name in the craft
+checks (design-structure-lettering-writing.md section 5): scroll
+pacing, rhythm/gutters, hook/cliffhanger, bubbles, establishing
+shots, place relatability, continuity.
 
 ## Adaptation rule
 Requirement not in A-H? Adapt from principles: width/tilt=intensity,

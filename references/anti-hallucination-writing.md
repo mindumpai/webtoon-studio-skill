@@ -13,7 +13,9 @@ and the loser is marked superseded, never silently blended.
 
 ## Mistake-prevention strategy (AI failure modes)
 1. Stiff uniform panels -> anti-stiff validator, varied A-H, gaps.
-2. Character drift -> sheet attached every generation, compare, reject.
+2. Character/place drift -> minimal selected references per
+   generation (why each, cap held; dump-all also drifts), compare
+   against sheet/library, reject.
 3. Placeholder shipped as done -> placeholder scan, demo mode label,
    publish gate (audit pass + render proof screenshots).
 4. Preset lock-in -> genre-neutral `a-h-scroll` default, custom preset
@@ -24,6 +26,10 @@ and the loser is marked superseded, never silently blended.
 7. Dialogue wall / lore first -> words-per-panel profile caps, hook
    in panels 1-3 through character and problem.
 8. Copying references -> structure only, original cast/art/dialogue.
+9. Invented place mid-story -> whole-story place library complete
+   at story start; new place = map/views/sheet/registry first.
+10. Teleport confusion -> routes, landmarks, establishing panels;
+    blind reader can say how characters got there.
 
 ## Writing rubric (score each 0-2, episode needs >=14/18, no zero on
 hook, change, ending)

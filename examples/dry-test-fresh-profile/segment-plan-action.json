@@ -47,7 +47,47 @@
      "bubbles": [],
      "sfx": null,
      "offset": "left",
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "Rooftop Relay beat 1: a courier leaps carrying a ticking parcel (wide shot)",
+     "background_elements": [
+      {
+       "element": "action-place-1 fixed landmark",
+       "relevance": "anchors the panel in action-place-1 so the place reads the same in every panel"
+      },
+      {
+       "element": "action-place-1 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for action-place-1",
+      "weather": "locked weather for action-place-1",
+      "damage": "none",
+      "props": [
+       "action-place-1 fixed landmark",
+       "action-place-1 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the action-place-1 place sheet"
+     },
+     "place_reference_attached": "action-place-1@v1",
+     "character_references_attached": [],
+     "reference_selection": [
+      {
+       "ref": "action-place-1@v1#exterior-day",
+       "kind": "place",
+       "subject": "action-place-1",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "action-place-1#action-place-1 fixed landmark",
+       "kind": "prop",
+       "subject": "action-place-1 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: action-place-1 fixed landmark"
+      }
+     ]
     },
     {
      "id": "P02",
@@ -72,7 +112,56 @@
       "placement": "in-art"
      },
      "offset": "right",
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "Rooftop Relay beat 1: a courier leaps carrying a ticking parcel (detail shot)",
+     "background_elements": [
+      {
+       "element": "action-place-1 fixed landmark",
+       "relevance": "anchors the panel in action-place-1 so the place reads the same in every panel"
+      },
+      {
+       "element": "action-place-1 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for action-place-1",
+      "weather": "locked weather for action-place-1",
+      "damage": "none",
+      "props": [
+       "action-place-1 fixed landmark",
+       "action-place-1 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the action-place-1 place sheet"
+     },
+     "place_reference_attached": "action-place-1@v1",
+     "character_references_attached": [
+      "Jae@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Jae@v1#three-quarter",
+       "kind": "character",
+       "subject": "Jae",
+       "view": "three-quarter",
+       "why": "Jae in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "action-place-1@v1#exterior-day",
+       "kind": "place",
+       "subject": "action-place-1",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "action-place-1#action-place-1 fixed landmark",
+       "kind": "prop",
+       "subject": "action-place-1 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: action-place-1 fixed landmark"
+      }
+     ]
     },
     {
      "id": "P03",
@@ -100,11 +189,62 @@
        "lines": 1,
        "w": 520,
        "placement": "white",
-       "tail_target": "Jae"
+       "tail_target": "Jae",
+       "reading_order": 1
       }
      ],
      "sfx": null,
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "Rooftop Relay beat 1: a courier leaps carrying a ticking parcel (close shot)",
+     "background_elements": [
+      {
+       "element": "action-place-1 fixed landmark",
+       "relevance": "anchors the panel in action-place-1 so the place reads the same in every panel"
+      },
+      {
+       "element": "action-place-1 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for action-place-1",
+      "weather": "locked weather for action-place-1",
+      "damage": "none",
+      "props": [
+       "action-place-1 fixed landmark",
+       "action-place-1 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the action-place-1 place sheet"
+     },
+     "place_reference_attached": "action-place-1@v1",
+     "character_references_attached": [
+      "Jae@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Jae@v1#three-quarter",
+       "kind": "character",
+       "subject": "Jae",
+       "view": "three-quarter",
+       "why": "Jae in frame at the three-quarter angle shown with the shock expression shown",
+       "expression": "shock"
+      },
+      {
+       "ref": "action-place-1@v1#exterior-day",
+       "kind": "place",
+       "subject": "action-place-1",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "action-place-1#action-place-1 fixed landmark",
+       "kind": "prop",
+       "subject": "action-place-1 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: action-place-1 fixed landmark"
+      }
+     ]
     }
    ]
   },
@@ -137,10 +277,50 @@
        "lines": 1,
        "w": 520,
        "placement": "white",
-       "tail_target": "none-overheard"
+       "tail_target": "none-overheard",
+       "reading_order": 1
       }
      ],
-     "sfx": null
+     "sfx": null,
+     "situation": "Rooftop Relay beat 2: the parcel is a heart for transplant (none shot)",
+     "background_elements": [
+      {
+       "element": "white void around the overheard bubbles",
+       "relevance": "sound before source; no background art competes with the overheard line"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for action-place-2",
+      "weather": "locked weather for action-place-2",
+      "damage": "none",
+      "props": [
+       "action-place-2 fixed landmark",
+       "action-place-2 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the action-place-2 place sheet"
+     },
+     "place_reference_attached": "action-place-2@v1",
+     "character_references_attached": [],
+     "reference_selection": [
+      {
+       "ref": "action-place-2@v1#exterior-day",
+       "kind": "place",
+       "subject": "action-place-2",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      }
+     ],
+     "transition": {
+      "from": "action-place-1",
+      "to": "action-place-2",
+      "route": "follow the mapped route from action-place-1 past action-place-1 fixed landmark into action-place-2",
+      "landmarks": [
+       "action-place-1 fixed landmark",
+       "action-place-2 fixed landmark"
+      ],
+      "establishing_beat": "wide establishing view of action-place-2 on arrival, action-place-2 fixed landmark in frame"
+     }
     },
     {
      "id": "P05",
@@ -162,7 +342,57 @@
      "bubbles": [],
      "sfx": null,
      "border": "thin-black",
-     "tilt_deg": 4
+     "tilt_deg": 4,
+     "situation": "Rooftop Relay beat 2: the parcel is a heart for transplant (close shot)",
+     "background_elements": [
+      {
+       "element": "action-place-2 fixed landmark",
+       "relevance": "anchors the panel in action-place-2 so the place reads the same in every panel"
+      },
+      {
+       "element": "action-place-2 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for action-place-2",
+      "weather": "locked weather for action-place-2",
+      "damage": "none",
+      "props": [
+       "action-place-2 fixed landmark",
+       "action-place-2 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the action-place-2 place sheet"
+     },
+     "place_reference_attached": "action-place-2@v1",
+     "character_references_attached": [
+      "Jae@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Jae@v1#three-quarter",
+       "kind": "character",
+       "subject": "Jae",
+       "view": "three-quarter",
+       "why": "Jae in frame at the three-quarter angle shown with the neutral expression shown",
+       "expression": "neutral"
+      },
+      {
+       "ref": "action-place-2@v1#exterior-day",
+       "kind": "place",
+       "subject": "action-place-2",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "action-place-2#action-place-2 fixed landmark",
+       "kind": "prop",
+       "subject": "action-place-2 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: action-place-2 fixed landmark"
+      }
+     ]
     },
     {
      "id": "P06",
@@ -187,7 +417,56 @@
       "placement": "in-art"
      },
      "offset": "left",
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "Rooftop Relay beat 2: the parcel is a heart for transplant (detail shot)",
+     "background_elements": [
+      {
+       "element": "action-place-2 fixed landmark",
+       "relevance": "anchors the panel in action-place-2 so the place reads the same in every panel"
+      },
+      {
+       "element": "action-place-2 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for action-place-2",
+      "weather": "locked weather for action-place-2",
+      "damage": "none",
+      "props": [
+       "action-place-2 fixed landmark",
+       "action-place-2 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the action-place-2 place sheet"
+     },
+     "place_reference_attached": "action-place-2@v1",
+     "character_references_attached": [
+      "Mika@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Mika@v1#three-quarter",
+       "kind": "character",
+       "subject": "Mika",
+       "view": "three-quarter",
+       "why": "Mika in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "action-place-2@v1#exterior-day",
+       "kind": "place",
+       "subject": "action-place-2",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "action-place-2#action-place-2 fixed landmark",
+       "kind": "prop",
+       "subject": "action-place-2 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: action-place-2 fixed landmark"
+      }
+     ]
     }
    ]
   },
@@ -220,7 +499,74 @@
      "bubbles": [],
      "sfx": null,
      "offset": "right",
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "Rooftop Relay beat 3: the parcel is a heart for transplant (medium shot)",
+     "background_elements": [
+      {
+       "element": "action-place-3 fixed landmark",
+       "relevance": "anchors the panel in action-place-3 so the place reads the same in every panel"
+      },
+      {
+       "element": "action-place-3 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for action-place-3",
+      "weather": "locked weather for action-place-3",
+      "damage": "none",
+      "props": [
+       "action-place-3 fixed landmark",
+       "action-place-3 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the action-place-3 place sheet"
+     },
+     "place_reference_attached": "action-place-3@v1",
+     "character_references_attached": [
+      "Jae@v1",
+      "Mika@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Jae@v1#three-quarter",
+       "kind": "character",
+       "subject": "Jae",
+       "view": "three-quarter",
+       "why": "Jae in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "Mika@v1#three-quarter",
+       "kind": "character",
+       "subject": "Mika",
+       "view": "three-quarter",
+       "why": "Mika in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "action-place-3@v1#exterior-day",
+       "kind": "place",
+       "subject": "action-place-3",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "action-place-3#action-place-3 fixed landmark",
+       "kind": "prop",
+       "subject": "action-place-3 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: action-place-3 fixed landmark"
+      }
+     ],
+     "transition": {
+      "from": "action-place-2",
+      "to": "action-place-3",
+      "route": "follow the mapped route from action-place-2 past action-place-2 fixed landmark into action-place-3",
+      "landmarks": [
+       "action-place-2 fixed landmark",
+       "action-place-3 fixed landmark"
+      ],
+      "establishing_beat": "wide establishing view of action-place-3 on arrival, action-place-3 fixed landmark in frame"
+     }
     },
     {
      "id": "P08",
@@ -250,7 +596,8 @@
        "lines": 1,
        "w": 520,
        "placement": "art",
-       "tail_target": "Mika"
+       "tail_target": "Mika",
+       "reading_order": 1
       },
       {
        "speaker": "Jae",
@@ -260,11 +607,69 @@
        "lines": 1,
        "w": 520,
        "placement": "white",
-       "tail_target": "Jae"
+       "tail_target": "Jae",
+       "reading_order": 2
       }
      ],
      "sfx": null,
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "Rooftop Relay beat 3: the parcel is a heart for transplant (medium shot)",
+     "background_elements": [
+      {
+       "element": "action-place-3 fixed landmark",
+       "relevance": "anchors the panel in action-place-3 so the place reads the same in every panel"
+      },
+      {
+       "element": "action-place-3 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for action-place-3",
+      "weather": "locked weather for action-place-3",
+      "damage": "none",
+      "props": [
+       "action-place-3 fixed landmark",
+       "action-place-3 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the action-place-3 place sheet"
+     },
+     "place_reference_attached": "action-place-3@v1",
+     "character_references_attached": [
+      "Jae@v1",
+      "Mika@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Jae@v1#three-quarter",
+       "kind": "character",
+       "subject": "Jae",
+       "view": "three-quarter",
+       "why": "Jae in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "Mika@v1#three-quarter",
+       "kind": "character",
+       "subject": "Mika",
+       "view": "three-quarter",
+       "why": "Mika in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "action-place-3@v1#exterior-day",
+       "kind": "place",
+       "subject": "action-place-3",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "action-place-3#action-place-3 fixed landmark",
+       "kind": "prop",
+       "subject": "action-place-3 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: action-place-3 fixed landmark"
+      }
+     ]
     },
     {
      "id": "P09",
@@ -292,11 +697,62 @@
        "lines": 1,
        "w": 520,
        "placement": "white",
-       "tail_target": "Jae"
+       "tail_target": "Jae",
+       "reading_order": 1
       }
      ],
      "sfx": null,
-     "border": "fade"
+     "border": "fade",
+     "situation": "Rooftop Relay beat 3: the parcel is a heart for transplant (close shot)",
+     "background_elements": [
+      {
+       "element": "action-place-3 fixed landmark",
+       "relevance": "anchors the panel in action-place-3 so the place reads the same in every panel"
+      },
+      {
+       "element": "action-place-3 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for action-place-3",
+      "weather": "locked weather for action-place-3",
+      "damage": "none",
+      "props": [
+       "action-place-3 fixed landmark",
+       "action-place-3 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the action-place-3 place sheet"
+     },
+     "place_reference_attached": "action-place-3@v1",
+     "character_references_attached": [
+      "Jae@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Jae@v1#three-quarter",
+       "kind": "character",
+       "subject": "Jae",
+       "view": "three-quarter",
+       "why": "Jae in frame at the three-quarter angle shown with the neutral expression shown",
+       "expression": "neutral"
+      },
+      {
+       "ref": "action-place-3@v1#exterior-day",
+       "kind": "place",
+       "subject": "action-place-3",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "action-place-3#action-place-3 fixed landmark",
+       "kind": "prop",
+       "subject": "action-place-3 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: action-place-3 fixed landmark"
+      }
+     ]
     }
    ]
   },
@@ -335,6 +791,73 @@
       "form": "rain canopy",
       "cost": "one memory",
       "state_change": "rain stops over market"
+     },
+     "situation": "Rooftop Relay beat 4: the parcel is a heart for transplant (wide shot)",
+     "background_elements": [
+      {
+       "element": "action-place-4 fixed landmark",
+       "relevance": "anchors the panel in action-place-4 so the place reads the same in every panel"
+      },
+      {
+       "element": "action-place-4 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for action-place-4",
+      "weather": "locked weather for action-place-4",
+      "damage": "none",
+      "props": [
+       "action-place-4 fixed landmark",
+       "action-place-4 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the action-place-4 place sheet"
+     },
+     "place_reference_attached": "action-place-4@v1",
+     "character_references_attached": [
+      "Jae@v1",
+      "Mika@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Jae@v1#full-body",
+       "kind": "character",
+       "subject": "Jae",
+       "view": "full-body",
+       "why": "Jae in frame at the full-body angle shown"
+      },
+      {
+       "ref": "Mika@v1#full-body",
+       "kind": "character",
+       "subject": "Mika",
+       "view": "full-body",
+       "why": "Mika in frame at the full-body angle shown"
+      },
+      {
+       "ref": "action-place-4@v1#exterior-day",
+       "kind": "place",
+       "subject": "action-place-4",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "action-place-4#action-place-4 fixed landmark",
+       "kind": "prop",
+       "subject": "action-place-4 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: action-place-4 fixed landmark"
+      }
+     ],
+     "transition": {
+      "from": "action-place-3",
+      "to": "action-place-4",
+      "route": "follow the mapped route from action-place-3 past action-place-3 fixed landmark into action-place-4",
+      "landmarks": [
+       "action-place-3 fixed landmark",
+       "action-place-4 fixed landmark"
+      ],
+      "establishing_beat": "wide establishing view of action-place-4 on arrival, action-place-4 fixed landmark in frame"
      }
     },
     {
@@ -365,11 +888,71 @@
        "lines": 1,
        "w": 520,
        "placement": "white",
-       "tail_target": "Mika"
+       "tail_target": "Mika",
+       "reading_order": 1
       }
      ],
      "sfx": null,
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "Rooftop Relay beat 4: the parcel is a heart for transplant (ecu shot)",
+     "background_elements": [
+      {
+       "element": "action-place-4 fixed landmark",
+       "relevance": "anchors the panel in action-place-4 so the place reads the same in every panel"
+      },
+      {
+       "element": "action-place-4 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for action-place-4",
+      "weather": "locked weather for action-place-4",
+      "damage": "none",
+      "props": [
+       "action-place-4 fixed landmark",
+       "action-place-4 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the action-place-4 place sheet"
+     },
+     "place_reference_attached": "action-place-4@v1",
+     "character_references_attached": [
+      "Jae@v1",
+      "Mika@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Jae@v1#three-quarter",
+       "kind": "character",
+       "subject": "Jae",
+       "view": "three-quarter",
+       "why": "Jae in frame at the three-quarter angle shown with the neutral expression shown",
+       "expression": "neutral"
+      },
+      {
+       "ref": "Mika@v1#three-quarter",
+       "kind": "character",
+       "subject": "Mika",
+       "view": "three-quarter",
+       "why": "Mika in frame at the three-quarter angle shown with the shock expression shown",
+       "expression": "shock"
+      },
+      {
+       "ref": "action-place-4@v1#exterior-day",
+       "kind": "place",
+       "subject": "action-place-4",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "action-place-4#action-place-4 fixed landmark",
+       "kind": "prop",
+       "subject": "action-place-4 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: action-place-4 fixed landmark"
+      }
+     ]
     }
    ]
   }
@@ -403,5 +986,268 @@
    "status": "verified",
    "source_url": "https://tips.clip-studio.com/en-us/articles/7417"
   }
- ]
+ ],
+ "places": [
+  {
+   "place_id": "action-place-1",
+   "name": "action place 1",
+   "sheet": "places/sheets/action-place-1.md",
+   "status": "locked",
+   "version": 1,
+   "fixed_elements": [
+    "action-place-1 fixed landmark",
+    "action-place-1 entrance"
+   ],
+   "state": {
+    "time": "locked scene time for action-place-1",
+    "weather": "locked weather for action-place-1",
+    "damage": "none",
+    "props": [
+     "action-place-1 fixed landmark",
+     "action-place-1 entrance"
+    ],
+    "crowd": "scripted characters only, no extras",
+    "layout": "fixed layout from the action-place-1 place sheet"
+   },
+   "library": {
+    "top_view_map": "places/library/action-place-1-library.md#top-view-map",
+    "close_ups": [
+     "places/library/action-place-1-library.md#close-ups"
+    ],
+    "angle_views": [
+     "places/library/action-place-1-library.md#angle-views",
+     "places/library/action-place-1-library.md#angle-views-reverse"
+    ],
+    "interior": "places/library/action-place-1-library.md#interior",
+    "exterior": "places/library/action-place-1-library.md#exterior",
+    "day_variant": "places/library/action-place-1-library.md#day-variant",
+    "night_variant": "places/library/action-place-1-library.md#night-variant"
+   },
+   "situations": [
+    "Rooftop Relay beat 1: a courier leaps carrying a ticking parcel"
+   ]
+  },
+  {
+   "place_id": "action-place-2",
+   "name": "action place 2",
+   "sheet": "places/sheets/action-place-2.md",
+   "status": "locked",
+   "version": 1,
+   "fixed_elements": [
+    "action-place-2 fixed landmark",
+    "action-place-2 entrance"
+   ],
+   "state": {
+    "time": "locked scene time for action-place-2",
+    "weather": "locked weather for action-place-2",
+    "damage": "none",
+    "props": [
+     "action-place-2 fixed landmark",
+     "action-place-2 entrance"
+    ],
+    "crowd": "scripted characters only, no extras",
+    "layout": "fixed layout from the action-place-2 place sheet"
+   },
+   "library": {
+    "top_view_map": "places/library/action-place-2-library.md#top-view-map",
+    "close_ups": [
+     "places/library/action-place-2-library.md#close-ups"
+    ],
+    "angle_views": [
+     "places/library/action-place-2-library.md#angle-views",
+     "places/library/action-place-2-library.md#angle-views-reverse"
+    ],
+    "interior": "places/library/action-place-2-library.md#interior",
+    "exterior": "places/library/action-place-2-library.md#exterior",
+    "day_variant": "places/library/action-place-2-library.md#day-variant",
+    "night_variant": "places/library/action-place-2-library.md#night-variant"
+   },
+   "situations": [
+    "Rooftop Relay beat 2: the parcel is a heart for transplant"
+   ]
+  },
+  {
+   "place_id": "action-place-3",
+   "name": "action place 3",
+   "sheet": "places/sheets/action-place-3.md",
+   "status": "locked",
+   "version": 1,
+   "fixed_elements": [
+    "action-place-3 fixed landmark",
+    "action-place-3 entrance"
+   ],
+   "state": {
+    "time": "locked scene time for action-place-3",
+    "weather": "locked weather for action-place-3",
+    "damage": "none",
+    "props": [
+     "action-place-3 fixed landmark",
+     "action-place-3 entrance"
+    ],
+    "crowd": "scripted characters only, no extras",
+    "layout": "fixed layout from the action-place-3 place sheet"
+   },
+   "library": {
+    "top_view_map": "places/library/action-place-3-library.md#top-view-map",
+    "close_ups": [
+     "places/library/action-place-3-library.md#close-ups"
+    ],
+    "angle_views": [
+     "places/library/action-place-3-library.md#angle-views",
+     "places/library/action-place-3-library.md#angle-views-reverse"
+    ],
+    "interior": "places/library/action-place-3-library.md#interior",
+    "exterior": "places/library/action-place-3-library.md#exterior",
+    "day_variant": "places/library/action-place-3-library.md#day-variant",
+    "night_variant": "places/library/action-place-3-library.md#night-variant"
+   },
+   "situations": [
+    "Rooftop Relay beat 3: the parcel is a heart for transplant"
+   ]
+  },
+  {
+   "place_id": "action-place-4",
+   "name": "action place 4",
+   "sheet": "places/sheets/action-place-4.md",
+   "status": "locked",
+   "version": 1,
+   "fixed_elements": [
+    "action-place-4 fixed landmark",
+    "action-place-4 entrance"
+   ],
+   "state": {
+    "time": "locked scene time for action-place-4",
+    "weather": "locked weather for action-place-4",
+    "damage": "none",
+    "props": [
+     "action-place-4 fixed landmark",
+     "action-place-4 entrance"
+    ],
+    "crowd": "scripted characters only, no extras",
+    "layout": "fixed layout from the action-place-4 place sheet"
+   },
+   "library": {
+    "top_view_map": "places/library/action-place-4-library.md#top-view-map",
+    "close_ups": [
+     "places/library/action-place-4-library.md#close-ups"
+    ],
+    "angle_views": [
+     "places/library/action-place-4-library.md#angle-views",
+     "places/library/action-place-4-library.md#angle-views-reverse"
+    ],
+    "interior": "places/library/action-place-4-library.md#interior",
+    "exterior": "places/library/action-place-4-library.md#exterior",
+    "day_variant": "places/library/action-place-4-library.md#day-variant",
+    "night_variant": "places/library/action-place-4-library.md#night-variant"
+   },
+   "situations": [
+    "Rooftop Relay beat 4: the parcel is a heart for transplant"
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "name": "Jae",
+   "main": true,
+   "role": "lead",
+   "sheet": "characters/sheets/jae.md",
+   "identity_block": "Jae, lead character in the locked outfit from the character sheet, signature details locked on the sheet, copied verbatim into every prompt.",
+   "palette": [
+    "#14555a",
+    "#c9a227"
+   ],
+   "voice": "calm and direct",
+   "status": "locked",
+   "version": 1,
+   "reference_pack": {
+    "front": "characters/references/jae/reference-pack.md#front",
+    "side": "characters/references/jae/reference-pack.md#side",
+    "back": "characters/references/jae/reference-pack.md#back",
+    "three_quarter": "characters/references/jae/reference-pack.md#three-quarter",
+    "close_face": "characters/references/jae/reference-pack.md#close-face",
+    "full_body": "characters/references/jae/reference-pack.md#full-body",
+    "expressions": [
+     "neutral",
+     "joy",
+     "anger",
+     "grief",
+     "shock",
+     "fear"
+    ],
+    "poses_actions": [
+     "idle",
+     "signature action",
+     "weakened"
+    ],
+    "scale_vs_others": "Jae at locked height and mass against the rest of the cast lineup",
+    "outfit_variants": [
+     "locked outfit from the character sheet"
+    ],
+    "signature_details": [
+     "signature details locked on the sheet"
+    ],
+    "do_drift": [
+     "expression and pose variation within the pack"
+    ],
+    "dont_drift": [
+     "no change to silhouette, palette, or signature details"
+    ]
+   }
+  },
+  {
+   "name": "Mika",
+   "main": false,
+   "role": "support",
+   "sheet": "characters/sheets/mika.md",
+   "identity_block": "Mika, support character in the locked outfit from the character sheet, signature details locked on the sheet, copied verbatim into every prompt.",
+   "palette": [
+    "#a63d2a",
+    "#e8dcc8"
+   ],
+   "voice": "bright and quick",
+   "status": "locked",
+   "version": 1,
+   "reference_pack": {
+    "front": "characters/references/mika/reference-pack.md#front",
+    "side": "characters/references/mika/reference-pack.md#side",
+    "back": "characters/references/mika/reference-pack.md#back",
+    "three_quarter": "characters/references/mika/reference-pack.md#three-quarter",
+    "close_face": "characters/references/mika/reference-pack.md#close-face",
+    "full_body": "characters/references/mika/reference-pack.md#full-body",
+    "expressions": [
+     "neutral",
+     "joy",
+     "anger",
+     "grief",
+     "shock",
+     "fear"
+    ],
+    "poses_actions": [
+     "idle",
+     "signature action",
+     "weakened"
+    ],
+    "scale_vs_others": "Mika at locked height and mass against the rest of the cast lineup",
+    "outfit_variants": [
+     "locked outfit from the character sheet"
+    ],
+    "signature_details": [
+     "signature details locked on the sheet"
+    ],
+    "do_drift": [
+     "expression and pose variation within the pack"
+    ],
+    "dont_drift": [
+     "no change to silhouette, palette, or signature details"
+    ]
+   }
+  }
+ ],
+ "planned_places": [
+  "action-place-1",
+  "action-place-2",
+  "action-place-3",
+  "action-place-4"
+ ],
+ "place_library_complete": true
 }

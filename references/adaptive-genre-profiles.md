@@ -12,8 +12,10 @@ own profile, not against one universal shape.
 1. **Hard — platform/rights/owner.** Upload specs, rights status,
    owner approval, no copied art/text. Never adapted away.
 2. **Hard — readability.** Phone-width legibility, bubble tails,
-   one job per panel, character sheets attached, anti-stiff form
-   law. A genre never excuses an unreadable or uniform episode.
+   one job per panel, minimal selected references per generation
+   (never dump-all), establishing shots and place relatability,
+   anti-stiff form law. A genre never excuses an unreadable or
+   uniform episode.
 3. **Strong default — retention.** Hook early, one meaningful
    change per episode (`episode_job.change`), genre promise shown
    in episode 1, ending beat paid honestly next episode, recap

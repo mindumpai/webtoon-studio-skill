@@ -47,7 +47,47 @@
      "bubbles": [],
      "sfx": null,
      "offset": "left",
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "The Bell Under the Mountain beat 1: a bronze bell rings under solid rock (wide shot)",
+     "background_elements": [
+      {
+       "element": "fantasy-place-1 fixed landmark",
+       "relevance": "anchors the panel in fantasy-place-1 so the place reads the same in every panel"
+      },
+      {
+       "element": "fantasy-place-1 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for fantasy-place-1",
+      "weather": "locked weather for fantasy-place-1",
+      "damage": "none",
+      "props": [
+       "fantasy-place-1 fixed landmark",
+       "fantasy-place-1 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the fantasy-place-1 place sheet"
+     },
+     "place_reference_attached": "fantasy-place-1@v1",
+     "character_references_attached": [],
+     "reference_selection": [
+      {
+       "ref": "fantasy-place-1@v1#exterior-day",
+       "kind": "place",
+       "subject": "fantasy-place-1",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "fantasy-place-1#fantasy-place-1 fixed landmark",
+       "kind": "prop",
+       "subject": "fantasy-place-1 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: fantasy-place-1 fixed landmark"
+      }
+     ]
     },
     {
      "id": "P02",
@@ -72,7 +112,56 @@
       "placement": "in-art"
      },
      "offset": "right",
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "The Bell Under the Mountain beat 1: a bronze bell rings under solid rock (detail shot)",
+     "background_elements": [
+      {
+       "element": "fantasy-place-1 fixed landmark",
+       "relevance": "anchors the panel in fantasy-place-1 so the place reads the same in every panel"
+      },
+      {
+       "element": "fantasy-place-1 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for fantasy-place-1",
+      "weather": "locked weather for fantasy-place-1",
+      "damage": "none",
+      "props": [
+       "fantasy-place-1 fixed landmark",
+       "fantasy-place-1 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the fantasy-place-1 place sheet"
+     },
+     "place_reference_attached": "fantasy-place-1@v1",
+     "character_references_attached": [
+      "Sera@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Sera@v1#three-quarter",
+       "kind": "character",
+       "subject": "Sera",
+       "view": "three-quarter",
+       "why": "Sera in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "fantasy-place-1@v1#exterior-day",
+       "kind": "place",
+       "subject": "fantasy-place-1",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "fantasy-place-1#fantasy-place-1 fixed landmark",
+       "kind": "prop",
+       "subject": "fantasy-place-1 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: fantasy-place-1 fixed landmark"
+      }
+     ]
     },
     {
      "id": "P03",
@@ -100,11 +189,62 @@
        "lines": 1,
        "w": 520,
        "placement": "white",
-       "tail_target": "Sera"
+       "tail_target": "Sera",
+       "reading_order": 1
       }
      ],
      "sfx": null,
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "The Bell Under the Mountain beat 1: a bronze bell rings under solid rock (close shot)",
+     "background_elements": [
+      {
+       "element": "fantasy-place-1 fixed landmark",
+       "relevance": "anchors the panel in fantasy-place-1 so the place reads the same in every panel"
+      },
+      {
+       "element": "fantasy-place-1 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for fantasy-place-1",
+      "weather": "locked weather for fantasy-place-1",
+      "damage": "none",
+      "props": [
+       "fantasy-place-1 fixed landmark",
+       "fantasy-place-1 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the fantasy-place-1 place sheet"
+     },
+     "place_reference_attached": "fantasy-place-1@v1",
+     "character_references_attached": [
+      "Sera@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Sera@v1#three-quarter",
+       "kind": "character",
+       "subject": "Sera",
+       "view": "three-quarter",
+       "why": "Sera in frame at the three-quarter angle shown with the shock expression shown",
+       "expression": "shock"
+      },
+      {
+       "ref": "fantasy-place-1@v1#exterior-day",
+       "kind": "place",
+       "subject": "fantasy-place-1",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "fantasy-place-1#fantasy-place-1 fixed landmark",
+       "kind": "prop",
+       "subject": "fantasy-place-1 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: fantasy-place-1 fixed landmark"
+      }
+     ]
     }
    ]
   },
@@ -137,10 +277,50 @@
        "lines": 1,
        "w": 520,
        "placement": "white",
-       "tail_target": "none-overheard"
+       "tail_target": "none-overheard",
+       "reading_order": 1
       }
      ],
-     "sfx": null
+     "sfx": null,
+     "situation": "The Bell Under the Mountain beat 2: Sera trades her shadow for one toll (none shot)",
+     "background_elements": [
+      {
+       "element": "white void around the overheard bubbles",
+       "relevance": "sound before source; no background art competes with the overheard line"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for fantasy-place-2",
+      "weather": "locked weather for fantasy-place-2",
+      "damage": "none",
+      "props": [
+       "fantasy-place-2 fixed landmark",
+       "fantasy-place-2 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the fantasy-place-2 place sheet"
+     },
+     "place_reference_attached": "fantasy-place-2@v1",
+     "character_references_attached": [],
+     "reference_selection": [
+      {
+       "ref": "fantasy-place-2@v1#exterior-day",
+       "kind": "place",
+       "subject": "fantasy-place-2",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      }
+     ],
+     "transition": {
+      "from": "fantasy-place-1",
+      "to": "fantasy-place-2",
+      "route": "follow the mapped route from fantasy-place-1 past fantasy-place-1 fixed landmark into fantasy-place-2",
+      "landmarks": [
+       "fantasy-place-1 fixed landmark",
+       "fantasy-place-2 fixed landmark"
+      ],
+      "establishing_beat": "wide establishing view of fantasy-place-2 on arrival, fantasy-place-2 fixed landmark in frame"
+     }
     },
     {
      "id": "P05",
@@ -162,7 +342,57 @@
      "bubbles": [],
      "sfx": null,
      "border": "thin-black",
-     "tilt_deg": 4
+     "tilt_deg": 4,
+     "situation": "The Bell Under the Mountain beat 2: Sera trades her shadow for one toll (close shot)",
+     "background_elements": [
+      {
+       "element": "fantasy-place-2 fixed landmark",
+       "relevance": "anchors the panel in fantasy-place-2 so the place reads the same in every panel"
+      },
+      {
+       "element": "fantasy-place-2 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for fantasy-place-2",
+      "weather": "locked weather for fantasy-place-2",
+      "damage": "none",
+      "props": [
+       "fantasy-place-2 fixed landmark",
+       "fantasy-place-2 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the fantasy-place-2 place sheet"
+     },
+     "place_reference_attached": "fantasy-place-2@v1",
+     "character_references_attached": [
+      "Sera@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Sera@v1#three-quarter",
+       "kind": "character",
+       "subject": "Sera",
+       "view": "three-quarter",
+       "why": "Sera in frame at the three-quarter angle shown with the neutral expression shown",
+       "expression": "neutral"
+      },
+      {
+       "ref": "fantasy-place-2@v1#exterior-day",
+       "kind": "place",
+       "subject": "fantasy-place-2",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "fantasy-place-2#fantasy-place-2 fixed landmark",
+       "kind": "prop",
+       "subject": "fantasy-place-2 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: fantasy-place-2 fixed landmark"
+      }
+     ]
     },
     {
      "id": "P06",
@@ -187,7 +417,56 @@
       "placement": "in-art"
      },
      "offset": "left",
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "The Bell Under the Mountain beat 2: Sera trades her shadow for one toll (detail shot)",
+     "background_elements": [
+      {
+       "element": "fantasy-place-2 fixed landmark",
+       "relevance": "anchors the panel in fantasy-place-2 so the place reads the same in every panel"
+      },
+      {
+       "element": "fantasy-place-2 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for fantasy-place-2",
+      "weather": "locked weather for fantasy-place-2",
+      "damage": "none",
+      "props": [
+       "fantasy-place-2 fixed landmark",
+       "fantasy-place-2 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the fantasy-place-2 place sheet"
+     },
+     "place_reference_attached": "fantasy-place-2@v1",
+     "character_references_attached": [
+      "Bram@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Bram@v1#three-quarter",
+       "kind": "character",
+       "subject": "Bram",
+       "view": "three-quarter",
+       "why": "Bram in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "fantasy-place-2@v1#exterior-day",
+       "kind": "place",
+       "subject": "fantasy-place-2",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "fantasy-place-2#fantasy-place-2 fixed landmark",
+       "kind": "prop",
+       "subject": "fantasy-place-2 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: fantasy-place-2 fixed landmark"
+      }
+     ]
     }
    ]
   },
@@ -220,7 +499,74 @@
      "bubbles": [],
      "sfx": null,
      "offset": "right",
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "The Bell Under the Mountain beat 3: Sera trades her shadow for one toll (medium shot)",
+     "background_elements": [
+      {
+       "element": "fantasy-place-3 fixed landmark",
+       "relevance": "anchors the panel in fantasy-place-3 so the place reads the same in every panel"
+      },
+      {
+       "element": "fantasy-place-3 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for fantasy-place-3",
+      "weather": "locked weather for fantasy-place-3",
+      "damage": "none",
+      "props": [
+       "fantasy-place-3 fixed landmark",
+       "fantasy-place-3 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the fantasy-place-3 place sheet"
+     },
+     "place_reference_attached": "fantasy-place-3@v1",
+     "character_references_attached": [
+      "Sera@v1",
+      "Bram@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Sera@v1#three-quarter",
+       "kind": "character",
+       "subject": "Sera",
+       "view": "three-quarter",
+       "why": "Sera in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "Bram@v1#three-quarter",
+       "kind": "character",
+       "subject": "Bram",
+       "view": "three-quarter",
+       "why": "Bram in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "fantasy-place-3@v1#exterior-day",
+       "kind": "place",
+       "subject": "fantasy-place-3",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "fantasy-place-3#fantasy-place-3 fixed landmark",
+       "kind": "prop",
+       "subject": "fantasy-place-3 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: fantasy-place-3 fixed landmark"
+      }
+     ],
+     "transition": {
+      "from": "fantasy-place-2",
+      "to": "fantasy-place-3",
+      "route": "follow the mapped route from fantasy-place-2 past fantasy-place-2 fixed landmark into fantasy-place-3",
+      "landmarks": [
+       "fantasy-place-2 fixed landmark",
+       "fantasy-place-3 fixed landmark"
+      ],
+      "establishing_beat": "wide establishing view of fantasy-place-3 on arrival, fantasy-place-3 fixed landmark in frame"
+     }
     },
     {
      "id": "P08",
@@ -250,7 +596,8 @@
        "lines": 1,
        "w": 520,
        "placement": "art",
-       "tail_target": "Bram"
+       "tail_target": "Bram",
+       "reading_order": 1
       },
       {
        "speaker": "Sera",
@@ -260,11 +607,69 @@
        "lines": 1,
        "w": 520,
        "placement": "white",
-       "tail_target": "Sera"
+       "tail_target": "Sera",
+       "reading_order": 2
       }
      ],
      "sfx": null,
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "The Bell Under the Mountain beat 3: Sera trades her shadow for one toll (medium shot)",
+     "background_elements": [
+      {
+       "element": "fantasy-place-3 fixed landmark",
+       "relevance": "anchors the panel in fantasy-place-3 so the place reads the same in every panel"
+      },
+      {
+       "element": "fantasy-place-3 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for fantasy-place-3",
+      "weather": "locked weather for fantasy-place-3",
+      "damage": "none",
+      "props": [
+       "fantasy-place-3 fixed landmark",
+       "fantasy-place-3 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the fantasy-place-3 place sheet"
+     },
+     "place_reference_attached": "fantasy-place-3@v1",
+     "character_references_attached": [
+      "Sera@v1",
+      "Bram@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Sera@v1#three-quarter",
+       "kind": "character",
+       "subject": "Sera",
+       "view": "three-quarter",
+       "why": "Sera in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "Bram@v1#three-quarter",
+       "kind": "character",
+       "subject": "Bram",
+       "view": "three-quarter",
+       "why": "Bram in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "fantasy-place-3@v1#exterior-day",
+       "kind": "place",
+       "subject": "fantasy-place-3",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "fantasy-place-3#fantasy-place-3 fixed landmark",
+       "kind": "prop",
+       "subject": "fantasy-place-3 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: fantasy-place-3 fixed landmark"
+      }
+     ]
     },
     {
      "id": "P09",
@@ -292,11 +697,62 @@
        "lines": 1,
        "w": 520,
        "placement": "white",
-       "tail_target": "Sera"
+       "tail_target": "Sera",
+       "reading_order": 1
       }
      ],
      "sfx": null,
-     "border": "fade"
+     "border": "fade",
+     "situation": "The Bell Under the Mountain beat 3: Sera trades her shadow for one toll (close shot)",
+     "background_elements": [
+      {
+       "element": "fantasy-place-3 fixed landmark",
+       "relevance": "anchors the panel in fantasy-place-3 so the place reads the same in every panel"
+      },
+      {
+       "element": "fantasy-place-3 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for fantasy-place-3",
+      "weather": "locked weather for fantasy-place-3",
+      "damage": "none",
+      "props": [
+       "fantasy-place-3 fixed landmark",
+       "fantasy-place-3 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the fantasy-place-3 place sheet"
+     },
+     "place_reference_attached": "fantasy-place-3@v1",
+     "character_references_attached": [
+      "Sera@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Sera@v1#three-quarter",
+       "kind": "character",
+       "subject": "Sera",
+       "view": "three-quarter",
+       "why": "Sera in frame at the three-quarter angle shown with the neutral expression shown",
+       "expression": "neutral"
+      },
+      {
+       "ref": "fantasy-place-3@v1#exterior-day",
+       "kind": "place",
+       "subject": "fantasy-place-3",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "fantasy-place-3#fantasy-place-3 fixed landmark",
+       "kind": "prop",
+       "subject": "fantasy-place-3 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: fantasy-place-3 fixed landmark"
+      }
+     ]
     }
    ]
   },
@@ -335,6 +791,73 @@
       "form": "rain canopy",
       "cost": "one memory",
       "state_change": "rain stops over market"
+     },
+     "situation": "The Bell Under the Mountain beat 4: Sera trades her shadow for one toll (wide shot)",
+     "background_elements": [
+      {
+       "element": "fantasy-place-4 fixed landmark",
+       "relevance": "anchors the panel in fantasy-place-4 so the place reads the same in every panel"
+      },
+      {
+       "element": "fantasy-place-4 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for fantasy-place-4",
+      "weather": "locked weather for fantasy-place-4",
+      "damage": "none",
+      "props": [
+       "fantasy-place-4 fixed landmark",
+       "fantasy-place-4 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the fantasy-place-4 place sheet"
+     },
+     "place_reference_attached": "fantasy-place-4@v1",
+     "character_references_attached": [
+      "Sera@v1",
+      "Bram@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Sera@v1#full-body",
+       "kind": "character",
+       "subject": "Sera",
+       "view": "full-body",
+       "why": "Sera in frame at the full-body angle shown"
+      },
+      {
+       "ref": "Bram@v1#full-body",
+       "kind": "character",
+       "subject": "Bram",
+       "view": "full-body",
+       "why": "Bram in frame at the full-body angle shown"
+      },
+      {
+       "ref": "fantasy-place-4@v1#exterior-day",
+       "kind": "place",
+       "subject": "fantasy-place-4",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "fantasy-place-4#fantasy-place-4 fixed landmark",
+       "kind": "prop",
+       "subject": "fantasy-place-4 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: fantasy-place-4 fixed landmark"
+      }
+     ],
+     "transition": {
+      "from": "fantasy-place-3",
+      "to": "fantasy-place-4",
+      "route": "follow the mapped route from fantasy-place-3 past fantasy-place-3 fixed landmark into fantasy-place-4",
+      "landmarks": [
+       "fantasy-place-3 fixed landmark",
+       "fantasy-place-4 fixed landmark"
+      ],
+      "establishing_beat": "wide establishing view of fantasy-place-4 on arrival, fantasy-place-4 fixed landmark in frame"
      }
     },
     {
@@ -365,11 +888,71 @@
        "lines": 1,
        "w": 520,
        "placement": "white",
-       "tail_target": "Bram"
+       "tail_target": "Bram",
+       "reading_order": 1
       }
      ],
      "sfx": null,
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "The Bell Under the Mountain beat 4: Sera trades her shadow for one toll (ecu shot)",
+     "background_elements": [
+      {
+       "element": "fantasy-place-4 fixed landmark",
+       "relevance": "anchors the panel in fantasy-place-4 so the place reads the same in every panel"
+      },
+      {
+       "element": "fantasy-place-4 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for fantasy-place-4",
+      "weather": "locked weather for fantasy-place-4",
+      "damage": "none",
+      "props": [
+       "fantasy-place-4 fixed landmark",
+       "fantasy-place-4 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the fantasy-place-4 place sheet"
+     },
+     "place_reference_attached": "fantasy-place-4@v1",
+     "character_references_attached": [
+      "Sera@v1",
+      "Bram@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Sera@v1#three-quarter",
+       "kind": "character",
+       "subject": "Sera",
+       "view": "three-quarter",
+       "why": "Sera in frame at the three-quarter angle shown with the neutral expression shown",
+       "expression": "neutral"
+      },
+      {
+       "ref": "Bram@v1#three-quarter",
+       "kind": "character",
+       "subject": "Bram",
+       "view": "three-quarter",
+       "why": "Bram in frame at the three-quarter angle shown with the shock expression shown",
+       "expression": "shock"
+      },
+      {
+       "ref": "fantasy-place-4@v1#exterior-day",
+       "kind": "place",
+       "subject": "fantasy-place-4",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "fantasy-place-4#fantasy-place-4 fixed landmark",
+       "kind": "prop",
+       "subject": "fantasy-place-4 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: fantasy-place-4 fixed landmark"
+      }
+     ]
     }
    ]
   }
@@ -403,5 +986,268 @@
    "status": "verified",
    "source_url": "https://tips.clip-studio.com/en-us/articles/7417"
   }
- ]
+ ],
+ "places": [
+  {
+   "place_id": "fantasy-place-1",
+   "name": "fantasy place 1",
+   "sheet": "places/sheets/fantasy-place-1.md",
+   "status": "locked",
+   "version": 1,
+   "fixed_elements": [
+    "fantasy-place-1 fixed landmark",
+    "fantasy-place-1 entrance"
+   ],
+   "state": {
+    "time": "locked scene time for fantasy-place-1",
+    "weather": "locked weather for fantasy-place-1",
+    "damage": "none",
+    "props": [
+     "fantasy-place-1 fixed landmark",
+     "fantasy-place-1 entrance"
+    ],
+    "crowd": "scripted characters only, no extras",
+    "layout": "fixed layout from the fantasy-place-1 place sheet"
+   },
+   "library": {
+    "top_view_map": "places/library/fantasy-place-1-library.md#top-view-map",
+    "close_ups": [
+     "places/library/fantasy-place-1-library.md#close-ups"
+    ],
+    "angle_views": [
+     "places/library/fantasy-place-1-library.md#angle-views",
+     "places/library/fantasy-place-1-library.md#angle-views-reverse"
+    ],
+    "interior": "places/library/fantasy-place-1-library.md#interior",
+    "exterior": "places/library/fantasy-place-1-library.md#exterior",
+    "day_variant": "places/library/fantasy-place-1-library.md#day-variant",
+    "night_variant": "places/library/fantasy-place-1-library.md#night-variant"
+   },
+   "situations": [
+    "The Bell Under the Mountain beat 1: a bronze bell rings under solid rock"
+   ]
+  },
+  {
+   "place_id": "fantasy-place-2",
+   "name": "fantasy place 2",
+   "sheet": "places/sheets/fantasy-place-2.md",
+   "status": "locked",
+   "version": 1,
+   "fixed_elements": [
+    "fantasy-place-2 fixed landmark",
+    "fantasy-place-2 entrance"
+   ],
+   "state": {
+    "time": "locked scene time for fantasy-place-2",
+    "weather": "locked weather for fantasy-place-2",
+    "damage": "none",
+    "props": [
+     "fantasy-place-2 fixed landmark",
+     "fantasy-place-2 entrance"
+    ],
+    "crowd": "scripted characters only, no extras",
+    "layout": "fixed layout from the fantasy-place-2 place sheet"
+   },
+   "library": {
+    "top_view_map": "places/library/fantasy-place-2-library.md#top-view-map",
+    "close_ups": [
+     "places/library/fantasy-place-2-library.md#close-ups"
+    ],
+    "angle_views": [
+     "places/library/fantasy-place-2-library.md#angle-views",
+     "places/library/fantasy-place-2-library.md#angle-views-reverse"
+    ],
+    "interior": "places/library/fantasy-place-2-library.md#interior",
+    "exterior": "places/library/fantasy-place-2-library.md#exterior",
+    "day_variant": "places/library/fantasy-place-2-library.md#day-variant",
+    "night_variant": "places/library/fantasy-place-2-library.md#night-variant"
+   },
+   "situations": [
+    "The Bell Under the Mountain beat 2: Sera trades her shadow for one toll"
+   ]
+  },
+  {
+   "place_id": "fantasy-place-3",
+   "name": "fantasy place 3",
+   "sheet": "places/sheets/fantasy-place-3.md",
+   "status": "locked",
+   "version": 1,
+   "fixed_elements": [
+    "fantasy-place-3 fixed landmark",
+    "fantasy-place-3 entrance"
+   ],
+   "state": {
+    "time": "locked scene time for fantasy-place-3",
+    "weather": "locked weather for fantasy-place-3",
+    "damage": "none",
+    "props": [
+     "fantasy-place-3 fixed landmark",
+     "fantasy-place-3 entrance"
+    ],
+    "crowd": "scripted characters only, no extras",
+    "layout": "fixed layout from the fantasy-place-3 place sheet"
+   },
+   "library": {
+    "top_view_map": "places/library/fantasy-place-3-library.md#top-view-map",
+    "close_ups": [
+     "places/library/fantasy-place-3-library.md#close-ups"
+    ],
+    "angle_views": [
+     "places/library/fantasy-place-3-library.md#angle-views",
+     "places/library/fantasy-place-3-library.md#angle-views-reverse"
+    ],
+    "interior": "places/library/fantasy-place-3-library.md#interior",
+    "exterior": "places/library/fantasy-place-3-library.md#exterior",
+    "day_variant": "places/library/fantasy-place-3-library.md#day-variant",
+    "night_variant": "places/library/fantasy-place-3-library.md#night-variant"
+   },
+   "situations": [
+    "The Bell Under the Mountain beat 3: Sera trades her shadow for one toll"
+   ]
+  },
+  {
+   "place_id": "fantasy-place-4",
+   "name": "fantasy place 4",
+   "sheet": "places/sheets/fantasy-place-4.md",
+   "status": "locked",
+   "version": 1,
+   "fixed_elements": [
+    "fantasy-place-4 fixed landmark",
+    "fantasy-place-4 entrance"
+   ],
+   "state": {
+    "time": "locked scene time for fantasy-place-4",
+    "weather": "locked weather for fantasy-place-4",
+    "damage": "none",
+    "props": [
+     "fantasy-place-4 fixed landmark",
+     "fantasy-place-4 entrance"
+    ],
+    "crowd": "scripted characters only, no extras",
+    "layout": "fixed layout from the fantasy-place-4 place sheet"
+   },
+   "library": {
+    "top_view_map": "places/library/fantasy-place-4-library.md#top-view-map",
+    "close_ups": [
+     "places/library/fantasy-place-4-library.md#close-ups"
+    ],
+    "angle_views": [
+     "places/library/fantasy-place-4-library.md#angle-views",
+     "places/library/fantasy-place-4-library.md#angle-views-reverse"
+    ],
+    "interior": "places/library/fantasy-place-4-library.md#interior",
+    "exterior": "places/library/fantasy-place-4-library.md#exterior",
+    "day_variant": "places/library/fantasy-place-4-library.md#day-variant",
+    "night_variant": "places/library/fantasy-place-4-library.md#night-variant"
+   },
+   "situations": [
+    "The Bell Under the Mountain beat 4: Sera trades her shadow for one toll"
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "name": "Sera",
+   "main": true,
+   "role": "lead",
+   "sheet": "characters/sheets/sera.md",
+   "identity_block": "Sera, lead character in the locked outfit from the character sheet, signature details locked on the sheet, copied verbatim into every prompt.",
+   "palette": [
+    "#7a4a12",
+    "#f2e2c8"
+   ],
+   "voice": "calm and direct",
+   "status": "locked",
+   "version": 1,
+   "reference_pack": {
+    "front": "characters/references/sera/reference-pack.md#front",
+    "side": "characters/references/sera/reference-pack.md#side",
+    "back": "characters/references/sera/reference-pack.md#back",
+    "three_quarter": "characters/references/sera/reference-pack.md#three-quarter",
+    "close_face": "characters/references/sera/reference-pack.md#close-face",
+    "full_body": "characters/references/sera/reference-pack.md#full-body",
+    "expressions": [
+     "neutral",
+     "joy",
+     "anger",
+     "grief",
+     "shock",
+     "fear"
+    ],
+    "poses_actions": [
+     "idle",
+     "signature action",
+     "weakened"
+    ],
+    "scale_vs_others": "Sera at locked height and mass against the rest of the cast lineup",
+    "outfit_variants": [
+     "locked outfit from the character sheet"
+    ],
+    "signature_details": [
+     "signature details locked on the sheet"
+    ],
+    "do_drift": [
+     "expression and pose variation within the pack"
+    ],
+    "dont_drift": [
+     "no change to silhouette, palette, or signature details"
+    ]
+   }
+  },
+  {
+   "name": "Bram",
+   "main": false,
+   "role": "support",
+   "sheet": "characters/sheets/bram.md",
+   "identity_block": "Bram, support character in the locked outfit from the character sheet, signature details locked on the sheet, copied verbatim into every prompt.",
+   "palette": [
+    "#3d3d8a",
+    "#d8d8f2"
+   ],
+   "voice": "bright and quick",
+   "status": "locked",
+   "version": 1,
+   "reference_pack": {
+    "front": "characters/references/bram/reference-pack.md#front",
+    "side": "characters/references/bram/reference-pack.md#side",
+    "back": "characters/references/bram/reference-pack.md#back",
+    "three_quarter": "characters/references/bram/reference-pack.md#three-quarter",
+    "close_face": "characters/references/bram/reference-pack.md#close-face",
+    "full_body": "characters/references/bram/reference-pack.md#full-body",
+    "expressions": [
+     "neutral",
+     "joy",
+     "anger",
+     "grief",
+     "shock",
+     "fear"
+    ],
+    "poses_actions": [
+     "idle",
+     "signature action",
+     "weakened"
+    ],
+    "scale_vs_others": "Bram at locked height and mass against the rest of the cast lineup",
+    "outfit_variants": [
+     "locked outfit from the character sheet"
+    ],
+    "signature_details": [
+     "signature details locked on the sheet"
+    ],
+    "do_drift": [
+     "expression and pose variation within the pack"
+    ],
+    "dont_drift": [
+     "no change to silhouette, palette, or signature details"
+    ]
+   }
+  }
+ ],
+ "planned_places": [
+  "fantasy-place-1",
+  "fantasy-place-2",
+  "fantasy-place-3",
+  "fantasy-place-4"
+ ],
+ "place_library_complete": true
 }

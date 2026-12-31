@@ -22,5 +22,11 @@
   "character_versions": {
     "TODO Name": 1
   },
-  "skill_version": "1.1.0"
+  "skill_version": "1.2.0",
+  "place_registry": "places/registry.json",
+  "place_registry_version": 1,
+  "place_versions": {
+    "TODO-place": 1
+  },
+  "registry_note": "Shared workspace, never copied per episode: in a library, character_registry / place_registry point one level up (../characters/registry.json, ../places/registry.json) so every episode of the webtoon reuses the same sheets, reference packs, and place library; the *_version and *_versions pins record exactly which locked versions this episode used."
 }

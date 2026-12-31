@@ -8,7 +8,24 @@ templates/continuity-ledger.md. It holds:
 - **Cast locks.** Sheet and registry win over bible and script on
   conflict; fix the loser file.
 - **Geography locks.** Door side, table side, journey direction, who
-  enters from the frame edge, who stays centre.
+  enters from the frame edge, who stays centre. Place and situation
+  per segment (`place_id`, `situation`, `angle` used), from
+  the shared whole-story `places/` library; sheet, top-view map, and
+  registry win on conflict, fix the loser. Route chains per scene
+  change: exit used, route landmark passed, entry used, travel time
+  implied, establishing panel id. A place change with no route or
+  establishing panel is teleport confusion, a defect.
+- **Place-state chains.** Per place: time, weather, damage, moved or
+  missing props, crowd, open/closed, decoration, with first seen,
+  each change and its `story_beat` / `change_reason` (on-screen
+  beat or captioned time skip), and final state carried to the next
+  episode. No silent redecorating, repairing, moving, or
+  repopulating.
+- **Background relevance.** Every visible background element traces to
+  the registry row's `fixed_elements` / place sheet, or a
+  ledgered story prop, with its relevance reason. Unregistered or
+  irrelevant elements (random props, signs, people, objects) are
+  defects, listed and removed, never canonised.
 - **Prop locks with state chains.** First seen, each state change,
   final state. Count and identity of props are fixed.
 - **Time and light.** Every change captioned; no light change without
@@ -27,9 +44,11 @@ templates/continuity-ledger.md. It holds:
   most likely to break.
 
 Segment-level continuity in and out lives in the script. The previous
-finished segment is attached as a continuity reference (clothing,
-props, lighting, scene geography) to the next generation. Continuation
-episodes start from the last approved image.
+finished segment is attached as a continuity reference only when the
+reference selection step names a join that must match (clothing,
+props, lighting, scene geography); it counts toward the cap like any
+other attachment. Continuation episodes start from the last approved
+image.
 
 The ledger ends in a checklist. `scripts/validate.py` fails while any
 item is unticked, so ticking is a claim someone checked, not a formality.
@@ -45,7 +64,10 @@ means fail.
 
 Coverage: who, where, when, want, cause, consequence, relationship
 state, what a panel proves and does not prove, and a whole-episode
-chain test after the final panel.
+chain test after the final panel. Where/when questions must be
+answerable from the background itself (place, situation, time,
+activity), not only from captions: cover the text and the place must
+still read.
 
 Rules: any segment fail means episode fail. Confusion about who,
 where, want, cause, or consequence is a fail. No guessing: if the
@@ -75,16 +97,32 @@ Audit method:
 2. Only then read the criteria, script, and sheets. Score the critical
    questions segment by segment.
 3. Then quality checks: exact text, bubble tails, identity against
-   sheets, form law, style law, props, anatomy, pseudo-text.
+   the selected references (and the selection records themselves:
+   minimal set, why each, cap, nobody off-screen attached),
+   place/situation against place sheets and top-view maps
+   (landmarks, layout, angle, lighting variant), background
+   relevance (every element registered and reasoned, nothing
+   irrelevant), form law, style law, props, anatomy, pseudo-text,
+   and the explicit craft checks (scroll pacing, panel rhythm/
+   gutters, hook/cliffhanger, bubble readability, establishing
+   shots, place relatability, continuity) in
+   references/design-structure-lettering-writing.md section 5.
 4. Output: an explicit verdict, the reader-understanding result stated
    plainly, and a numbered must-fix list with the exact fix per file.
 
 Defect classes to checklist every time: speaker or thought tails absent
 or mis-aimed; transition captions misread as current time; sheet-less
 or duplicated support and crowd characters; identity drift (hair,
-palette, age, bruise side); prop state breaks; edge-bleed breaking
-inset rhythm; unreadable glyph-like marks inviting reading; anatomy
-slips.
+palette, age, bruise side); dump-all reference attachment or missing
+why/cap record; wrong or unreadable place (landmarks missing, layout
+flipped against the top-view map, angle not in the library);
+teleport confusion (scene change with no route/establishing panel,
+implausible travel time); irrelevant background elements; silent
+place-state changes (time, weather, damage, moved props, crowd);
+prop state breaks; edge-bleed breaking inset rhythm; unreadable
+glyph-like marks inviting reading; anatomy slips; failed craft
+checks (pacing, rhythm/gutters, hook/cliffhanger, bubbles,
+establishing shots, relatability, continuity).
 
 Fixes are edit-only batches: fix the broken part by crop, overlay, or
 local edit. Never regenerate a whole segment or episode from scratch.

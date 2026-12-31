@@ -19,11 +19,16 @@
   "title": "The Last Ferry Bell",
   "video_plan": "video/clip-plan.md",
   "structure_demo": true,
-  "character_registry": "characters/registry.json",
+  "character_registry": "../characters/registry.json",
   "character_registry_version": 1,
   "character_versions": {
     "Mina": 1,
     "Jonah": 1
   },
-  "skill_version": "1.1.0"
+  "skill_version": "1.2.0",
+  "place_registry": "../places/registry.json",
+  "place_registry_version": 1,
+  "place_versions": {
+    "ferry-dock": 1
+  }
 }

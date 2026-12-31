@@ -536,8 +536,6 @@ class GateEnforcement(unittest.TestCase):
             self.assertTrue((target/"script"/"source-ledger.md").is_file())
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class CharacterSheetsFirstAndVersioning(unittest.TestCase):
@@ -584,3 +582,1001 @@ class CharacterSheetsFirstAndVersioning(unittest.TestCase):
                 meta = json.loads((ep / "metadata.json").read_text())
                 self.assertEqual(meta["character_registry"],
                                  "../characters/registry.json")
+
+
+class PlaceAndCharacterConsistency(unittest.TestCase):
+    """E rule: place sheets + main-character reference packs first;
+    every panel/image/video/generation shot names place_id, situation,
+    relevant background elements, place_state, and a minimal
+    sufficient reference_selection. Good example passes; each bad
+    mutation of the good plan fails."""
+    GOOD = REPO / "examples" / "place-consistency" / "segment-plan-good.json"
+    BAD = REPO / "examples" / "place-consistency" / "segment-plan-bad.json"
+
+    def _failures(self, mutate=None):
+        plan = json.loads(self.GOOD.read_text())
+        if mutate:
+            mutate(plan)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "segment-plan.json"
+            path.write_text(json.dumps(plan))
+            return "\n".join(validate_series(path).failures)
+
+    @staticmethod
+    def _panels(plan):
+        return {panel["id"]: panel for seg in plan["segments"]
+                for panel in seg["panels_detail"]}
+
+    def test_good_example_passes_bad_example_fails(self):
+        good = validate_series(self.GOOD)
+        self.assertEqual(good.failures, [], good.report())
+        bad = validate_series(self.BAD)
+        self.assertFalse(bad.passed)
+        text = "\n".join(bad.failures)
+        for needle in ("reference pack missing: back angle",
+                       "expressions", "no situation",
+                       "irrelevant/random", "no place registry entry",
+                       "story_beat/change_reason",
+                       "missing from character_references_attached",
+                       "no place_reference_attached",
+                       "video shot V01 has no place_id",
+                       "library incomplete: top-view map",
+                       "night variant (needed",
+                       "planned place 'alley'",
+                       "is dump-all", "is not in frame",
+                       "never teleport", "reading_order"):
+            self.assertIn(needle, text)
+
+    def test_missing_place_registry_or_entry_fails(self):
+        self.assertIn("no place registry", self._failures(
+            lambda plan: plan.pop("places")))
+        self.assertIn("no place registry entry", self._failures(
+            lambda plan: plan.update(places=[
+                p for p in plan["places"]
+                if p["place_id"] != "alley"])))
+
+    def test_panel_missing_place_situation_background_fails(self):
+        cases = [
+            (lambda p: self._panels(p)["P02"].pop("place_id"),
+             "has no place_id"),
+            (lambda p: self._panels(p)["P02"].pop("situation"),
+             "has no situation"),
+            (lambda p: self._panels(p)["P02"].pop("background_elements"),
+             "no background_elements"),
+            (lambda p: self._panels(p)["P02"].pop("place_state"),
+             "no place_state"),
+        ]
+        for mutate, needle in cases:
+            with self.subTest(needle=needle):
+                self.assertIn(needle, self._failures(mutate))
+
+    def test_background_element_relevance_fails(self):
+        def set_relevance(value):
+            def mutate(plan):
+                element = self._panels(plan)["P03"]["background_elements"][0]
+                if value is None:
+                    element.pop("relevance")
+                else:
+                    element["relevance"] = value
+            return mutate
+        for value in (None, "irrelevant", "random"):
+            with self.subTest(relevance=value):
+                self.assertIn("irrelevant/random",
+                              self._failures(set_relevance(value)))
+
+    def test_place_state_change_without_story_beat_fails(self):
+        for field in ("time", "weather", "damage", "props", "crowd",
+                      "layout"):
+            def mutate(plan, field=field):
+                state = self._panels(plan)["P03"]["place_state"]
+                state[field] = ["changed"] if field == "props" else "changed"
+            with self.subTest(field=field):
+                self.assertIn("story_beat/change_reason",
+                              self._failures(mutate))
+        # The good plan's P10 weather change carries a story beat.
+        self.assertNotIn("story_beat/change_reason", self._failures())
+
+    def test_video_shot_missing_place_or_situation_fails(self):
+        self.assertIn("video shot V01 has no place_id", self._failures(
+            lambda plan: plan["video_shots"][0].pop("place_id")))
+        self.assertIn("video shot V01 has no situation", self._failures(
+            lambda plan: plan["video_shots"][0].pop("situation")))
+
+    def test_main_character_reference_pack_missing_pieces_fail(self):
+        for field in ("front", "side", "back", "three_quarter",
+                      "close_face", "full_body", "expressions",
+                      "poses_actions", "scale_vs_others",
+                      "outfit_variants", "signature_details",
+                      "do_drift", "dont_drift"):
+            def mutate(plan, field=field):
+                main = next(c for c in plan["characters"] if c["main"])
+                main["reference_pack"].pop(field)
+            with self.subTest(field=field):
+                self.assertIn("reference pack missing",
+                              self._failures(mutate))
+        self.assertIn("no character registry", self._failures(
+            lambda plan: plan.pop("characters")))
+
+    def test_shot_without_character_and_place_references_fails(self):
+        cases = [
+            (lambda p: self._panels(p)["P03"].pop(
+                "character_references_attached"),
+             "no character_references_attached"),
+            (lambda p: self._panels(p)["P03"].pop(
+                "place_reference_attached"),
+             "no place_reference_attached"),
+            (lambda p: p["video_shots"][0].pop(
+                "character_references_attached"),
+             "video shot V01 has no character_references_attached"),
+            (lambda p: p["video_shots"][0].pop(
+                "place_reference_attached"),
+             "video shot V01 has no place_reference_attached"),
+        ]
+        for mutate, needle in cases:
+            with self.subTest(needle=needle):
+                self.assertIn(needle, self._failures(mutate))
+
+        def generation_without_refs(plan):
+            shot = dict(plan["video_shots"][0], id="G01")
+            shot.pop("character_references_attached")
+            shot.pop("place_reference_attached")
+            plan["generations"] = [shot]
+        text = self._failures(generation_without_refs)
+        self.assertIn("generation shot G01 has no character_references_attached",
+                      text)
+        self.assertIn("generation shot G01 has no place_reference_attached", text)
+
+    def test_scaffold_creates_place_and_pack_structure(self):
+        from scaffold_series import scaffold
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "ep"
+            scaffold(target, title="My Series")
+            self.assertTrue((target / "places" / "registry.json").is_file())
+            self.assertTrue((target / "places" / "sheets"
+                             / "EXAMPLE-place.md").is_file())
+            self.assertTrue((target / "characters" / "references"
+                             / "EXAMPLE-character"
+                             / "reference-pack.md").is_file())
+            meta = json.loads((target / "metadata.json").read_text())
+            self.assertEqual(meta["place_registry"],
+                             "places/registry.json")
+            self.assertIn("TODO-place", meta["place_versions"])
+            registry = json.loads(
+                (target / "characters" / "registry.json").read_text())
+            pack = registry["characters"][0]["reference_pack"]
+            for field in ("front", "side", "back", "three_quarter",
+                          "close_face", "full_body", "expressions",
+                          "poses_actions", "scale_vs_others",
+                          "outfit_variants", "signature_details",
+                          "do_drift", "dont_drift"):
+                self.assertIn(field, pack)
+
+    def test_library_episodes_share_place_workspace(self):
+        from scaffold_series import scaffold_library, add_episode
+        with tempfile.TemporaryDirectory() as tmp:
+            lib = Path(tmp) / "lib"; scaffold_library(lib, title="Lib")
+            add_episode(lib, "My Series", 1)
+            add_episode(lib, "My Series", 2)
+            shared = lib / "my-series" / "places"
+            self.assertTrue((shared / "registry.json").is_file())
+            self.assertTrue((shared / "sheets"
+                             / "EXAMPLE-place.md").is_file())
+            self.assertTrue((lib / "my-series" / "characters"
+                             / "references" / "EXAMPLE-character"
+                             / "reference-pack.md").is_file())
+            for n in (1, 2):
+                ep = lib / "my-series" / ("episode-%02d" % n)
+                self.assertFalse((ep / "places").exists())
+                self.assertFalse((ep / "characters").exists())
+                meta = json.loads((ep / "metadata.json").read_text())
+                self.assertEqual(meta["place_registry"],
+                                 "../places/registry.json")
+                self.assertEqual(meta["character_registry"],
+                                 "../characters/registry.json")
+
+
+class EpisodePlaceAndPackGates(_MiniCopy):
+    """Episode folders: place registry and main pack are gates too."""
+
+    def test_missing_place_registry_fails(self):
+        (self.series / "places" / "registry.json").unlink()
+        self.assertIn("place registry is missing", self.failures_text())
+
+    def test_unlocked_place_sheet_fails(self):
+        path = self.series / "places" / "registry.json"
+        data = json.loads(path.read_text())
+        data["places"][0]["status"] = "proposed"
+        path.write_text(json.dumps(data))
+        self.assertIn("not locked", self.failures_text())
+
+    def test_main_character_pack_missing_angle_fails(self):
+        path = self.series / "characters" / "registry.json"
+        data = json.loads(path.read_text())
+        main = next(c for c in data["characters"] if c.get("main"))
+        main["reference_pack"].pop("back")
+        main["reference_pack"].pop("expressions")
+        path.write_text(json.dumps(data))
+        text = self.failures_text()
+        self.assertIn("reference pack missing: back angle", text)
+        self.assertIn("expressions", text)
+
+
+class ReferenceSelectionLibraryTransitionCraft(unittest.TestCase):
+    """E correction: minimal sufficient selection (not dump-all),
+    complete place library before production, map-route transitions,
+    explicit craft checks. Mutations of the good example fail."""
+    GOOD = REPO / "examples" / "place-consistency" / "segment-plan-good.json"
+
+    def _failures(self, mutate):
+        plan = json.loads(self.GOOD.read_text())
+        mutate(plan)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "segment-plan.json"
+            path.write_text(json.dumps(plan))
+            return "\n".join(validate_series(path).failures)
+
+    @staticmethod
+    def _panels(plan):
+        return {panel["id"]: panel for seg in plan["segments"]
+                for panel in seg["panels_detail"]}
+
+    def test_selection_missing_dumpall_overcap_notinframe(self):
+        cases = [
+            (lambda p: self._panels(p)["P03"].pop(
+                "reference_selection"), "no reference_selection"),
+            (lambda p: self._panels(p)["P03"][
+                "reference_selection"].append(
+                    {"ref": "all-refs", "kind": "character",
+                     "subject": "Mina", "view": "front",
+                     "why": "everything"}), "is dump-all"),
+            (lambda p: self._panels(p)["P05"][
+                "reference_selection"].append(
+                    {"ref": "Spirit@v1#front", "kind": "character",
+                     "subject": "Spirit", "view": "front",
+                     "why": "not in frame"}), "is not in frame"),
+            (lambda p: self._panels(p)["P03"][
+                "reference_selection"][1].update(subject="alley"),
+             "not the place shown"),
+            (lambda p: self._panels(p)["P03"][
+                "reference_selection"].append(
+                    {"ref": "market-lane#spaceship", "kind": "prop",
+                     "subject": "spaceship", "view": "close-up",
+                     "why": "cool"}), "not in frame/place"),
+            (lambda p: self._panels(p)["P03"][
+                "reference_selection"][0].pop("why"), "has no why"),
+        ]
+        for mutate, needle in cases:
+            with self.subTest(needle=needle):
+                self.assertIn(needle, self._failures(mutate))
+
+        def over_cap(plan):
+            panel = self._panels(plan)["P03"]
+            panel["reference_selection"] += [
+                {"ref": "market-lane#storm bell", "kind": "prop",
+                 "subject": "storm bell", "view": "close-up",
+                 "why": "bell"}] * 3
+        self.assertIn("over the cap", self._failures(over_cap))
+
+        def all_angles(plan):
+            panel = self._panels(plan)["P03"]
+            panel["reference_selection"] = [
+                {"ref": "Mina@v1#%s" % view, "kind": "character",
+                 "subject": "Mina", "view": view, "why": "angle"}
+                for view in ("front", "side", "back", "three-quarter",
+                             "close-face")]
+        self.assertIn("dump-all", self._failures(all_angles))
+
+    def test_selection_needed_angle_expression_place_view(self):
+        def no_expression(plan):
+            for sel in self._panels(plan)["P03"]["reference_selection"]:
+                sel.pop("expression", None)
+        self.assertIn("expression reference",
+                      self._failures(no_expression))
+
+        def wrong_variant(plan):
+            for sel in self._panels(plan)["P03"]["reference_selection"]:
+                if sel["kind"] == "place":
+                    sel["view"] = "exterior-day"
+        self.assertIn("needed night variant",
+                      self._failures(wrong_variant))
+
+        def interior_needed(plan):
+            for sel in self._panels(plan)["P03"]["reference_selection"]:
+                if sel["kind"] == "place":
+                    sel["view"] = "interior-night"
+        self.assertIn("needs the interior variant",
+                      self._failures(interior_needed))
+
+    def test_place_library_incomplete_fails(self):
+        cases = [
+            (lambda p: p.update(planned_places=p["planned_places"]
+                                + ["unbuilt-room"]),
+             "planned place 'unbuilt-room'"),
+            (lambda p: p.pop("planned_places"), "no planned_places"),
+            (lambda p: p.update(place_library_complete=False),
+             "not marked complete"),
+            (lambda p: p["places"][0]["library"].pop("top_view_map"),
+             "library incomplete: top-view map"),
+            (lambda p: p["places"][0]["library"].pop("night_variant"),
+             "night variant (needed"),
+            (lambda p: p["places"][0]["library"].pop("close_ups"),
+             "close-ups"),
+            (lambda p: p["places"][0].pop("library"),
+             "library incomplete"),
+        ]
+        for mutate, needle in cases:
+            with self.subTest(needle=needle):
+                self.assertIn(needle, self._failures(mutate))
+
+    def test_transition_route_landmarks_establishing(self):
+        cases = [
+            (lambda p: self._panels(p)["P07"].pop("transition"),
+             "never teleport"),
+            (lambda p: self._panels(p)["P07"]["transition"].pop(
+                "route"), "has no meaningful route"),
+            (lambda p: self._panels(p)["P07"]["transition"].update(
+                landmarks=["spaceship"]), "do not match the place maps"),
+            (lambda p: self._panels(p)["P07"]["transition"].pop(
+                "establishing_beat"), "no establishing beat"),
+            (lambda p: self._panels(p)["P07"]["transition"].update(
+                to="memory-rain"), "does not match place change"),
+        ]
+        for mutate, needle in cases:
+            with self.subTest(needle=needle):
+                self.assertIn(needle, self._failures(mutate))
+
+    def test_craft_checks(self):
+        cases = [
+            (lambda p: self._panels(p)["P01"].update(shot="close"),
+             "not an establishing shot"),
+            (lambda p: p["hook"].update(panels=[2, 3]),
+             "hook panels"),
+            (lambda p: p["cliffhanger"].update(panels=[5, 6]),
+             "cliffhanger panels"),
+            (lambda p: [panel.update(gap_intent="normal")
+                        for panel in self._panels(p).values()],
+             "pacing/gutter rhythm"),
+            (lambda p: [b.update(reading_order=9)
+                        for b in self._panels(p)["P08"]["bubbles"]],
+             "reading_order"),
+            (lambda p: self._panels(p)["P03"]["bubbles"][0].update(
+                text="word " * 20, words=20),
+             "bubble over 12 words"),
+        ]
+        for mutate, needle in cases:
+            with self.subTest(needle=needle):
+                self.assertIn(needle, self._failures(mutate))
+
+    def test_scaffold_place_library_structure(self):
+        from scaffold_series import scaffold
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "ep"
+            scaffold(target, title="My Series")
+            self.assertTrue((target / "places" / "library"
+                             / "EXAMPLE-place-library.md").is_file())
+            registry = json.loads(
+                (target / "places" / "registry.json").read_text())
+            self.assertFalse(registry["library_complete"])
+            self.assertEqual(registry["planned_places"], ["TODO-place"])
+            library = registry["places"][0]["library"]
+            for field in ("top_view_map", "close_ups", "angle_views",
+                          "interior", "exterior", "day_variant",
+                          "night_variant"):
+                self.assertIn(field, library)
+            plan = json.loads(
+                (target / "segment-plan.json").read_text())
+            self.assertIn("planned_places", plan)
+            panel = plan["segments"][0]["panels_detail"][0]
+            self.assertTrue(panel["reference_selection"])
+
+
+class EpisodePlaceLibraryGate(_MiniCopy):
+    def test_incomplete_episode_place_library_fails(self):
+        path = self.series / "places" / "registry.json"
+        data = json.loads(path.read_text())
+        data["library_complete"] = False
+        data["places"][0]["library"].pop("top_view_map")
+        path.write_text(json.dumps(data))
+        text = self.failures_text()
+        self.assertIn("not marked complete", text)
+        self.assertIn("library incomplete: top-view map", text)
+
+
+
+class Lane2SemanticMutations(unittest.TestCase):
+    """Independent-review mutations: semantic holes must fail, and
+    the false-failure cases must pass."""
+    GOOD = REPO / "examples" / "place-consistency" / "segment-plan-good.json"
+
+    def _result(self, mutate=None):
+        plan = json.loads(self.GOOD.read_text())
+        if mutate:
+            mutate(plan)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "segment-plan.json"
+            path.write_text(json.dumps(plan))
+            return validate_series(path)
+
+    def _failures(self, mutate):
+        return "\n".join(self._result(mutate).failures)
+
+    @staticmethod
+    def _panels(plan):
+        return {panel["id"]: panel for seg in plan["segments"]
+                for panel in seg["panels_detail"]}
+
+    def test_background_situation_angle_trace(self):
+        cases = [
+            (lambda p: self._panels(p)["P03"]["background_elements"]
+             .append({"element": "spaceship",
+                      "relevance": "looks cool in frame"}),
+             "does not trace to place"),
+            (lambda p: self._panels(p)["P03"].update(
+                situation="spaceship battle over the lane"),
+             "does not match a registered situation"),
+            (lambda p: self._panels(p)["P03"].pop("angle"),
+             "has no angle"),
+            (lambda p: p["video_shots"][0].pop("camera"),
+             "video shot V01 has no angle"),
+            (lambda p: self._panels(p)["P03"]["reference_selection"][0]
+             .pop("view"), "has no view/angle"),
+        ]
+        for mutate, needle in cases:
+            with self.subTest(needle=needle):
+                self.assertIn(needle, self._failures(mutate))
+
+    def test_selection_ref_expression_outfit_why(self):
+        def sel(plan):
+            return self._panels(plan)["P03"]["reference_selection"][0]
+        cases = [
+            (lambda p: sel(p).update(ref="x"), "does not trace to the pack"),
+            (lambda p: sel(p).update(ref="Mina@v99#three-quarter"),
+             "does not trace to the pack"),
+            (lambda p: sel(p).update(ref="Spirit@v1#three-quarter"),
+             "does not trace to the pack"),
+            (lambda p: sel(p).update(ref="Mina@v1#back"),
+             "does not trace to the pack"),
+            (lambda p: sel(p).update(expression="ecstatic"),
+             "is not in the reference pack expressions"),
+            (lambda p: sel(p).update(outfit="spacesuit"),
+             "is not a pack outfit variant"),
+            (lambda p: sel(p).update(why="consistency in general"),
+             "why 'consistency in general' is generic"),
+            (lambda p: self._panels(p)["P03"]["reference_selection"][1]
+             .update(ref="alley@v1#exterior-night"),
+             "does not trace to the place library"),
+            (lambda p: self._panels(p)["P03"]["reference_selection"][2]
+             .update(ref="alley#storm bell"),
+             "does not trace to place"),
+        ]
+        for mutate, needle in cases:
+            with self.subTest(needle=needle):
+                self.assertIn(needle, self._failures(mutate))
+        # Valid expression + outfit pass.
+        def valid(plan):
+            sel(plan).update(expression="shock",
+                             outfit="night market coat, locked")
+        self.assertEqual(self._result(valid).failures, [])
+
+    def test_legacy_refs_policed(self):
+        cases = [
+            (lambda p: self._panels(p)["P03"]
+             ["character_references_attached"].append("Spirit@v1"),
+             "off-frame"),
+            (lambda p: self._panels(p)["P03"].update(
+                character_references_attached=[
+                    "Mina@v1#front", "Mina@v1#side", "Mina@v1#back"]),
+             "dump-all"),
+            (lambda p: self._panels(p)["P03"]["sheets_attached"]
+             .append("Spirit@v1"), "sheets_attached"),
+            (lambda p: self._panels(p)["P03"].update(
+                sheets_attached=["Mina@v99"]),
+             "sheets_attached 'Mina@v99' version"),
+            (lambda p: self._panels(p)["P03"].update(
+                place_reference_attached="market-lane@v99"),
+             "version must match the registry"),
+            (lambda p: self._panels(p)["P03"].update(
+                place_reference_attached="alley@v1"),
+             "does not match place_id"),
+            (lambda p: self._panels(p)["P03"].update(
+                character_references_attached=["all-refs"]),
+             "dump-all"),
+        ]
+        for mutate, needle in cases:
+            with self.subTest(needle=needle):
+                self.assertIn(needle, self._failures(mutate))
+
+    def test_standalone_sheet_paths_checked_where_workspace_present(self):
+        source = REPO / "examples" / "place-consistency"
+        for mutate, needle in (
+                (lambda p: p["places"][0].update(
+                    sheet="places/sheets/nope.md"), "does not exist"),
+                (lambda p: p["places"][0]["library"].update(
+                    top_view_map="places/library/nope.md#top-view-map"),
+                 "does not exist"),
+                (lambda p: p["characters"][0]["reference_pack"].update(
+                    front="characters/references/mina/nope.md#front"),
+                 "does not exist"),
+                (lambda p: p["characters"][0].update(
+                    sheet="characters/sheets/nope.md"), "does not exist")):
+            with tempfile.TemporaryDirectory() as tmp:
+                folder = Path(tmp) / "place-consistency"
+                shutil.copytree(source, folder)
+                plan = json.loads(
+                    (folder / "segment-plan-good.json").read_text())
+                mutate(plan)
+                path = folder / "segment-plan-good.json"
+                path.write_text(json.dumps(plan))
+                self.assertIn(needle, "\n".join(
+                    validate_series(path).failures))
+
+    def test_pack_and_library_junk_rejected(self):
+        def main_pack(plan):
+            return next(c for c in plan["characters"]
+                        if c["main"])["reference_pack"]
+        cases = [
+            (lambda p: main_pack(p).update(
+                front="x", side="x", back="x", three_quarter="x",
+                close_face="x", full_body="x"), "reference pack missing"),
+            (lambda p: main_pack(p).update(
+                expressions=["joy"] * 6), "expressions (at least 6"),
+            (lambda p: main_pack(p).update(
+                expressions=["neutral", "joy", "anger", "grief",
+                             "shock"]), "expressions (at least 6"),
+            (lambda p: main_pack(p).update(outfit_variants=["x"]),
+             "outfit variants"),
+            (lambda p: main_pack(p).update(scale_vs_others="x"),
+             "scale vs others"),
+            (lambda p: p["places"][0]["library"].update(
+                close_ups=["x", "x"]), "close-ups"),
+            (lambda p: p["places"][0]["library"].update(
+                angle_views=["places/library/a.md#angle",
+                             "places/library/a.md#angle"]),
+             "angle views"),
+            (lambda p: p["places"][0]["library"].update(
+                exterior=p["places"][0]["library"]["top_view_map"]),
+             "distinct library references"),
+            (lambda p: p["places"][0].update(fixed_elements=["x"]),
+             "fixed_elements"),
+            (lambda p: p["places"][0].pop("situations"),
+             "registered situations"),
+        ]
+        for mutate, needle in cases:
+            with self.subTest(needle=needle):
+                self.assertIn(needle, self._failures(mutate))
+
+    def test_planned_places_cover_used_and_transition_semantics(self):
+        cases = [
+            (lambda p: p.update(planned_places=["market-lane",
+                                                "memory-rain"]),
+             "not in planned_places"),
+            (lambda p: self._panels(p)["P07"]["transition"].pop("from"),
+             "must name from and to"),
+            (lambda p: self._panels(p)["P07"]["transition"].pop("to"),
+             "must name from and to"),
+            (lambda p: self._panels(p)["P07"]["transition"].update(
+                route="walk"), "has no meaningful route"),
+            (lambda p: self._panels(p)["P07"]["transition"].update(
+                route="take a long unrelated detour through nowhere"),
+             "does not trace to the place maps"),
+            (lambda p: self._panels(p)["P07"]["transition"].update(
+                landmarks=["alley mouth", "spaceship"]),
+             "do not match the place maps"),
+            (lambda p: self._panels(p)["P07"]["transition"].update(
+                establishing_beat="x"), "establishing beat 'x'"),
+        ]
+        for mutate, needle in cases:
+            with self.subTest(needle=needle):
+                self.assertIn(needle, self._failures(mutate))
+
+    def test_missing_place_state_does_not_skip_checks(self):
+        def no_state_no_selection(plan):
+            panel = self._panels(plan)["P03"]
+            panel.pop("place_state")
+            panel.pop("reference_selection")
+        text = self._failures(no_state_no_selection)
+        self.assertIn("no place_state", text)
+        self.assertIn("no reference_selection", text)
+
+        def no_state_teleport(plan):
+            panel = self._panels(plan)["P07"]
+            panel.pop("place_state")
+            panel.pop("transition")
+        text = self._failures(no_state_teleport)
+        self.assertIn("no place_state", text)
+        self.assertIn("never teleport", text)
+
+        # Same place after a stateless panel: no false teleport.
+        text = self._failures(
+            lambda p: self._panels(p)["P03"].pop("place_state"))
+        self.assertIn("no place_state", text)
+        self.assertNotIn("place changes", text)
+
+    def test_false_failures_now_pass(self):
+        def second_ref(plan):
+            panel = self._panels(plan)["P03"]
+            panel["reference_selection"].append(
+                {"ref": "Mina@v1#close-face", "kind": "character",
+                 "subject": "Mina", "view": "close-face",
+                 "expression": "shock",
+                 "why": "focal face: Mina shock expression fills "
+                        "the close frame"})
+            panel["character_references_attached"].append(
+                "Mina@v1#close-face")
+        self.assertEqual(self._result(second_ref).failures, [])
+
+        def second_scale_ref(plan):
+            panel = self._panels(plan)["P03"]
+            panel["reference_selection"].append(
+                {"ref": "Mina@v1#full-body", "kind": "character",
+                 "subject": "Mina", "view": "full-body",
+                 "why": "scale vs the spirit in frame"})
+        self.assertEqual(self._result(second_scale_ref).failures, [])
+
+        def top_map(plan):
+            sel = self._panels(plan)["P01"]["reference_selection"][0]
+            sel.update(ref="market-lane@v1#top-view-map",
+                       view="top-view-map",
+                       why="top-view map shows the lane route and "
+                           "entrance layout")
+        self.assertEqual(self._result(top_map).failures, [])
+
+        def situation_still(plan):
+            sel = self._panels(plan)["P01"]["reference_selection"][0]
+            sel.update(ref="market-lane@v1#situation-still",
+                       view="situation-still",
+                       why="situation still for the upward rain "
+                           "situation in the lane")
+        self.assertEqual(self._result(situation_still).failures, [])
+
+        # Day variant unused by this night story: not required.
+        self.assertEqual(self._result(
+            lambda p: p["places"][0]["library"].pop(
+                "day_variant")).failures, [])
+        # Night variant used: missing fails.
+        self.assertIn("night variant", self._failures(
+            lambda p: p["places"][0]["library"].pop("night_variant")))
+        # Planned day variant missing fails even if unused on panels.
+        def planned_day(plan):
+            plan["places"][0]["planned_variants"] = ["day"]
+            plan["places"][0]["library"].pop("day_variant")
+        self.assertIn("day variant (needed", self._failures(planned_day))
+
+
+class ResidualReviewDefects(unittest.TestCase):
+    """Residual review defects: expressions threshold split, embedded
+    shadow ignored without detail, semantic masking (background trace
+    substring, relevance/story_beat tokens), crash on segments int /
+    metadata.json, and the character-row schema split. Each mutation
+    must FAIL in plain words; the good plan still passes."""
+    GOOD = REPO / "examples" / "place-consistency" / "segment-plan-good.json"
+
+    def _result(self, mutate=None):
+        plan = json.loads(self.GOOD.read_text())
+        if mutate:
+            mutate(plan)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "segment-plan.json"
+            path.write_text(json.dumps(plan))
+            return validate_series(path)
+
+    def _failures(self, mutate):
+        return "\n".join(self._result(mutate).failures)
+
+    @staticmethod
+    def _panels(plan):
+        return {panel["id"]: panel for seg in plan["segments"]
+                for panel in seg["panels_detail"]}
+
+    def test_expressions_threshold_aligned_at_six(self):
+        skill = (REPO / "SKILL.md").read_text()
+        registry = (REPO / "templates"
+                    / "character-registry.json").read_text()
+        segment = (REPO / "templates"
+                   / "segment-plan.json").read_text()
+        self.assertIn("`expressions` >=6", skill)
+        self.assertIn("expressions (>=6)", registry)
+        self.assertIn("at least 6 expressions", segment)
+        for text in (skill, registry, segment):
+            self.assertNotIn(">=4", text)
+        # Validator agrees: 4 or 5 expressions on a main character fail.
+        for count in (4, 5):
+            def mutate(plan, count=count):
+                main = next(c for c in plan["characters"]
+                            if c["main"])
+                main["reference_pack"]["expressions"] = [
+                    "neutral", "joy", "anger", "grief",
+                    "shock"][:count]
+            with self.subTest(count=count):
+                self.assertIn("expressions (at least 6",
+                              self._failures(mutate))
+
+    def test_episode_plan_embedded_shadow_without_detail_fails(self):
+        # Mini: episode-plan has segment division only, no
+        # panels_detail/shots; embedded copies must still be checked.
+        with tempfile.TemporaryDirectory() as tmp:
+            series = Path(tmp) / "s"
+            shutil.copytree(MINI, series)
+            plan_path = series / "episode-plan.json"
+            plan = json.loads(plan_path.read_text())
+            plan["places"] = [{"place_id": "evil-place"}]
+            plan["characters"] = [{"name": "Evil"}]
+            plan_path.write_text(json.dumps(plan))
+            text = "\n".join(validate_series(series).failures)
+            self.assertIn("embedded place registry entry "
+                          "'evil-place' shadows the shared", text)
+            self.assertIn("embedded character registry entry "
+                          "'Evil' shadows the shared", text)
+        # Library episode: same mutation inside a shared workspace.
+        with tempfile.TemporaryDirectory() as tmp:
+            library = Path(tmp) / "library"
+            shutil.copytree(LIBRARY, library)
+            plan_path = (library / "the-last-ferry-bell"
+                         / "episode-01" / "episode-plan.json")
+            plan = json.loads(plan_path.read_text())
+            plan["places"] = [{"place_id": "evil-place"}]
+            plan["characters"] = [{"name": "Evil"}]
+            plan_path.write_text(json.dumps(plan))
+            text = "\n".join(validate_series(library).failures)
+            self.assertIn("shadows the shared place registry", text)
+            self.assertIn("shadows the shared character registry",
+                          text)
+        # A copy of a registered row that differs (incl. the
+        # identity fields) is a shadow mismatch, not a pass.
+        with tempfile.TemporaryDirectory() as tmp:
+            series = Path(tmp) / "s"
+            shutil.copytree(MINI, series)
+            plan_path = series / "episode-plan.json"
+            plan = json.loads(plan_path.read_text())
+            plan["places"] = [{"place_id": "ferry-dock",
+                               "version": 99}]
+            plan["characters"] = [{"name": "Mina",
+                                   "identity_block": "someone else"}]
+            plan_path.write_text(json.dumps(plan))
+            text = "\n".join(validate_series(series).failures)
+            self.assertIn("embedded place registry entry ferry-dock "
+                          "does not match the shared registry", text)
+            self.assertIn("embedded character registry entry Mina "
+                          "does not match the shared registry", text)
+
+    def test_background_trace_needs_registered_element_in_full(self):
+        # Substring / partial-word shortenings of a registered
+        # element do not trace.
+        for name in ("bell", "market", "storm", "market stall",
+                     "stormbell", "stalls"):
+            def mutate(plan, name=name):
+                element = self._panels(plan)["P03"][
+                    "background_elements"][1]
+                element["element"] = name
+            with self.subTest(element=name):
+                self.assertIn("does not trace to place",
+                              self._failures(mutate))
+        # Exact and whole-word registered names still trace.
+        def word_boundary(plan):
+            element = self._panels(plan)["P03"][
+                "background_elements"][1]
+            element["element"] = "cracked storm bell"
+        self.assertEqual(self._result(word_boundary).failures, [])
+        self.assertEqual(self._result().failures, [])
+
+    def test_relevance_and_story_beat_tokens_fail(self):
+        for value in ("x", "stuff", "needed", "relevant"):
+            def mutate(plan, value=value):
+                self._panels(plan)["P03"]["background_elements"][0][
+                    "relevance"] = value
+            with self.subTest(relevance=value):
+                self.assertIn("no meaningful relevance reason",
+                              self._failures(mutate))
+        # P10 changes place_state weather; the beat must name it.
+        for value in ("x", "stuff", "change", "things change",
+                      "stuff happens", "the state changes"):
+            def mutate(plan, value=value):
+                self._panels(plan)["P10"]["story_beat"] = value
+            with self.subTest(story_beat=value):
+                self.assertIn("does not name the change",
+                              self._failures(mutate))
+        # A beat naming the change passes (the good plan's own).
+        self.assertNotIn("does not name the change",
+                         "\n".join(self._result().failures))
+
+    def test_segments_int_and_metadata_fail_plainly(self):
+        # Standalone plan: segments / panels_detail as numbers.
+        text = self._failures(lambda p: p.update(segments=3))
+        self.assertIn("segments must be a list", text)
+        text = self._failures(
+            lambda p: p["segments"][0].update(panels_detail=3))
+        self.assertIn("panels_detail must be a list", text)
+        with tempfile.TemporaryDirectory() as tmp:
+            # metadata.json validated as a file: its segments count
+            # is a number, not a segment list; plain FAIL.
+            meta = Path(tmp) / "metadata.json"
+            shutil.copyfile(MINI / "metadata.json", meta)
+            text = "\n".join(validate_series(meta).failures)
+            self.assertIn("segments must be a list", text)
+            # Episode folder: episode-plan segments as a number.
+            series = Path(tmp) / "s"
+            shutil.copytree(MINI, series)
+            plan_path = series / "episode-plan.json"
+            plan = json.loads(plan_path.read_text())
+            plan["segments"] = 3
+            plan_path.write_text(json.dumps(plan))
+            text = "\n".join(validate_series(series).failures)
+            self.assertIn("episode plan segments must be a "
+                          "non-empty list", text)
+            # Segment plan beside a valid episode plan.
+            shutil.copytree(MINI, Path(tmp) / "s2")
+            series2 = Path(tmp) / "s2"
+            (series2 / "segment-plan.json").write_text(
+                json.dumps({"segments": 3}))
+            text = "\n".join(validate_series(series2).failures)
+            self.assertIn("segment plan segments must be a list",
+                          text)
+            # Metadata field of the wrong type: plain FAIL.
+            shutil.copytree(MINI, Path(tmp) / "s3")
+            series3 = Path(tmp) / "s3"
+            meta_path = series3 / "metadata.json"
+            data = json.loads(meta_path.read_text())
+            data["cover"] = 3
+            meta_path.write_text(json.dumps(data))
+            text = "\n".join(validate_series(series3).failures)
+            self.assertIn("metadata cover must be a file path", text)
+        # CLI: exit 1, RESULT FAIL, no traceback.
+        import subprocess
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = Path(tmp) / "segment-plan.json"
+            bad.write_text(json.dumps({"segments": 3}))
+            for target in (bad, MINI / "metadata.json"):
+                run = subprocess.run(
+                    [sys.executable,
+                     str(REPO / "scripts" / "validate.py"),
+                     str(target)], capture_output=True, text=True)
+                self.assertEqual(run.returncode, 1, run.stdout)
+                self.assertIn("RESULT: FAIL", run.stdout)
+                self.assertNotIn("Traceback",
+                                 run.stdout + run.stderr)
+
+    def test_character_row_schema_one_shape_everywhere(self):
+        row_fields = ("name", "role", "sheet", "identity_block",
+                      "palette", "voice", "status", "version")
+        # Template, good example, and registry template agree.
+        for rel in ("templates/segment-plan.json",
+                    "templates/character-registry.json",
+                    "examples/place-consistency/"
+                    "segment-plan-good.json"):
+            data = json.loads((REPO / rel).read_text())
+            for row in data["characters"]:
+                for field in row_fields:
+                    self.assertTrue(row.get(field),
+                                    "%s %s missing %s"
+                                    % (rel, row.get("name"), field))
+        # Validator enforces the same row on embedded characters:
+        # dropping identity_block/palette/voice fails, main or not.
+        for index in (0, 1):
+            for field in ("identity_block", "palette", "voice"):
+                def mutate(plan, index=index, field=field):
+                    plan["characters"][index].pop(field)
+                with self.subTest(index=index, field=field):
+                    self.assertIn("registry entry is missing: "
+                                  + field, self._failures(mutate))
+
+
+class Lane2PlanShadowingVideoLibrary(unittest.TestCase):
+    def _mini_copy(self, tmp):
+        series = Path(tmp) / "s"
+        shutil.copytree(MINI, series)
+        return series
+
+    def test_both_plans_checked_and_embedded_shadow_fails(self):
+        good = json.loads((REPO / "examples" / "place-consistency"
+                           / "segment-plan-good.json").read_text())
+        with tempfile.TemporaryDirectory() as tmp:
+            series = self._mini_copy(tmp)
+            # Segment plan embeds registries that shadow mini's
+            # shared ferry-dock/Mina/Jonah workspace.
+            (series / "segment-plan.json").write_text(json.dumps(good))
+            text = "\n".join(validate_series(series).failures)
+            self.assertIn("segment plan", text)
+            self.assertIn("shadows the shared", text)
+        with tempfile.TemporaryDirectory() as tmp:
+            series = self._mini_copy(tmp)
+            # Bad detail in episode-plan, bad segment-plan too:
+            # neither shadows the other.
+            episode = json.loads(
+                (series / "episode-plan.json").read_text())
+            episode["segments"] = good["segments"]
+            episode["total_panels"] = good["total_panels"]
+            (series / "episode-plan.json").write_text(
+                json.dumps(episode))
+            stiff = (REPO / "examples" / "dry-test-fresh-profile"
+                     / "segment-plan-stiff-bad.json").read_text()
+            (series / "segment-plan.json").write_text(stiff)
+            text = "\n".join(validate_series(series).failures)
+            self.assertIn("episode plan", text)
+            self.assertIn("segment plan", text)
+
+    def test_video_gate_and_demo_labelling(self):
+        result = validate_series(MINI)
+        self.assertEqual(result.mode, "demo")
+        self.assertIn("DEMO PASS", result.report())
+        self.assertTrue(any("not a video pass" in line
+                            for line in result.passes))
+        with tempfile.TemporaryDirectory() as tmp:
+            series = self._mini_copy(tmp)
+            meta_path = series / "metadata.json"
+            meta = json.loads(meta_path.read_text())
+            meta.pop("structure_demo", None)
+            meta_path.write_text(json.dumps(meta))
+            text = "\n".join(validate_series(series).failures)
+            self.assertIn("video gate", text)
+            self.assertIn("prose clip-plan.md alone", text)
+        with tempfile.TemporaryDirectory() as tmp:
+            series = self._mini_copy(tmp)
+            meta_path = series / "metadata.json"
+            meta = json.loads(meta_path.read_text())
+            meta.pop("structure_demo", None)
+            meta_path.write_text(json.dumps(meta))
+            clip = series / "video" / "clip-plan.md"
+            clip.write_text("# Video\n\n```json\n" + json.dumps(
+                {"video_shots": [{"id": "V01", "characters": ["Mina"],
+                                  "situation": "dock at dusk"}]})
+                + "\n```\n")
+            text = "\n".join(validate_series(series).failures)
+            self.assertIn("video clip plan video shot V01 has no "
+                          "place_id", text)
+            self.assertNotIn("video gate: no JSON", text)
+
+    def test_library_demo_surface_and_shared_workspace(self):
+        result = validate_series(LIBRARY)
+        self.assertEqual(result.failures, [], result.report())
+        self.assertEqual(result.mode, "demo")
+        self.assertIn("DEMO PASS", result.report())
+        with tempfile.TemporaryDirectory() as tmp:
+            library = Path(tmp) / "library"
+            shutil.copytree(LIBRARY, library)
+            episode = (library / "the-last-ferry-bell" / "episode-01")
+            (episode / "characters").mkdir()
+            text = "\n".join(validate_series(library).failures)
+            self.assertIn("per-episode characters/ copy", text)
+        with tempfile.TemporaryDirectory() as tmp:
+            library = Path(tmp) / "library"
+            shutil.copytree(LIBRARY, library)
+            meta_path = (library / "the-last-ferry-bell"
+                         / "episode-02" / "metadata.json")
+            meta = json.loads(meta_path.read_text())
+            meta["character_registry"] = "characters/registry.json"
+            meta_path.write_text(json.dumps(meta))
+            text = "\n".join(validate_series(library).failures)
+            self.assertIn("shared", text)
+
+    def test_scaffold_teaches_minimal_selection(self):
+        from scaffold_series import scaffold
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "ep"
+            scaffold(target, title="My Series")
+            generated = "\n".join(
+                path.read_text(errors="ignore")
+                for path in target.rglob("*") if path.is_file())
+            for phrase in ("attach this sheet to every",
+                           "attach this pack", "to every generation",
+                           "attaches the character + place",
+                           "attach each character",
+                           "attach the locked place sheet"):
+                self.assertNotIn(phrase, generated.lower())
+            self.assertIn("minimal sufficient", generated)
+            segment = json.loads(
+                (target / "segment-plan.json").read_text())
+            self.assertNotIn("places", segment)
+            self.assertNotIn("characters", segment)
+        episode_template = json.loads(
+            (REPO / "templates" / "episode-plan.json").read_text())
+        self.assertNotIn("places", episode_template)
+        self.assertNotIn("characters", episode_template)
+
+    def test_unittest_main_runs_all_classes(self):
+        text = Path(__file__).read_text()
+        self.assertGreater(text.rindex('if __name__ == "__main__":'),
+                           text.rindex("class Lane2"))
+
+
+if __name__ == "__main__":
+    unittest.main()

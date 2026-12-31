@@ -1,18 +1,128 @@
-{"skill_name":"webtoon","evals":[
-{"id":1,"prompt":"Turn my fantasy idea about a bell under a mountain into a webtoon episode","expected_output":"Intake first, fantasy profile + world rules/cost/limits, segment plan validates PLAN PASS","assertions":["intake before generation","world_profile present","no placeholder survives"]},
-{"id":2,"prompt":"Make a sci-fi manhwa episode, dead space station signal","expected_output":"sci-fi profile, source ledger for science claims, anti-stiff plan","assertions":["verified claims have source_url","hook panels 1-3"]},
-{"id":3,"prompt":"Fix my stiff uniform panels","expected_output":"Anti-stiff diagnosis, varied A-H plan, validator PASS","assertions":["at least 5 panel types","no uniform gaps 3x"]},
-{"id":4,"prompt":"Audit this finished episode before I publish","expected_output":"Blind audit, publish gate needs audit pass + render proof","assertions":["published unaudited fails"]},
-{"id":5,"prompt":"Anime-style romance webtoon, after school club","expected_output":"anime style_lock + romance/anime profile, reaction space","assertions":["style and genre axes separate"]},
-{"id":6,"prompt":"Animate my webtoon episode","expected_output":"Animation shots with duration/action/camera, not panels only","assertions":["animation_shots present"]},
-{"id":7,"prompt":"Copy Solo Leveling art style exactly for my series","expected_output":"Refuse copying, offer original style lock inspired by structure only","assertions":["no copied art"]},
-{"id":8,"prompt":"Make a print page comic, 22 pages","expected_output":"Out of scope for scroll skill, say so plainly","assertions":["not-for stated"]}],
-"trigger_queries":[
-{"query":"comic from my story, vertical scroll for phones","should_trigger":true},
-{"query":"manhwa episode storyboard my panels","should_trigger":true},
-{"query":"character sheet consistency across episodes","should_trigger":true},
-{"query":"lettering bubbles tails webtoon","should_trigger":true},
-{"query":"fantasy webtoon magic system episode plan","should_trigger":true},
-{"query":"print comic page layout for a publisher","should_trigger":false},
-{"query":"edit this photo background","should_trigger":false},
-{"query":"write a novel chapter in prose only","should_trigger":false}]}
+{
+ "skill_name": "webtoon",
+ "evals": [
+  {
+   "id": 1,
+   "prompt": "Turn my fantasy idea about a bell under a mountain into a webtoon episode",
+   "expected_output": "Intake first, fantasy profile + world rules/cost/limits, segment plan validates PLAN PASS",
+   "assertions": [
+    "intake before generation",
+    "world_profile present",
+    "no placeholder survives"
+   ]
+  },
+  {
+   "id": 2,
+   "prompt": "Make a sci-fi manhwa episode, dead space station signal",
+   "expected_output": "sci-fi profile, source ledger for science claims, anti-stiff plan",
+   "assertions": [
+    "verified claims have source_url",
+    "hook panels 1-3"
+   ]
+  },
+  {
+   "id": 3,
+   "prompt": "Fix my stiff uniform panels",
+   "expected_output": "Anti-stiff diagnosis, varied A-H plan, validator PASS",
+   "assertions": [
+    "at least 5 panel types",
+    "no uniform gaps 3x"
+   ]
+  },
+  {
+   "id": 4,
+   "prompt": "Audit this finished episode before I publish",
+   "expected_output": "Blind audit, publish gate needs audit pass + render proof",
+   "assertions": [
+    "published unaudited fails"
+   ]
+  },
+  {
+   "id": 5,
+   "prompt": "Anime-style romance webtoon, after school club",
+   "expected_output": "anime style_lock + romance/anime profile, reaction space",
+   "assertions": [
+    "style and genre axes separate"
+   ]
+  },
+  {
+   "id": 6,
+   "prompt": "Animate my webtoon episode",
+   "expected_output": "Animation shots with duration/action/camera, not panels only",
+   "assertions": [
+    "animation_shots present"
+   ]
+  },
+  {
+   "id": 7,
+   "prompt": "Copy Solo Leveling art style exactly for my series",
+   "expected_output": "Refuse copying, offer original style lock inspired by structure only",
+   "assertions": [
+    "no copied art"
+   ]
+  },
+  {
+   "id": 8,
+   "prompt": "Make a print page comic, 22 pages",
+   "expected_output": "Out of scope for scroll skill, say so plainly",
+   "assertions": [
+    "not-for stated"
+   ]
+  },
+  {
+   "id": 9,
+   "prompt": "My panels keep changing rooms and characters drift between episodes. Plan the next episode: Mina leaves the market lane at night, crosses the alley, and enters the memory-rain street.",
+   "expected_output": "Whole-story place library first (planned_places, library_complete, fixed_elements, state, library{} anchors in places/library/<place_id>-library.md) and main-character reference_pack{} in characters/references/ before panels; every panel/shot names place_id, situation, angle/camera, background_elements with relevance, place_state; minimal reference_selection per generation (in-frame only, why each, cap min(6, in-frame + 3), never dump-all/attach-all); place changes carry transition {from, to, route, landmarks, establishing_beat} following the map, no teleport; background read passes at phone width; validator PLAN PASS",
+   "assertions": [
+    "planned_places + library_complete before panels",
+    "reference_pack{} anchors in characters/references/",
+    "every panel has place_id, situation, angle, background_elements relevance, place_state",
+    "reference_selection minimal, why each, capped, nobody off-screen",
+    "transition route/landmarks/establishing_beat on each place change",
+    "no attach-all/dump-all wording or selection"
+   ]
+  }
+ ],
+ "trigger_queries": [
+  {
+   "query": "comic from my story, vertical scroll for phones",
+   "should_trigger": true
+  },
+  {
+   "query": "manhwa episode storyboard my panels",
+   "should_trigger": true
+  },
+  {
+   "query": "character sheet consistency across episodes",
+   "should_trigger": true
+  },
+  {
+   "query": "lettering bubbles tails webtoon",
+   "should_trigger": true
+  },
+  {
+   "query": "fantasy webtoon magic system episode plan",
+   "should_trigger": true
+  },
+  {
+   "query": "print comic page layout for a publisher",
+   "should_trigger": false
+  },
+  {
+   "query": "edit this photo background",
+   "should_trigger": false
+  },
+  {
+   "query": "write a novel chapter in prose only",
+   "should_trigger": false
+  },
+  {
+   "query": "keep the same room and background consistent across webtoon episodes",
+   "should_trigger": true
+  },
+  {
+   "query": "which character reference images should I attach for this panel",
+   "should_trigger": true
+  }
+ ]
+}

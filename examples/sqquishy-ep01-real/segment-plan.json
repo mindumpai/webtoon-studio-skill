@@ -47,7 +47,47 @@
      "bubbles": [],
      "sfx": null,
      "offset": "left",
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "CORE ration falls, Lumi dries, jar price named (wide shot)",
+     "background_elements": [
+      {
+       "element": "core-market fixed landmark",
+       "relevance": "anchors the panel in core-market so the place reads the same in every panel"
+      },
+      {
+       "element": "core-market entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for core-market",
+      "weather": "locked weather for core-market",
+      "damage": "none",
+      "props": [
+       "core-market fixed landmark",
+       "core-market entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the core-market place sheet"
+     },
+     "place_reference_attached": "core-market@v1",
+     "character_references_attached": [],
+     "reference_selection": [
+      {
+       "ref": "core-market@v1#exterior-day",
+       "kind": "place",
+       "subject": "core-market",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "core-market#core-market fixed landmark",
+       "kind": "prop",
+       "subject": "core-market fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: core-market fixed landmark"
+      }
+     ]
     },
     {
      "id": "P02",
@@ -63,7 +103,7 @@
       "Lumi"
      ],
      "sheets_attached": [
-      "Lumi@v5"
+      "Lumi@v1"
      ],
      "place_id": "core-market",
      "bubbles": [],
@@ -72,7 +112,56 @@
       "placement": "in-art"
      },
      "offset": "right",
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "CORE ration falls, Lumi dries, jar price named (detail shot)",
+     "background_elements": [
+      {
+       "element": "core-market fixed landmark",
+       "relevance": "anchors the panel in core-market so the place reads the same in every panel"
+      },
+      {
+       "element": "core-market entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for core-market",
+      "weather": "locked weather for core-market",
+      "damage": "none",
+      "props": [
+       "core-market fixed landmark",
+       "core-market entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the core-market place sheet"
+     },
+     "place_reference_attached": "core-market@v1",
+     "character_references_attached": [
+      "Lumi@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Lumi@v1#three-quarter",
+       "kind": "character",
+       "subject": "Lumi",
+       "view": "three-quarter",
+       "why": "Lumi in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "core-market@v1#exterior-day",
+       "kind": "place",
+       "subject": "core-market",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "core-market#core-market fixed landmark",
+       "kind": "prop",
+       "subject": "core-market fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: core-market fixed landmark"
+      }
+     ]
     },
     {
      "id": "P03",
@@ -89,8 +178,8 @@
       "Veno"
      ],
      "sheets_attached": [
-      "Lumi@v5",
-      "Veno@v5"
+      "Lumi@v1",
+      "Veno@v1"
      ],
      "place_id": "core-market",
      "bubbles": [
@@ -102,11 +191,71 @@
        "lines": 1,
        "w": 520,
        "placement": "white",
-       "tail_target": "Veno"
+       "tail_target": "Veno",
+       "reading_order": 1
       }
      ],
      "sfx": null,
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "CORE ration falls, Lumi dries, jar price named (close shot)",
+     "background_elements": [
+      {
+       "element": "core-market fixed landmark",
+       "relevance": "anchors the panel in core-market so the place reads the same in every panel"
+      },
+      {
+       "element": "core-market entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for core-market",
+      "weather": "locked weather for core-market",
+      "damage": "none",
+      "props": [
+       "core-market fixed landmark",
+       "core-market entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the core-market place sheet"
+     },
+     "place_reference_attached": "core-market@v1",
+     "character_references_attached": [
+      "Lumi@v1",
+      "Veno@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Lumi@v1#three-quarter",
+       "kind": "character",
+       "subject": "Lumi",
+       "view": "three-quarter",
+       "why": "Lumi in frame at the three-quarter angle shown with the neutral expression shown",
+       "expression": "neutral"
+      },
+      {
+       "ref": "Veno@v1#three-quarter",
+       "kind": "character",
+       "subject": "Veno",
+       "view": "three-quarter",
+       "why": "Veno in frame at the three-quarter angle shown with the shock expression shown",
+       "expression": "shock"
+      },
+      {
+       "ref": "core-market@v1#exterior-day",
+       "kind": "place",
+       "subject": "core-market",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "core-market#core-market fixed landmark",
+       "kind": "prop",
+       "subject": "core-market fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: core-market fixed landmark"
+      }
+     ]
     }
    ]
   },
@@ -139,10 +288,40 @@
        "lines": 1,
        "w": 520,
        "placement": "white",
-       "tail_target": "none-overheard"
+       "tail_target": "none-overheard",
+       "reading_order": 1
       }
      ],
-     "sfx": null
+     "sfx": null,
+     "situation": "CORE ration falls, Lumi dries, jar price named (none shot)",
+     "background_elements": [
+      {
+       "element": "white void around the overheard bubbles",
+       "relevance": "sound before source; no background art competes with the overheard line"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for core-market",
+      "weather": "locked weather for core-market",
+      "damage": "none",
+      "props": [
+       "core-market fixed landmark",
+       "core-market entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the core-market place sheet"
+     },
+     "place_reference_attached": "core-market@v1",
+     "character_references_attached": [],
+     "reference_selection": [
+      {
+       "ref": "core-market@v1#exterior-day",
+       "kind": "place",
+       "subject": "core-market",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      }
+     ]
     },
     {
      "id": "P05",
@@ -158,13 +337,63 @@
       "Lumi"
      ],
      "sheets_attached": [
-      "Lumi@v5"
+      "Lumi@v1"
      ],
      "place_id": "core-market",
      "bubbles": [],
      "sfx": null,
      "border": "thin-black",
-     "tilt_deg": 4
+     "tilt_deg": 4,
+     "situation": "CORE ration falls, Lumi dries, jar price named (close shot)",
+     "background_elements": [
+      {
+       "element": "core-market fixed landmark",
+       "relevance": "anchors the panel in core-market so the place reads the same in every panel"
+      },
+      {
+       "element": "core-market entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for core-market",
+      "weather": "locked weather for core-market",
+      "damage": "none",
+      "props": [
+       "core-market fixed landmark",
+       "core-market entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the core-market place sheet"
+     },
+     "place_reference_attached": "core-market@v1",
+     "character_references_attached": [
+      "Lumi@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Lumi@v1#three-quarter",
+       "kind": "character",
+       "subject": "Lumi",
+       "view": "three-quarter",
+       "why": "Lumi in frame at the three-quarter angle shown with the neutral expression shown",
+       "expression": "neutral"
+      },
+      {
+       "ref": "core-market@v1#exterior-day",
+       "kind": "place",
+       "subject": "core-market",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "core-market#core-market fixed landmark",
+       "kind": "prop",
+       "subject": "core-market fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: core-market fixed landmark"
+      }
+     ]
     },
     {
      "id": "P06",
@@ -180,7 +409,7 @@
       "Lumi"
      ],
      "sheets_attached": [
-      "Lumi@v5"
+      "Lumi@v1"
      ],
      "place_id": "core-market",
      "bubbles": [],
@@ -189,7 +418,56 @@
       "placement": "white-before"
      },
      "offset": "left",
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "CORE ration falls, Lumi dries, jar price named (detail shot)",
+     "background_elements": [
+      {
+       "element": "core-market fixed landmark",
+       "relevance": "anchors the panel in core-market so the place reads the same in every panel"
+      },
+      {
+       "element": "core-market entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for core-market",
+      "weather": "locked weather for core-market",
+      "damage": "none",
+      "props": [
+       "core-market fixed landmark",
+       "core-market entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the core-market place sheet"
+     },
+     "place_reference_attached": "core-market@v1",
+     "character_references_attached": [
+      "Lumi@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Lumi@v1#three-quarter",
+       "kind": "character",
+       "subject": "Lumi",
+       "view": "three-quarter",
+       "why": "Lumi in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "core-market@v1#exterior-day",
+       "kind": "place",
+       "subject": "core-market",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "core-market#core-market fixed landmark",
+       "kind": "prop",
+       "subject": "core-market fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: core-market fixed landmark"
+      }
+     ]
     }
    ]
   },
@@ -211,18 +489,65 @@
      "angle": "eye",
      "subjects": 2,
      "characters": [
-      "Lumi",
       "Lumi"
      ],
      "sheets_attached": [
-      "Lumi@v5",
-      "Lumi@v5"
+      "Lumi@v1"
      ],
      "place_id": "core-market",
      "bubbles": [],
      "sfx": null,
      "offset": "right",
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "CORE ration falls, Lumi dries, jar price named (medium shot)",
+     "background_elements": [
+      {
+       "element": "core-market fixed landmark",
+       "relevance": "anchors the panel in core-market so the place reads the same in every panel"
+      },
+      {
+       "element": "core-market entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for core-market",
+      "weather": "locked weather for core-market",
+      "damage": "none",
+      "props": [
+       "core-market fixed landmark",
+       "core-market entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the core-market place sheet"
+     },
+     "place_reference_attached": "core-market@v1",
+     "character_references_attached": [
+      "Lumi@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Lumi@v1#three-quarter",
+       "kind": "character",
+       "subject": "Lumi",
+       "view": "three-quarter",
+       "why": "Lumi in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "core-market@v1#exterior-day",
+       "kind": "place",
+       "subject": "core-market",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "core-market#core-market fixed landmark",
+       "kind": "prop",
+       "subject": "core-market fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: core-market fixed landmark"
+      }
+     ]
     },
     {
      "id": "P08",
@@ -236,13 +561,11 @@
      "subjects": 2,
      "characters": [
       "Lumi",
-      "Lumi",
       "Veno"
      ],
      "sheets_attached": [
-      "Lumi@v5",
-      "Lumi@v5",
-      "Veno@v5"
+      "Lumi@v1",
+      "Veno@v1"
      ],
      "place_id": "core-market",
      "bubbles": [
@@ -254,7 +577,8 @@
        "lines": 1,
        "w": 520,
        "placement": "art",
-       "tail_target": "Veno"
+       "tail_target": "Veno",
+       "reading_order": 1
       },
       {
        "speaker": "Veno",
@@ -264,11 +588,69 @@
        "lines": 1,
        "w": 520,
        "placement": "white",
-       "tail_target": "Veno"
+       "tail_target": "Veno",
+       "reading_order": 2
       }
      ],
      "sfx": null,
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "CORE ration falls, Lumi dries, jar price named (medium shot)",
+     "background_elements": [
+      {
+       "element": "core-market fixed landmark",
+       "relevance": "anchors the panel in core-market so the place reads the same in every panel"
+      },
+      {
+       "element": "core-market entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for core-market",
+      "weather": "locked weather for core-market",
+      "damage": "none",
+      "props": [
+       "core-market fixed landmark",
+       "core-market entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the core-market place sheet"
+     },
+     "place_reference_attached": "core-market@v1",
+     "character_references_attached": [
+      "Lumi@v1",
+      "Veno@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Lumi@v1#three-quarter",
+       "kind": "character",
+       "subject": "Lumi",
+       "view": "three-quarter",
+       "why": "Lumi in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "Veno@v1#three-quarter",
+       "kind": "character",
+       "subject": "Veno",
+       "view": "three-quarter",
+       "why": "Veno in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "core-market@v1#exterior-day",
+       "kind": "place",
+       "subject": "core-market",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "core-market#core-market fixed landmark",
+       "kind": "prop",
+       "subject": "core-market fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: core-market fixed landmark"
+      }
+     ]
     },
     {
      "id": "P09",
@@ -285,8 +667,8 @@
       "Veno"
      ],
      "sheets_attached": [
-      "Lumi@v5",
-      "Veno@v5"
+      "Lumi@v1",
+      "Veno@v1"
      ],
      "place_id": "core-market",
      "bubbles": [
@@ -298,11 +680,71 @@
        "lines": 1,
        "w": 520,
        "placement": "white",
-       "tail_target": "Veno"
+       "tail_target": "Veno",
+       "reading_order": 1
       }
      ],
      "sfx": null,
-     "border": "fade"
+     "border": "fade",
+     "situation": "CORE ration falls, Lumi dries, jar price named (close shot)",
+     "background_elements": [
+      {
+       "element": "core-market fixed landmark",
+       "relevance": "anchors the panel in core-market so the place reads the same in every panel"
+      },
+      {
+       "element": "core-market entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for core-market",
+      "weather": "locked weather for core-market",
+      "damage": "none",
+      "props": [
+       "core-market fixed landmark",
+       "core-market entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the core-market place sheet"
+     },
+     "place_reference_attached": "core-market@v1",
+     "character_references_attached": [
+      "Lumi@v1",
+      "Veno@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Lumi@v1#three-quarter",
+       "kind": "character",
+       "subject": "Lumi",
+       "view": "three-quarter",
+       "why": "Lumi in frame at the three-quarter angle shown with the neutral expression shown",
+       "expression": "neutral"
+      },
+      {
+       "ref": "Veno@v1#three-quarter",
+       "kind": "character",
+       "subject": "Veno",
+       "view": "three-quarter",
+       "why": "Veno in frame at the three-quarter angle shown with the neutral expression shown",
+       "expression": "neutral"
+      },
+      {
+       "ref": "core-market@v1#exterior-day",
+       "kind": "place",
+       "subject": "core-market",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "core-market#core-market fixed landmark",
+       "kind": "prop",
+       "subject": "core-market fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: core-market fixed landmark"
+      }
+     ]
     }
    ]
   },
@@ -324,12 +766,10 @@
      "angle": "low",
      "subjects": 2,
      "characters": [
-      "Lumi",
       "Lumi"
      ],
      "sheets_attached": [
-      "Lumi@v5",
-      "Lumi@v5"
+      "Lumi@v1"
      ],
      "place_id": "core-market",
      "bubbles": [],
@@ -341,7 +781,56 @@
       "form": "rain canopy",
       "cost": "one memory",
       "state_change": "rain stops over market"
-     }
+     },
+     "situation": "CORE ration falls, Lumi dries, jar price named (wide shot)",
+     "background_elements": [
+      {
+       "element": "core-market fixed landmark",
+       "relevance": "anchors the panel in core-market so the place reads the same in every panel"
+      },
+      {
+       "element": "core-market entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for core-market",
+      "weather": "locked weather for core-market",
+      "damage": "none",
+      "props": [
+       "core-market fixed landmark",
+       "core-market entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the core-market place sheet"
+     },
+     "place_reference_attached": "core-market@v1",
+     "character_references_attached": [
+      "Lumi@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Lumi@v1#full-body",
+       "kind": "character",
+       "subject": "Lumi",
+       "view": "full-body",
+       "why": "Lumi in frame at the full-body angle shown"
+      },
+      {
+       "ref": "core-market@v1#exterior-day",
+       "kind": "place",
+       "subject": "core-market",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "core-market#core-market fixed landmark",
+       "kind": "prop",
+       "subject": "core-market fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: core-market fixed landmark"
+      }
+     ]
     },
     {
      "id": "P11",
@@ -355,13 +844,11 @@
      "subjects": 1,
      "characters": [
       "Lumi",
-      "Lumi",
       "Veno"
      ],
      "sheets_attached": [
-      "Lumi@v5",
-      "Lumi@v5",
-      "Veno@v5"
+      "Lumi@v1",
+      "Veno@v1"
      ],
      "place_id": "core-market",
      "bubbles": [
@@ -373,11 +860,71 @@
        "lines": 1,
        "w": 520,
        "placement": "white",
-       "tail_target": "Veno"
+       "tail_target": "Veno",
+       "reading_order": 1
       }
      ],
      "sfx": null,
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "CORE ration falls, Lumi dries, jar price named (ecu shot)",
+     "background_elements": [
+      {
+       "element": "core-market fixed landmark",
+       "relevance": "anchors the panel in core-market so the place reads the same in every panel"
+      },
+      {
+       "element": "core-market entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for core-market",
+      "weather": "locked weather for core-market",
+      "damage": "none",
+      "props": [
+       "core-market fixed landmark",
+       "core-market entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the core-market place sheet"
+     },
+     "place_reference_attached": "core-market@v1",
+     "character_references_attached": [
+      "Lumi@v1",
+      "Veno@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Lumi@v1#three-quarter",
+       "kind": "character",
+       "subject": "Lumi",
+       "view": "three-quarter",
+       "why": "Lumi in frame at the three-quarter angle shown with the neutral expression shown",
+       "expression": "neutral"
+      },
+      {
+       "ref": "Veno@v1#three-quarter",
+       "kind": "character",
+       "subject": "Veno",
+       "view": "three-quarter",
+       "why": "Veno in frame at the three-quarter angle shown with the shock expression shown",
+       "expression": "shock"
+      },
+      {
+       "ref": "core-market@v1#exterior-day",
+       "kind": "place",
+       "subject": "core-market",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "core-market#core-market fixed landmark",
+       "kind": "prop",
+       "subject": "core-market fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: core-market fixed landmark"
+      }
+     ]
     }
    ]
   }
@@ -390,5 +937,150 @@
   "ending_type": "dilemma",
   "recap_panels": 0
  },
- "note": "Excerpt plan shape for shown segments 01/08/18/28; full Ep01 = 28 segments, 76 panels. Cast Kiro/Lumi/Veno/Ondo/Nox."
+ "note": "Excerpt plan shape for shown segments 01/08/18/28; full Ep01 = 28 segments, 76 panels. Cast Kiro/Lumi/Veno/Ondo/Nox.",
+ "places": [
+  {
+   "place_id": "core-market",
+   "name": "core market",
+   "sheet": "places/sheets/core-market.md",
+   "status": "locked",
+   "version": 1,
+   "fixed_elements": [
+    "core-market fixed landmark",
+    "core-market entrance"
+   ],
+   "state": {
+    "time": "locked scene time for core-market",
+    "weather": "locked weather for core-market",
+    "damage": "none",
+    "props": [
+     "core-market fixed landmark",
+     "core-market entrance"
+    ],
+    "crowd": "scripted characters only, no extras",
+    "layout": "fixed layout from the core-market place sheet"
+   },
+   "library": {
+    "top_view_map": "places/library/core-market-library.md#top-view-map",
+    "close_ups": [
+     "places/library/core-market-library.md#close-ups"
+    ],
+    "angle_views": [
+     "places/library/core-market-library.md#angle-views",
+     "places/library/core-market-library.md#angle-views-reverse"
+    ],
+    "interior": "places/library/core-market-library.md#interior",
+    "exterior": "places/library/core-market-library.md#exterior",
+    "day_variant": "places/library/core-market-library.md#day-variant",
+    "night_variant": "places/library/core-market-library.md#night-variant"
+   },
+   "situations": [
+    "CORE ration falls, Lumi dries, jar price named"
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "name": "Lumi",
+   "main": true,
+   "role": "lead",
+   "sheet": "characters/sheets/lumi.md",
+   "identity_block": "Lumi, lead slime whose CORE ration falls and who dries as the jar price is named; locked outfit and signature details from the character sheet.",
+   "palette": [
+    "#7ec850",
+    "#2e5e2e",
+    "#f2f7e8"
+   ],
+   "voice": "one storyteller, subtle shade for Lumi",
+   "status": "locked",
+   "version": 1,
+   "reference_pack": {
+    "front": "characters/references/lumi/reference-pack.md#front",
+    "side": "characters/references/lumi/reference-pack.md#side",
+    "back": "characters/references/lumi/reference-pack.md#back",
+    "three_quarter": "characters/references/lumi/reference-pack.md#three-quarter",
+    "close_face": "characters/references/lumi/reference-pack.md#close-face",
+    "full_body": "characters/references/lumi/reference-pack.md#full-body",
+    "expressions": [
+     "neutral",
+     "joy",
+     "anger",
+     "grief",
+     "shock",
+     "fear"
+    ],
+    "poses_actions": [
+     "idle",
+     "signature action",
+     "weakened"
+    ],
+    "scale_vs_others": "Lumi at locked height and mass against the rest of the cast lineup",
+    "outfit_variants": [
+     "locked outfit from the character sheet"
+    ],
+    "signature_details": [
+     "signature details locked on the sheet"
+    ],
+    "do_drift": [
+     "expression and pose variation within the pack"
+    ],
+    "dont_drift": [
+     "no change to silhouette, palette, or signature details"
+    ]
+   }
+  },
+  {
+   "name": "Veno",
+   "main": false,
+   "role": "support",
+   "sheet": "characters/sheets/veno.md",
+   "identity_block": "Veno, support slime in the CORE ration scene with Lumi; locked outfit and signature details from the character sheet.",
+   "palette": [
+    "#8a5aa8",
+    "#3d2a52",
+    "#e8ddf2"
+   ],
+   "voice": "one storyteller, subtle shade for Veno",
+   "status": "locked",
+   "version": 1,
+   "reference_pack": {
+    "front": "characters/references/veno/reference-pack.md#front",
+    "side": "characters/references/veno/reference-pack.md#side",
+    "back": "characters/references/veno/reference-pack.md#back",
+    "three_quarter": "characters/references/veno/reference-pack.md#three-quarter",
+    "close_face": "characters/references/veno/reference-pack.md#close-face",
+    "full_body": "characters/references/veno/reference-pack.md#full-body",
+    "expressions": [
+     "neutral",
+     "joy",
+     "anger",
+     "grief",
+     "shock",
+     "fear"
+    ],
+    "poses_actions": [
+     "idle",
+     "signature action",
+     "weakened"
+    ],
+    "scale_vs_others": "Veno at locked height and mass against the rest of the cast lineup",
+    "outfit_variants": [
+     "locked outfit from the character sheet"
+    ],
+    "signature_details": [
+     "signature details locked on the sheet"
+    ],
+    "do_drift": [
+     "expression and pose variation within the pack"
+    ],
+    "dont_drift": [
+     "no change to silhouette, palette, or signature details"
+    ]
+   }
+  }
+ ],
+ "planned_places": [
+  "core-market"
+ ],
+ "place_library_complete": true
 }

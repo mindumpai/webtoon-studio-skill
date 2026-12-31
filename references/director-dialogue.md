@@ -19,6 +19,31 @@ transition in and out. Eyelines must land on the named person or
 object. Exact dialogue lives in the script; the director file never
 changes words.
 
+Every panel row also carries the place fields, no exceptions:
+
+- `place_id` and `situation` (what is happening there) from
+  shared `places/` (STOP gate: sheets exist before panels,
+  references/backgrounds-world.md).
+- `angle` (panels; video shots say `camera`) and `shot`, from the
+  place sheet's locked set, plus `characters` in frame.
+- `background_elements`, each `{element, relevance}` (where
+  we are, what is happening, time, mood, payoff). An element with no
+  reason is irrelevant and is cut from the panel, not kept as
+  decoration. No random
+  props, signs, people, or objects.
+- Background read: the phone-width check (not a JSON field) of
+  what the viewer learns from the background alone.
+  Scene-opening panels establish place + situation; close panels keep
+  a landmark or registered anchor detail, or are marked deliberate
+  blank/white form panels.
+- `place_state` in -> out: time, weather, damage, props, crowd,
+  layout. Any change names its `story_beat` / `change_reason`.
+- Reference selection: the minimal attached set for this panel
+  (one matching reference per in-frame character, the shown place
+  view, story-critical prop if in frame), why each image is needed,
+  what to ignore in it, cap check (references/generation-qc.md).
+  Never the whole pack or place library.
+
 Global direction block:
 
 - The 180-degree rule and screen sides per pairing.
@@ -27,7 +52,14 @@ Global direction block:
 - Shot rhythm: wide establish, medium talk, detail insert, reaction
   close. Never 3 same-size shots in a row. Vary shot size and
   direction in conversation.
-- Light-as-emotion map, one dominant feeling per scene.
+- Light-as-emotion map, one dominant feeling per scene, taken from
+  the place sheet's lighting/time variants, not invented per panel.
+- Place and situation map: which places and situations this episode
+  uses, in order, with travel beats between them (leave, route
+  landmark, arrive/enter; establishing panel on first entry, scene
+  change, and return after long absence). No teleporting: movement
+  follows the top-view maps and routes in shared `places/`, screen
+  direction and neighbours fixed, travel time plausible.
 - Named silence beats: wide white gap, no sound effect.
 - Hero frames and a limited transition vocabulary, declared up front.
 
@@ -35,7 +67,10 @@ A causality audit section checks the but/therefore chain scene by
 scene. Director gate before generation, fail means fix first: chain
 unbroken, eyelines land, geography locks honoured, reveal timing clear
 (what stays hidden until which scroll), first visible clue after each
-pause identified.
+pause identified, every panel's place/situation/angle/background
+elements named with relevance reasons and a readable background,
+establishing/route panels planned for every scene change, and every
+panel's reference selection minimal, why-recorded, and inside cap.
 
 Layout guides: for important geometry (shared rows, diagonals, insets,
 overlaps, timed reveals), prepare a blank guide image and attach it
@@ -49,7 +84,10 @@ repeat framing only for deliberate comparison, comedy, or stillness.
 
 ## Dialogue script
 
-The script states, per panel: place; characters with their sheets;
+The script states, per panel: place_id, situation, angle, shot,
+background_elements with relevance reasons, place_state;
+characters in frame with their reference_selection (minimal set,
+why each);
 camera (angle, shot, movement); blocking and eyeline; action; exact
 dialogue, caption, and sound effect text; bubble type; white gap after;
 sound; transition; continuity in and out.

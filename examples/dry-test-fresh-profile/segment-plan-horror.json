@@ -47,7 +47,47 @@
      "bubbles": [],
      "sfx": null,
      "offset": "left",
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "Flat 404 (horror plan) beat: The hall light is on. (wide shot)",
+     "background_elements": [
+      {
+       "element": "market-lane fixed landmark",
+       "relevance": "anchors the panel in market-lane so the place reads the same in every panel"
+      },
+      {
+       "element": "market-lane entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for market-lane",
+      "weather": "locked weather for market-lane",
+      "damage": "none",
+      "props": [
+       "market-lane fixed landmark",
+       "market-lane entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the market-lane place sheet"
+     },
+     "place_reference_attached": "market-lane@v1",
+     "character_references_attached": [],
+     "reference_selection": [
+      {
+       "ref": "market-lane@v1#exterior-day",
+       "kind": "place",
+       "subject": "market-lane",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "market-lane#market-lane fixed landmark",
+       "kind": "prop",
+       "subject": "market-lane fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: market-lane fixed landmark"
+      }
+     ]
     },
     {
      "id": "P02",
@@ -72,7 +112,56 @@
       "placement": "in-art"
      },
      "offset": "right",
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "Flat 404 (horror plan) beat: The hall light is on. (detail shot)",
+     "background_elements": [
+      {
+       "element": "market-lane fixed landmark",
+       "relevance": "anchors the panel in market-lane so the place reads the same in every panel"
+      },
+      {
+       "element": "market-lane entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for market-lane",
+      "weather": "locked weather for market-lane",
+      "damage": "none",
+      "props": [
+       "market-lane fixed landmark",
+       "market-lane entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the market-lane place sheet"
+     },
+     "place_reference_attached": "market-lane@v1",
+     "character_references_attached": [
+      "Mina@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Mina@v1#three-quarter",
+       "kind": "character",
+       "subject": "Mina",
+       "view": "three-quarter",
+       "why": "Mina in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "market-lane@v1#exterior-day",
+       "kind": "place",
+       "subject": "market-lane",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "market-lane#market-lane fixed landmark",
+       "kind": "prop",
+       "subject": "market-lane fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: market-lane fixed landmark"
+      }
+     ]
     },
     {
      "id": "P03",
@@ -100,11 +189,62 @@
        "lines": 1,
        "w": 520,
        "placement": "white",
-       "tail_target": "Mina"
+       "tail_target": "Mina",
+       "reading_order": 1
       }
      ],
      "sfx": null,
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "Flat 404 (horror plan) beat: The hall light is on. (close shot)",
+     "background_elements": [
+      {
+       "element": "market-lane fixed landmark",
+       "relevance": "anchors the panel in market-lane so the place reads the same in every panel"
+      },
+      {
+       "element": "market-lane entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for market-lane",
+      "weather": "locked weather for market-lane",
+      "damage": "none",
+      "props": [
+       "market-lane fixed landmark",
+       "market-lane entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the market-lane place sheet"
+     },
+     "place_reference_attached": "market-lane@v1",
+     "character_references_attached": [
+      "Mina@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Mina@v1#three-quarter",
+       "kind": "character",
+       "subject": "Mina",
+       "view": "three-quarter",
+       "why": "Mina in frame at the three-quarter angle shown with the shock expression shown",
+       "expression": "shock"
+      },
+      {
+       "ref": "market-lane@v1#exterior-day",
+       "kind": "place",
+       "subject": "market-lane",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "market-lane#market-lane fixed landmark",
+       "kind": "prop",
+       "subject": "market-lane fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: market-lane fixed landmark"
+      }
+     ]
     }
    ]
   },
@@ -137,10 +277,40 @@
        "lines": 1,
        "w": 520,
        "placement": "white",
-       "tail_target": "none-overheard"
+       "tail_target": "none-overheard",
+       "reading_order": 1
       }
      ],
-     "sfx": null
+     "sfx": null,
+     "situation": "Flat 404 (horror plan) beat: Nobody lives there. (none shot)",
+     "background_elements": [
+      {
+       "element": "white void around the overheard bubbles",
+       "relevance": "sound before source; no background art competes with the overheard line"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for market-lane",
+      "weather": "locked weather for market-lane",
+      "damage": "none",
+      "props": [
+       "market-lane fixed landmark",
+       "market-lane entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the market-lane place sheet"
+     },
+     "place_reference_attached": "market-lane@v1",
+     "character_references_attached": [],
+     "reference_selection": [
+      {
+       "ref": "market-lane@v1#exterior-day",
+       "kind": "place",
+       "subject": "market-lane",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      }
+     ]
     },
     {
      "id": "P05",
@@ -162,7 +332,57 @@
      "bubbles": [],
      "sfx": null,
      "border": "thin-black",
-     "tilt_deg": 4
+     "tilt_deg": 4,
+     "situation": "Flat 404 (horror plan) beat: Nobody lives there. (close shot)",
+     "background_elements": [
+      {
+       "element": "market-lane fixed landmark",
+       "relevance": "anchors the panel in market-lane so the place reads the same in every panel"
+      },
+      {
+       "element": "market-lane entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for market-lane",
+      "weather": "locked weather for market-lane",
+      "damage": "none",
+      "props": [
+       "market-lane fixed landmark",
+       "market-lane entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the market-lane place sheet"
+     },
+     "place_reference_attached": "market-lane@v1",
+     "character_references_attached": [
+      "Mina@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Mina@v1#three-quarter",
+       "kind": "character",
+       "subject": "Mina",
+       "view": "three-quarter",
+       "why": "Mina in frame at the three-quarter angle shown with the neutral expression shown",
+       "expression": "neutral"
+      },
+      {
+       "ref": "market-lane@v1#exterior-day",
+       "kind": "place",
+       "subject": "market-lane",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "market-lane#market-lane fixed landmark",
+       "kind": "prop",
+       "subject": "market-lane fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: market-lane fixed landmark"
+      }
+     ]
     },
     {
      "id": "P06",
@@ -187,7 +407,56 @@
       "placement": "white-before"
      },
      "offset": "left",
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "Flat 404 (horror plan) beat: Nobody lives there. (detail shot)",
+     "background_elements": [
+      {
+       "element": "market-lane fixed landmark",
+       "relevance": "anchors the panel in market-lane so the place reads the same in every panel"
+      },
+      {
+       "element": "market-lane entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for market-lane",
+      "weather": "locked weather for market-lane",
+      "damage": "none",
+      "props": [
+       "market-lane fixed landmark",
+       "market-lane entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the market-lane place sheet"
+     },
+     "place_reference_attached": "market-lane@v1",
+     "character_references_attached": [
+      "Spirit@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Spirit@v1#three-quarter",
+       "kind": "character",
+       "subject": "Spirit",
+       "view": "three-quarter",
+       "why": "Spirit in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "market-lane@v1#exterior-day",
+       "kind": "place",
+       "subject": "market-lane",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "market-lane#market-lane fixed landmark",
+       "kind": "prop",
+       "subject": "market-lane fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: market-lane fixed landmark"
+      }
+     ]
     }
    ]
   },
@@ -220,7 +489,74 @@
      "bubbles": [],
      "sfx": null,
      "offset": "right",
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "Flat 404 (horror plan) beat: Nobody lives there. (medium shot)",
+     "background_elements": [
+      {
+       "element": "alley fixed landmark",
+       "relevance": "anchors the panel in alley so the place reads the same in every panel"
+      },
+      {
+       "element": "alley entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for alley",
+      "weather": "locked weather for alley",
+      "damage": "none",
+      "props": [
+       "alley fixed landmark",
+       "alley entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the alley place sheet"
+     },
+     "place_reference_attached": "alley@v1",
+     "character_references_attached": [
+      "Mina@v1",
+      "Spirit@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Mina@v1#three-quarter",
+       "kind": "character",
+       "subject": "Mina",
+       "view": "three-quarter",
+       "why": "Mina in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "Spirit@v1#three-quarter",
+       "kind": "character",
+       "subject": "Spirit",
+       "view": "three-quarter",
+       "why": "Spirit in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "alley@v1#exterior-day",
+       "kind": "place",
+       "subject": "alley",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "alley#alley fixed landmark",
+       "kind": "prop",
+       "subject": "alley fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: alley fixed landmark"
+      }
+     ],
+     "transition": {
+      "from": "market-lane",
+      "to": "alley",
+      "route": "follow the mapped route from market-lane past market-lane fixed landmark into alley",
+      "landmarks": [
+       "market-lane fixed landmark",
+       "alley fixed landmark"
+      ],
+      "establishing_beat": "wide establishing view of alley on arrival, alley fixed landmark in frame"
+     }
     },
     {
      "id": "P08",
@@ -243,7 +579,64 @@
      "place_id": "alley",
      "bubbles": [],
      "sfx": null,
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "Flat 404 (horror plan) beat: Nobody lives there. (medium shot)",
+     "background_elements": [
+      {
+       "element": "alley fixed landmark",
+       "relevance": "anchors the panel in alley so the place reads the same in every panel"
+      },
+      {
+       "element": "alley entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for alley",
+      "weather": "locked weather for alley",
+      "damage": "none",
+      "props": [
+       "alley fixed landmark",
+       "alley entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the alley place sheet"
+     },
+     "place_reference_attached": "alley@v1",
+     "character_references_attached": [
+      "Mina@v1",
+      "Spirit@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Mina@v1#three-quarter",
+       "kind": "character",
+       "subject": "Mina",
+       "view": "three-quarter",
+       "why": "Mina in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "Spirit@v1#three-quarter",
+       "kind": "character",
+       "subject": "Spirit",
+       "view": "three-quarter",
+       "why": "Spirit in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "alley@v1#exterior-day",
+       "kind": "place",
+       "subject": "alley",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "alley#alley fixed landmark",
+       "kind": "prop",
+       "subject": "alley fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: alley fixed landmark"
+      }
+     ]
     },
     {
      "id": "P09",
@@ -264,7 +657,67 @@
      "place_id": "memory-rain",
      "bubbles": [],
      "sfx": null,
-     "border": "fade"
+     "border": "fade",
+     "situation": "Flat 404 (horror plan) beat: Nobody lives there. (close shot)",
+     "background_elements": [
+      {
+       "element": "memory-rain fixed landmark",
+       "relevance": "anchors the panel in memory-rain so the place reads the same in every panel"
+      },
+      {
+       "element": "memory-rain entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for memory-rain",
+      "weather": "locked weather for memory-rain",
+      "damage": "none",
+      "props": [
+       "memory-rain fixed landmark",
+       "memory-rain entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the memory-rain place sheet"
+     },
+     "place_reference_attached": "memory-rain@v1",
+     "character_references_attached": [
+      "Mina@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Mina@v1#three-quarter",
+       "kind": "character",
+       "subject": "Mina",
+       "view": "three-quarter",
+       "why": "Mina in frame at the three-quarter angle shown with the neutral expression shown",
+       "expression": "neutral"
+      },
+      {
+       "ref": "memory-rain@v1#exterior-day",
+       "kind": "place",
+       "subject": "memory-rain",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "memory-rain#memory-rain fixed landmark",
+       "kind": "prop",
+       "subject": "memory-rain fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: memory-rain fixed landmark"
+      }
+     ],
+     "transition": {
+      "from": "alley",
+      "to": "memory-rain",
+      "route": "follow the mapped route from alley past alley fixed landmark into memory-rain",
+      "landmarks": [
+       "alley fixed landmark",
+       "memory-rain fixed landmark"
+      ],
+      "establishing_beat": "wide establishing view of memory-rain on arrival, memory-rain fixed landmark in frame"
+     }
     }
    ]
   },
@@ -303,6 +756,73 @@
       "form": "rain canopy",
       "cost": "one memory",
       "state_change": "rain stops over market"
+     },
+     "situation": "Flat 404 (horror plan) beat: Nobody lives there. (wide shot)",
+     "background_elements": [
+      {
+       "element": "market-lane fixed landmark",
+       "relevance": "anchors the panel in market-lane so the place reads the same in every panel"
+      },
+      {
+       "element": "market-lane entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for market-lane",
+      "weather": "locked weather for market-lane",
+      "damage": "none",
+      "props": [
+       "market-lane fixed landmark",
+       "market-lane entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the market-lane place sheet"
+     },
+     "place_reference_attached": "market-lane@v1",
+     "character_references_attached": [
+      "Mina@v1",
+      "Spirit@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Mina@v1#full-body",
+       "kind": "character",
+       "subject": "Mina",
+       "view": "full-body",
+       "why": "Mina in frame at the full-body angle shown"
+      },
+      {
+       "ref": "Spirit@v1#full-body",
+       "kind": "character",
+       "subject": "Spirit",
+       "view": "full-body",
+       "why": "Spirit in frame at the full-body angle shown"
+      },
+      {
+       "ref": "market-lane@v1#exterior-day",
+       "kind": "place",
+       "subject": "market-lane",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "market-lane#market-lane fixed landmark",
+       "kind": "prop",
+       "subject": "market-lane fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: market-lane fixed landmark"
+      }
+     ],
+     "transition": {
+      "from": "memory-rain",
+      "to": "market-lane",
+      "route": "follow the mapped route from memory-rain past memory-rain fixed landmark into market-lane",
+      "landmarks": [
+       "memory-rain fixed landmark",
+       "market-lane fixed landmark"
+      ],
+      "establishing_beat": "wide establishing view of market-lane on arrival, market-lane fixed landmark in frame"
      }
     },
     {
@@ -324,7 +844,57 @@
      "place_id": "market-lane",
      "bubbles": [],
      "sfx": null,
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "Flat 404 (horror plan) beat: Nobody lives there. (ecu shot)",
+     "background_elements": [
+      {
+       "element": "market-lane fixed landmark",
+       "relevance": "anchors the panel in market-lane so the place reads the same in every panel"
+      },
+      {
+       "element": "market-lane entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for market-lane",
+      "weather": "locked weather for market-lane",
+      "damage": "none",
+      "props": [
+       "market-lane fixed landmark",
+       "market-lane entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the market-lane place sheet"
+     },
+     "place_reference_attached": "market-lane@v1",
+     "character_references_attached": [
+      "Mina@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Mina@v1#three-quarter",
+       "kind": "character",
+       "subject": "Mina",
+       "view": "three-quarter",
+       "why": "Mina in frame at the three-quarter angle shown with the neutral expression shown",
+       "expression": "neutral"
+      },
+      {
+       "ref": "market-lane@v1#exterior-day",
+       "kind": "place",
+       "subject": "market-lane",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "market-lane#market-lane fixed landmark",
+       "kind": "prop",
+       "subject": "market-lane fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: market-lane fixed landmark"
+      }
+     ]
     }
    ]
   }
@@ -337,5 +907,231 @@
   "ending_type": "danger",
   "recap_panels": 1
  },
- "adaptation_notes": []
+ "adaptation_notes": [],
+ "places": [
+  {
+   "place_id": "market-lane",
+   "name": "market lane",
+   "sheet": "places/sheets/market-lane.md",
+   "status": "locked",
+   "version": 1,
+   "fixed_elements": [
+    "market-lane fixed landmark",
+    "market-lane entrance"
+   ],
+   "state": {
+    "time": "locked scene time for market-lane",
+    "weather": "locked weather for market-lane",
+    "damage": "none",
+    "props": [
+     "market-lane fixed landmark",
+     "market-lane entrance"
+    ],
+    "crowd": "scripted characters only, no extras",
+    "layout": "fixed layout from the market-lane place sheet"
+   },
+   "library": {
+    "top_view_map": "places/library/market-lane-library.md#top-view-map",
+    "close_ups": [
+     "places/library/market-lane-library.md#close-ups"
+    ],
+    "angle_views": [
+     "places/library/market-lane-library.md#angle-views",
+     "places/library/market-lane-library.md#angle-views-reverse"
+    ],
+    "interior": "places/library/market-lane-library.md#interior",
+    "exterior": "places/library/market-lane-library.md#exterior",
+    "day_variant": "places/library/market-lane-library.md#day-variant",
+    "night_variant": "places/library/market-lane-library.md#night-variant"
+   },
+   "situations": [
+    "Flat 404 (horror plan) beat: The hall light is on.",
+    "Flat 404 (horror plan) beat: Nobody lives there."
+   ]
+  },
+  {
+   "place_id": "alley",
+   "name": "alley",
+   "sheet": "places/sheets/alley.md",
+   "status": "locked",
+   "version": 1,
+   "fixed_elements": [
+    "alley fixed landmark",
+    "alley entrance"
+   ],
+   "state": {
+    "time": "locked scene time for alley",
+    "weather": "locked weather for alley",
+    "damage": "none",
+    "props": [
+     "alley fixed landmark",
+     "alley entrance"
+    ],
+    "crowd": "scripted characters only, no extras",
+    "layout": "fixed layout from the alley place sheet"
+   },
+   "library": {
+    "top_view_map": "places/library/alley-library.md#top-view-map",
+    "close_ups": [
+     "places/library/alley-library.md#close-ups"
+    ],
+    "angle_views": [
+     "places/library/alley-library.md#angle-views",
+     "places/library/alley-library.md#angle-views-reverse"
+    ],
+    "interior": "places/library/alley-library.md#interior",
+    "exterior": "places/library/alley-library.md#exterior",
+    "day_variant": "places/library/alley-library.md#day-variant",
+    "night_variant": "places/library/alley-library.md#night-variant"
+   },
+   "situations": [
+    "Flat 404 (horror plan) beat: Nobody lives there."
+   ]
+  },
+  {
+   "place_id": "memory-rain",
+   "name": "memory rain",
+   "sheet": "places/sheets/memory-rain.md",
+   "status": "locked",
+   "version": 1,
+   "fixed_elements": [
+    "memory-rain fixed landmark",
+    "memory-rain entrance"
+   ],
+   "state": {
+    "time": "locked scene time for memory-rain",
+    "weather": "locked weather for memory-rain",
+    "damage": "none",
+    "props": [
+     "memory-rain fixed landmark",
+     "memory-rain entrance"
+    ],
+    "crowd": "scripted characters only, no extras",
+    "layout": "fixed layout from the memory-rain place sheet"
+   },
+   "library": {
+    "top_view_map": "places/library/memory-rain-library.md#top-view-map",
+    "close_ups": [
+     "places/library/memory-rain-library.md#close-ups"
+    ],
+    "angle_views": [
+     "places/library/memory-rain-library.md#angle-views",
+     "places/library/memory-rain-library.md#angle-views-reverse"
+    ],
+    "interior": "places/library/memory-rain-library.md#interior",
+    "exterior": "places/library/memory-rain-library.md#exterior",
+    "day_variant": "places/library/memory-rain-library.md#day-variant",
+    "night_variant": "places/library/memory-rain-library.md#night-variant"
+   },
+   "situations": [
+    "Flat 404 (horror plan) beat: Nobody lives there."
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "name": "Mina",
+   "main": true,
+   "role": "lead",
+   "sheet": "characters/sheets/mina.md",
+   "identity_block": "Mina, lead in a locked night market coat, torn umbrella she carries for the spirit, storm-bell key on a cord, calm heavy movements.",
+   "palette": [
+    "#14555a",
+    "#c9a227",
+    "#2b2b2b"
+   ],
+   "voice": "low, unhurried, few words",
+   "status": "locked",
+   "version": 1,
+   "reference_pack": {
+    "front": "characters/references/mina/reference-pack.md#front",
+    "side": "characters/references/mina/reference-pack.md#side",
+    "back": "characters/references/mina/reference-pack.md#back",
+    "three_quarter": "characters/references/mina/reference-pack.md#three-quarter",
+    "close_face": "characters/references/mina/reference-pack.md#close-face",
+    "full_body": "characters/references/mina/reference-pack.md#full-body",
+    "expressions": [
+     "neutral",
+     "joy",
+     "anger",
+     "grief",
+     "shock",
+     "fear"
+    ],
+    "poses_actions": [
+     "idle",
+     "signature action",
+     "weakened"
+    ],
+    "scale_vs_others": "Mina at locked height and mass against the rest of the cast lineup",
+    "outfit_variants": [
+     "locked outfit from the character sheet"
+    ],
+    "signature_details": [
+     "signature details locked on the sheet"
+    ],
+    "do_drift": [
+     "expression and pose variation within the pack"
+    ],
+    "dont_drift": [
+     "no change to silhouette, palette, or signature details"
+    ]
+   }
+  },
+  {
+   "name": "Spirit",
+   "main": false,
+   "role": "support",
+   "sheet": "characters/sheets/spirit.md",
+   "identity_block": "Spirit, translucent rain-spirit outline with no outfit, reaching Mina's shoulder, drifting movements.",
+   "palette": [
+    "#bcd8e8",
+    "#eef6fa",
+    "#5a7a8a"
+   ],
+   "voice": "soft, echoing, few words",
+   "status": "locked",
+   "version": 1,
+   "reference_pack": {
+    "front": "characters/references/spirit/reference-pack.md#front",
+    "side": "characters/references/spirit/reference-pack.md#side",
+    "back": "characters/references/spirit/reference-pack.md#back",
+    "three_quarter": "characters/references/spirit/reference-pack.md#three-quarter",
+    "close_face": "characters/references/spirit/reference-pack.md#close-face",
+    "full_body": "characters/references/spirit/reference-pack.md#full-body",
+    "expressions": [
+     "neutral",
+     "joy",
+     "anger",
+     "grief",
+     "shock",
+     "fear"
+    ],
+    "poses_actions": [
+     "idle",
+     "signature action",
+     "weakened"
+    ],
+    "scale_vs_others": "Spirit at locked height and mass against the rest of the cast lineup",
+    "outfit_variants": [
+     "locked outfit from the character sheet"
+    ],
+    "signature_details": [
+     "signature details locked on the sheet"
+    ],
+    "do_drift": [
+     "expression and pose variation within the pack"
+    ],
+    "dont_drift": [
+     "no change to silhouette, palette, or signature details"
+    ]
+   }
+  }
+ ],
+ "planned_places": [
+  "market-lane",
+  "alley",
+  "memory-rain"
+ ],
+ "place_library_complete": true
 }

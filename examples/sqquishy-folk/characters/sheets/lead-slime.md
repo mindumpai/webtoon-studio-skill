@@ -25,8 +25,11 @@ owner pick locked before any panel.
 
 ## Version history
 
-- v1: locked for reuse across all episodes; attach exact v1 sheet to
-  every generation. Change = new version + registry bump, keep v1.
+- v1: locked for reuse across all episodes. Per generation,
+  select only the minimal sufficient reference for this character
+  when in frame (needed angle/expression; why recorded, cap
+  held); never attach the whole pack, never when off-screen.
+  Change = new version + registry bump, keep v1.
 
 Brief: lead. Identity block (verbatim): Lead Slime: original slime column, palette ['#7ec850', '#2e5e2e'], distinct silhouette, sheet-locked.
 Silhouette, turnaround, expressions, poses, palette, drift, checks: see detailed contents above.

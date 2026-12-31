@@ -19,6 +19,8 @@ episode and the whole story:
       characters/registry.json        registry_version + one row each
       characters/sheets/<name>.md     detailed sheet, versioned
       characters/sheets/<name>-v1.md  superseded versions kept
+      characters/references/<slug>/reference-pack.md
+                                    reference pack anchors (below)
       episode-01/metadata.json        pins registry + sheet versions
       episode-02/metadata.json        same shared sheets, pinned
 
@@ -26,7 +28,10 @@ Never copy sheets into each episode folder (copies drift). A library
 webtoon shares `characters/` across its episodes; episode metadata
 points at it with `character_registry`. A new character mid-story
 stops production: sheet + registry row + version bump first, panels
-after. Attach the exact pinned sheet version to every generation.
+after. The pinned sheet version governs; per generation, attach
+only the minimal sufficient set selected from the pack for that
+frame (see "Selecting references per generation" below), never the
+whole pack.
 
 ## Brief before drawing
 
@@ -80,12 +85,90 @@ with a size anchor:
 Keep a cast lineup at true relative scale, plus phone-shrink and
 grayscale versions, beside the sheets.
 
+## Reference pack: many images per main character
+
+A sheet describes; a reference pack proves. Every main character
+(`main: true` in the registry) gets a pack of many reference
+images anchored in shared
+`characters/references/<slug>/reference-pack.md` (image files
+beside it), created with the sheet, before panels, and reused
+every episode.
+Support/recurring characters get the same pack scaled to their screen
+time (turnaround + close face + expressions at minimum). The pack
+covers, as separate named images:
+
+- Turnaround: front, side, back, three-quarter (full body, neutral
+  background, consistent scale with the size anchor).
+- Close face: front and three-quarter, neutral and signature
+  expression; eye construction readable.
+- Full body in signature stance and in motion (locomotion cycle key
+  poses).
+- Expressions: 6-12, labelled, same head angle so only the face
+  changes.
+- Poses/actions: idle, extremes, signature action, interaction poses
+  the story repeats (holding, sitting, fighting, working), alternate
+  or weakened forms.
+- Scale vs others: cast lineup at true relative scale, plus pairwise
+  height/mass against the size anchor and each main they share panels
+  with.
+- Outfit variants: every locked outfit, front and back, with when it
+  is worn; wardrobe changes are pack additions before use.
+- Signature details: close-ups of motif, accessory attachment, hands/
+  feet or equivalent, palette swatches with exact values.
+- Do/don't drift examples: correct beside the known wrong versions
+  (wrong hair, palette swap, same-face, age drift), each labelled
+  with why it fails. Generators and auditors check against these.
+
+The registry row's `reference_pack{}` tracks which references
+exist per character (see below): a missing reference for a
+planned panel or shot means extend the pack first, identity
+unchanged, never improvise the angle in generation. A cast lineup
+alone is not a pack.
+
+## Selecting references per generation (minimal sufficient set)
+
+The pack is a library, not an attachment bundle. Attaching every
+reference to every generation is not optimal: extra images dilute
+identity, import wrong angles, outfits, and backgrounds, and can
+pull a character toward a pose or expression the frame does not
+want. Before each generation, run the selection step in
+references/generation-qc.md and attach, per character actually in
+frame, only:
+
+- One best-matching reference: the angle, expression, outfit, and
+  form this frame actually shows (three-quarter close face for a
+  three-quarter close-up; back view only if the back is shown).
+- A second reference only when the frame's focal point needs it:
+  close face for a face-led panel, signature-detail close-up when
+  the motif/accessory is the subject, scale lineup only when
+  relative height/mass between in-frame characters must read.
+- The do/don't drift example only when this frame has that known
+  drift risk; wrong examples attached routinely can contaminate.
+- Nothing for characters not in frame, outfits not worn, forms not
+  shown, or expressions not used. "For consistency in general" is
+  not a reason; each attached image gets a why-needed line for
+  this frame and a what-to-ignore note (pose/background/outfit).
+
+The character's identity block is copied verbatim as prompt text
+for in-frame characters; the full sheet image is attached only if
+it is itself the selected reference. Cap and recording format:
+references/generation-qc.md (in-frame characters + 3, ceiling 6).
+
 ## Registry: single source of truth
 
 One row per character or recurring asset in
 `characters/registry.json`, under a top-level `registry_version`:
-name, role, sheet path, identity block, palette, voice, status
-(locked before use), version. Episode metadata pins
+`name`, `main`, `role`, `sheet`, `identity_block`, `palette`,
+`voice`, `status` (locked before use), `version`, and for mains
+`reference_pack{front, side, back, three_quarter, close_face,
+full_body, expressions, poses_actions, scale_vs_others,
+outfit_variants, signature_details, do_drift, dont_drift}` —
+anchors into `characters/references/<slug>/reference-pack.md`
+plus the named expression/pose/outfit/detail/drift lists. Same
+row shape as `characters[]` in templates/segment-plan.json, the
+canonical schema (scripts/validate.py is the checker), so anyone
+can see which angles/expressions/poses/outfits exist and which
+are missing before planning a panel that needs them. Episode metadata pins
 `character_registry_version` and `character_versions` so an old
 episode stays reproducible after a sheet changes. Every other file references the
 registry. When cast data conflicts between files (height or palette in
@@ -103,9 +186,13 @@ Rules that prevent the common failures:
 - Support characters with dialogue or recurring presence need sheets
   too. Audits fail on sheet-less support characters rendered three
   incompatible ways.
-- Every generation attaches the exact sheet for every character in
-  frame; a cast lineup alone is not enough. Assign each input image a
-  numbered role: identity, layout, previous segment, background plate.
+- Every generation attaches the minimal sufficient set selected
+  for that frame (above): normally one matching reference per
+  in-frame character plus the one shown place view, each with a
+  numbered role and why-needed line (identity, place view, prop,
+  layout, previous segment). Dump-all attachment, and attaching
+  anyone not in frame, are defects. A cast lineup alone is not a
+  pack, and a pack attached whole is not selection.
 - Compare sheet against panel before delivery. Drift means reject,
   never accept a near-miss as canon.
 - A design change is a new version note plus the owner's pick. Old
@@ -136,5 +223,7 @@ Any fail means fix before delivery:
 - Physics and material check against the world rules.
 - Drift check, panel beside sheet.
 - Stress test: a new pose or scene from the identity block only.
+- Selection audit: sampled generations show a written minimal set
+  (why each image, cap respected, nobody off-screen attached).
 - Originality check against references and libraries.
 - Owner gate: the owner's pick locks, nobody else's.

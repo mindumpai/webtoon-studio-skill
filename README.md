@@ -1,10 +1,11 @@
 # Webtoon Skill
 
-Version: 1.1.0 (see `VERSION` + `CHANGELOG.md`; tag/release only
+Version: 1.2.0 (see `VERSION` + `CHANGELOG.md`; tag/release only
 after review, fixes, test/compare, and merge).
 
 Build a vertical-scroll webtoon end to end from any story: intake,
-episode division, characters, backgrounds, director breakdown, dialogue
+episode division, characters and their reference packs, the
+whole-story place/background library, director breakdown, dialogue
 and communication (exact words, bubbles, tails, and who hands what to
 whom), continuity, reader criteria, blind audit, scroll reader and
 library, metadata, and video clip handoff.
@@ -57,6 +58,7 @@ Plan how a story divides into episodes and segments:
     python3 scripts/divide_episodes.py --panels 112 --per-episode 56
     # Episode 1: 56 panels, 14 segments [4, 4, ...]
     # Episode 2: 56 panels, 14 segments [4, 4, ...]
+    # (plus the same division as one JSON line)
 
 Or from beats (one beat is one turn of the story):
 
@@ -66,26 +68,51 @@ Check a series folder before review or publishing:
 
     python3 scripts/validate.py examples/mini-example
     # PASS: metadata fields complete, paths resolve, statuses valid
+    # PASS: structure demo: video clip plan has no JSON video_shots
+    #       with place/selection; DEMO only, not a video pass
     # PASS: episode division math (12 panels in 3 segments)
-    # PASS: every speaker is registered (Jonah, Mina)
-    # PASS: registry complete (2 characters)
+    # PASS: every speaker has a locked sheet (Jonah, Mina)
+    # PASS: character sheets first: 2 detailed locked sheets,
+    #       main-character reference packs complete, registry v1,
+    #       episode pins match
+    # PASS: place library complete before production: 1 locked
+    #       places with maps/views/variants, registry v1, episode
+    #       pins match
     # PASS: continuity ledger complete, checklist all ticked
-    # PASS: reader criteria, background plates, and blind audit present and consistent
-    # PASS: reader links resolve, cover first, segments in reading order
-    # RESULT: PASS (7 passed, 0 failed)
+    # PASS: reader criteria, background plates, and blind audit
+    #       present and consistent
+    # PASS: reader links resolve, cover first, segments in order
+    # RESULT: DEMO PASS (structure only, not publishable)
+    #         (9 passed, 0 failed)
 
     python3 scripts/validate.py examples/library
-    # PASS: library links resolve in webtoon/episode order and every episode passes
-    # RESULT: PASS (1 passed, 0 failed)
+    # PASS: library links resolve in webtoon/episode order and
+    #       every episode passes (2 structure-demo episode(s):
+    #       DEMO only, not publishable)
+    # RESULT: DEMO PASS (structure only, not publishable)
+    #         (1 passed, 0 failed)
 
-The validator checks episode division math, registry completeness
-(every cast member and speaker registered, every sheet present),
-continuity checklist, reader-criteria/background plates/blind audit,
-metadata fields, types, placeholder TODOs, and that every metadata
-path resolves. Reader links must resolve and run cover first, then
-segments in reading order. Point it at a library folder and it also
-checks webtoon/episode order and every library-page link. It prints
-each failure in plain words, never a traceback.
+The validator checks, in one canonical schema
+(`templates/segment-plan.json` is the shape, see SKILL.md
+"Canonical schema"): anti-stiff form and genre profile; episode
+division math; character registry completeness (every cast member
+and speaker registered with a locked sheet, `main` characters'
+`reference_pack{}` complete in `characters/references/`, episode
+pins match); the whole-story place library (`planned_places`,
+`library_complete`, `fixed_elements`, `state`, `library{}` anchors
+in `places/library/<place_id>-library.md`, episode pins match);
+every panel/shot's `place_id`, `situation`, `angle`/`camera`,
+`background_elements` relevance, and `place_state` (changed only
+with a `story_beat`/`change_reason`); minimal sufficient
+`reference_selection` per generation (in-frame subjects only, why
+each, capped, never dump-all); map-route `transition` records on
+place changes (no teleporting); continuity checklist;
+reader-criteria/background plates/blind audit; metadata fields,
+types, placeholder TODOs, and that every metadata path resolves.
+Reader links must resolve and run cover first, then segments in
+reading order. Point it at a library folder and it also checks
+webtoon/episode order and every library-page link. It prints each
+failure in plain words, never a traceback.
 
 Run the tests:
 
@@ -95,18 +122,40 @@ Run the tests:
 
 `examples/mini-example/` is a complete tiny series, "The Last Ferry
 Bell": 12 panels, 3 segments, 2 characters, with intake, story bible,
-character sheets and registry, dialogue script, continuity ledger,
-reader page, and metadata. It is a labelled synthetic structure demo.
-`examples/sqquishy-ep01-real/` is the real example: original Sqquishy
-Folk Ep01 thumbnails, script excerpt, and plan. `examples/sqquishy-folk/`
-shows the same structure with real Ep01 segment thumbnails.
-`examples/library/` is a library with one webtoon and two episodes:
-library page -> episodes in order -> episode readers.
+character sheets, registry and reference packs, place sheet and
+library, dialogue script, continuity ledger, reader page, and
+metadata. It is a labelled synthetic structure demo (DEMO PASS, not
+publishable). `examples/sqquishy-ep01-real/` is the real example:
+original Sqquishy Folk Ep01 thumbnails, script excerpt, and plan.
+`examples/sqquishy-folk/` shows the same structure with real Ep01
+segment thumbnails. `examples/library/` is a library with one
+webtoon and two episodes sharing webtoon-level `characters/` and
+`places/` (episodes pin them with `../` registry paths in
+metadata): library page -> episodes in order -> episode readers.
+`examples/place-consistency/` is a good vs bad pair of segment
+plans for place/selection/transition discipline (good passes, bad
+fails with one break of each kind), and
+`examples/dry-test-fresh-profile/` holds genre segment plans,
+including a stiff-bad plan that must fail.
 
 A real run goes: scaffold, fill intake and lock form/style/length,
-create detailed character sheets for the WHOLE cast first in the
-shared series workspace (`characters/`, versioned, reused every
-episode), divide the story, plate the backgrounds,
+create detailed character sheets plus a many-angle reference pack
+for every main character, and build the whole-story place/background
+library first: inventory every background and room the planned story
+uses, gather or create top-view maps, interior/exterior angles,
+close-ups, and day/night variants as reference images in shared
+`places/` (registry complete before episode production), in the
+shared series workspace (`characters/` and `places/`, versioned,
+reused every episode), divide the story, plate the backgrounds per
+locked camera angle. Libraries are selection pools, not attachment
+bundles: each generation attaches only the minimal sufficient set
+for that frame (characters in frame at the needed angle/expression,
+the place view shown, relevant props; why each; capped; never
+dump-all). Every panel names its place, situation, and visible
+background elements with a relevance reason each, so the viewer can
+tell where the characters are and what is happening from the
+background, with nothing irrelevant in it; scene changes follow the
+map with route beats and establishing shots, so nobody teleports,
 write director breakdown and exact dialogue, keep the continuity
 ledger beside the script, generate segments, blind-audit at phone
 width, fix by editing, reaudit, build the scroll reader, write
@@ -121,7 +170,8 @@ clips come after the webtoon is approved, never before.
     references/       one file per topic, read the step you are on
     templates/        fill-in files for every production document
     scripts/          scaffold, divide, validate (stdlib Python)
-    examples/         worked episode folders and a library, all passing
+    examples/         worked episodes, a library, good/bad plans
+    evals/            trigger + behaviour eval prompts
     tests/            unittest suite for the scripts and repo shape
     LICENSE           MIT licence for the original work in this repo
     LICENSES/         Apache-2.0 text for the adapted form-grammar parts

@@ -12,13 +12,17 @@ reader. "Not sure" counts as fail.
 |---|---|---|
 | Who is here? | TODO (P01) | TODO |
 | Where and when? | TODO (P01) | TODO |
+| How did they get here (route/landmark)? | TODO (P01) | TODO teleported / cannot say |
 | What do they want? | TODO (P02) | TODO |
 | Why did that happen (cause)? | TODO (P03) | TODO |
 | What changed (consequence)? | TODO (P04) | TODO |
 | Relationship state now? | TODO | TODO |
 
 Repeat per segment. Cover who, where, when, want, cause, consequence,
-relationship state, and what a panel proves and does not prove.
+relationship state, how characters travelled between places
+(route/landmark/establishing panel), and what a panel proves and
+does not prove. Where/when/how must read from the background and
+route panels, not captions alone.
 
 ## Whole-episode chain test
 
