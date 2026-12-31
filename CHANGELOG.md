@@ -5,6 +5,17 @@ Semantic Versioning. A version is published only after review, fixes,
 re-test/compare, and merge; the GitHub tag/release is created from the
 merged commit, never from an unreviewed branch.
 
+## [1.4.1] - Unreleased
+
+### Fixed
+- Full-suite run on merged main v1.4.0 (276 tests) found two
+  failures: the PR5 docs gate still expected the pre-tournament
+  step table (story lock at step 2), and the versioning doc did
+  not list 1.4.0 as a supported skill_version. Step table test
+  now asserts tournament (2) before story lock (3) before
+  characters/places (4) before form (6); versioning doc and
+  validator supported set list 1.4.0 and 1.4.1.
+
 ## [1.4.0] - Unreleased
 
 ### Added
