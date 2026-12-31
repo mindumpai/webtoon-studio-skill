@@ -28,5 +28,9 @@
   "place_versions": {
     "TODO-place": 1
   },
-  "registry_note": "Shared workspace, never copied per episode: in a library, character_registry / place_registry point one level up (../characters/registry.json, ../places/registry.json) so every episode of the webtoon reuses the same sheets, reference packs, and place library; the *_version and *_versions pins record exactly which locked versions this episode used."
+  "registry_note": "Shared workspace, never copied per episode: in a library, character_registry / place_registry point one level up (../characters/registry.json, ../places/registry.json) so every episode of the webtoon reuses the same sheets, reference packs, and place library; the *_version and *_versions pins record exactly which locked versions this episode used.",
+  "owner_approved_by": "",
+  "owner_approved_date": "",
+  "ai_disclosure": "",
+  "asset_manifest": "asset-manifest.json"
 }

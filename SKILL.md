@@ -65,11 +65,17 @@ once.
    ending_type, recap_panels) validated against its own profile
    (references/adaptive-genre-profiles.md). Empty change = filler.
    Off-profile choices need adaptation_notes, never silent drift.
+   Minor or mentioned-only characters take the fast path — a short
+   but complete locked sheet (same sections, less prose) + pin before
+   they are named or appear; the moment they speak or appear on panel
+   they move to cast. Fast path is never no sheet.
 6. Sample segment passes before batch. Neutral auditor (not the
    generator) passes before delivery, because self-audit misses its
    own drift. Owner approves before upload. Publish gate: validator
-   fails published/scheduled without audit PASS and phone/tablet/
-   desktop render-proof screenshots, because code inspection is not
+   fails published/scheduled without audit PASS, phone/tablet/
+   desktop render-proof screenshots, owner_approved_by/date, plain
+   ai_disclosure, and a per-episode asset/licence manifest
+   (references/publish-gates.md), because code inspection is not
    render proof and placeholder demos must never ship as episodes.
 7. REFERENCE SELECTION PER GENERATION, MINIMAL SUFFICIENT SET.
    Attaching every reference to every generation is NOT optimal:
@@ -97,15 +103,23 @@ once.
 |---|---|---|
 | 0 Intake questions + reference confirmation | references/intake-questions.md | templates/intake.md |
 | 1 Intake and story | references/intake-story.md | templates/intake.md, story-bible.md |
-| 2b Form grammar A-H anti-stiff (governing) | references/form-grammar-anti-stiff.md | templates/segment-plan.json |
-| 2c Adaptive genre profiles + decision matrix | references/adaptive-genre-profiles.md | templates/segment-plan.json |
-| Research evidence (readers/creators/platforms) | references/research-reader-creator-evidence.md | - |
-| 7b Generation, QC, fix loop | references/generation-qc.md | templates/segment-plan.json |
+| 2 Characters (first, whole cast) | references/characters-consistency.md | templates/character-sheet.md, character-registry.json |
+| 3 Episodes and division | references/episodes-division.md | templates/episode-plan.json |
+| 4 Form grammar A-H anti-stiff (governing) | references/form-grammar-anti-stiff.md | templates/segment-plan.json |
+| 4b Adaptive genre profiles + decision matrix | references/adaptive-genre-profiles.md | templates/segment-plan.json |
 | Genre/world/style/medium axes | references/genre-world-profiles.md | templates/world-rules.md |
+| 5 Backgrounds and world | references/backgrounds-world.md | templates/background-plate.md |
+| 6 Director and dialogue | references/director-dialogue.md | templates/director-breakdown.md, dialogue-script.md |
+| 6b Design, lettering, writing | references/design-structure-lettering-writing.md | templates/blind-audit.md (compliance gate) |
+| 7 Continuity and audit | references/continuity-audit.md | templates/continuity-ledger.md, reader-criteria.md, blind-audit.md |
+| 7b Generation, QC, fix loop | references/generation-qc.md | templates/segment-plan.json |
+| 8 Reader and library | references/reader-library.md | templates/library.json, library.html (scaffold makes reader + library page) |
+| 9 Metadata, video, free tools | references/metadata-video-free-tools.md | templates/metadata.json, video-clip-plan.md |
+| Publish gates (owner, rights, disclosure) | references/publish-gates.md | templates/asset-manifest.json |
 | Resource library (legal, verified) | references/resource-library.md | templates/resource-ledger.md |
 | Anti-hallucination + writing rubric | references/anti-hallucination-writing.md | templates/source-ledger.md |
 | Benchmark famous webtoons | references/benchmark-famous-webtoons.md | - |
-| 2 Episodes and division | references/episodes-division.md | templates/episode-plan.json |
+| Research evidence (readers/creators/platforms) | references/research-reader-creator-evidence.md | - |
 | Versioning + release gate | references/versioning-release.md | VERSION, CHANGELOG.md |
 | 3 Characters + reference packs (first, whole cast; select per generation) | references/characters-consistency.md | templates/character-sheet.md, character-registry.json |
 | 4 Place/background library (first, whole story: maps, views, variants) | references/backgrounds-world.md | templates/place-sheet.md, place-registry.json, situation-reference.md, background-plate.md |
@@ -114,6 +128,34 @@ once.
 | 6 Continuity and audit | references/continuity-audit.md | templates/continuity-ledger.md, reader-criteria.md, blind-audit.md |
 | 7 Reader and library | references/reader-library.md | templates/library.json, library.html (scaffold makes reader + library page) |
 | 8 Metadata, video, free tools | references/metadata-video-free-tools.md | templates/metadata.json, video-clip-plan.md |
+
+Read the table top-down: sheets (step 2) come before division, form,
+and generation. An agent that starts at form/generation has skipped
+the character-sheet-first gate.
+
+## Companion skills (attached skills routing)
+
+This skill is the workflow and the gates. It is not self-contained
+for art generation: load the companion skill for the step you are on.
+Names below are verified installed skills in the owner's workspace;
+in a fresh profile without them, use the fallback and say so plainly
+instead of pretending the companion ran.
+
+| Companion skill | Load when | Step | Fallback if absent |
+|---|---|---|---|
+| `character_design_reusable` | designing the cast, sheets, identity locks | 2 Characters | templates/character-sheet.md + references/characters-consistency.md; sheet gate still enforced by validator |
+| `build-scroll-webtoon` | generating finished vertical-scroll segment images (long-form especially) | 7b Generation | references/generation-qc.md prompt block; without it, long-form generation quality is unproven — sample segment gate is mandatory, never batch blind |
+| `base-webtoon-style` | the series locks the default base art style | 1 Intake / style lock | write the style lock in the story bible from references/design-structure-lettering-writing.md |
+| `webtoon_storyboard` | storyboard, panel rhythm, scroll-reveal planning before generation/video | 3-4 Division/form | templates/segment-plan.json + form grammar; validator anti-stiff checks still apply |
+| `sqquishy_webtoon_form` + `sqquishy_webtoon_style` | Sqquishy Folk series only (form + style locks for that world) | Sqquishy episodes | never apply to other series; use this skill's genre-neutral preset |
+| `build-scroll-webtoon` (long-form generation) + `webtoon_storyboard` (season/division planning) | episodes over the standard class, season arcs | 3 Division, 7b Generation | divide_episodes.py --length-class (ceiling bounds, splits above it) + length ceiling in validator; over 76 panels in one episode fails without a structured approved length waiver; without these companions long-form quality is unproven, sample gate mandatory |
+
+What fails without companions: character drift (no reusable-design
+method), stiff or unreadable long-form segments (no scroll-generation
+method), style drift (no locked base style). The validator catches
+structure, counts, pins, and gates; it cannot judge art quality,
+identity drift in pixels, or auditor independence — those stay human/
+auditor checks in references/publish-gates.md.
 
 ## When to use this
 
@@ -149,8 +191,14 @@ in every generation prompt block. An episode never blends two locks.
   segments; platform slices may be 800x1280).
 - **Episode length class.** Indie 20-40 panels, standard serial 40-60,
   full story in one episode about 56, long drama up to about 66-76.
-  Length is a parameter, not a constant. Divide with
-  `scripts/divide_episodes.py`.
+  Length is a parameter, not a constant, and classes are
+  ceiling-only: the ceiling is enforced (the floor is guidance, a
+  shorter episode is fine), over 76 panels in one episode fails
+  validation without a structured approved length waiver. Divide
+  with `scripts/divide_episodes.py --length-class <class>`: the
+  class ceiling bounds every episode and splits above it, an
+  explicit --per-episode over the ceiling stops without a waiver,
+  and a long single episode is never split silently.
 - **Genre profile.** romance/action/comedy/horror/drama/slice/fantasy/sci-fi/anime/animation/thriller/mystery by
   what episode 1 delivers (decision matrix in adaptive profiles);
   secondary flavours scenes only. Density, dialogue load, silent

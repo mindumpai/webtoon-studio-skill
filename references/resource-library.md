@@ -29,6 +29,23 @@ used in `templates/resource-ledger.md` (source, licence, date).
   not public domain, no implied endorsement, third-party items marked.
   https://www.nasa.gov/nasa-brand-center/merchandise-approvals/
 
+## Exact licence spellings for the publish gate
+
+The validator matches the whole licence string, not a token inside
+it: "Fake CC0 Trust Me", "not CC0", and "CC0 revoked" all fail.
+Write exactly one of these (case does not matter), with a version
+only where shown: `CC0` / `CC0 1.0`, `CC BY` / `CC BY 4.0`,
+`CC BY-SA` / `CC BY-SA 4.0`, `OFL` / `SIL OFL 1.1`,
+`MIT License`, `Apache License 2.0` (or `Apache 2.0`),
+`public domain`, `Pexels` / `Pexels License`,
+`Clip Studio Assets` / `Clip Studio Assets terms`,
+`Blambot indie` / `Blambot indie licence`,
+`Wapopo` / `Wapopo export terms`,
+`NASA media` / `NASA media use guidelines`,
+`original` / `original own work`. Bare `MIT` and `Apache-2.0`
+fail closed; use the full spellings above. NC, ND, and GPL-only
+licences block commercial publishing.
+
 ## Boxes (structure to fill, not content to copy)
 - Character box: silhouette, palette, motif, sheet, voice, flaw/wound.
 - World box: rules, cost, limits, map, factions, economy, history.

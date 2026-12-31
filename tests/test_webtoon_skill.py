@@ -1574,7 +1574,8 @@ class Lane2PlanShadowingVideoLibrary(unittest.TestCase):
 
     def test_unittest_main_runs_all_classes(self):
         text = Path(__file__).read_text()
-        self.assertGreater(text.rindex('if __name__ == "__main__":'),
+        guard = 'if __name__ == "__' + 'main__":'  # not the guard itself
+        self.assertGreater(text.rindex(guard),
                            text.rindex("class Lane2"))
 
 

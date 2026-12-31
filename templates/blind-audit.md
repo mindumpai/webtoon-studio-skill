@@ -1,6 +1,7 @@
 # Blind audit: TODO episode
 
-Auditor: TODO (never generated what they judge)
+Generator: TODO (who generated/lettered this episode)
+Auditor: TODO (never generated what they judge; must differ from Generator)
 Date: TODO
 Method: blind first read, one scroll at about 390px, no scroll-back.
 Retell written during the pass, uncleaned. Only then criteria, script,
@@ -40,6 +41,11 @@ episode fail.
 - [ ] Support and crowd characters consistent, none sheet-less
 - [ ] Anatomy sound; edge-bleed does not break inset rhythm
 - [ ] Transition captions cannot be misread as current time
+- [ ] Scene-state ledger diff: props/wardrobe/geography/time per segment
+- [ ] Lettered separately, verbatim diff vs script incl. signs/screens
+- [ ] Mute/speaker test at 390px: speaker clear with text covered
+- [ ] Gutter map: gap intent matches pixels and story time
+- [ ] AI disclosure plain and specific; asset/licence manifest complete
 
 ## Real-webtoon craft checks (per segment, pass/fail by name)
 

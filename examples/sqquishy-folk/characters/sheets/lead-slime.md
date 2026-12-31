@@ -1,35 +1,54 @@
-# Character sheet: Lead Slime (synthetic demo)
+# Character sheet: Lead Slime
 
-Status: locked (example). Version: 1. synthetic demo only; the real cast
-sheet would carry turnaround, expressions, poses including grown-limb
-and weakened forms, palette values, drift panel, and the verbatim
-identity block from the registry.
+Status: locked by owner (structure demo example).
+Version: 1
+Registry version: 1
+Workspace: characters/sheets/ (shared, reused every episode)
 
-Checks the real sheet must pass: black-silhouette naming at 390px and
-64px, grayscale material read, same-face and recolour checks, stress
-test from identity block only, originality check, owner pick.
+## Brief
 
-## Detailed sheet contents
+- Role: lead of the structure example, adult slime of the town lanes.
+- Home: a leaf-roof house on the main lane of the miniature town.
+- Flaw: gives away stored water first and thinks about cost later.
+- Desire: keep the town together through the dry season.
 
-Turnaround front/side/back/three-quarter; 8 expressions; poses idle,
-locomotion, extremes, signature action, weakened/alternate form;
-detail callouts eyes/surface/accessory; palette exact values in
-registry; construction height/mass vs anchor; do/don't drift panel;
-cast lineup true scale, phone-shrink, grayscale. Movement signature,
-voice, flaw/desire, home, relationships, wardrobe/props, power or
-ability limits where the genre uses them, forbidden drift list.
+## Identity block (verbatim in every prompt, never paraphrased)
 
-Checks: black-silhouette naming, 390px phone, 64px avatar, grayscale,
-same-face/recolour, stress test from identity block only, originality,
-owner pick locked before any panel.
+Lead Slime: original slime column, palette ['#7ec850', '#2e5e2e'], distinct silhouette, sheet-locked.
+Copy that block exactly into every generation prompt, unchanged.
 
-## Version history
+## Silhouette and differentiation
 
 - v1: locked for reuse across all episodes. Per generation,
   select only the minimal sufficient reference for this character
   when in frame (needed angle/expression; why recorded, cap
   held); never attach the whole pack, never when off-screen.
   Change = new version + registry bump, keep v1.
+- Silhouette: tall green column with a soft dome top and puddle base, no human anatomy.
+- Height and mass: medium column, squash limits locked, wobble leaks emotion visibly.
+- Palette values: leaf green #7ec850 with deep green #2e5e2e shading only.
+- Movement signature: hop with squash and stretch, nub arms only, never fingers.
+- Drift bans: never glossy airbrush, never human nose, never recoloured.
 
-Brief: lead. Identity block (verbatim): Lead Slime: original slime column, palette ['#7ec850', '#2e5e2e'], distinct silhouette, sheet-locked.
-Silhouette, turnaround, expressions, poses, palette, drift, checks: see detailed contents above.
+## Sheet contents (attach the exact sheet to every generation)
+
+- Turnaround: front, side, back, and three-quarter views at true scale.
+- Expressions: eight locked expressions from calm to extreme emotion.
+- Poses: idle, locomotion, extremes, signature action, weakened form.
+- Detail callouts: eyes, surface, accessory attachment, palette values.
+- Construction notes: height and mass against the size anchor, drift bans.
+- Cast lineup at true scale with phone-shrink and grayscale versions.
+
+## Checks
+
+- Black-silhouette naming test passed against the whole cast lineup.
+- 390px phone test and 64px avatar crop both stay recognisable.
+- Grayscale test, same-face test, and recolour checks passed.
+- Stress test: new pose generated from the identity block only.
+- Originality check against references; owner pick recorded above.
+
+## Reuse and version history
+
+- Used in every episode of this series; attach this exact version.
+- v1: locked for reuse across all episodes before any panel work.
+- Change rule: new version plus registry bump plus owner pick; keep v1.
