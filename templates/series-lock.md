@@ -71,10 +71,12 @@ references/images/ show the structure.
 - Bubble geometry (fixed): smooth horizontal oval, aspect
   1.25-2.3, width follows text clamped 220-680, padding side
   at least 40 / vertical at least 28, at most 4 centred lines.
-  Placement straddle-top first, then in-panel top-third, then
-  gutter above; never over a face.
+  Placement in-panel only, adjacent to speaker
+  (gutter/straddle bubble = FAIL, plate 22);
+  register_locks TODO [] or [shout/despair/urgent-thought]
+  only if truly used; never over a face.
 - Registers, shape = register, one shape per register: speech
-  oval; urgent thought spike-rim oval italic in gutter, no tail;
+  oval; urgent thought spike-rim oval italic in-panel, no tail, lock required;
   quiet thought scalloped cloud + dotted link 18/12/8; shout
   jagged bold; despair black fuzzy, light text; system flat
   tinted oval (LOCK fill: TODO hex); vote plain oval ALL-CAPS

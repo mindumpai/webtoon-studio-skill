@@ -237,7 +237,12 @@
        "tail_kind": "triangle",
        "tail_length_px": 42,
        "tail_base_px": 26,
-       "tail_tip_gap_px": 24
+       "tail_tip_gap_px": 24,
+       "in_panel_pct": 100,
+       "speaker_distance_px": 80,
+       "x": 40,
+       "y": 30,
+       "tail_connected": true
       }
      ],
      "sfx": null,
@@ -303,7 +308,7 @@
      "caption": null,
      "bubble_space": {
       "reserved": true,
-      "zone": "straddle-top",
+      "zone": "top-center",
       "w": 336,
       "h": 190,
       "clear_of_faces": true
@@ -392,7 +397,15 @@
       "mode": "bare-gutter",
       "clearance_px": 64,
       "lines": 1,
-      "alignment": "center"
+      "alignment": "center",
+      "caption_beat_id": "P04",
+      "panel_beat_id": "P04",
+      "caption_audit": {
+       "beat_match": true,
+       "visual_match": true,
+       "time_place_match": true,
+       "auditor": "neutral-auditor"
+      }
      },
      "bubble_space": {
       "reserved": true,
@@ -435,7 +448,7 @@
        "words": 5,
        "lines": 2,
        "w": 336,
-       "placement": "straddle-top",
+       "placement": "in-panel-top",
        "tail_target": "Mina",
        "tail_to": "mouth",
        "reading_order": 1,
@@ -446,7 +459,12 @@
        "tail_kind": "triangle",
        "tail_length_px": 42,
        "tail_base_px": 26,
-       "tail_tip_gap_px": 24
+       "tail_tip_gap_px": 24,
+       "in_panel_pct": 100,
+       "speaker_distance_px": 80,
+       "x": 40,
+       "y": 30,
+       "tail_connected": true
       }
      ],
      "sfx": null,
@@ -514,7 +532,7 @@
      "caption": null,
      "bubble_space": {
       "reserved": true,
-      "zone": "straddle-top",
+      "zone": "top-center",
       "w": 336,
       "h": 190,
       "clear_of_faces": true
@@ -663,7 +681,7 @@
        "words": 5,
        "lines": 1,
        "w": 239,
-       "placement": "straddle-top",
+       "placement": "in-panel-top",
        "tail_target": "Jonah",
        "tail_to": "mouth",
        "reading_order": 1,
@@ -674,7 +692,12 @@
        "tail_kind": "triangle",
        "tail_length_px": 42,
        "tail_base_px": 26,
-       "tail_tip_gap_px": 24
+       "tail_tip_gap_px": 24,
+       "in_panel_pct": 100,
+       "speaker_distance_px": 80,
+       "x": 40,
+       "y": 30,
+       "tail_connected": true
       }
      ],
      "sfx": null,
@@ -759,7 +782,7 @@
      "caption": null,
      "bubble_space": {
       "reserved": true,
-      "zone": "straddle-top",
+      "zone": "top-center",
       "w": 239,
       "h": 144,
       "clear_of_faces": true
@@ -800,7 +823,7 @@
        "words": 4,
        "lines": 2,
        "w": 336,
-       "placement": "straddle-top",
+       "placement": "in-panel-top",
        "tail_target": "Jonah",
        "tail_to": "mouth",
        "reading_order": 1,
@@ -811,7 +834,12 @@
        "tail_kind": "triangle",
        "tail_length_px": 42,
        "tail_base_px": 26,
-       "tail_tip_gap_px": 24
+       "tail_tip_gap_px": 24,
+       "in_panel_pct": 100,
+       "speaker_distance_px": 80,
+       "x": 40,
+       "y": 30,
+       "tail_connected": true
       },
       {
        "speaker": "Mina",
@@ -831,7 +859,12 @@
        "tail_kind": "triangle",
        "tail_length_px": 42,
        "tail_base_px": 26,
-       "tail_tip_gap_px": 24
+       "tail_tip_gap_px": 24,
+       "in_panel_pct": 100,
+       "speaker_distance_px": 80,
+       "x": 40,
+       "y": 220,
+       "tail_connected": true
       }
      ],
      "sfx": null,
@@ -905,7 +938,7 @@
      "caption": null,
      "bubble_space": {
       "reserved": true,
-      "zone": "straddle-top",
+      "zone": "top-center",
       "w": 336,
       "h": 304,
       "clear_of_faces": true
@@ -944,12 +977,12 @@
        "words": 5,
        "lines": 2,
        "w": 336,
-       "placement": "gutter-below",
+       "placement": "in-panel-top",
        "tail_target": "Mina",
        "tail_to": "head",
        "reading_order": 1,
-       "fill": "black",
-       "text_color": "white",
+       "fill": "white",
+       "text_color": "black",
        "register": "quiet-thought",
        "h": 160,
        "padding_side_px": 48,
@@ -959,7 +992,12 @@
         18,
         12,
         8
-       ]
+       ],
+       "in_panel_pct": 100,
+       "speaker_distance_px": 80,
+       "x": 40,
+       "y": 30,
+       "tail_connected": true
       }
      ],
      "sfx": null,
@@ -1036,7 +1074,7 @@
      "caption": null,
      "bubble_space": {
       "reserved": true,
-      "zone": "white-gutter",
+      "zone": "top-center",
       "w": 336,
       "h": 190,
       "clear_of_faces": true
@@ -1217,7 +1255,12 @@
        "tail_kind": "triangle",
        "tail_length_px": 42,
        "tail_base_px": 26,
-       "tail_tip_gap_px": 24
+       "tail_tip_gap_px": 24,
+       "in_panel_pct": 100,
+       "speaker_distance_px": 80,
+       "x": 40,
+       "y": 30,
+       "tail_connected": true
       }
      ],
      "sfx": null,
@@ -1294,7 +1337,7 @@
      "caption": null,
      "bubble_space": {
       "reserved": true,
-      "zone": "straddle-top",
+      "zone": "top-center",
       "w": 336,
       "h": 190,
       "clear_of_faces": true
@@ -1556,7 +1599,7 @@
    "weak": "wavy",
    "device": "angular"
   },
-  "placement": "straddle-top-first",
+  "placement": "in-panel-first",
   "caption_mode": "bare-gutter",
   "caption_alignment": "center",
   "page_gutter": "light",
@@ -1602,7 +1645,10 @@
    "despair_text": "#ffffff",
    "sfx_ink": "#14181f"
   },
-  "contrast_min_ratio": 4.5
+  "contrast_min_ratio": 4.5,
+  "register_locks": [
+   "shout"
+  ]
  },
  "rendering_lock": {
   "style": "flat",

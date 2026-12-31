@@ -14,7 +14,7 @@ and locked on the LOCK sheet (nano-default preset): oval speech,
 spike-rim urgent thought, scalloped-cloud quiet thought, jagged
 shout, black-fuzzy despair, system-oval, vote-oval, dashed
 whisper, wavy weak, angular device; caption is bare gutter text,
-no rounded-rect pills, speech ovals straddle the panel top first.
+no rounded-rect pills; every bubble inside the panel art adjacent to its speaker, gutter bubble = FAIL.
 Exact-text lines the validator diffs against the plan:
 `**Name:** line`, `Caption: text`, `SFX: text`. Keep them exact.
 
@@ -36,7 +36,7 @@ Continuity out: TODO state the next segment must open on.
   change; delete this line when the panel has no caption)
 - **TODO Name:** TODO exact line (target max 14 words, flag over 20,
   hard max 35; at most 3 bubbles per panel)
-- Bubble: register TODO, shape per register table, straddle-top
+- Bubble: register TODO, shape per register table, in-panel-top
   first, tail target TODO Name, stubby triangle stopping short,
   padding side at least 40 / vertical at least 28, reading order TODO
 - SFX: TODO exact text (beside its visible source, or sound-first

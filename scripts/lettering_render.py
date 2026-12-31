@@ -9,6 +9,8 @@ Usage:
 
 Plan shape:
   {"canvas": {"w": 800, "h": 1200},
+   "panel": {"x": 0, "y": 0, "w": 800, "h": 1200},
+   "register_locks": ["shout"],
    "font": {"family": "Patrick Hand", "size": 36},
    "items": [{"kind": "bubble|caption|sfx",
               "shape": "oval|spike-rim|scalloped-cloud|jagged|black-fuzzy|system-oval|vote-oval|dashed|wavy|angular|bare|capsule",
@@ -103,6 +105,105 @@ def load_plan(path):
                           "%gpx; taller bubble or fewer words."
                           % (item["text"], need_h, len(lines),
                              size, item["h"]))
+    # HARD GATES (owner screenshots 2026-12-31): bubbles inside
+    # the panel art (>=95% of bubble area), adjacent to speaker,
+    # short stubby tail only, no black-fill / spiky bubble
+    # without an explicit series lock. Bare narration caption
+    # is the only gutter text allowed.
+    panel = data.get("panel") or {"x": 0, "y": 0,
+                                   "w": data["canvas"]["w"],
+                                   "h": data["canvas"]["h"]}
+    locks = set(data.get("register_locks") or [])
+    shape_lock = {"black-fuzzy": "despair", "jagged": "shout",
+                  "spike-rim": "urgent-thought"}
+    for item in data["items"]:
+        if item["kind"] == "caption" and item["shape"] == "bare":
+            continue
+        ix = max(0, min(item["x"] + item["w"],
+                        panel["x"] + panel["w"])
+               - max(item["x"], panel["x"]))
+        iy = max(0, min(item["y"] + item["h"],
+                        panel["y"] + panel["h"])
+               - max(item["y"], panel["y"]))
+        pct = 100.0 * ix * iy / max(1.0, item["w"] * item["h"])
+        item["in_panel_pct"] = round(pct, 1)
+        if pct < 100:
+            return None, ("STOP: CLIPPED/GUTTER BUBBLE FAIL: "
+                          "item %r is only %.0f%% inside the "
+                          "panel art; whole bubble inside, "
+                          "never clipped by the panel edge; "
+                          "bubbles sit inside the panel adjacent "
+                          "to the speaker, only a bare narration "
+                          "caption may use the gutter."
+                          % (item["text"], pct))
+        need = shape_lock.get(item["shape"])
+        if need and need not in locks:
+            return None, ("STOP: item %r shape %r needs an "
+                          "explicit series lock: add %r to "
+                          "register_locks only if the line truly "
+                          "is that register; black-fill and spiky "
+                          "bubbles otherwise FAIL."
+                          % (item["text"], item["shape"], need))
+        fill = str(item.get("fill") or "").lower()
+        if fill in ("black", "#000", "#000000") \
+                and item["shape"] != "black-fuzzy":
+            return None, ("STOP: BLACK-FILL FAIL: item %r black "
+                          "filled dialogue bubble; black oval "
+                          "with white text is despair only, "
+                          "with a lock." % item["text"])
+        if item.get("text_on_prop") and not item.get(
+                "diegetic_sign_locked"):
+            return None, ("STOP: TEXT-ON-PROP FAIL: item %r "
+                          "printed on a prop/object; narration "
+                          "in the caption system only, diegetic "
+                          "sign text only when locked."
+                          % item["text"])
+        if item["kind"] == "bubble" and item["w"] * item["h"] \
+                > 0.35 * panel["w"] * panel["h"]:
+            return None, ("STOP: BUBBLE BLOB FAIL: item %r "
+                          "covers over 35%% of the panel; huge "
+                          "white blob covering art fails."
+                          % item["text"])
+        tail = item.get("tail") or {}
+        if item["kind"] == "bubble" and "to_x" in tail:
+            cx, cy = item["x"] + item["w"] / 2, item["y"] + item["h"]
+            dist = math.hypot(tail["to_x"] - cx,
+                              tail["to_y"] - cy)
+            item["speaker_distance_px"] = round(dist)
+            if dist > 160:
+                return None, ("STOP: item %r speaker is %dpx "
+                              "away; bubble must sit adjacent "
+                              "to the speaker head/mouth "
+                              "(<=160px at 800), never far away "
+                              "with a giant triangle/antenna "
+                              "tail." % (item["text"], dist))
+            if "from_x" in tail and not (
+                    item["x"] - 4 <= tail["from_x"]
+                    <= item["x"] + item["w"] + 4
+                    and item["y"] - 4 <= tail["from_y"]
+                    <= item["y"] + item["h"] + 4):
+                return None, ("STOP: DETACHED TAIL FAIL: item "
+                              "%r tail base floats away from "
+                              "the bubble; one connected "
+                              "triangle bubble-to-mouth."
+                              % item["text"])
+            if dist - tail.get("tip_gap_px", 24) > 60:
+                return None, ("STOP: item %r tail would be "
+                              "%dpx; stubby tail max 60px "
+                              "stopping short of the head."
+                              % (item["text"],
+                                 dist - tail.get("tip_gap_px", 24)))
+    bubbles = [i for i in data["items"] if i["kind"] == "bubble"]
+    for a in range(len(bubbles)):
+        for c in range(a + 1, len(bubbles)):
+            x, y = bubbles[a], bubbles[c]
+            if (x["x"] < y["x"] + y["w"] and y["x"] < x["x"] + x["w"]
+                    and x["y"] < y["y"] + y["h"]
+                    and y["y"] < x["y"] + x["h"]):
+                return None, ("STOP: BUBBLE OVERLAP FAIL: %r and "
+                              "%r overlap; stagger inside the "
+                              "panel, never stack ovals."
+                              % (x["text"], y["text"]))
     return data, None
 
 

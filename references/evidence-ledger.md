@@ -529,3 +529,22 @@ capped. Both halves were Nano's lesson; neither alone is.
    retested on the sample segment at 390px and adjusted in LOCK — they are starting gates, not physics.
 4. `v130-story-research.md` cross-checked 2026-12-31: compatible; merge its premise/connector/setup-ledger/test-battery gates alongside Rules 1–16.
 5. Do not import unverified retention percentages or "Reddit/Facebook says" claims into the skill.
+
+## Addendum 2026-12-31: narration/fonts research (owner screenshots)
+
+Sources checked 2026-12-31: bublate.com/guides/how-to-letter-a-webtoon
+(WEBTOON handbook summary: 800px canvas, <=3 bubbles/panel, 1-2
+sentences/bubble, phone preview); frametoon.com/en/blog/
+webtoon-lettering-speech-bubbles (bubble next to speaker, tail to
+mouth/head, never cover face, never touch another bubble, caption =
+time/place/narrator); frametoon.com/en/blog/webtoon-fonts (dialogue/
+narration/SFX different faces, OFL options, licence check);
+fansubpanel.com/guides/how-to-typeset-manga-and-webtoons (font roles
+fixed before chapter 1, diamond line breaks, padding >= one letter,
+consistent sizes); sketchvalley.com/blog/manga-font (Patrick Hand /
+Comic Neue dialogue, Bangers SFX, all OFL on Google Fonts).
+Adopted: font roles + bundled OFL fonts, <=3 bubbles, padding,
+phone proof, caption=narration system. Rejected for this skill:
+gutter/straddle dialogue bubbles and narration boxes floating in
+gutter (owner hard gate: bubbles in-panel only, bare caption only
+in gutter), all-caps print-manga dialogue (manhwa sentence case).

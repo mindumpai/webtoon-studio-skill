@@ -4,7 +4,7 @@
 Usage: python3 scripts/image_index_check.py [references/images]
 
 Every plate link in README.md must resolve to a real file, carry
-alt text, sit inside a sane size band, and plates 01-20 must be
+alt text, sit inside a sane size band, and plates must be
 contiguous with no unindexed plate files. Plain words, no
 traceback. Standard library only.
 """

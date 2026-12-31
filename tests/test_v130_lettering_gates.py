@@ -153,7 +153,7 @@ class LetteringLaw(_Plan):
             bubble = panels_of(plan)[2]["bubbles"][0]
             bubble.update(register="speech", type="oval",
                           placement="gutter-below")
-        self.assertFailsWith(mutate, "straddles the panel top")
+        self.assertFailsWith(mutate, "GUTTER BUBBLE FAIL")
 
     def test_legacy_bubble_shapes_fail_with_hint(self):
         for legacy in ("spiky", "cloud", "dotted", "pill"):

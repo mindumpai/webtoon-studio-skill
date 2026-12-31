@@ -164,12 +164,12 @@ uses; it may not reuse one shape for two registers. Plan fields:
 | Register | Shape (`type`) | Tail / place |
 |---|---|---|
 | speech | smooth oval (`oval`) | stubby triangle to speaker |
-| urgent thought | spike-rim oval (`spike-rim`), italic | no tail, alone in gutter |
-| quiet thought | scalloped cloud (`scalloped-cloud`) | dotted chain 18/12/8px to thinker, or none alone in gutter |
-| shout | jagged starburst (`jagged`), bold | triangle to speaker; off-screen: to panel edge or none in gutter |
-| despair | black fuzzy bubble (`black-fuzzy`), light text | to head |
+| urgent thought | spike-rim oval (`spike-rim`), italic | no tail, in-panel beside thinker, LOCK required |
+| quiet thought | scalloped cloud (`scalloped-cloud`) | dotted chain 18/12/8px to thinker, in-panel |
+| shout | jagged starburst (`jagged`), bold | triangle to speaker, in-panel, LOCK required; true shout only |
+| despair | black fuzzy bubble (`black-fuzzy`), light text | to head, in-panel, LOCK required |
 | system / non-human voice | flat tinted oval (`system-oval`, LOCK fill) | short triangle or none; distinct from speech at thumbnail size |
-| choice / vote | plain oval (`vote-oval`), ALL-CAPS bold | no tail, equal pair side by side in gutter, last element |
+| choice / vote | plain oval (`vote-oval`), ALL-CAPS bold | no tail, equal pair side by side in-panel, last element |
 | whisper | dashed oval (`dashed`) | triangle to speaker |
 | weak / trembling | wavy oval (`wavy`) | triangle to speaker |
 | device | angular (`angular`) | to the named device |
@@ -183,18 +183,27 @@ thought-shape drift, small text in small/system bubbles, small
 SFX, one long small vote-caption line. The preset exists to
 fix those, not to reproduce them.
 
-**Placement priority:** (a) straddling the panel's top edge,
-half in gutter, half over empty sky/background; (b) fully
-inside the panel in empty top-third background; (c) fully in
-the gutter above the panel. Backgrounds keep the top third
-empty for this. A bubble never covers a face, eyes, hands on
-the action, key props, or another bubble; at least 24px clear
-of the page edge; bubble + tail fully inside the canvas.
-Thought, system, vote, and overheard beats live alone in the
-gutter and are read before (or below) the panel they belong
-to; the gutter position is the reading-order signal. Plan
-`placement`: `straddle-top`, `in-panel-top`, `gutter-above`,
-`gutter-below`, or `gutter`. The validator also scans
+**Placement HARD GATE (owner screenshots 2026-12-31, plate 22):**
+every bubble -- speech, thought, shout, despair, system, vote,
+whisper, weak, device -- sits **inside the panel art area**,
+adjacent to its speaker, over reserved empty background in the
+panel (top-third first). A bubble stranded in the white gutter
+between panels, straddling the panel edge, or far from its
+speaker **FAILS**, whatever the register. The only gutter text
+allowed is a bare narration caption (no bubble, no tail).
+Backgrounds keep reserved bubble space inside the panel for
+this. A bubble never covers a face, eyes, hands on the action,
+key props, or another bubble; at least 24px clear of the page
+edge; bubble + tail fully inside the panel. Plan `placement`:
+`in-panel-top`, `in-panel-left`, `in-panel-right`, or
+`in-panel-bottom`, plus measured audit fields `in_panel_pct`
+(>=95 at phone width) and `speaker_distance_px` (0-160 at 800,
+bubble edge to speaker head/mouth). Black-fill (despair) and
+spiky (jagged shout / spike-rim urgent thought) bubbles FAIL
+unless the series LOCK lists that register in
+`lettering.register_locks` and the line truly is that register;
+an ordinary line in a black oval or starburst is a failure,
+not a style. The validator also scans
 `composition` and `story_beat` prose for banned placements
 (pill, floating in white, rectangle caption, rounded rect) and
 fails them by name; naming the ban to obey it passes.
@@ -205,8 +214,8 @@ the speaker-side bottom quadrant, length **28-60px**, tip
 stopping **12-45px short** of the speaker's head/mouth
 silhouette: it indicates, it does not touch. No curve, no
 double tail, never crossing another bubble, face, or tail;
-panel-border crossing only where the bubble straddles that
-border. The tip must land on the correct speaker
+tail never crosses the panel border; bubble and tail stay
+inside the panel art. The tip must land on the correct speaker
 unambiguously at 390px: if two characters sit within one
 bubble-width of the tip line, move the bubble or shorten the
 tail, never lengthen across the panel. **The script/plan names
@@ -247,16 +256,15 @@ with `page_gutter: dark|full-bleed`), `shape: bare|capsule`,
 `placement: gutter-above|gutter-below`, `clearance_px`,
 `lines`, `alignment`.
 
-**Reading order (fixed).** Strict top-to-bottom: caption in
-gutter above, straddle bubble, in-panel bubble (higher first,
-left before right when paired), SFX at its source, gutter beat,
-next panel. Vote pairs read left then right. One dialogue beat
+**Reading order (fixed).** Strict top-to-bottom: bare caption in
+gutter above, in-panel bubbles (higher first,
+left before right when paired), SFX at its source, next panel. Vote pairs read left then right. One dialogue beat
 per phone screen. `reading_order` runs 1..n across caption +
 bubbles in each panel; two bubbles at the same height is a
 trap, offset them vertically. Gutter gaps: quick 120-200,
 normal 300-550, pause 550-700 (form-grammar owns the full
-band table); a lone bubble/SFX in the gap is a numbered beat,
-read before the panel below it.
+band table); a lone SFX in the gap is a numbered beat read before the
+panel below it; a lone bubble in the gap is a FAIL.
 
 **Word budget.** At most 3 bubbles per panel. Target at most
 14 words per bubble; over 20 is flagged and fails without a
@@ -310,10 +318,11 @@ and shapes only.
 canvas, LOCK page-colour gutter. Speech = smooth oval 220-680
 wide (width follows text), aspect 1.25-2.3, padding at least
 40 side / 28 top-bottom, 34-38px LOCK face, at most 4 centred
-lines, straddling the panel top edge over empty background;
+lines, inside the panel art over reserved empty background,
+adjacent to the speaker (gutter/straddle bubble = FAIL);
 one straight triangle tail 28-60 long pointing at the speaker
 and stopping short of the head, target named in script.
-Shape = register: spike-rim oval italic in gutter = urgent
+Shape = register: spike-rim oval italic in-panel = urgent
 thought, scalloped cloud + dotted link = quiet thought,
 jagged = shout, dark fuzzy = despair, flat tinted oval =
 system voice, caps oval pair = choice. Caption = bare
@@ -321,7 +330,7 @@ LOCK-serif text in gutter, no box, 36-42px, 1-2 lines,
 law/place/time only (capsule only if the LOCK page is dark).
 SFX hand-lettered on art beside its source, lowercase small /
 CAPS peak, one per source. Read top-to-bottom, caption before
-panel, gutter beat before panel below, all text readable at
+panel, all text readable at
 390px without zoom. Nano visual reference plates 17-20 show
 the structure; copy the structure, never the characters,
 palette, dialogue, or story.
@@ -425,7 +434,7 @@ not a check.
       any "probably X" is a FAIL; tails stop short, cross nothing
 - [ ] H2 Register read: shape alone tells speech / urgent thought /
       quiet thought / shout / despair / system / vote before words
-- [ ] H3 Reading order: caption, straddle bubble, in-panel bubble,
+- [ ] H3 Reading order: bare caption, in-panel bubbles,
       SFX at source, gutter beat, next panel, top-to-bottom
 - [ ] H4 No face/action covered by bubble, caption, or SFX; SFX
       source visible and adjacent; sound-first source is next panel

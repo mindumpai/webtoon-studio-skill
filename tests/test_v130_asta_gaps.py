@@ -56,3 +56,14 @@ class AstaGaps(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BanglaLettering(unittest.TestCase):
+    def test_bangla_reference_and_plate(self):
+        ref = (REPO / "references/bangla-lettering.md").read_text()
+        for word in ("Hind Siliguri", "Noto Sans Bengali",
+                     "Baloo Da 2", "SIL OFL 1.1", "যুক্তাক্ষর",
+                     "Roman Banglish", "zero"):
+            self.assertIn(word, ref)
+        self.assertTrue((REPO / "references/images/"
+                         "21-bangla-lettering.png").is_file())

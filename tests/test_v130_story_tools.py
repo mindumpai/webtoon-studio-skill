@@ -177,7 +177,7 @@ class Tools(unittest.TestCase):
                     {"kind": "bubble", "shape": "oval",
                      "text": "Fix my umbrella.", "x": 80, "y": 60,
                      "w": 360, "h": 160, "reading_order": 1,
-                     "tail": {"to_x": 300, "to_y": 320}},
+                     "tail": {"to_x": 300, "to_y": 290}},
                     {"kind": "caption", "shape": "bare",
                      "text": "That night.", "x": 40, "y": 420,
                      "w": 240, "h": 70, "reading_order": 2},
@@ -216,7 +216,7 @@ class Tools(unittest.TestCase):
                            "text": "Hello there.", "x": 80,
                            "y": 60, "w": 360, "h": 120,
                            "reading_order": 1,
-                           "tail": {"to_x": 300, "to_y": 320}}]}
+                           "tail": {"to_x": 300, "to_y": 250}}]}
         plan_path = tmp / "lettering.json"
         plan_path.write_text(json.dumps(plan))
         out = tmp / "lettered.png"

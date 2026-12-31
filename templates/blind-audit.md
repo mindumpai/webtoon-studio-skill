@@ -39,7 +39,7 @@ episode fail.
       stubby triangle stops short of the head, crosses no face/tail
 - [ ] H2 register read: shape alone tells speech / urgent thought /
       quiet thought / shout / despair / system / vote before words
-- [ ] H3 reading order: caption, straddle bubble, in-panel bubble,
+- [ ] H3 reading order: bare caption, in-panel bubbles (gutter bubble = FAIL, plate 22),
       SFX at source, gutter beat, next panel, top-to-bottom, 390px
 - [ ] H4 no face/action covered; SFX beside its visible source;
       sound-first source is the next panel

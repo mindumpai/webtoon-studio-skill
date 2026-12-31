@@ -293,8 +293,26 @@ plus regenerate plus sample re-pass.
   SFX hand-lettered on art beside its source in size bands,
   strict top-to-bottom reading order, no text below 34px at
   800, contrast at least 4.5:1. Colours and font adapt to the
-  LOCK; geometry does not. Dialogue locked before layout,
-  reserved bubble_space per panel, text-free art + post
+  LOCK; geometry does not. **HARD GATE: every bubble inside
+  the panel art area adjacent to its speaker (in_panel_pct
+  >=95, speaker_distance_px <=160 at 800, measured at phone
+  width); a bubble stranded in the white gutter or straddling
+  the panel edge FAILS whatever the register -- only a bare
+  narration caption may use the gutter. Black-fill and spiky
+  bubbles FAIL unless lettering.register_locks explicitly
+  lists despair/shout/urgent-thought for this series.**
+  Failure catalogue: references/lettering-failure-catalogue.md
+  + plate 22 (8 owner screenshots) is the audit reject list.
+  Narration: bare caption matched to its panel beat
+  (caption_beat_id = panel_beat_id, caption_audit beat/visual/
+  time-place match), one system, no clock-box repetition,
+  never text on props/book pages (diegetic sign only if locked).
+  Fonts are bundled in assets/fonts/ (OFL, licence beside each):
+  Patrick Hand / Comic Neue dialogue, Source Serif 4 / Kalam
+  narration, Bangers SFX, Hind Siliguri / Noto Sans Bengali /
+  Baloo Da 2 Bangla. Use them; do not search around.
+  Dialogue locked before layout,
+  reserved bubble_space inside the panel per panel, text-free art + post
   lettering by default, named dialogue + caption fonts with
   fallbacks + licences. Nano Tech is the visual/structure
   example for this preset only, never a story model.
@@ -323,6 +341,11 @@ plus regenerate plus sample re-pass.
   not a platform mandate; comedy/slice default soft close.
 - **Language pipeline.** Each language written natively, never
   word-for-word translation. Lettering rules per language.
+  Bangla: references/bangla-lettering.md + plate 21 (OFL fonts
+  Hind Siliguri / Noto Sans Bengali / Baloo Da 2 named not
+  bundled, conjunct shaping proof, dialogue 36-42px at 800,
+  wider padding, no Roman Banglish main text, zero-Latin
+  headline when locked; validator script check).
 - **Budget and tool pool.** Free tools by default. No paid tool, boost,
   or purchase without the owner's approval of that exact step.
 - **Place and situation locks.** Every place in the whole planned
@@ -449,7 +472,8 @@ thing never audits it.
    auditor who is not the generator: the one rendering lock held
    (no drift, no filter or patch fake-fix), face/character floors
    at phone 390px, the nano-default lettering preset (named fonts, register
-   shapes, straddle-top speech ovals, bare gutter captions,
+   shapes, in-panel speech ovals adjacent to the speaker,
+   bare gutter captions only,
    stubby tails stopping short of the head, H1-H6 checks),
    exact-text diff zero against the script (lettering plates
    05-08 + Nano plates 17-20, rendering plate 15), and the
@@ -550,7 +574,8 @@ plan's embedded `characters[]` / `places[]` lists.
 - Lettering (`lettering{}`): `preset: nano-default`, mode,
   dialogue + caption fonts with licences, sizes, register ->
   shape map, caption_mode, LOCK colours, contrast. Bubble:
-  `register`, `type`, `placement`, `w`, `h`, padding px, tail
+  `register`, `type`, in-panel `placement`, `in_panel_pct`,
+  `speaker_distance_px`, `w`, `h`, padding px, tail
   fields, `tail_target`, `reading_order`. Caption: `mode`,
   `shape: bare|capsule`, gutter placement, clearance, lines,
   alignment. SFX: text, placement, size band/px, source.

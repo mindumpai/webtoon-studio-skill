@@ -262,7 +262,7 @@ One scroll at about 390px, no zoom, no scroll-back on first pass:
       short of the head, crosses no face/tail/bubble
 - [ ] H2 register read from shape alone (speech / urgent thought /
       quiet thought / shout / despair / system / vote)
-- [ ] H3 reading order: caption, straddle bubble, in-panel bubble,
+- [ ] H3 reading order: bare caption, in-panel bubbles (gutter bubble = FAIL, plate 22),
       SFX at source, gutter beat, next panel, top-to-bottom
 - [ ] H4 no face/action covered; SFX beside its visible source
 - [ ] H5 all text readable at 390px without zoom, small SFX and

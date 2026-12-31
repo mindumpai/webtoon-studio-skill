@@ -244,7 +244,7 @@ class DocsAndPlates(unittest.TestCase):
             self.assertTrue(path.is_file(), name)
             self.assertLess(path.stat().st_size, 600 * 1024, name)
         readme = (folder / "README.md").read_text()
-        self.assertIn("Twenty plates", readme)
+        self.assertIn("Twenty-two plates", readme)
         self.assertIn("visual/structure only", readme)
 
     def test_skill_one_pipeline_and_nano_label(self):

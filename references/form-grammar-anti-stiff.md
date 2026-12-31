@@ -43,9 +43,9 @@ narration-alone H. A different series may lock a different preset
 (for example borderless-cinematic) in its LOCK sheet at intake, in
 writing, with its own geometry table. Never improvise geometry per
 segment, and never blend two form locks in one episode. Speech
-ovals straddle the panel top edge first (nano-default lettering,
-design reference section 2); the gutter holds bare captions,
-thought/system/vote beats, overheard lines, and sound-first SFX,
+ovals sit inside the panel art adjacent to the speaker (nano-default lettering; gutter bubble = FAIL,
+design reference section 2); the gutter holds bare captions
+and sound-first SFX only,
 all read strict top-to-bottom.
 
 ## Spacing: gutter is story time (numbers at 800 delivery width)

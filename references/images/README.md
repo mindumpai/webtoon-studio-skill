@@ -1,6 +1,6 @@
 # Image reference plates (open / attach these)
 
-Twenty plates an agent can actually open or attach, one per decision
+Twenty-two plates an agent can actually open or attach, one per decision
 point. They teach **structure**, never a style to copy into a series.
 Plates 17-20 are the owner's Nano Tech segments as **direct visual
 reference**: Nano is a visual/structure example only (form,
@@ -11,7 +11,7 @@ the LOCK sheet or the STOP gates in `../../SKILL.md`.
 
 **Minimal selection rule (plate 16):** attach only the 1-3 plates for
 the step you are on, plus one locked character sheet per in-frame
-character and selected place/prop/layout extras. Never dump all 20
+character and selected place/prop/layout extras. Never dump all 22
 into a generation prompt; extra references dilute identity and drift
 style. Plates are for planning, prompting structure, and audit -
 the series' own sheets and LOCK sheet are the identity/style source.
@@ -19,7 +19,7 @@ the series' own sheets and LOCK sheet are the identity/style source.
 **Origin / licence for every plate:** code-rendered for this skill
 with Python PIL primitives + DejaVu Sans (Bitstream Vera licence,
 DejaVu changes public domain) by `make_plates.py` in this folder,
-except plates 11, 12, 17-20 which embed downscaled thumbnails of
+except plates 11, 12, 17-20, 22 which embed downscaled thumbnails of
 the owner's own work (labelled on the plate; 17-20 are Nano Tech
 segments, visual/structure only). No external art, no
 published-webtoon panels, no sheet-library art is bundled. Regenerate
@@ -289,3 +289,34 @@ segment paths named in the script, overridable by the
   system text is a flaw, keep 34px floor.
 - **Attach when:** generation stage for system/shout/dark segments.
 - **Origin:** owner's own work (Nano Tech), thumbnail only.
+
+## 21 - Bangla lettering proof
+
+![Bangla speech oval with wide padding and short tail over a keeper figure, Bangla SFX on art, bare Bangla caption below, conjunct proof line, and size/padding notes.](21-bangla-lettering.png)
+
+- **Caption:** Bangla dialogue 36-42px at 800, line-height
+  1.45-1.6, padding side 56 / vertical 36, native Bangla.
+- **Copy:** bubble width/padding, caption/SFX script, conjunct
+  proof words. See references/bangla-lettering.md.
+- **Do not copy:** example wording into a real story.
+- **Attach when:** Bangla series lettering lock or audit.
+- **Origin:** code-rendered, Noto Sans Bengali SIL OFL 1.1
+  (font not bundled).
+
+## 22 - Gutter bubble fails (owner screenshots, do not copy)
+
+![Four annotated failures: oval stranded in white gutter with giant triangle tail and speaker cropped away; black-fill oval with white text and antenna tail; spiky starburst in the gutter; oval far from speaker with long thin tails into white gutter.](22-gutter-bubble-fails.png)
+
+- **Caption:** HARD GATE. Every bubble inside the panel art
+  area, adjacent to its speaker, stubby tail 28-60px stopping
+  short of the head. Gutter/straddle bubble = FAIL whatever
+  the register; only a bare narration caption may use the
+  gutter. Black-fill and spiky bubbles FAIL without an
+  explicit series `register_locks` entry and a true
+  despair/shout/urgent-thought line.
+- **Copy:** nothing. This is the audit reject list; phone audit
+  measures `in_panel_pct` (>=95) and `speaker_distance_px`
+  (<=160 at 800) per bubble.
+- **Do not copy:** any of the four layouts, tails, fills.
+- **Attach when:** lettering audit / sample gate, beside plate 05/06.
+- **Origin:** owner's own screenshots of own work, annotated.

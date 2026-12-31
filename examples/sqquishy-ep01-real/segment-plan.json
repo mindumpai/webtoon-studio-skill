@@ -192,7 +192,12 @@
        "w": 520,
        "placement": "white",
        "tail_target": "Veno",
-       "reading_order": 1
+       "reading_order": 1,
+       "in_panel_pct": 100,
+       "speaker_distance_px": 80,
+       "x": 40,
+       "y": 30,
+       "tail_connected": true
       }
      ],
      "sfx": null,
@@ -289,7 +294,12 @@
        "w": 520,
        "placement": "white",
        "tail_target": "none-overheard",
-       "reading_order": 1
+       "reading_order": 1,
+       "in_panel_pct": 100,
+       "speaker_distance_px": 80,
+       "x": 40,
+       "y": 30,
+       "tail_connected": true
       }
      ],
      "sfx": null,
@@ -578,7 +588,12 @@
        "w": 520,
        "placement": "art",
        "tail_target": "Veno",
-       "reading_order": 1
+       "reading_order": 1,
+       "in_panel_pct": 100,
+       "speaker_distance_px": 80,
+       "x": 40,
+       "y": 30,
+       "tail_connected": true
       },
       {
        "speaker": "Veno",
@@ -589,7 +604,12 @@
        "w": 520,
        "placement": "white",
        "tail_target": "Veno",
-       "reading_order": 2
+       "reading_order": 2,
+       "in_panel_pct": 100,
+       "speaker_distance_px": 80,
+       "x": 40,
+       "y": 180,
+       "tail_connected": true
       }
      ],
      "sfx": null,
@@ -681,7 +701,12 @@
        "w": 520,
        "placement": "white",
        "tail_target": "Veno",
-       "reading_order": 1
+       "reading_order": 1,
+       "in_panel_pct": 100,
+       "speaker_distance_px": 80,
+       "x": 40,
+       "y": 30,
+       "tail_connected": true
       }
      ],
      "sfx": null,
@@ -861,7 +886,12 @@
        "w": 520,
        "placement": "white",
        "tail_target": "Veno",
-       "reading_order": 1
+       "reading_order": 1,
+       "in_panel_pct": 100,
+       "speaker_distance_px": 80,
+       "x": 40,
+       "y": 30,
+       "tail_connected": true
       }
      ],
      "sfx": null,

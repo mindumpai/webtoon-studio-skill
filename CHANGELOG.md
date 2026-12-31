@@ -13,7 +13,15 @@ merged commit, never from an unreviewed branch.
 > story/lettering gates. Version 1.3.0 everywhere; not pushed,
 > not merged, pending other-agent review.
 
-### Added
+### Add
+- Lettering hard gates from owner screenshots (plate 22, 8 fails):
+  in-panel-only bubbles, no clipping/overlap/blob, connected stubby
+  tail, black/spiky only with register lock, no text on props,
+  narration beat-match audit, no clock-box repetition. Bundled OFL
+  fonts in assets/fonts/ with licences. Bundle index mapping every
+  instruction markdown to tool+image+template+example+test
+  (scripts/bundle_check.py).
+ed
 - Story-first module (references/story-first.md) governing before
   form: premise sentence, theme/feeling, want/need/flaw/price,
   five stages at season/arc/episode scale, but/therefore cause

@@ -58,7 +58,7 @@
        "words": 5,
        "lines": 2,
        "w": 336,
-       "placement": "straddle-top",
+       "placement": "in-panel-top",
        "tail_target": "Girl",
        "tail_to": "mouth",
        "reading_order": 1,
@@ -69,7 +69,12 @@
        "tail_kind": "triangle",
        "tail_length_px": 42,
        "tail_base_px": 26,
-       "tail_tip_gap_px": 24
+       "tail_tip_gap_px": 24,
+       "in_panel_pct": 100,
+       "speaker_distance_px": 80,
+       "x": 40,
+       "y": 30,
+       "tail_connected": true
       }
      ],
      "sfx": null,
@@ -143,7 +148,7 @@
      "caption": null,
      "bubble_space": {
       "reserved": true,
-      "zone": "straddle-top",
+      "zone": "top-center",
       "w": 336,
       "h": 190,
       "clear_of_faces": true
@@ -184,7 +189,7 @@
        "words": 5,
        "lines": 2,
        "w": 336,
-       "placement": "straddle-top",
+       "placement": "in-panel-top",
        "tail_target": "Girl",
        "tail_to": "mouth",
        "reading_order": 1,
@@ -195,7 +200,12 @@
        "tail_kind": "triangle",
        "tail_length_px": 42,
        "tail_base_px": 26,
-       "tail_tip_gap_px": 24
+       "tail_tip_gap_px": 24,
+       "in_panel_pct": 100,
+       "speaker_distance_px": 80,
+       "x": 40,
+       "y": 30,
+       "tail_connected": true
       }
      ],
      "sfx": null,
@@ -269,7 +279,7 @@
      "caption": null,
      "bubble_space": {
       "reserved": true,
-      "zone": "straddle-top",
+      "zone": "top-center",
       "w": 336,
       "h": 190,
       "clear_of_faces": true
@@ -310,7 +320,7 @@
        "words": 5,
        "lines": 2,
        "w": 336,
-       "placement": "straddle-top",
+       "placement": "in-panel-top",
        "tail_target": "Girl",
        "tail_to": "mouth",
        "reading_order": 1,
@@ -321,7 +331,12 @@
        "tail_kind": "triangle",
        "tail_length_px": 42,
        "tail_base_px": 26,
-       "tail_tip_gap_px": 24
+       "tail_tip_gap_px": 24,
+       "in_panel_pct": 100,
+       "speaker_distance_px": 80,
+       "x": 40,
+       "y": 30,
+       "tail_connected": true
       }
      ],
      "sfx": null,
@@ -395,7 +410,7 @@
      "caption": null,
      "bubble_space": {
       "reserved": true,
-      "zone": "straddle-top",
+      "zone": "top-center",
       "w": 336,
       "h": 190,
       "clear_of_faces": true
@@ -436,7 +451,7 @@
        "words": 5,
        "lines": 2,
        "w": 336,
-       "placement": "straddle-top",
+       "placement": "in-panel-top",
        "tail_target": "Girl",
        "tail_to": "mouth",
        "reading_order": 1,
@@ -447,7 +462,12 @@
        "tail_kind": "triangle",
        "tail_length_px": 42,
        "tail_base_px": 26,
-       "tail_tip_gap_px": 24
+       "tail_tip_gap_px": 24,
+       "in_panel_pct": 100,
+       "speaker_distance_px": 80,
+       "x": 40,
+       "y": 30,
+       "tail_connected": true
       }
      ],
      "sfx": null,
@@ -521,7 +541,7 @@
      "caption": null,
      "bubble_space": {
       "reserved": true,
-      "zone": "straddle-top",
+      "zone": "top-center",
       "w": 336,
       "h": 190,
       "clear_of_faces": true
@@ -760,7 +780,7 @@
    "weak": "wavy",
    "device": "angular"
   },
-  "placement": "straddle-top-first",
+  "placement": "in-panel-first",
   "caption_mode": "bare-gutter",
   "caption_alignment": "center",
   "page_gutter": "light",
@@ -806,7 +826,8 @@
    "despair_text": "#ffffff",
    "sfx_ink": "#14181f"
   },
-  "contrast_min_ratio": 4.5
+  "contrast_min_ratio": 4.5,
+  "register_locks": []
  },
  "rendering_lock": {
   "style": "flat",

@@ -246,12 +246,20 @@ LEGACY_BUBBLE_TYPES = {
                  "the nano-default preset)",
     "rect": "bare gutter caption text (no caption box)",
 }
-BUBBLE_PLACEMENTS = {"straddle-top", "in-panel-top", "gutter-above",
-                     "gutter-below", "gutter"}
-# Registers that live alone in the gutter (read before/below the
-# panel they belong to); speech straddles the panel top edge first.
-GUTTER_REGISTERS = {"urgent-thought", "quiet-thought", "despair",
-                    "system", "vote"}
+# HARD GATE (owner screenshots 2026-12-31): every dialogue /
+# thought / shout / system bubble sits INSIDE the panel art area,
+# adjacent to its speaker. A bubble stranded in the white gutter
+# between panels FAILS, whatever the register. The only gutter
+# text allowed is a bare narration caption (no bubble, no tail).
+BUBBLE_PLACEMENTS = {"in-panel-top", "in-panel-left",
+                     "in-panel-right", "in-panel-bottom"}
+GUTTER_PLACEMENTS = {"gutter", "gutter-above", "gutter-below",
+                     "straddle-top", "white", "white-before"}
+# Registers whose shape is an exception look (black fill, spiky):
+# allowed only when the series LOCK explicitly lists them in
+# lettering.register_locks; otherwise FAIL (a black oval or a
+# starburst for an ordinary line is a lettering failure).
+LOCKED_REGISTERS = {"shout", "despair", "urgent-thought"}
 NO_TAIL_REGISTERS = {"urgent-thought", "vote"}
 SFX_SIZE_BANDS = {"small": (34, 52), "medium": (56, 90),
                   "peak": (100, 170)}
@@ -259,10 +267,10 @@ CAPTION_KINDS = {"time", "place", "law", "narration", "off-camera",
                  "clock"}
 LETTERING_MODES = {"text-free-post", "integrated-in-art"}
 PRODUCTION_STAGES = {"plan", "sample", "batch", "episode", "scaling"}
-BUBBLE_SPACE_ZONES = {"straddle-top", "top-left", "top-center",
-                      "top-right", "upper-left", "upper-right",
-                      "lower-left", "lower-right", "white-gutter",
-                      "gutter-above", "gutter-below", "none"}
+BUBBLE_SPACE_ZONES = {"top-left", "top-center", "top-right",
+                      "upper-left", "upper-right", "lower-left",
+                      "lower-right", "white-gutter", "none"}
+IN_PANEL_ZONES = BUBBLE_SPACE_ZONES - {"white-gutter", "none"}
 TAIL_TO_BY_REGISTER = {"quiet-thought": "head",
                        "urgent-thought": "head",
                        "despair": "head", "device": "device"}
@@ -2089,6 +2097,26 @@ def _check_locks_and_gates(plan, panels, result, label, base_dir=None,
         result.fail("%s lettering.caption_font needs "
                     "licence_checked true with a real checked_date"
                     % label)
+    # --- script check (Bangla side feature, references/
+    # bangla-lettering.md): a bengali lock needs a Bangla-capable
+    # named font; Latin-only faces silently tofu conjuncts. ---
+    if lettering.get("script") == "bengali":
+        bangla_fonts = ("hind siliguri", "noto sans bengali",
+                        "noto serif bengali", "baloo da 2",
+                        "anek bangla", "tiro bangla", "galada",
+                        "atma", "mina")
+        for face, fname in ((font, "font"), (caption_font,
+                                            "caption_font")):
+            name = str(face.get("name") or "").lower()
+            if not any(b in name for b in bangla_fonts):
+                result.fail("%s lettering.%s.name %r is not a "
+                            "known Bangla-capable font; use Hind "
+                            "Siliguri / Noto Sans Bengali / Baloo "
+                            "Da 2 (SIL OFL 1.1) or prove conjunct "
+                            "coverage" % (label, fname,
+                                          face.get("name")))
+        if lettering.get("zero_latin_headline") is True:
+            pass  # enforced at lettering diff, named in LOCK
     # --- nano-default preset geometry (fixed; LOCK adapts only
     # colours/font) ---
     if lettering.get("preset") != "nano-default":
@@ -2165,12 +2193,27 @@ def _check_locks_and_gates(plan, panels, result, label, base_dir=None,
         result.fail("%s bubble shape %s is used but not in the "
                     "locked lettering.shapes; shape meaning is "
                     "locked per series" % (label, shape))
-    if lettering.get("placement") != "straddle-top-first":
+    if lettering.get("placement") != "in-panel-first":
         result.fail("%s lettering.placement must be "
-                    "straddle-top-first (speech oval straddling "
-                    "the panel top edge over empty background, "
-                    "then in-panel top-third, then gutter above)"
+                    "in-panel-first (every bubble inside the "
+                    "panel art area, adjacent to its speaker; "
+                    "gutter/straddle bubbles FAIL, only a bare "
+                    "narration caption may sit in the gutter)"
                     % label)
+    locks = lettering.get("register_locks")
+    if not isinstance(locks, list) or not all(
+            isinstance(x, str) for x in locks):
+        result.fail("%s lettering.register_locks must list the "
+                    "exception registers this series LOCK "
+                    "explicitly allows (subset of shout, "
+                    "despair, urgent-thought; [] if none); "
+                    "black-fill and spiky bubbles without a "
+                    "lock FAIL" % label)
+    elif set(locks) - LOCKED_REGISTERS:
+        result.fail("%s lettering.register_locks %r holds "
+                    "non-exception registers; only shout, "
+                    "despair, urgent-thought need a lock"
+                    % (label, locks))
     if lettering.get("bubble_width_px") != [220, 680]:
         result.fail("%s lettering.bubble_width_px %r must be "
                     "[220, 680]; width follows text, clamped"
@@ -3279,6 +3322,15 @@ def _check_form_plan(plan, result, label="segment plan",
                             "1-2; split a long caption, never "
                             "shrink it to one long line"
                             % (label, pid, caption.get("lines")))
+            if caption.get("text_on_prop") and not caption.get(
+                    "diegetic_sign_locked"):
+                result.fail("%s panel %s TEXT-ON-PROP FAIL: "
+                            "narration printed on a book/prop "
+                            "page with no caption system; "
+                            "narration is bare gutter caption "
+                            "(or locked capsule) only, diegetic "
+                            "sign text only when locked"
+                            % (label, pid))
             if caption.get("placement") not in ("gutter-above",
                                                 "gutter-below"):
                 result.fail("%s panel %s caption placement %r "
@@ -3305,6 +3357,33 @@ def _check_form_plan(plan, result, label="segment plan",
                             "never mix alignments in one episode"
                             % (label, pid, caption.get("alignment"),
                                lock_align))
+            # Narration must match its panel (owner: narration
+            # not matching is the main problem). Beat-match audit
+            # fields are required; mismatch FAILS.
+            if caption.get("caption_beat_id") != pid \
+                    or caption.get("panel_beat_id") != pid:
+                result.fail("%s panel %s NARRATION MISMATCH "
+                            "FAIL: caption_beat_id %r / "
+                            "panel_beat_id %r must both equal "
+                            "the panel id %r; narration is "
+                            "placed with its own panel beat, "
+                            "never floating or on the next panel"
+                            % (label, pid,
+                               caption.get("caption_beat_id"),
+                               caption.get("panel_beat_id"), pid))
+            audit = caption.get("caption_audit")
+            if not isinstance(audit, dict) or audit.get(
+                    "beat_match") is not True or audit.get(
+                    "visual_match") is not True or audit.get(
+                    "time_place_match") is not True \
+                    or not audit.get("auditor"):
+                result.fail("%s panel %s NARRATION AUDIT FAIL: "
+                            "caption_audit {beat_match, "
+                            "visual_match, time_place_match, "
+                            "auditor} all true/named required; "
+                            "caption must match the panel "
+                            "visual beat, time, place, speaker"
+                            % (label, pid))
             if caption.get("kind") == "clock" \
                     and caption.get("time_change") is not True:
                 result.fail("%s panel %s clock caption without a "
@@ -3347,26 +3426,85 @@ def _check_form_plan(plan, result, label="segment plan",
                             % (label, pid, btype, register,
                                REGISTER_SHAPES[register]))
             placement = b.get("placement")
-            if placement not in BUBBLE_PLACEMENTS:
+            if placement in GUTTER_PLACEMENTS:
+                result.fail("%s panel %s GUTTER BUBBLE FAIL: "
+                            "placement %r strands the bubble in "
+                            "the white gutter between panels; "
+                            "every bubble sits inside the panel "
+                            "art area adjacent to its speaker "
+                            "(only a bare narration caption may "
+                            "use the gutter)"
+                            % (label, pid, placement))
+            elif placement not in BUBBLE_PLACEMENTS:
                 result.fail("%s panel %s bubble placement %r "
-                            "must be straddle-top, in-panel-top, "
-                            "gutter-above, gutter-below, or gutter"
+                            "must be in-panel-top, in-panel-left, "
+                            "in-panel-right, or in-panel-bottom"
                             % (label, pid, placement))
-            elif register == "speech" and placement not in (
-                    "straddle-top", "in-panel-top",
-                    "gutter-above") and not b.get("overheard"):
-                result.fail("%s panel %s speech bubble placement "
-                            "%r; speech straddles the panel top "
-                            "edge first (gutter speech only as a "
-                            "scripted overheard beat)"
-                            % (label, pid, placement))
-            elif register in GUTTER_REGISTERS and placement not in (
-                    "gutter", "gutter-above", "gutter-below",
-                    "in-panel-top"):
-                result.fail("%s panel %s %s bubble placement %r; "
-                            "thought/system/vote registers live "
-                            "alone in the gutter or panel top"
-                            % (label, pid, register, placement))
+            # Measured phone-audit fields (390px audit records
+            # them): bubble area inside panel art, and bubble
+            # edge distance to the speaker head/mouth.
+            pct = b.get("in_panel_pct")
+            if not _is_number(pct) or pct < 100:
+                result.fail("%s panel %s CLIPPED/GUTTER BUBBLE "
+                            "FAIL: in_panel_pct %r must be 100; "
+                            "the whole bubble sits inside the "
+                            "panel art, never clipped by the "
+                            "panel edge or stranded in the "
+                            "gutter" % (label, pid, pct))
+            if b.get("tail_connected") is not True \
+                    and register not in NO_TAIL_REGISTERS:
+                result.fail("%s panel %s DETACHED TAIL FAIL: "
+                            "tail_connected must be true; the "
+                            "tail is one connected triangle from "
+                            "the bubble rim to near the speaker "
+                            "mouth, never a floating spear"
+                            % (label, pid))
+            if b.get("text_on_prop") and not b.get(
+                    "diegetic_sign_locked"):
+                result.fail("%s panel %s TEXT-ON-PROP FAIL: "
+                            "dialogue/narration printed on a "
+                            "prop/object; narration lives in "
+                            "the caption system only, diegetic "
+                            "sign text only when locked"
+                            % (label, pid))
+            pw, ph = x.get("w"), x.get("h")
+            if _is_number(pw) and _is_number(ph) \
+                    and _is_number(b.get("w")) \
+                    and _is_number(b.get("h")) \
+                    and b["w"] * b["h"] > 0.35 * pw * ph:
+                result.fail("%s panel %s BUBBLE BLOB FAIL: "
+                            "bubble covers over 35%% of the "
+                            "panel; a huge white blob covering "
+                            "the art fails, split the line or "
+                            "restage" % (label, pid))
+            dist = b.get("speaker_distance_px")
+            if not _is_number(dist) or not 0 <= dist <= 160:
+                result.fail("%s panel %s bubble "
+                            "speaker_distance_px %r outside "
+                            "0-160 at 800; the bubble sits "
+                            "adjacent to the speaker head/mouth, "
+                            "never far away with a long antenna "
+                            "tail" % (label, pid, dist))
+            locks = (plan.get("lettering") or {}).get(
+                "register_locks") or []
+            if register in LOCKED_REGISTERS \
+                    and register not in locks:
+                result.fail("%s panel %s %s bubble (%s) has no "
+                            "series LOCK: black-fill and spiky "
+                            "bubbles FAIL unless "
+                            "lettering.register_locks explicitly "
+                            "lists %r and the line truly is a "
+                            "shout/despair/urgent thought"
+                            % (label, pid, register, btype,
+                               register))
+            fill = str(b.get("fill") or "").lower()
+            if fill in ("black", "#000", "#000000") \
+                    and register != "despair":
+                result.fail("%s panel %s BLACK-FILL FAIL: "
+                            "dialogue bubble fill %r; black "
+                            "filled oval with white text is "
+                            "despair register only, with a lock"
+                            % (label, pid, b.get("fill")))
             actual_words = len(str(b.get("text") or "").split())
             if actual_words > 35:
                 result.fail("%s panel %s bubble is %d words; hard "
@@ -3507,6 +3645,26 @@ def _check_form_plan(plan, result, label="segment plan",
                 result.fail("%s panel %s device bubble needs "
                             "device named (phone/radio/TV/robot)"
                             % (label, pid))
+        # No bubble overlap: declared boxes (x, y, w, h at 800)
+        # must not intersect; overlapping ovals FAIL.
+        boxes = [b for b in bubbles if all(
+            _is_number(b.get(k)) for k in ("x", "y", "w", "h"))]
+        if len(boxes) != len(bubbles):
+            result.fail("%s panel %s every bubble needs x/y "
+                        "box coordinates at 800 so overlap and "
+                        "clipping can be audited" % (label, pid))
+        for i in range(len(boxes)):
+            for j in range(i + 1, len(boxes)):
+                a, c = boxes[i], boxes[j]
+                if (a["x"] < c["x"] + c["w"]
+                        and c["x"] < a["x"] + a["w"]
+                        and a["y"] < c["y"] + c["h"]
+                        and c["y"] < a["y"] + a["h"]):
+                    result.fail("%s panel %s BUBBLE OVERLAP "
+                                "FAIL: bubbles %d and %d "
+                                "overlap; stagger them inside "
+                                "the panel, never stack ovals"
+                                % (label, pid, i + 1, j + 1))
         # Reading order across caption + bubbles: unique, sequential.
         orders = []
         if isinstance(caption, dict):
@@ -3537,21 +3695,17 @@ def _check_form_plan(plan, result, label="segment plan",
                 zone = space.get("zone")
                 if zone not in BUBBLE_SPACE_ZONES or zone == "none":
                     result.fail("%s panel %s bubble_space.zone %r "
-                                    "must name where text sits "
-                                    "(straddle-top/top/upper/lower/"
-                                    "white-gutter)"
+                                    "must name an in-panel zone "
+                                    "(top/upper/lower) for bubbles; "
+                                    "white-gutter is caption-only"
                                     % (label, pid, zone))
-                gutter_only = has_text and not any(
-                    b.get("placement") in ("straddle-top",
-                                           "in-panel-top")
-                    for b in bubbles)
-                if gutter_only and zone not in (
-                        "white-gutter", "gutter-above",
-                        "gutter-below"):
-                    result.fail("%s panel %s bubble_space.zone %r "
-                                    "but its text sits in the "
-                                    "gutter; reserve the gutter beat"
-                                    % (label, pid, zone))
+                if bubbles and zone not in IN_PANEL_ZONES:
+                    result.fail("%s panel %s GUTTER BUBBLE FAIL: "
+                                    "bubble_space.zone %r reserves "
+                                    "gutter space for bubbles; "
+                                    "reserve space inside the "
+                                    "panel art, adjacent to the "
+                                    "speaker" % (label, pid, zone))
                 if space.get("clear_of_faces") is not True:
                     result.fail("%s panel %s bubble_space."
                                     "clear_of_faces must be true; "
@@ -3734,6 +3888,22 @@ def _check_form_plan(plan, result, label="segment plan",
             result.fail("%s uniform panels: only %d distinct panel "
                         "heights; panel size is importance and must "
                         "vary" % (label, len(heights)))
+    # No clock-box / caption repetition: same caption text or
+    # more than 2 clock captions in an episode FAILS.
+    cap_texts = [str(x["caption"].get("text") or "").strip().lower()
+                 for x in panels if isinstance(x.get("caption"), dict)]
+    dupes = sorted({t for t in cap_texts if t and cap_texts.count(t) > 1})
+    if dupes:
+        result.fail("%s CAPTION REPETITION FAIL: repeated "
+                    "narration %r; one narration system, each "
+                    "caption matches its own panel beat only"
+                    % (label, dupes))
+    clocks = sum(1 for x in panels if isinstance(x.get("caption"), dict)
+                 and x["caption"].get("kind") == "clock")
+    if clocks > 2:
+        result.fail("%s CLOCK-BOX FAIL: %d clock captions; max 2 "
+                    "per episode, time shown in art otherwise"
+                    % (label, clocks))
     dialogue_panels = sum(1 for x in panels if x.get("bubbles"))
     caption_panels = sum(1 for x in panels if x.get("caption"))
     silent_panels = sum(1 for x in panels if not x.get("bubbles")
