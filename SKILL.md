@@ -15,13 +15,37 @@ intake and then held.
 Read the reference for the step you are on. Do not load everything at
 once.
 
+## STOP gates (fresh profile, no prior context: these are the context)
+1. No generation before intake questions are answered or delegated
+   and reference roles are read back and confirmed
+   (references/intake-questions.md).
+2. No generation before a segment plan with panels_detail passes
+   `scripts/validate.py` anti-stiff checks
+   (references/form-grammar-anti-stiff.md, templates/segment-plan.json).
+   Uniform grid, same framing 3x, uniform gutters, one bubble type:
+   FAIL, fix the plan, never generate and hope.
+3. No panel with a character who has no sheet attached to that
+   generation. New character = sheet first. Weak sheet = extend first.
+4. No plan without genre_profile + episode_job (question, change,
+   ending_type, recap_panels) validated against its own profile
+   (references/adaptive-genre-profiles.md). Empty change = filler.
+   Off-profile choices need adaptation_notes, never silent drift.
+5. Sample segment passes before batch. Neutral auditor (not the
+   generator) passes before delivery. Owner approves before upload.
+
 | Step | Reference | Template |
 |---|---|---|
+| 0 Intake questions + reference confirmation | references/intake-questions.md | templates/intake.md |
 | 1 Intake and story | references/intake-story.md | templates/intake.md, story-bible.md |
+| 2b Form grammar A-H anti-stiff (governing) | references/form-grammar-anti-stiff.md | templates/segment-plan.json |
+| 2c Adaptive genre profiles + decision matrix | references/adaptive-genre-profiles.md | templates/segment-plan.json |
+| Research evidence (readers/creators/platforms) | references/research-reader-creator-evidence.md | - |
+| 7b Generation, QC, fix loop | references/generation-qc.md | templates/segment-plan.json |
 | 2 Episodes and division | references/episodes-division.md | templates/episode-plan.json |
 | 3 Characters | references/characters-consistency.md | templates/character-sheet.md, character-registry.json |
 | 4 Backgrounds and world | references/backgrounds-world.md | templates/background-plate.md |
 | 5 Director and dialogue | references/director-dialogue.md | templates/director-breakdown.md, dialogue-script.md |
+| 5b Design, lettering, writing | references/design-structure-lettering-writing.md | templates/blind-audit.md (compliance gate) |
 | 6 Continuity and audit | references/continuity-audit.md | templates/continuity-ledger.md, reader-criteria.md, blind-audit.md |
 | 7 Reader and library | references/reader-library.md | templates/library.json, library.html (scaffold makes reader + library page) |
 | 8 Metadata, video, free tools | references/metadata-video-free-tools.md | templates/metadata.json, video-clip-plan.md |
@@ -48,8 +72,10 @@ in every generation prompt block. An episode never blends two locks.
 - **Audience and reading direction.** Left-to-right by default,
   right-to-left only on request. Never infer direction from dialogue
   language, and never flip finished art to change it.
-- **Form law.** Bordered panels, borderless fade-to-white, or a declared
-  full-bleed mix. Pick one.
+- **Form law.** Default preset `sqquishy-a-h`: bordered A-E,
+  borderless F/G, no-panel H, geometry and spacing in
+  references/form-grammar-anti-stiff.md (governing). Another preset
+  needs its own written geometry table at intake.
 - **Style law.** Rendering, palette, material, line weight, what is
   forbidden (for example glossy or painterly drift away from a flat
   lock).
@@ -60,7 +86,17 @@ in every generation prompt block. An episode never blends two locks.
   full story in one episode about 56, long drama up to about 66-76.
   Length is a parameter, not a constant. Divide with
   `scripts/divide_episodes.py`.
-- **Ending type.** Cliffhanger serial or closed arc.
+- **Genre profile.** romance/action/comedy/horror/drama/slice by
+  what episode 1 delivers (decision matrix in adaptive profiles);
+  secondary flavours scenes only. Density, dialogue load, silent
+  ratio, and ending type adapt to profile; readability and form
+  law never adapt away. Rule priority: platform/rights/owner >
+  readability > retention defaults > profile settings > guide
+  heuristics (exact panel/gutter numbers are opinion, phone wins).
+- **Ending type.** From taxonomy danger/revelation/dilemma/
+  interrupted/twist/emotional/soft, varied across episodes, paid
+  honestly next episode panels 1-3. Cliffhanger is craft advice,
+  not a platform mandate; comedy/slice default soft close.
 - **Language pipeline.** Each language written natively, never
   word-for-word translation. Lettering rules per language.
 - **Budget and tool pool.** Free tools by default. No paid tool, boost,
@@ -81,10 +117,15 @@ thing never audits it.
    segment). Fill the intake template and lock the parameters above.
    Gate: locks written down, rights status known, open choices listed
    for the owner instead of guessed.
-2. **Story.** One episode, one question. Hook in panels 1-3, want and
-   price early, midpoint reversal, cliffhanger or closing callback in
-   the last 3-5 panels. Beats connect with "but / therefore", never
-   "and then". Gate: causality chain has no jumps.
+2. **Story.** Nested: episode inside arc inside season question;
+   arc aftermath (consequences, new status quo) planned, not skipped.
+   One episode, one question, one meaningful change (information,
+   relationship, cost, or decision); hook in panels 1-3 through
+   character/problem, never lore first; want and price early;
+   midpoint reversal; profile ending in last 3-5 panels. Recap is a
+   visual reminder, under 15% of panels, never replayed panels.
+   Beats connect with "but / therefore", never "and then".
+   Gate: causality chain has no jumps, episode_job written.
 3. **Episode division.** Segment map first: segment, panels, beat,
    cause, consequence. 3-4 panels per segment, 5 at most. Panel numbers
    run continuously (P01, P02, ...) and are the shared reference for
@@ -107,6 +148,16 @@ thing never audits it.
    the director file never changes words. Bubble shape carries emotion;
    every tail aims unambiguously at its speaker. Gate: eyelines land,
    reveal timing is planned, no unscripted text anywhere.
+6b. **Design structure, lettering, writing gate.** Before batching,
+   one sample segment (group panel, close-up, caption, dialogue, SFX)
+   passes references/design-structure-lettering-writing.md: clean-flat
+   rendering base held (no painterly/watercolour drift, no filter
+   fake-fix), character visibility floor with closer group staging,
+   one lettering system (font hierarchy, caption boxes for time/place
+   only, mandatory unambiguous bubble tails, hand-lettered SFX),
+   exact-text proof against the script, caption economy and voice-card
+   dialogue. Gate: sample passes or the base is fixed first; batch
+   style drift is never audited in afterwards as acceptable.
 7. **Continuity, reader criteria, blind audit.** Ledger written in
    parallel with the script, before generation. Reader criteria written
    without seeing finished art. A neutral auditor who did not generate

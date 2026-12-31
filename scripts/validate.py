@@ -137,6 +137,195 @@ def _read_text(path, result, label):
         return None
 
 
+# --- Form grammar A-H / anti-stiff plan checks (governing preset) ---
+PANEL_GEOMETRY = {  # type: (w_min, w_max, h_min, h_max)
+    "A": (400, 560, 90, 180), "B": (560, 700, 350, 700),
+    "C": (800, 800, 600, 950), "D": (380, 560, 300, 600),
+    "E": (560, 800, 500, 850), "F": (800, 800, 1150, 1500),
+    "G": (560, 800, 500, 950), "H": (0, 0, 0, 0)}
+GAP_BANDS = {"quick": (120, 200), "normal": (300, 550),
+             "pause": (550, 700), "scene": (600, 1000)}
+BUBBLE_TYPES = {"oval", "spiky", "jagged", "black-fuzzy", "dotted"}
+WHITE_BUBBLES = {"spiky", "jagged", "black-fuzzy"}
+
+# Adaptive genre profiles (references/adaptive-genre-profiles.md).
+# Ranges are house settings from reader/creator research, not platform
+# law: a plan is checked against its own profile, deviations need an
+# adaptation_notes entry instead of silent drift.
+GENRE_PROFILES = {
+    "romance": {"endings": {"interrupted", "emotional", "dilemma", "revelation"},
+                "min_silent_ratio": 0.25, "max_words_per_panel": 8},
+    "action": {"endings": {"danger", "revelation", "twist", "dilemma"},
+               "min_silent_ratio": 0.20, "max_words_per_panel": 6},
+    "comedy": {"endings": {"soft", "emotional", "twist"},
+               "min_silent_ratio": 0.15, "max_words_per_panel": 8},
+    "horror": {"endings": {"danger", "revelation", "twist"},
+               "min_silent_ratio": 0.40, "max_words_per_panel": 5},
+    "drama": {"endings": {"revelation", "dilemma", "emotional", "twist"},
+              "min_silent_ratio": 0.15, "max_words_per_panel": 10},
+    "slice": {"endings": {"soft", "emotional"},
+              "min_silent_ratio": 0.25, "max_words_per_panel": 8},
+}
+ENDING_TYPES = {"danger", "revelation", "dilemma", "interrupted",
+                "twist", "emotional", "soft"}
+
+
+def _check_profile(plan, panels, result, label):
+    """Genre-profile + episode-job checks. Only when plan declares them;
+    template and SKILL.md require them for new plans."""
+    profile_name = plan.get("genre_profile")
+    job = plan.get("episode_job") or {}
+    if profile_name is None and not job:
+        return
+    notes = " ".join(plan.get("adaptation_notes") or []).lower()
+    if profile_name not in GENRE_PROFILES:
+        result.fail("%s genre_profile %r is not one of %s"
+                    % (label, profile_name, sorted(GENRE_PROFILES)))
+        return
+    prof = GENRE_PROFILES[profile_name]
+    if not job.get("question") or not job.get("change"):
+        result.fail("%s episode_job needs question + change; an episode "
+                    "where nothing changes is filler" % label)
+    ending = job.get("ending_type")
+    if ending not in ENDING_TYPES:
+        result.fail("%s episode_job.ending_type %r not in %s"
+                    % (label, ending, sorted(ENDING_TYPES)))
+    elif ending not in prof["endings"] and "ending" not in notes:
+        result.fail("%s %s profile ending %r is off-profile %s; adapt "
+                    "with an adaptation_notes entry or change ending"
+                    % (label, profile_name, ending, sorted(prof["endings"])))
+    recap = job.get("recap_panels") or 0
+    if panels and recap > max(1, int(0.15 * len(panels))):
+        result.fail("%s recap_panels %d over 15%% of %d panels; visual "
+                    "reminder only, never replayed panels"
+                    % (label, recap, len(panels)))
+    if panels:
+        silent = sum(1 for x in panels if not x.get("bubbles"))
+        if silent / len(panels) < prof["min_silent_ratio"] \
+                and "silent" not in notes:
+            result.fail("%s %s profile silent ratio %d/%d under %.0f%%; "
+                        "reaction/empty panels let lines land"
+                        % (label, profile_name, silent, len(panels),
+                           prof["min_silent_ratio"] * 100))
+        words = sum(b.get("words") or 0 for x in panels
+                    for b in (x.get("bubbles") or []))
+        if words / len(panels) > prof["max_words_per_panel"] \
+                and "dialogue" not in notes:
+            result.fail("%s %s profile dialogue %.1f words/panel over "
+                        "%d; cut lines repeating the image"
+                        % (label, profile_name, words / len(panels),
+                           prof["max_words_per_panel"]))
+    result.ok("%s genre profile %s + episode job" % (label, profile_name))
+
+
+def _check_form_plan(plan, result, label="segment plan"):
+    """Anti-stiff checks on panels_detail. Returns True if plan had detail."""
+    segments = plan.get("segments") or []
+    panels = []
+    for seg in segments:
+        if isinstance(seg, dict):
+            panels += [x for x in seg.get("panels_detail") or []
+                       if isinstance(x, dict)]
+    if not panels:
+        return False
+    before = len(result.failures)
+    if plan.get("form_preset") != "sqquishy-a-h":
+        result.fail("%s form_preset must be 'sqquishy-a-h' (or lock a "
+                    "different preset with its own geometry table)" % label)
+    hook = plan.get("hook") or {}
+    if not hook.get("image") or not hook.get("open_question"):
+        result.fail("%s hook needs image + open_question in panels 1-3" % label)
+    if plan.get("ending") == "cliffhanger":
+        cliff = plan.get("cliffhanger") or {}
+        if not cliff.get("unresolved") or cliff.get("resolution") is not False:
+            result.fail("%s cliffhanger needs unresolved choice/threat "
+                        "with resolution false" % label)
+    types = [x.get("type") for x in panels]
+    if len(set(types)) < 5:
+        result.fail("%s uses only %d panel types %s; use at least 5 of "
+                    "A-H (uniform grid is stiff)" % (label, len(set(types)), sorted(set(str(t) for t in types))))
+    if types.count("D") < 2:
+        result.fail("%s needs at least 2 detail inserts (type D)" % label)
+    if not ({"F", "G"} & set(types)):
+        result.fail("%s needs a tall peak (F) or fade/memory (G) panel" % label)
+    bubble_types = set()
+    for seg in segments:
+        detail = seg.get("panels_detail") or [] if isinstance(seg, dict) else []
+        height = sum((x.get("h") or 0) + (x.get("gap_after_px") or 0)
+                     for x in detail if isinstance(x, dict))
+        seg_h = (plan.get("canvas") or {}).get("segment_h", 3200)
+        if _is_int(seg_h) and height > seg_h:
+            result.fail("%s segment %s panels+gaps %dpx exceed segment "
+                        "height %d; split, never shrink gaps"
+                        % (label, seg.get("file"), height, seg_h))
+        if detail and not any((x.get("gap_after_px") or 0) >= 550
+                              for x in detail if isinstance(x, dict)):
+            result.fail("%s segment %s has no pause/scene gap (>=550px); "
+                        "white is story time" % (label, seg.get("file")))
+    for x in panels:
+        pid, t = x.get("id", "?"), x.get("type")
+        if t not in PANEL_GEOMETRY:
+            result.fail("%s panel %s type %r is not A-H" % (label, pid, t))
+            continue
+        wmin, wmax, hmin, hmax = PANEL_GEOMETRY[t]
+        if not (_is_int(x.get("w")) and wmin <= x["w"] <= wmax
+                and _is_int(x.get("h")) and hmin <= x["h"] <= hmax):
+            result.fail("%s panel %s type %s geometry %sx%s outside "
+                        "%d-%dx%d-%d" % (label, pid, t, x.get("w"),
+                        x.get("h"), wmin, wmax, hmin, hmax))
+        gap, intent = x.get("gap_after_px"), x.get("gap_intent", "normal")
+        if intent not in GAP_BANDS or not _is_int(gap) \
+                or not GAP_BANDS.get(intent, (0, 0))[0] <= (gap or 0) <= GAP_BANDS.get(intent, (0, 0))[1]:
+            # last panel may end short; all others must sit in a band
+            if x is not panels[-1]:
+                result.fail("%s panel %s gap %r (%s) outside its band %s"
+                            % (label, pid, gap, intent, GAP_BANDS.get(intent)))
+        chars = x.get("characters") or []
+        sheets = " ".join(x.get("sheets_attached") or [])
+        for c in chars:
+            if c not in sheets:
+                result.fail("%s panel %s character %s has no sheet attached"
+                            % (label, pid, c))
+        bubbles = x.get("bubbles") or []
+        if len(bubbles) > 3:
+            result.fail("%s panel %s has %d bubbles; max 3" % (label, pid, len(bubbles)))
+        for b in bubbles:
+            bubble_types.add(b.get("type"))
+            if b.get("type") not in BUBBLE_TYPES:
+                result.fail("%s panel %s bubble type %r unknown" % (label, pid, b.get("type")))
+            if b.get("type") in WHITE_BUBBLES and b.get("placement") != "white":
+                result.fail("%s panel %s %s bubble must sit alone in white"
+                            % (label, pid, b.get("type")))
+            if (b.get("words") or 0) > 12 or (b.get("lines") or 0) > 4:
+                result.fail("%s panel %s bubble over 12 words / 4 lines; split with white" % (label, pid))
+            if not b.get("tail_target"):
+                result.fail("%s panel %s bubble has no tail_target" % (label, pid))
+        power = x.get("power")
+        if power and not (power.get("cost") and power.get("state_change")):
+            result.fail("%s panel %s power beat needs cost + state_change" % (label, pid))
+    bubble_total = sum(len(x.get("bubbles") or []) for x in panels)
+    if bubble_total >= 4 and len(bubble_types) < 3:
+        result.fail("%s uses only bubble type(s) %s; shape is emotion, "
+                    "use at least 3" % (label, sorted(str(t) for t in bubble_types)))
+    for i in range(len(panels) - 2):
+        a, b, c = panels[i:i + 3]
+        if a.get("type") == b.get("type") == c.get("type") and not b.get("repeat_intent"):
+            result.fail("%s panels %s-%s same type %s 3x in a row (stiff)"
+                        % (label, a.get("id"), c.get("id"), a.get("type")))
+        if a.get("shot") == b.get("shot") == c.get("shot") and a.get("shot") not in (None, "none"):
+            result.fail("%s panels %s-%s same shot %s 3x in a row (stiff framing)"
+                        % (label, a.get("id"), c.get("id"), a.get("shot")))
+        gaps = [x.get("gap_after_px") for x in (a, b, c)]
+        if len(set(gaps)) == 1:
+            result.fail("%s panels %s-%s equal gaps %s 3x in a row (uniform gutter)"
+                        % (label, a.get("id"), c.get("id"), gaps[0]))
+    _check_profile(plan, panels, result, label)
+    if len(result.failures) == before:
+        result.ok("%s form A-H anti-stiff (%d panels, %d types)"
+                  % (label, len(panels), len(set(types))))
+    return True
+
+
 def _check_metadata(series, result):
     before = len(result.failures)
     meta = _load_json(series / "metadata.json", result, "metadata")
@@ -243,6 +432,7 @@ def _check_division(series, meta, result):
         files.append(rel)
         if not (series / rel).is_file():
             result.fail("segment file does not exist: " + rel)
+    _check_form_plan(plan, result, "episode plan")
     if math_ok and total != summed:
         result.fail("division math: segment panels sum to %s but "
                     "total_panels is %s" % (summed, total))
@@ -585,6 +775,12 @@ def validate_series(series_dir):
     """Validate an episode folder, or a library folder (library.json)."""
     series = Path(series_dir)
     result = Result()
+    if series.is_file() and series.suffix == ".json":
+        plan = _load_json(series, result, "segment plan")
+        if plan is not None and not _check_form_plan(plan, result):
+            result.fail("segment plan has no panels_detail; plan panels "
+                        "before generating (see templates/segment-plan.json)")
+        return result
     if not series.is_dir():
         result.fail("series folder does not exist: %s" % series)
         return result

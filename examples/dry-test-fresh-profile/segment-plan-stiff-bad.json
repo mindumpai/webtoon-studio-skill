@@ -1,0 +1,174 @@
+{
+ "form_preset": "sqquishy-a-h",
+ "canvas": {
+  "w": 800,
+  "segment_h": 3200,
+  "page": "white"
+ },
+ "ending": "cliffhanger",
+ "hook": {
+  "panels": [
+   1,
+   3
+  ],
+  "image": "pair on rooftop",
+  "open_question": "what is in envelope?"
+ },
+ "cliffhanger": {
+  "panels": [
+   4,
+   4
+  ],
+  "unresolved": "envelope unopened",
+  "resolution": false
+ },
+ "title": "Stiff bad example (must FAIL): uniform grid, same framing",
+ "segments": [
+  {
+   "file": "webtoon/01.webp",
+   "beat": "rooftop talk",
+   "cause": "letter given",
+   "consequence": "none",
+   "panels": 4,
+   "panels_detail": [
+    {
+     "id": "P01",
+     "type": "C",
+     "w": 800,
+     "h": 800,
+     "gap_after_px": 60,
+     "gap_intent": "normal",
+     "shot": "medium",
+     "angle": "eye",
+     "subjects": 2,
+     "characters": [
+      "Girl",
+      "Boy"
+     ],
+     "sheets_attached": [
+      "Girl@v1",
+      "Boy@v1"
+     ],
+     "place_id": "market-lane",
+     "bubbles": [
+      {
+       "speaker": "Girl",
+       "type": "oval",
+       "text": "Do not open it tonight.",
+       "words": 5,
+       "lines": 1,
+       "w": 520,
+       "placement": "art",
+       "tail_target": "Girl"
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black"
+    },
+    {
+     "id": "P02",
+     "type": "C",
+     "w": 800,
+     "h": 800,
+     "gap_after_px": 60,
+     "gap_intent": "normal",
+     "shot": "medium",
+     "angle": "eye",
+     "subjects": 2,
+     "characters": [
+      "Girl",
+      "Boy"
+     ],
+     "sheets_attached": [
+      "Girl@v1",
+      "Boy@v1"
+     ],
+     "place_id": "market-lane",
+     "bubbles": [
+      {
+       "speaker": "Girl",
+       "type": "oval",
+       "text": "Do not open it tonight.",
+       "words": 5,
+       "lines": 1,
+       "w": 520,
+       "placement": "art",
+       "tail_target": "Girl"
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black"
+    },
+    {
+     "id": "P03",
+     "type": "C",
+     "w": 800,
+     "h": 800,
+     "gap_after_px": 60,
+     "gap_intent": "normal",
+     "shot": "medium",
+     "angle": "eye",
+     "subjects": 2,
+     "characters": [
+      "Girl",
+      "Boy"
+     ],
+     "sheets_attached": [
+      "Girl@v1",
+      "Boy@v1"
+     ],
+     "place_id": "market-lane",
+     "bubbles": [
+      {
+       "speaker": "Girl",
+       "type": "oval",
+       "text": "Do not open it tonight.",
+       "words": 5,
+       "lines": 1,
+       "w": 520,
+       "placement": "art",
+       "tail_target": "Girl"
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black"
+    },
+    {
+     "id": "P04",
+     "type": "C",
+     "w": 800,
+     "h": 800,
+     "gap_after_px": 60,
+     "gap_intent": "normal",
+     "shot": "medium",
+     "angle": "eye",
+     "subjects": 2,
+     "characters": [
+      "Girl",
+      "Boy"
+     ],
+     "sheets_attached": [
+      "Girl@v1",
+      "Boy@v1"
+     ],
+     "place_id": "market-lane",
+     "bubbles": [
+      {
+       "speaker": "Girl",
+       "type": "oval",
+       "text": "Do not open it tonight.",
+       "words": 5,
+       "lines": 1,
+       "w": 520,
+       "placement": "art",
+       "tail_target": "Girl"
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black"
+    }
+   ]
+  }
+ ],
+ "total_panels": 4
+}
