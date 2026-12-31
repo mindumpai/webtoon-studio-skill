@@ -1,7 +1,7 @@
 # Form grammar A-H and anti-stiff law (governing)
 
 This file governs panel geometry, spacing, bubbles and SFX. If another
-reference disagrees, this file wins. Preset name: `sqquishy-a-h`.
+reference disagrees, this file wins. Preset name: `a-h-scroll`.
 Canvas 800 wide, pure white page, one column, phone zoom, segment
 800x3200 unless intake locks another height in writing. One beat per
 phone screen; never two dialogue panels readable in one screen.

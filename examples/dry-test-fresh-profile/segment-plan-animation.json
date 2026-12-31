@@ -1,0 +1,419 @@
+{
+ "form_preset": "borderless-cinematic",
+ "canvas": {
+  "w": 800,
+  "segment_h": 3200,
+  "page": "white"
+ },
+ "ending": "cliffhanger",
+ "hook": {
+  "panels": [
+   1,
+   3
+  ],
+  "image": "a paper boat sails up a waterfall",
+  "open_question": "what wind carries paper against water?"
+ },
+ "cliffhanger": {
+  "panels": [
+   10,
+   11
+  ],
+  "unresolved": "can Pip reach the cloud dock before rain?",
+  "resolution": false
+ },
+ "title": "Paper Boat Storm (animation plan)",
+ "segments": [
+  {
+   "file": "webtoon/01.webp",
+   "beat": "Paper Boat Storm beat 1: a paper boat sails up a waterfall",
+   "cause": "what wind carries paper against water?",
+   "consequence": "Nia becomes the wind by letting go",
+   "panels": 3,
+   "panels_detail": [
+    {
+     "id": "P01",
+     "type": "A",
+     "w": 480,
+     "h": 140,
+     "gap_after_px": 420,
+     "gap_intent": "normal",
+     "shot": "wide",
+     "angle": "high",
+     "subjects": 0,
+     "characters": [],
+     "sheets_attached": [],
+     "place_id": "animation-place-1",
+     "bubbles": [],
+     "sfx": null,
+     "offset": "left",
+     "border": "thin-black"
+    },
+    {
+     "id": "P02",
+     "type": "D",
+     "w": 460,
+     "h": 420,
+     "gap_after_px": 180,
+     "gap_intent": "quick",
+     "shot": "detail",
+     "angle": "eye",
+     "subjects": 1,
+     "characters": [
+      "Pip"
+     ],
+     "sheets_attached": [
+      "Pip@v1"
+     ],
+     "place_id": "animation-place-1",
+     "bubbles": [],
+     "sfx": {
+      "text": "hum",
+      "placement": "in-art"
+     },
+     "offset": "right",
+     "border": "thin-black"
+    },
+    {
+     "id": "P03",
+     "type": "C",
+     "w": 800,
+     "h": 800,
+     "gap_after_px": 550,
+     "gap_intent": "normal",
+     "shot": "close",
+     "angle": "eye",
+     "subjects": 1,
+     "characters": [
+      "Pip"
+     ],
+     "sheets_attached": [
+      "Pip@v1"
+     ],
+     "place_id": "animation-place-1",
+     "bubbles": [
+      {
+       "speaker": "Pip",
+       "type": "spiky",
+       "text": "Paper cannot climb water.",
+       "words": 4,
+       "lines": 1,
+       "w": 520,
+       "placement": "white",
+       "tail_target": "Pip"
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black"
+    }
+   ]
+  },
+  {
+   "file": "webtoon/02.webp",
+   "beat": "Paper Boat Storm beat 2: Nia becomes the wind by letting go",
+   "cause": "what wind carries paper against water?",
+   "consequence": "Nia becomes the wind by letting go",
+   "panels": 3,
+   "panels_detail": [
+    {
+     "id": "P04",
+     "type": "H",
+     "w": 0,
+     "h": 0,
+     "gap_after_px": 300,
+     "gap_intent": "normal",
+     "shot": "none",
+     "angle": "none",
+     "subjects": 0,
+     "characters": [],
+     "sheets_attached": [],
+     "place_id": "animation-place-2",
+     "bubbles": [
+      {
+       "speaker": "Nia",
+       "type": "jagged",
+       "text": "Hold the sail.",
+       "words": 3,
+       "lines": 1,
+       "w": 520,
+       "placement": "white",
+       "tail_target": "none-overheard"
+      }
+     ],
+     "sfx": null
+    },
+    {
+     "id": "P05",
+     "type": "E",
+     "w": 640,
+     "h": 650,
+     "gap_after_px": 200,
+     "gap_intent": "quick",
+     "shot": "close",
+     "angle": "low",
+     "subjects": 1,
+     "characters": [
+      "Pip"
+     ],
+     "sheets_attached": [
+      "Pip@v1"
+     ],
+     "place_id": "animation-place-2",
+     "bubbles": [],
+     "sfx": null,
+     "border": "thin-black",
+     "tilt_deg": 4
+    },
+    {
+     "id": "P06",
+     "type": "D",
+     "w": 420,
+     "h": 380,
+     "gap_after_px": 600,
+     "gap_intent": "pause",
+     "shot": "detail",
+     "angle": "high",
+     "subjects": 1,
+     "characters": [
+      "Nia"
+     ],
+     "sheets_attached": [
+      "Nia@v1"
+     ],
+     "place_id": "animation-place-2",
+     "bubbles": [],
+     "sfx": {
+      "text": "hum",
+      "placement": "in-art"
+     },
+     "offset": "left",
+     "border": "thin-black"
+    }
+   ]
+  },
+  {
+   "file": "webtoon/03.webp",
+   "beat": "Paper Boat Storm beat 3: Nia becomes the wind by letting go",
+   "cause": "what wind carries paper against water?",
+   "consequence": "Nia becomes the wind by letting go",
+   "panels": 3,
+   "panels_detail": [
+    {
+     "id": "P07",
+     "type": "B",
+     "w": 620,
+     "h": 520,
+     "gap_after_px": 320,
+     "gap_intent": "normal",
+     "shot": "medium",
+     "angle": "eye",
+     "subjects": 2,
+     "characters": [
+      "Pip",
+      "Nia"
+     ],
+     "sheets_attached": [
+      "Pip@v1",
+      "Nia@v1"
+     ],
+     "place_id": "animation-place-3",
+     "bubbles": [],
+     "sfx": null,
+     "offset": "right",
+     "border": "thin-black"
+    },
+    {
+     "id": "P08",
+     "type": "C",
+     "w": 800,
+     "h": 900,
+     "gap_after_px": 180,
+     "gap_intent": "quick",
+     "shot": "medium",
+     "angle": "profile",
+     "subjects": 2,
+     "characters": [
+      "Pip",
+      "Nia"
+     ],
+     "sheets_attached": [
+      "Pip@v1",
+      "Nia@v1"
+     ],
+     "place_id": "animation-place-3",
+     "bubbles": [
+      {
+       "speaker": "Nia",
+       "type": "oval",
+       "text": "Rain is coming.",
+       "words": 3,
+       "lines": 1,
+       "w": 520,
+       "placement": "art",
+       "tail_target": "Nia"
+      },
+      {
+       "speaker": "Pip",
+       "type": "dotted",
+       "text": "Let go, Pip.",
+       "words": 3,
+       "lines": 1,
+       "w": 520,
+       "placement": "white",
+       "tail_target": "Pip"
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black"
+    },
+    {
+     "id": "P09",
+     "type": "G",
+     "w": 700,
+     "h": 700,
+     "gap_after_px": 550,
+     "gap_intent": "normal",
+     "shot": "close",
+     "angle": "eye",
+     "subjects": 1,
+     "characters": [
+      "Pip"
+     ],
+     "sheets_attached": [
+      "Pip@v1"
+     ],
+     "place_id": "animation-place-3",
+     "bubbles": [
+      {
+       "speaker": "Pip",
+       "type": "black-fuzzy",
+       "text": "We made the dock.",
+       "words": 4,
+       "lines": 1,
+       "w": 520,
+       "placement": "white",
+       "tail_target": "Pip"
+      }
+     ],
+     "sfx": null,
+     "border": "fade"
+    }
+   ]
+  },
+  {
+   "file": "webtoon/04.webp",
+   "beat": "Paper Boat Storm beat 4: Nia becomes the wind by letting go",
+   "cause": "what wind carries paper against water?",
+   "consequence": "Nia becomes the wind by letting go",
+   "panels": 2,
+   "panels_detail": [
+    {
+     "id": "P10",
+     "type": "F",
+     "w": 800,
+     "h": 1400,
+     "gap_after_px": 550,
+     "gap_intent": "pause",
+     "shot": "wide",
+     "angle": "low",
+     "subjects": 2,
+     "characters": [
+      "Pip",
+      "Nia"
+     ],
+     "sheets_attached": [
+      "Pip@v1",
+      "Nia@v1"
+     ],
+     "place_id": "animation-place-4",
+     "bubbles": [],
+     "sfx": null,
+     "border": "none",
+     "reveal_lower_pct": 40,
+     "power": {
+      "user": "Spirit",
+      "form": "rain canopy",
+      "cost": "one memory",
+      "state_change": "rain stops over market"
+     }
+    },
+    {
+     "id": "P11",
+     "type": "C",
+     "w": 800,
+     "h": 700,
+     "gap_after_px": 120,
+     "gap_intent": "quick",
+     "shot": "ecu",
+     "angle": "eye",
+     "subjects": 1,
+     "characters": [
+      "Pip",
+      "Nia"
+     ],
+     "sheets_attached": [
+      "Pip@v1",
+      "Nia@v1"
+     ],
+     "place_id": "animation-place-4",
+     "bubbles": [
+      {
+       "speaker": "Nia",
+       "type": "jagged",
+       "text": "Paper cannot climb water.",
+       "words": 4,
+       "lines": 1,
+       "w": 520,
+       "placement": "white",
+       "tail_target": "Nia"
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black"
+    }
+   ]
+  }
+ ],
+ "total_panels": 11,
+ "genre_profile": "animation",
+ "episode_job": {
+  "question": "can Pip reach the cloud dock before rain?",
+  "change": "Nia becomes the wind by letting go",
+  "ending_type": "emotional",
+  "recap_panels": 0
+ },
+ "setting_profile": "mythic",
+ "style_lock": "cel",
+ "medium": "animation",
+ "world_profile": {
+  "rules": [
+   "paper boats sail on remembered wind",
+   "rain dissolves paper"
+  ],
+  "cost": "each gust costs a memory",
+  "limits": "boat lasts one storm"
+ },
+ "source_ledger": [
+  {
+   "claim": "episode world rules are invented for this series",
+   "status": "invented-fiction"
+  },
+  {
+   "claim": "vertical scroll reads top to bottom on phones",
+   "status": "verified",
+   "source_url": "https://tips.clip-studio.com/en-us/articles/7417"
+  }
+ ],
+ "animation_shots": [
+  {
+   "duration_s": 2.5,
+   "action": "boat climbs waterfall, sail snaps",
+   "camera": "low tracking up"
+  },
+  {
+   "duration_s": 3,
+   "action": "rain chase, Nia lets go",
+   "camera": "wide pull back"
+  }
+ ]
+}

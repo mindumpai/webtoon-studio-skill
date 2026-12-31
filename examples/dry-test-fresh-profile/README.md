@@ -3,7 +3,7 @@
 Prompt given to a fresh profile: "Make a webtoon episode: a girl who
 repairs umbrellas meets a rain spirit at a night market."
 Expected behaviour from SKILL.md alone: run intake questions, confirm
-reference roles, lock form preset sqquishy-a-h, write segment plan,
+reference roles, lock form preset a-h-scroll, write segment plan,
 validate it, sample segment, then generate.
 
 - segment-plan-good.json: varied A-H form. Must PASS:

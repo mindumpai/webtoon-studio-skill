@@ -1,7 +1,7 @@
 # Continuity ledger: structure example
 
 ## Cast locks
-Lead Slime and Neighbour Slime, placeholder registry version 1. Sheet
+Lead Slime and Neighbour Slime, synthetic demo registry version 1. Sheet
 and registry win on conflict.
 
 ## Geography locks
@@ -9,7 +9,7 @@ Lane direction, doorway side, and marketplace direction fixed. Travel
 shown on the same route every episode.
 
 ## Prop locks
-Placeholder prop state chain recorded first seen to final state.
+synthetic demo prop state chain recorded first seen to final state.
 
 ## Time and light
 Morning light throughout this example; any change captioned in the gap,

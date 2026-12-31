@@ -24,8 +24,9 @@ that notice.
   c0d76d86cb571955cd6215d22f4826e743ea7dea. Its example images and
   Lumi character are not Apache-2.0 and are not included here. The adapted parts, and
   only these, are under Apache-2.0: the form/style/canvas locks in
-  SKILL.md, references/intake-story.md, references/episodes-division.md,
-  and references/reader-library.md. Changes: generalised from one
+  SKILL.md, references/intake-story.md, references/episodes-division.md, references/reader-library.md,
+  references/form-grammar-anti-stiff.md, references/generation-qc.md,
+  validator geometry tables, and segment-plan template shape. Changes: generalised from one
   project's form law into per-series parameters (bordered, borderless
   fade, or full-bleed mix), rewritten in plain words. No source text,
   code, art, or templates from either skill are included; the

@@ -11,7 +11,7 @@ cast, world, ending or style lock.
    [serial, cliffhanger ending]
 2. Audience and platform? Reading direction? [phone scroll, L-to-R]
 3. Episode length? [standard 40-60 panels; long drama 66-76]
-4. Form preset? [sqquishy-a-h, references/form-grammar-anti-stiff.md]
+4. Form preset? [a-h-scroll, references/form-grammar-anti-stiff.md]
 5. Style: flat clean manhwa or painterly? Palette, line, forbidden
    drift? [flat, one cel shadow, no painterly/glossy drift]
 6. Cast: existing character sheets, or design new? Names, ages/kinds,

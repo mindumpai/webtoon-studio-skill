@@ -1,6 +1,6 @@
-# Character sheet: Lead Slime (placeholder)
+# Character sheet: Lead Slime (synthetic demo)
 
-Status: locked (example). Version: 1. Placeholder only; the real cast
+Status: locked (example). Version: 1. synthetic demo only; the real cast
 sheet would carry turnaround, expressions, poses including grown-limb
 and weakened forms, palette values, drift panel, and the verbatim
 identity block from the registry.

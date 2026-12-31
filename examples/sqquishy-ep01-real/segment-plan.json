@@ -1,5 +1,5 @@
 {
- "form_preset": "sqquishy-a-h",
+ "form_preset": "a-h-scroll",
  "canvas": {
   "w": 800,
   "segment_h": 3200,
@@ -11,24 +11,24 @@
    1,
    3
   ],
-  "image": "CORE water low, one cup ration",
-  "open_question": "who goes without water?"
+  "image": "CORE waterline below last notch",
+  "open_question": "who pays for Lumi water?"
  },
  "cliffhanger": {
   "panels": [
    10,
    11
   ],
-  "unresolved": "tell town or hide nano voice, vote",
+  "unresolved": "sell a memory or refuse",
   "resolution": false
  },
- "title": "Sqquishy Folk Ep01 One Drop (real episode, plan shape excerpt)",
+ "title": "Sqquishy Folk Ep01 excerpt plan (reconstructed, 4 of 28 segments)",
  "segments": [
   {
    "file": "webtoon/01.webp",
-   "beat": "hook: CORE low, ration morning",
-   "cause": "waterline drops",
-   "consequence": "Lumi gives her cup away",
+   "beat": "CORE ration falls, Lumi dries, jar price named",
+   "cause": "water ration cut",
+   "consequence": "Kiro must choose a price",
    "panels": 3,
    "panels_detail": [
     {
@@ -43,7 +43,7 @@
      "subjects": 0,
      "characters": [],
      "sheets_attached": [],
-     "place_id": "sqquishy-town",
+     "place_id": "core-market",
      "bubbles": [],
      "sfx": null,
      "offset": "left",
@@ -60,12 +60,12 @@
      "angle": "eye",
      "subjects": 1,
      "characters": [
-      "Kiro"
+      "Lumi"
      ],
      "sheets_attached": [
-      "Kiro@v1"
+      "Lumi@v5"
      ],
-     "place_id": "sqquishy-town",
+     "place_id": "core-market",
      "bubbles": [],
      "sfx": {
       "text": "tok",
@@ -85,22 +85,24 @@
      "angle": "eye",
      "subjects": 1,
      "characters": [
-      "Kiro"
+      "Lumi",
+      "Veno"
      ],
      "sheets_attached": [
-      "Kiro@v1"
+      "Lumi@v5",
+      "Veno@v5"
      ],
-     "place_id": "sqquishy-town",
+     "place_id": "core-market",
      "bubbles": [
       {
-       "speaker": "Kiro",
+       "speaker": "Veno",
        "type": "spiky",
-       "text": "Rain does not fall up.",
-       "words": 5,
+       "text": "The CORE is dropping.",
+       "words": 4,
        "lines": 1,
        "w": 520,
        "placement": "white",
-       "tail_target": "Kiro"
+       "tail_target": "Veno"
       }
      ],
      "sfx": null,
@@ -110,9 +112,9 @@
   },
   {
    "file": "webtoon/02.webp",
-   "beat": "overheard spirit, tilted shock, torn umbrella detail",
-   "cause": "voice from alley",
-   "consequence": "Kiro follows sound",
+   "beat": "CORE ration falls, Lumi dries, jar price named",
+   "cause": "water ration cut",
+   "consequence": "Kiro must choose a price",
    "panels": 3,
    "panels_detail": [
     {
@@ -127,12 +129,12 @@
      "subjects": 0,
      "characters": [],
      "sheets_attached": [],
-     "place_id": "sqquishy-town",
+     "place_id": "core-market",
      "bubbles": [
       {
-       "speaker": "Lumi",
+       "speaker": "Veno",
        "type": "jagged",
-       "text": "One cup each.",
+       "text": "Lumi is drying.",
        "words": 3,
        "lines": 1,
        "w": 520,
@@ -153,12 +155,12 @@
      "angle": "low",
      "subjects": 1,
      "characters": [
-      "Kiro"
+      "Lumi"
      ],
      "sheets_attached": [
-      "Kiro@v1"
+      "Lumi@v5"
      ],
-     "place_id": "sqquishy-town",
+     "place_id": "core-market",
      "bubbles": [],
      "sfx": null,
      "border": "thin-black",
@@ -178,9 +180,9 @@
       "Lumi"
      ],
      "sheets_attached": [
-      "Lumi@v1"
+      "Lumi@v5"
      ],
-     "place_id": "sqquishy-town",
+     "place_id": "core-market",
      "bubbles": [],
      "sfx": {
       "text": "rip",
@@ -193,9 +195,9 @@
   },
   {
    "file": "webtoon/03.webp",
-   "beat": "inset alley, bargain dialogue, memory fade",
-   "cause": "spirit shows torn canopy",
-   "consequence": "price named: one memory",
+   "beat": "CORE ration falls, Lumi dries, jar price named",
+   "cause": "water ration cut",
+   "consequence": "Kiro must choose a price",
    "panels": 3,
    "panels_detail": [
     {
@@ -209,14 +211,14 @@
      "angle": "eye",
      "subjects": 2,
      "characters": [
-      "Kiro",
+      "Lumi",
       "Lumi"
      ],
      "sheets_attached": [
-      "Kiro@v1",
-      "Lumi@v1"
+      "Lumi@v5",
+      "Lumi@v5"
      ],
-     "place_id": "alley",
+     "place_id": "core-market",
      "bubbles": [],
      "sfx": null,
      "offset": "right",
@@ -233,34 +235,36 @@
      "angle": "profile",
      "subjects": 2,
      "characters": [
-      "Kiro",
-      "Lumi"
+      "Lumi",
+      "Lumi",
+      "Veno"
      ],
      "sheets_attached": [
-      "Kiro@v1",
-      "Lumi@v1"
+      "Lumi@v5",
+      "Lumi@v5",
+      "Veno@v5"
      ],
-     "place_id": "alley",
+     "place_id": "core-market",
      "bubbles": [
       {
-       "speaker": "Lumi",
+       "speaker": "Veno",
        "type": "oval",
-       "text": "One memory. Then dry streets.",
-       "words": 5,
+       "text": "One memory. That is the price.",
+       "words": 6,
        "lines": 1,
        "w": 520,
        "placement": "art",
-       "tail_target": "Lumi"
+       "tail_target": "Veno"
       },
       {
-       "speaker": "Kiro",
+       "speaker": "Veno",
        "type": "dotted",
-       "text": "Which memory?",
-       "words": 2,
+       "text": "Not her laugh.",
+       "words": 3,
        "lines": 1,
        "w": 520,
        "placement": "white",
-       "tail_target": "Kiro"
+       "tail_target": "Veno"
       }
      ],
      "sfx": null,
@@ -277,22 +281,24 @@
      "angle": "eye",
      "subjects": 1,
      "characters": [
-      "Kiro"
+      "Lumi",
+      "Veno"
      ],
      "sheets_attached": [
-      "Kiro@v1"
+      "Lumi@v5",
+      "Veno@v5"
      ],
-     "place_id": "memory-rain",
+     "place_id": "core-market",
      "bubbles": [
       {
-       "speaker": "Kiro",
+       "speaker": "Veno",
        "type": "black-fuzzy",
-       "text": "Not the last rainy day with her.",
-       "words": 7,
+       "text": "Then find another way.",
+       "words": 4,
        "lines": 1,
        "w": 520,
        "placement": "white",
-       "tail_target": "Kiro"
+       "tail_target": "Veno"
       }
      ],
      "sfx": null,
@@ -302,9 +308,9 @@
   },
   {
    "file": "webtoon/04.webp",
-   "beat": "tall peak spirit reveal, cliffhanger choice",
-   "cause": "canopy opens over market",
-   "consequence": "Kiro must choose, unresolved",
+   "beat": "CORE ration falls, Lumi dries, jar price named",
+   "cause": "water ration cut",
+   "consequence": "Kiro must choose a price",
    "panels": 2,
    "panels_detail": [
     {
@@ -318,14 +324,14 @@
      "angle": "low",
      "subjects": 2,
      "characters": [
-      "Kiro",
+      "Lumi",
       "Lumi"
      ],
      "sheets_attached": [
-      "Kiro@v1",
-      "Lumi@v1"
+      "Lumi@v5",
+      "Lumi@v5"
      ],
-     "place_id": "sqquishy-town",
+     "place_id": "core-market",
      "bubbles": [],
      "sfx": null,
      "border": "none",
@@ -348,22 +354,26 @@
      "angle": "eye",
      "subjects": 1,
      "characters": [
-      "Kiro"
+      "Lumi",
+      "Lumi",
+      "Veno"
      ],
      "sheets_attached": [
-      "Kiro@v1"
+      "Lumi@v5",
+      "Lumi@v5",
+      "Veno@v5"
      ],
-     "place_id": "sqquishy-town",
+     "place_id": "core-market",
      "bubbles": [
       {
-       "speaker": "Lumi",
+       "speaker": "Veno",
        "type": "jagged",
-       "text": "Choose before the bell ends.",
-       "words": 5,
+       "text": "The CORE is dropping.",
+       "words": 4,
        "lines": 1,
        "w": 520,
        "placement": "white",
-       "tail_target": "Lumi"
+       "tail_target": "Veno"
       }
      ],
      "sfx": null,

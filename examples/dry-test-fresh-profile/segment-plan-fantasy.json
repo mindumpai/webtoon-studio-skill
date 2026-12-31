@@ -1,0 +1,407 @@
+{
+ "form_preset": "a-h-scroll",
+ "canvas": {
+  "w": 800,
+  "segment_h": 3200,
+  "page": "white"
+ },
+ "ending": "cliffhanger",
+ "hook": {
+  "panels": [
+   1,
+   3
+  ],
+  "image": "a bronze bell rings under solid rock",
+  "open_question": "who is ringing from inside the mountain?"
+ },
+ "cliffhanger": {
+  "panels": [
+   10,
+   11
+  ],
+  "unresolved": "can Sera free the bell without waking what guards it?",
+  "resolution": false
+ },
+ "title": "The Bell Under the Mountain (fantasy plan)",
+ "segments": [
+  {
+   "file": "webtoon/01.webp",
+   "beat": "The Bell Under the Mountain beat 1: a bronze bell rings under solid rock",
+   "cause": "who is ringing from inside the mountain?",
+   "consequence": "Sera trades her shadow for one toll",
+   "panels": 3,
+   "panels_detail": [
+    {
+     "id": "P01",
+     "type": "A",
+     "w": 480,
+     "h": 140,
+     "gap_after_px": 420,
+     "gap_intent": "normal",
+     "shot": "wide",
+     "angle": "high",
+     "subjects": 0,
+     "characters": [],
+     "sheets_attached": [],
+     "place_id": "fantasy-place-1",
+     "bubbles": [],
+     "sfx": null,
+     "offset": "left",
+     "border": "thin-black"
+    },
+    {
+     "id": "P02",
+     "type": "D",
+     "w": 460,
+     "h": 420,
+     "gap_after_px": 180,
+     "gap_intent": "quick",
+     "shot": "detail",
+     "angle": "eye",
+     "subjects": 1,
+     "characters": [
+      "Sera"
+     ],
+     "sheets_attached": [
+      "Sera@v1"
+     ],
+     "place_id": "fantasy-place-1",
+     "bubbles": [],
+     "sfx": {
+      "text": "hum",
+      "placement": "in-art"
+     },
+     "offset": "right",
+     "border": "thin-black"
+    },
+    {
+     "id": "P03",
+     "type": "C",
+     "w": 800,
+     "h": 800,
+     "gap_after_px": 550,
+     "gap_intent": "normal",
+     "shot": "close",
+     "angle": "eye",
+     "subjects": 1,
+     "characters": [
+      "Sera"
+     ],
+     "sheets_attached": [
+      "Sera@v1"
+     ],
+     "place_id": "fantasy-place-1",
+     "bubbles": [
+      {
+       "speaker": "Sera",
+       "type": "spiky",
+       "text": "Stone does not ring.",
+       "words": 4,
+       "lines": 1,
+       "w": 520,
+       "placement": "white",
+       "tail_target": "Sera"
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black"
+    }
+   ]
+  },
+  {
+   "file": "webtoon/02.webp",
+   "beat": "The Bell Under the Mountain beat 2: Sera trades her shadow for one toll",
+   "cause": "who is ringing from inside the mountain?",
+   "consequence": "Sera trades her shadow for one toll",
+   "panels": 3,
+   "panels_detail": [
+    {
+     "id": "P04",
+     "type": "H",
+     "w": 0,
+     "h": 0,
+     "gap_after_px": 300,
+     "gap_intent": "normal",
+     "shot": "none",
+     "angle": "none",
+     "subjects": 0,
+     "characters": [],
+     "sheets_attached": [],
+     "place_id": "fantasy-place-2",
+     "bubbles": [
+      {
+       "speaker": "Bram",
+       "type": "jagged",
+       "text": "Then something knocks back.",
+       "words": 4,
+       "lines": 1,
+       "w": 520,
+       "placement": "white",
+       "tail_target": "none-overheard"
+      }
+     ],
+     "sfx": null
+    },
+    {
+     "id": "P05",
+     "type": "E",
+     "w": 640,
+     "h": 650,
+     "gap_after_px": 200,
+     "gap_intent": "quick",
+     "shot": "close",
+     "angle": "low",
+     "subjects": 1,
+     "characters": [
+      "Sera"
+     ],
+     "sheets_attached": [
+      "Sera@v1"
+     ],
+     "place_id": "fantasy-place-2",
+     "bubbles": [],
+     "sfx": null,
+     "border": "thin-black",
+     "tilt_deg": 4
+    },
+    {
+     "id": "P06",
+     "type": "D",
+     "w": 420,
+     "h": 380,
+     "gap_after_px": 600,
+     "gap_intent": "pause",
+     "shot": "detail",
+     "angle": "high",
+     "subjects": 1,
+     "characters": [
+      "Bram"
+     ],
+     "sheets_attached": [
+      "Bram@v1"
+     ],
+     "place_id": "fantasy-place-2",
+     "bubbles": [],
+     "sfx": {
+      "text": "hum",
+      "placement": "in-art"
+     },
+     "offset": "left",
+     "border": "thin-black"
+    }
+   ]
+  },
+  {
+   "file": "webtoon/03.webp",
+   "beat": "The Bell Under the Mountain beat 3: Sera trades her shadow for one toll",
+   "cause": "who is ringing from inside the mountain?",
+   "consequence": "Sera trades her shadow for one toll",
+   "panels": 3,
+   "panels_detail": [
+    {
+     "id": "P07",
+     "type": "B",
+     "w": 620,
+     "h": 520,
+     "gap_after_px": 320,
+     "gap_intent": "normal",
+     "shot": "medium",
+     "angle": "eye",
+     "subjects": 2,
+     "characters": [
+      "Sera",
+      "Bram"
+     ],
+     "sheets_attached": [
+      "Sera@v1",
+      "Bram@v1"
+     ],
+     "place_id": "fantasy-place-3",
+     "bubbles": [],
+     "sfx": null,
+     "offset": "right",
+     "border": "thin-black"
+    },
+    {
+     "id": "P08",
+     "type": "C",
+     "w": 800,
+     "h": 900,
+     "gap_after_px": 180,
+     "gap_intent": "quick",
+     "shot": "medium",
+     "angle": "profile",
+     "subjects": 2,
+     "characters": [
+      "Sera",
+      "Bram"
+     ],
+     "sheets_attached": [
+      "Sera@v1",
+      "Bram@v1"
+     ],
+     "place_id": "fantasy-place-3",
+     "bubbles": [
+      {
+       "speaker": "Bram",
+       "type": "oval",
+       "text": "One toll. No more.",
+       "words": 4,
+       "lines": 1,
+       "w": 520,
+       "placement": "art",
+       "tail_target": "Bram"
+      },
+      {
+       "speaker": "Sera",
+       "type": "dotted",
+       "text": "Your shadow stays here.",
+       "words": 4,
+       "lines": 1,
+       "w": 520,
+       "placement": "white",
+       "tail_target": "Sera"
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black"
+    },
+    {
+     "id": "P09",
+     "type": "G",
+     "w": 700,
+     "h": 700,
+     "gap_after_px": 550,
+     "gap_intent": "normal",
+     "shot": "close",
+     "angle": "eye",
+     "subjects": 1,
+     "characters": [
+      "Sera"
+     ],
+     "sheets_attached": [
+      "Sera@v1"
+     ],
+     "place_id": "fantasy-place-3",
+     "bubbles": [
+      {
+       "speaker": "Sera",
+       "type": "black-fuzzy",
+       "text": "Take it. Ring once.",
+       "words": 4,
+       "lines": 1,
+       "w": 520,
+       "placement": "white",
+       "tail_target": "Sera"
+      }
+     ],
+     "sfx": null,
+     "border": "fade"
+    }
+   ]
+  },
+  {
+   "file": "webtoon/04.webp",
+   "beat": "The Bell Under the Mountain beat 4: Sera trades her shadow for one toll",
+   "cause": "who is ringing from inside the mountain?",
+   "consequence": "Sera trades her shadow for one toll",
+   "panels": 2,
+   "panels_detail": [
+    {
+     "id": "P10",
+     "type": "F",
+     "w": 800,
+     "h": 1400,
+     "gap_after_px": 550,
+     "gap_intent": "pause",
+     "shot": "wide",
+     "angle": "low",
+     "subjects": 2,
+     "characters": [
+      "Sera",
+      "Bram"
+     ],
+     "sheets_attached": [
+      "Sera@v1",
+      "Bram@v1"
+     ],
+     "place_id": "fantasy-place-4",
+     "bubbles": [],
+     "sfx": null,
+     "border": "none",
+     "reveal_lower_pct": 40,
+     "power": {
+      "user": "Spirit",
+      "form": "rain canopy",
+      "cost": "one memory",
+      "state_change": "rain stops over market"
+     }
+    },
+    {
+     "id": "P11",
+     "type": "C",
+     "w": 800,
+     "h": 700,
+     "gap_after_px": 120,
+     "gap_intent": "quick",
+     "shot": "ecu",
+     "angle": "eye",
+     "subjects": 1,
+     "characters": [
+      "Sera",
+      "Bram"
+     ],
+     "sheets_attached": [
+      "Sera@v1",
+      "Bram@v1"
+     ],
+     "place_id": "fantasy-place-4",
+     "bubbles": [
+      {
+       "speaker": "Bram",
+       "type": "jagged",
+       "text": "Stone does not ring.",
+       "words": 4,
+       "lines": 1,
+       "w": 520,
+       "placement": "white",
+       "tail_target": "Bram"
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black"
+    }
+   ]
+  }
+ ],
+ "total_panels": 11,
+ "genre_profile": "fantasy",
+ "episode_job": {
+  "question": "can Sera free the bell without waking what guards it?",
+  "change": "Sera trades her shadow for one toll",
+  "ending_type": "danger",
+  "recap_panels": 0
+ },
+ "setting_profile": "fantasy",
+ "style_lock": "painterly",
+ "medium": "scroll",
+ "world_profile": {
+  "rules": [
+   "bells store one memory per toll",
+   "shadowless cannot cross running water"
+  ],
+  "cost": "each toll costs a memory",
+  "limits": "one toll per bell per day"
+ },
+ "source_ledger": [
+  {
+   "claim": "episode world rules are invented for this series",
+   "status": "invented-fiction"
+  },
+  {
+   "claim": "vertical scroll reads top to bottom on phones",
+   "status": "verified",
+   "source_url": "https://tips.clip-studio.com/en-us/articles/7417"
+  }
+ ]
+}

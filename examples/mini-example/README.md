@@ -1,7 +1,7 @@
 # Example: The Last Ferry Bell
 
 A tiny original story written for this repo, showing every file a
-series folder needs. Segment images are simple placeholders so the
+series folder needs. Segment images are simple synthetic demos so the
 structure validates end to end; a real series replaces them with art.
 
 Story in one line: the last ferry of the season leaves at dusk, and the

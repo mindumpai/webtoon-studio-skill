@@ -1,7 +1,7 @@
 # Intake: Sqquishy Folk (structure example)
 
 Rights status: structure example only; no project art, text, cast, or
-designs copied. Placeholder names and beats throughout.
+designs copied. synthetic demo names and beats throughout.
 
 Locks shown: audience general; reading left-to-right; form borderless
 fade-to-white, no panel overlap; style clean flat with soft material

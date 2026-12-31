@@ -98,7 +98,7 @@ most here.
 ## Episode job (every profile, validator-checked when present)
 
 Segment plan carries:
-- `genre_profile`: romance|action|comedy|horror|drama|slice
+- `genre_profile`: romance|action|comedy|horror|drama|slice|fantasy|sci-fi|anime|animation|thriller|mystery (see genre-world-profiles.md for setting/style/medium axes)
 - `episode_job`: {question, change, ending_type, recap_panels}
   question = what reader asks all episode; change = information,
   relationship, cost, or decision that is different at the end

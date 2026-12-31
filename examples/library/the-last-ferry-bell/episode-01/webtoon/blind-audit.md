@@ -9,5 +9,5 @@ breaking; final panel is the still bell.
 
 Reader-understanding result: pass. Who, where, want, cause, and
 consequence all clear without guessing. Criteria 3 of 3 segments pass.
-Quality checks pass on placeholder art structure. Verdict: PASS.
+Quality checks pass on synthetic demo art structure. Verdict: PASS.
 Must-fix list: none. Reaudit: not needed for the demo.

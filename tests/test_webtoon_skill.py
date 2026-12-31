@@ -475,10 +475,6 @@ class LicencePaperwork(unittest.TestCase):
                           (REPO / rel).read_text().lower(), rel)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class AntiStiffFormPlan(unittest.TestCase):
     """Uniform grid must FAIL; varied A-H plan must PASS."""
     def _run(self, name):
@@ -502,3 +498,43 @@ class AntiStiffFormPlan(unittest.TestCase):
         self.assertEqual(r.returncode, 1, r.stdout)
         for word in ("uniform", "same shot", "bubble"):
             self.assertIn(word, r.stdout)
+
+
+class GateEnforcement(unittest.TestCase):
+    """Igris/Brook: validator is a gate, not a suggestion."""
+    def _plan(self, name):
+        import subprocess
+        return subprocess.run([sys.executable, str(REPO/"scripts"/"validate.py"),
+            str(REPO/"examples"/"dry-test-fresh-profile"/name)],
+            capture_output=True, text=True)
+    def test_fresh_genre_plans_pass(self):
+        for g in ("fantasy","sci-fi","action","anime","animation"):
+            r=self._plan(f"segment-plan-{g}.json")
+            self.assertEqual(r.returncode,0,r.stdout)
+            self.assertIn("PLAN PASS",r.stdout)
+    def test_published_unaudited_fails(self):
+        import tempfile, shutil, json
+        with tempfile.TemporaryDirectory() as tmp:
+            series=Path(tmp)/"s"; shutil.copytree(MINI,series)
+            mp=series/"metadata.json"; m=json.loads(mp.read_text())
+            m.pop("structure_demo",None); m["publish_status"]="published"
+            m["audit_status"]="not audited"; mp.write_text(json.dumps(m))
+            fails="\n".join(validate_series(series).failures)
+            self.assertIn("publish gate",fails)
+    def test_no_segment_plan_fails_unless_demo(self):
+        import tempfile, shutil, json
+        with tempfile.TemporaryDirectory() as tmp:
+            series=Path(tmp)/"s"; shutil.copytree(MINI,series)
+            mp=series/"metadata.json"; m=json.loads(mp.read_text())
+            m.pop("structure_demo",None); mp.write_text(json.dumps(m))
+            self.assertIn("STOP gate","\n".join(validate_series(series).failures))
+    def test_scaffold_creates_segment_plan(self):
+        from scaffold_series import scaffold
+        with tempfile.TemporaryDirectory() as tmp:
+            target=Path(tmp)/"ep"; scaffold(target,title="My Series")
+            self.assertTrue((target/"segment-plan.json").is_file())
+            self.assertTrue((target/"script"/"source-ledger.md").is_file())
+
+
+if __name__ == "__main__":
+    unittest.main()
