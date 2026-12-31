@@ -1,19 +1,54 @@
 {
   "registry_version": 1,
+  "note": "CHARACTER SHEETS FIRST: detailed sheet for EVERY character in the shared series workspace (characters/sheets/) before episode/panel generation; reuse across all episodes, never copy per episode, pin versions in episode metadata (character_registry + character_registry_version + character_versions). Sheet first, registry row second, panels third. Canonical schema (same shape as the characters[] list in templates/segment-plan.json; scripts/validate.py is the checker): every main character (main: true) also carries reference_pack{} with anchors into characters/references/<slug>/reference-pack.md (front/side/back/three_quarter/close_face/full_body) plus expressions (>=6), poses_actions (>=3), outfit_variants, signature_details, do_drift, dont_drift. The pack is a selection pool, not an attachment bundle: per generation attach only the minimal sufficient reference_selection (one matching reference per in-frame character at the needed angle/expression, the shown place view, relevant props; why each; cap min(6, in-frame + 3); never dump-all, never attach off-screen characters).",
   "characters": [
     {
-      "identity_block": "TODO verbatim identity block, copied exactly into every prompt",
       "name": "EXAMPLE Name",
+      "main": true,
+      "role": "lead / support / mentioned-only",
+      "sheet": "characters/sheets/EXAMPLE-character.md",
+      "identity_block": "TODO verbatim identity block, copied exactly into every prompt",
       "palette": [
         "#000000",
         "#ffffff"
       ],
-      "role": "lead / support / mentioned-only",
-      "sheet": "characters/sheets/EXAMPLE-character.md",
+      "voice": "TODO locked voice description or sample path",
       "status": "proposed / locked / superseded",
       "version": 1,
-      "voice": "TODO locked voice description or sample path"
+      "reference_pack": {
+        "front": "characters/references/EXAMPLE-character/reference-pack.md#front",
+        "side": "characters/references/EXAMPLE-character/reference-pack.md#side",
+        "back": "characters/references/EXAMPLE-character/reference-pack.md#back",
+        "three_quarter": "characters/references/EXAMPLE-character/reference-pack.md#three-quarter",
+        "close_face": "characters/references/EXAMPLE-character/reference-pack.md#close-face",
+        "full_body": "characters/references/EXAMPLE-character/reference-pack.md#full-body",
+        "expressions": [
+          "TODO neutral",
+          "TODO joy",
+          "TODO anger",
+          "TODO grief",
+          "TODO shock",
+          "TODO fear"
+        ],
+        "poses_actions": [
+          "TODO idle",
+          "TODO signature action",
+          "TODO weakened"
+        ],
+        "scale_vs_others": "TODO scale vs the rest of the cast",
+        "outfit_variants": [
+          "TODO locked outfit"
+        ],
+        "signature_details": [
+          "TODO signature detail"
+        ],
+        "do_drift": [
+          "TODO allowed variation"
+        ],
+        "dont_drift": [
+          "TODO forbidden drift"
+        ]
+      }
     }
-  ],
-  "note": "CHARACTER SHEETS FIRST: detailed sheet for EVERY character in the shared series workspace before episode/panel generation; reuse across all episodes, pin versions in episode metadata. Sheet first, registry row second, panels third."
+  ]
 }

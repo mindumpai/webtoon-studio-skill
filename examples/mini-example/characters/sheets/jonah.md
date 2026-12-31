@@ -33,6 +33,11 @@ Jonah, adult man, slight and quick, rust-red scarf, patched brown satchel held w
 - Construction notes: height and mass against the size anchor, drift bans.
 - Cast lineup at true scale with phone-shrink and grayscale versions.
 
+- v1: locked for reuse across all episodes. Per generation,
+  select only the minimal sufficient reference for this character
+  when in frame (needed angle/expression; why recorded, cap
+  held); never attach the whole pack, never when off-screen.
+  Change = new version + registry bump, keep v1.
 ## Checks
 
 - Black-silhouette naming test passed against the whole cast lineup.

@@ -1,0 +1,1269 @@
+{
+ "form_preset": "sqquishy-a-h",
+ "canvas": {
+  "w": 800,
+  "segment_h": 3200,
+  "page": "white"
+ },
+ "ending": "cliffhanger",
+ "hook": {
+  "panels": [
+   1,
+   3
+  ],
+  "image": "torn umbrella drips upward",
+  "open_question": "why does the rain fall up?"
+ },
+ "cliffhanger": {
+  "panels": [
+   10,
+   11
+  ],
+  "unresolved": "spirit offers to stop the rain for one memory",
+  "resolution": false
+ },
+ "title": "Place and character reference consistency (bad reference plan)",
+ "segments": [
+  {
+   "file": "webtoon/01.webp",
+   "beat": "hook: rain falls upward over night market",
+   "cause": "storm bell rings",
+   "consequence": "Mina sees impossible drip",
+   "panels": 3,
+   "panels_detail": [
+    {
+     "id": "P01",
+     "type": "A",
+     "w": 480,
+     "h": 140,
+     "gap_after_px": 420,
+     "gap_intent": "normal",
+     "shot": "wide",
+     "angle": "high",
+     "subjects": 0,
+     "characters": [],
+     "sheets_attached": [],
+     "place_id": "market-lane",
+     "bubbles": [],
+     "sfx": null,
+     "offset": "left",
+     "border": "thin-black",
+     "situation": "hook: rain falls upward over night market (wide shot)",
+     "background_elements": [
+      {
+       "element": "market stalls",
+       "relevance": "shows the closing market Mina is crossing and anchors the lane layout"
+      },
+      {
+       "element": "storm bell",
+       "relevance": "the bell whose ringing starts the upward rain; it must be visible before it matters"
+      }
+     ],
+     "place_state": {
+      "time": "night",
+      "weather": "dry before the storm",
+      "damage": "none",
+      "props": [
+       "market stalls",
+       "storm bell"
+      ],
+      "crowd": "market crowd thinning for the night",
+      "layout": "stalls both sides, bell at the far end, lane entrance behind camera"
+     },
+     "place_reference_attached": "market-lane@v1",
+     "character_references_attached": [],
+     "reference_selection": [
+      {
+       "ref": "market-lane@v1#exterior-night",
+       "kind": "place",
+       "subject": "market-lane",
+       "view": "exterior-night",
+       "why": "the night exterior view shown in this shot"
+      },
+      {
+       "ref": "market-lane#market stalls",
+       "kind": "prop",
+       "subject": "market stalls",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: market stalls"
+      }
+     ]
+    },
+    {
+     "id": "P02",
+     "type": "D",
+     "w": 460,
+     "h": 420,
+     "gap_after_px": 180,
+     "gap_intent": "quick",
+     "shot": "detail",
+     "angle": "eye",
+     "subjects": 1,
+     "characters": [
+      "Mina"
+     ],
+     "sheets_attached": [
+      "Mina@v1"
+     ],
+     "place_id": "market-lane",
+     "bubbles": [],
+     "sfx": {
+      "text": "tok",
+      "placement": "in-art"
+     },
+     "offset": "right",
+     "border": "thin-black",
+     "background_elements": [
+      {
+       "element": "market stalls",
+       "relevance": "shows the closing market Mina is crossing and anchors the lane layout"
+      },
+      {
+       "element": "storm bell",
+       "relevance": "the bell whose ringing starts the upward rain; it must be visible before it matters"
+      }
+     ],
+     "place_state": {
+      "time": "night",
+      "weather": "dry before the storm",
+      "damage": "none",
+      "props": [
+       "market stalls",
+       "storm bell"
+      ],
+      "crowd": "market crowd thinning for the night",
+      "layout": "stalls both sides, bell at the far end, lane entrance behind camera"
+     },
+     "place_reference_attached": "market-lane@v1",
+     "character_references_attached": [
+      "Mina@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Mina@v1#three-quarter",
+       "kind": "character",
+       "subject": "Mina",
+       "view": "three-quarter",
+       "why": "Mina in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "market-lane@v1#exterior-night",
+       "kind": "place",
+       "subject": "market-lane",
+       "view": "exterior-night",
+       "why": "the night exterior view shown in this shot"
+      },
+      {
+       "ref": "market-lane#market stalls",
+       "kind": "prop",
+       "subject": "market stalls",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: market stalls"
+      }
+     ]
+    },
+    {
+     "id": "P03",
+     "type": "C",
+     "w": 800,
+     "h": 800,
+     "gap_after_px": 550,
+     "gap_intent": "normal",
+     "shot": "close",
+     "angle": "eye",
+     "subjects": 1,
+     "characters": [
+      "Mina"
+     ],
+     "sheets_attached": [
+      "Mina@v1"
+     ],
+     "place_id": "market-lane",
+     "bubbles": [
+      {
+       "speaker": "Mina",
+       "type": "spiky",
+       "text": "Rain does not fall up.",
+       "words": 5,
+       "lines": 1,
+       "w": 520,
+       "placement": "white",
+       "tail_target": "Mina",
+       "reading_order": 1
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black",
+     "situation": "hook: rain falls upward over night market (close shot)",
+     "background_elements": [
+      {
+       "element": "market stalls",
+       "relevance": "irrelevant"
+      },
+      {
+       "element": "storm bell",
+       "relevance": "the bell whose ringing starts the upward rain; it must be visible before it matters"
+      }
+     ],
+     "place_state": {
+      "time": "night",
+      "weather": "dry before the storm",
+      "damage": "none",
+      "props": [
+       "market stalls",
+       "storm bell"
+      ],
+      "crowd": "market crowd thinning for the night",
+      "layout": "stalls both sides, bell at the far end, lane entrance behind camera"
+     },
+     "place_reference_attached": "market-lane@v1",
+     "character_references_attached": [
+      "Mina@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Mina@v1#three-quarter",
+       "kind": "character",
+       "subject": "Mina",
+       "view": "three-quarter",
+       "why": "Mina in frame at the three-quarter angle shown with the shock expression shown",
+       "expression": "shock"
+      },
+      {
+       "ref": "market-lane@v1#exterior-night",
+       "kind": "place",
+       "subject": "market-lane",
+       "view": "exterior-night",
+       "why": "the night exterior view shown in this shot"
+      },
+      {
+       "ref": "market-lane#market stalls",
+       "kind": "prop",
+       "subject": "market stalls",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: market stalls"
+      },
+      {
+       "ref": "all-refs",
+       "kind": "character",
+       "subject": "Mina",
+       "view": "front",
+       "why": "attach everything just in case"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "webtoon/02.webp",
+   "beat": "overheard spirit, tilted shock, torn umbrella detail",
+   "cause": "voice from alley",
+   "consequence": "Mina follows sound",
+   "panels": 3,
+   "panels_detail": [
+    {
+     "id": "P04",
+     "type": "H",
+     "w": 0,
+     "h": 0,
+     "gap_after_px": 300,
+     "gap_intent": "normal",
+     "shot": "none",
+     "angle": "none",
+     "subjects": 0,
+     "characters": [],
+     "sheets_attached": [],
+     "place_id": "market-lane",
+     "bubbles": [
+      {
+       "speaker": "Spirit",
+       "type": "jagged",
+       "text": "Fix my umbrella.",
+       "words": 3,
+       "lines": 1,
+       "w": 520,
+       "placement": "white",
+       "tail_target": "none-overheard",
+       "reading_order": 1
+      }
+     ],
+     "sfx": null,
+     "situation": "overheard spirit, tilted shock, torn umbrella detail (none shot)",
+     "background_elements": [
+      {
+       "element": "white void around the overheard bubbles",
+       "relevance": "sound before source; no background art competes with the overheard line"
+      }
+     ],
+     "place_state": {
+      "time": "night",
+      "weather": "dry before the storm",
+      "damage": "none",
+      "props": [
+       "market stalls",
+       "storm bell"
+      ],
+      "crowd": "market crowd thinning for the night",
+      "layout": "stalls both sides, bell at the far end, lane entrance behind camera"
+     },
+     "place_reference_attached": "market-lane@v1",
+     "character_references_attached": [],
+     "reference_selection": [
+      {
+       "ref": "market-lane@v1#exterior-night",
+       "kind": "place",
+       "subject": "market-lane",
+       "view": "exterior-night",
+       "why": "the night exterior view shown in this shot"
+      }
+     ]
+    },
+    {
+     "id": "P05",
+     "type": "E",
+     "w": 640,
+     "h": 650,
+     "gap_after_px": 200,
+     "gap_intent": "quick",
+     "shot": "close",
+     "angle": "low",
+     "subjects": 1,
+     "characters": [
+      "Mina"
+     ],
+     "sheets_attached": [
+      "Mina@v1"
+     ],
+     "place_id": "market-lane",
+     "bubbles": [],
+     "sfx": null,
+     "border": "thin-black",
+     "tilt_deg": 4,
+     "situation": "overheard spirit, tilted shock, torn umbrella detail (close shot)",
+     "background_elements": [
+      {
+       "element": "market stalls"
+      },
+      {
+       "element": "storm bell",
+       "relevance": "the bell whose ringing starts the upward rain; it must be visible before it matters"
+      }
+     ],
+     "place_state": {
+      "time": "night",
+      "weather": "dry before the storm",
+      "damage": "none",
+      "props": [
+       "market stalls",
+       "storm bell"
+      ],
+      "crowd": "market crowd thinning for the night",
+      "layout": "stalls both sides, bell at the far end, lane entrance behind camera"
+     },
+     "place_reference_attached": "market-lane@v1",
+     "character_references_attached": [
+      "Mina@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Mina@v1#three-quarter",
+       "kind": "character",
+       "subject": "Mina",
+       "view": "three-quarter",
+       "why": "Mina in frame at the three-quarter angle shown with the neutral expression shown",
+       "expression": "neutral"
+      },
+      {
+       "ref": "market-lane@v1#exterior-night",
+       "kind": "place",
+       "subject": "market-lane",
+       "view": "exterior-night",
+       "why": "the night exterior view shown in this shot"
+      },
+      {
+       "ref": "market-lane#market stalls",
+       "kind": "prop",
+       "subject": "market stalls",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: market stalls"
+      },
+      {
+       "ref": "Spirit@v1#front",
+       "kind": "character",
+       "subject": "Spirit",
+       "view": "front",
+       "why": "spirit reference attached although not in frame"
+      }
+     ]
+    },
+    {
+     "id": "P06",
+     "type": "D",
+     "w": 420,
+     "h": 380,
+     "gap_after_px": 600,
+     "gap_intent": "pause",
+     "shot": "detail",
+     "angle": "high",
+     "subjects": 1,
+     "characters": [
+      "Spirit"
+     ],
+     "sheets_attached": [
+      "Spirit@v1"
+     ],
+     "place_id": "market-lane",
+     "bubbles": [],
+     "sfx": {
+      "text": "rip",
+      "placement": "white-before"
+     },
+     "offset": "left",
+     "border": "thin-black",
+     "situation": "overheard spirit, tilted shock, torn umbrella detail (detail shot)",
+     "background_elements": [
+      {
+       "element": "market stalls",
+       "relevance": "shows the closing market Mina is crossing and anchors the lane layout"
+      },
+      {
+       "element": "storm bell",
+       "relevance": "the bell whose ringing starts the upward rain; it must be visible before it matters"
+      }
+     ],
+     "place_state": {
+      "time": "night",
+      "weather": "dry before the storm",
+      "damage": "none",
+      "props": [
+       "market stalls",
+       "storm bell"
+      ],
+      "crowd": "market crowd thinning for the night",
+      "layout": "stalls both sides, bell at the far end, lane entrance behind camera"
+     },
+     "place_reference_attached": "market-lane@v1",
+     "character_references_attached": [],
+     "reference_selection": [
+      {
+       "ref": "Spirit@v1#three-quarter",
+       "kind": "character",
+       "subject": "Spirit",
+       "view": "three-quarter",
+       "why": "Spirit in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "market-lane@v1#exterior-night",
+       "kind": "place",
+       "subject": "market-lane",
+       "view": "exterior-night",
+       "why": "the night exterior view shown in this shot"
+      },
+      {
+       "ref": "market-lane#market stalls",
+       "kind": "prop",
+       "subject": "market stalls",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: market stalls"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "webtoon/03.webp",
+   "beat": "inset alley, bargain dialogue, memory fade",
+   "cause": "spirit shows torn canopy",
+   "consequence": "price named: one memory",
+   "panels": 3,
+   "panels_detail": [
+    {
+     "id": "P07",
+     "type": "B",
+     "w": 620,
+     "h": 520,
+     "gap_after_px": 320,
+     "gap_intent": "normal",
+     "shot": "medium",
+     "angle": "eye",
+     "subjects": 2,
+     "characters": [
+      "Mina",
+      "Spirit"
+     ],
+     "sheets_attached": [
+      "Mina@v1",
+      "Spirit@v1"
+     ],
+     "place_id": "alley",
+     "bubbles": [],
+     "sfx": null,
+     "offset": "right",
+     "border": "thin-black",
+     "situation": "inset alley, bargain dialogue, memory fade (medium shot)",
+     "background_elements": [
+      {
+       "element": "alley mouth",
+       "relevance": "shows the only way back to the lane and keeps exit direction consistent"
+      },
+      {
+       "element": "drain channel",
+       "relevance": "upward drips rise from it, proving the rain rule in this place"
+      }
+     ],
+     "place_state": {
+      "time": "night",
+      "weather": "dry before the storm",
+      "damage": "none",
+      "props": [
+       "drain channel"
+      ],
+      "crowd": "empty except Mina and the spirit",
+      "layout": "narrow walls, alley mouth behind, blank wall at the end"
+     },
+     "character_references_attached": [
+      "Mina@v1",
+      "Spirit@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Mina@v1#three-quarter",
+       "kind": "character",
+       "subject": "Mina",
+       "view": "three-quarter",
+       "why": "Mina in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "Spirit@v1#three-quarter",
+       "kind": "character",
+       "subject": "Spirit",
+       "view": "three-quarter",
+       "why": "Spirit in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "alley@v1#exterior-night",
+       "kind": "place",
+       "subject": "alley",
+       "view": "exterior-night",
+       "why": "the night exterior view shown in this shot"
+      },
+      {
+       "ref": "alley#alley mouth",
+       "kind": "prop",
+       "subject": "alley mouth",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: alley mouth"
+      }
+     ]
+    },
+    {
+     "id": "P08",
+     "type": "C",
+     "w": 800,
+     "h": 900,
+     "gap_after_px": 180,
+     "gap_intent": "quick",
+     "shot": "medium",
+     "angle": "profile",
+     "subjects": 2,
+     "characters": [
+      "Mina",
+      "Spirit"
+     ],
+     "sheets_attached": [
+      "Mina@v1",
+      "Spirit@v1"
+     ],
+     "place_id": "alley",
+     "bubbles": [
+      {
+       "speaker": "Spirit",
+       "type": "oval",
+       "text": "One memory. Then dry streets.",
+       "words": 5,
+       "lines": 1,
+       "w": 520,
+       "placement": "art",
+       "tail_target": "Spirit",
+       "reading_order": 2
+      },
+      {
+       "speaker": "Mina",
+       "type": "dotted",
+       "text": "Which memory?",
+       "words": 2,
+       "lines": 1,
+       "w": 520,
+       "placement": "white",
+       "tail_target": "Mina",
+       "reading_order": 1
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black",
+     "situation": "inset alley, bargain dialogue, memory fade (medium shot)",
+     "background_elements": [
+      {
+       "element": "alley mouth",
+       "relevance": "shows the only way back to the lane and keeps exit direction consistent"
+      },
+      {
+       "element": "drain channel",
+       "relevance": "upward drips rise from it, proving the rain rule in this place"
+      }
+     ],
+     "place_state": {
+      "time": "night",
+      "weather": "dry before the storm",
+      "damage": "none",
+      "props": [
+       "drain channel"
+      ],
+      "crowd": "empty except Mina and the spirit",
+      "layout": "narrow walls, alley mouth behind, blank wall at the end"
+     },
+     "place_reference_attached": "alley@v1",
+     "character_references_attached": [
+      "Mina@v1",
+      "Spirit@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Mina@v1#three-quarter",
+       "kind": "character",
+       "subject": "Mina",
+       "view": "three-quarter",
+       "why": "Mina in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "Spirit@v1#three-quarter",
+       "kind": "character",
+       "subject": "Spirit",
+       "view": "three-quarter",
+       "why": "Spirit in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "alley@v1#exterior-night",
+       "kind": "place",
+       "subject": "alley",
+       "view": "exterior-night",
+       "why": "the night exterior view shown in this shot"
+      },
+      {
+       "ref": "alley#alley mouth",
+       "kind": "prop",
+       "subject": "alley mouth",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: alley mouth"
+      }
+     ]
+    },
+    {
+     "id": "P09",
+     "type": "G",
+     "w": 700,
+     "h": 700,
+     "gap_after_px": 550,
+     "gap_intent": "normal",
+     "shot": "close",
+     "angle": "eye",
+     "subjects": 1,
+     "characters": [
+      "Mina"
+     ],
+     "sheets_attached": [
+      "Mina@v1"
+     ],
+     "place_id": "memory-rain",
+     "bubbles": [
+      {
+       "speaker": "Mina",
+       "type": "black-fuzzy",
+       "text": "Not the last rainy day with her.",
+       "words": 7,
+       "lines": 1,
+       "w": 520,
+       "placement": "white",
+       "tail_target": "Mina",
+       "reading_order": 1
+      }
+     ],
+     "sfx": null,
+     "border": "fade",
+     "situation": "inset alley, bargain dialogue, memory fade (close shot)",
+     "background_elements": [
+      {
+       "element": "upward rain curtain",
+       "relevance": "the price of the bargain is shown, not explained: memories rise with the rain"
+      },
+      {
+       "element": "memory shapes in rain",
+       "relevance": "shows what Mina would lose if she pays"
+      }
+     ],
+     "place_state": {
+      "time": "night, outside normal time",
+      "weather": "rain falling upward",
+      "damage": "none",
+      "props": [
+       "torn umbrella"
+      ],
+      "crowd": "Mina alone with the spirit's voice",
+      "layout": "rain curtain fills the background, no ground line"
+     },
+     "place_reference_attached": "memory-rain@v1",
+     "character_references_attached": [
+      "Mina@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Mina@v1#three-quarter",
+       "kind": "character",
+       "subject": "Mina",
+       "view": "three-quarter",
+       "why": "Mina in frame at the three-quarter angle shown with the neutral expression shown",
+       "expression": "neutral"
+      },
+      {
+       "ref": "memory-rain@v1#exterior-night",
+       "kind": "place",
+       "subject": "memory-rain",
+       "view": "exterior-night",
+       "why": "the night exterior view shown in this shot"
+      },
+      {
+       "ref": "memory-rain#upward rain curtain",
+       "kind": "prop",
+       "subject": "upward rain curtain",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: upward rain curtain"
+      }
+     ],
+     "transition": {
+      "from": "alley",
+      "to": "memory-rain",
+      "route": "follow the mapped route from alley past upward rain curtain into memory-rain",
+      "landmarks": [
+       "upward rain curtain"
+      ],
+      "establishing_beat": "wide establishing view of memory-rain on arrival, upward rain curtain in frame"
+     }
+    }
+   ]
+  },
+  {
+   "file": "webtoon/04.webp",
+   "beat": "tall peak spirit reveal, cliffhanger choice",
+   "cause": "canopy opens over market",
+   "consequence": "Mina must choose, unresolved",
+   "panels": 2,
+   "panels_detail": [
+    {
+     "id": "P10",
+     "type": "F",
+     "w": 800,
+     "h": 1400,
+     "gap_after_px": 550,
+     "gap_intent": "pause",
+     "shot": "wide",
+     "angle": "low",
+     "subjects": 2,
+     "characters": [
+      "Mina",
+      "Spirit"
+     ],
+     "sheets_attached": [
+      "Mina@v1",
+      "Spirit@v1"
+     ],
+     "place_id": "market-lane",
+     "bubbles": [],
+     "sfx": null,
+     "border": "none",
+     "reveal_lower_pct": 40,
+     "power": {
+      "user": "Spirit",
+      "form": "rain canopy",
+      "cost": "one memory",
+      "state_change": "rain stops over market"
+     },
+     "situation": "tall peak spirit reveal, cliffhanger choice (wide shot)",
+     "background_elements": [
+      {
+       "element": "market stalls",
+       "relevance": "shows the closing market Mina is crossing and anchors the lane layout"
+      },
+      {
+       "element": "storm bell",
+       "relevance": "the bell whose ringing starts the upward rain; it must be visible before it matters"
+      }
+     ],
+     "place_state": {
+      "time": "night",
+      "weather": "upward rain reaches the lane",
+      "damage": "none",
+      "props": [
+       "market stalls",
+       "storm bell"
+      ],
+      "crowd": "market crowd thinning for the night",
+      "layout": "stalls both sides, bell at the far end, lane entrance behind camera"
+     },
+     "place_reference_attached": "market-lane@v1",
+     "character_references_attached": [
+      "Mina@v1",
+      "Spirit@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Mina@v1#full-body",
+       "kind": "character",
+       "subject": "Mina",
+       "view": "full-body",
+       "why": "Mina in frame at the full-body angle shown"
+      },
+      {
+       "ref": "Spirit@v1#full-body",
+       "kind": "character",
+       "subject": "Spirit",
+       "view": "full-body",
+       "why": "Spirit in frame at the full-body angle shown"
+      },
+      {
+       "ref": "market-lane@v1#exterior-night",
+       "kind": "place",
+       "subject": "market-lane",
+       "view": "exterior-night",
+       "why": "the night exterior view shown in this shot"
+      },
+      {
+       "ref": "market-lane#market stalls",
+       "kind": "prop",
+       "subject": "market stalls",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: market stalls"
+      }
+     ],
+     "transition": {
+      "from": "memory-rain",
+      "to": "market-lane",
+      "route": "follow the mapped route from memory-rain past upward rain curtain into market-lane",
+      "landmarks": [
+       "upward rain curtain",
+       "market stalls"
+      ],
+      "establishing_beat": "wide establishing view of market-lane on arrival, market stalls in frame"
+     }
+    },
+    {
+     "id": "P11",
+     "type": "C",
+     "w": 800,
+     "h": 700,
+     "gap_after_px": 120,
+     "gap_intent": "quick",
+     "shot": "ecu",
+     "angle": "eye",
+     "subjects": 1,
+     "characters": [
+      "Mina",
+      "Spirit"
+     ],
+     "sheets_attached": [
+      "Mina@v1",
+      "Spirit@v1"
+     ],
+     "place_id": "market-lane",
+     "bubbles": [
+      {
+       "speaker": "Spirit",
+       "type": "jagged",
+       "text": "Choose before the bell ends.",
+       "words": 5,
+       "lines": 1,
+       "w": 520,
+       "placement": "white",
+       "tail_target": "Spirit",
+       "reading_order": 1
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black",
+     "situation": "tall peak spirit reveal, cliffhanger choice (ecu shot)",
+     "background_elements": [
+      {
+       "element": "market stalls",
+       "relevance": "shows the closing market Mina is crossing and anchors the lane layout"
+      },
+      {
+       "element": "storm bell",
+       "relevance": "the bell whose ringing starts the upward rain; it must be visible before it matters"
+      }
+     ],
+     "place_state": {
+      "time": "night",
+      "weather": "upward rain reaches the lane",
+      "damage": "none",
+      "props": [
+       "market stalls",
+       "storm bell"
+      ],
+      "crowd": "market crowd thinning for the night",
+      "layout": "stalls both sides, bell at the far end, lane entrance behind camera"
+     },
+     "place_reference_attached": "market-lane@v1",
+     "character_references_attached": [
+      "Mina@v1",
+      "Spirit@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Mina@v1#three-quarter",
+       "kind": "character",
+       "subject": "Mina",
+       "view": "three-quarter",
+       "why": "Mina in frame at the three-quarter angle shown with the neutral expression shown",
+       "expression": "neutral"
+      },
+      {
+       "ref": "Spirit@v1#three-quarter",
+       "kind": "character",
+       "subject": "Spirit",
+       "view": "three-quarter",
+       "why": "Spirit in frame at the three-quarter angle shown with the shock expression shown",
+       "expression": "shock"
+      },
+      {
+       "ref": "market-lane@v1#exterior-night",
+       "kind": "place",
+       "subject": "market-lane",
+       "view": "exterior-night",
+       "why": "the night exterior view shown in this shot"
+      },
+      {
+       "ref": "market-lane#market stalls",
+       "kind": "prop",
+       "subject": "market stalls",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: market stalls"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "total_panels": 11,
+ "genre_profile": "drama",
+ "episode_job": {
+  "question": "what will she choose?",
+  "change": "choice made, cost paid",
+  "ending_type": "dilemma",
+  "recap_panels": 0
+ },
+ "places": [
+  {
+   "place_id": "market-lane",
+   "name": "night market lane",
+   "sheet": "places/sheets/market-lane.md",
+   "status": "locked",
+   "version": 1,
+   "fixed_elements": [
+    "market stalls",
+    "storm bell",
+    "lane entrance"
+   ],
+   "state": {
+    "time": "night",
+    "weather": "dry before the storm",
+    "damage": "none",
+    "props": [
+     "market stalls",
+     "storm bell"
+    ],
+    "crowd": "market crowd thinning for the night",
+    "layout": "stalls both sides, bell at the far end, lane entrance behind camera"
+   },
+   "library": {
+    "close_ups": [
+     "places/library/market-lane-library.md#close-ups"
+    ],
+    "angle_views": [
+     "places/library/market-lane-library.md#angle-views",
+     "places/library/market-lane-library.md#angle-views-reverse"
+    ],
+    "interior": {
+     "not_applicable": "open-air place; no interior view appears in the story"
+    },
+    "exterior": "places/library/market-lane-library.md#exterior",
+    "day_variant": "places/library/market-lane-library.md#day-variant"
+   },
+   "situations": [
+    "hook: rain falls upward over night market",
+    "overheard spirit, tilted shock, torn umbrella detail",
+    "tall peak spirit reveal, cliffhanger choice"
+   ]
+  },
+  {
+   "place_id": "memory-rain",
+   "name": "memory rain curtain",
+   "sheet": "places/sheets/memory-rain.md",
+   "status": "locked",
+   "version": 1,
+   "fixed_elements": [
+    "upward rain curtain",
+    "memory shapes in rain"
+   ],
+   "state": {
+    "time": "night, outside normal time",
+    "weather": "rain falling upward",
+    "damage": "none",
+    "props": [
+     "torn umbrella"
+    ],
+    "crowd": "Mina alone with the spirit's voice",
+    "layout": "rain curtain fills the background, no ground line"
+   },
+   "library": {
+    "top_view_map": "places/library/memory-rain-library.md#top-view-map",
+    "close_ups": [
+     "places/library/memory-rain-library.md#close-ups"
+    ],
+    "angle_views": [
+     "places/library/memory-rain-library.md#angle-views",
+     "places/library/memory-rain-library.md#angle-views-reverse"
+    ],
+    "interior": {
+     "not_applicable": "open-air place; no interior view appears in the story"
+    },
+    "exterior": "places/library/memory-rain-library.md#exterior",
+    "day_variant": "places/library/memory-rain-library.md#day-variant",
+    "night_variant": "places/library/memory-rain-library.md#night-variant"
+   },
+   "situations": [
+    "inset alley, bargain dialogue, memory fade"
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "name": "Mina",
+   "main": true,
+   "role": "lead",
+   "sheet": "characters/sheets/mina.md",
+   "identity_block": "Mina, lead in a locked night market coat, torn umbrella she carries for the spirit, storm-bell key on a cord, calm heavy movements.",
+   "palette": [
+    "#14555a",
+    "#c9a227",
+    "#2b2b2b"
+   ],
+   "voice": "low, unhurried, few words",
+   "status": "locked",
+   "version": 1,
+   "reference_pack": {
+    "front": "characters/references/mina/reference-pack.md#front",
+    "side": "characters/references/mina/reference-pack.md#side",
+    "three_quarter": "characters/references/mina/reference-pack.md#three-quarter",
+    "close_face": "characters/references/mina/reference-pack.md#close-face",
+    "full_body": "characters/references/mina/reference-pack.md#full-body",
+    "poses_actions": [
+     "idle",
+     "signature action",
+     "weakened"
+    ],
+    "scale_vs_others": "Mina stands one head taller than the spirit",
+    "outfit_variants": [
+     "night market coat, locked"
+    ],
+    "signature_details": [
+     "torn umbrella she carries for the spirit",
+     "storm-bell key on a cord"
+    ],
+    "do_drift": [
+     "expression and pose variation within the pack"
+    ],
+    "dont_drift": [
+     "no change to silhouette, palette, or signature details"
+    ]
+   }
+  },
+  {
+   "name": "Spirit",
+   "main": false,
+   "role": "support",
+   "sheet": "characters/sheets/spirit.md",
+   "identity_block": "Spirit, translucent rain-spirit outline with no outfit, reaching Mina's shoulder, drifting movements.",
+   "palette": [
+    "#bcd8e8",
+    "#eef6fa",
+    "#5a7a8a"
+   ],
+   "voice": "soft, echoing, few words",
+   "status": "locked",
+   "version": 1,
+   "reference_pack": {
+    "front": "characters/references/spirit/reference-pack.md#front",
+    "side": "characters/references/spirit/reference-pack.md#side",
+    "back": "characters/references/spirit/reference-pack.md#back",
+    "three_quarter": "characters/references/spirit/reference-pack.md#three-quarter",
+    "close_face": "characters/references/spirit/reference-pack.md#close-face",
+    "full_body": "characters/references/spirit/reference-pack.md#full-body",
+    "expressions": [
+     "neutral",
+     "joy",
+     "anger",
+     "grief",
+     "shock",
+     "fear"
+    ],
+    "poses_actions": [
+     "idle",
+     "signature action",
+     "weakened"
+    ],
+    "scale_vs_others": "the spirit reaches Mina's shoulder",
+    "outfit_variants": [
+     "no outfit; rain outline only"
+    ],
+    "signature_details": [
+     "translucent rain-spirit outline"
+    ],
+    "do_drift": [
+     "expression and pose variation within the pack"
+    ],
+    "dont_drift": [
+     "no change to silhouette, palette, or signature details"
+    ]
+   }
+  }
+ ],
+ "video_shots": [
+  {
+   "id": "V01",
+   "duration_s": 3,
+   "action": "Mina crosses the lane as the storm bell rings",
+   "camera": "wide tracking",
+   "characters": [
+    "Mina"
+   ],
+   "situation": "Mina crosses the closing market when the bell rings",
+   "background_elements": [
+    {
+     "element": "market stalls",
+     "relevance": "shows the closing market Mina is crossing and anchors the lane layout"
+    },
+    {
+     "element": "storm bell",
+     "relevance": "the bell whose ringing starts the upward rain; it must be visible before it matters"
+    }
+   ],
+   "place_state": {
+    "time": "night",
+    "weather": "dry before the storm",
+    "damage": "none",
+    "props": [
+     "market stalls",
+     "storm bell"
+    ],
+    "crowd": "market crowd thinning for the night",
+    "layout": "stalls both sides, bell at the far end, lane entrance behind camera"
+   },
+   "character_references_attached": [
+    "Mina@v1"
+   ],
+   "reference_selection": [
+    {
+     "ref": "Mina@v1#three-quarter",
+     "kind": "character",
+     "subject": "Mina",
+     "view": "three-quarter",
+     "why": "Mina in frame at the three-quarter angle shown"
+    },
+    {
+     "ref": "market-lane@v1#exterior-night",
+     "kind": "place",
+     "subject": "market-lane",
+     "view": "exterior-night",
+     "why": "the night exterior view shown in this shot"
+    },
+    {
+     "ref": "market-lane#market stalls",
+     "kind": "prop",
+     "subject": "market stalls",
+     "view": "close-up",
+     "why": "visible background element the panel depends on: market stalls"
+    }
+   ]
+  },
+  {
+   "id": "V02",
+   "duration_s": 2.5,
+   "action": "upward rain reaches the lane, Mina and the spirit react",
+   "camera": "close two-shot",
+   "characters": [
+    "Mina",
+    "Spirit"
+   ],
+   "place_id": "market-lane",
+   "background_elements": [
+    {
+     "element": "market stalls",
+     "relevance": "shows the closing market Mina is crossing and anchors the lane layout"
+    },
+    {
+     "element": "storm bell",
+     "relevance": "the bell whose ringing starts the upward rain; it must be visible before it matters"
+    }
+   ],
+   "place_state": {
+    "time": "night",
+    "weather": "upward rain reaches the lane",
+    "damage": "none",
+    "props": [
+     "market stalls",
+     "storm bell"
+    ],
+    "crowd": "market crowd thinning for the night",
+    "layout": "stalls both sides, bell at the far end, lane entrance behind camera"
+   },
+   "story_beat": "the spirit's bargain starts the upward rain",
+   "change_reason": "weather changes with the bargain beat, same as panel P10",
+   "place_reference_attached": "market-lane@v1",
+   "reference_selection": [
+    {
+     "ref": "Mina@v1#three-quarter",
+     "kind": "character",
+     "subject": "Mina",
+     "view": "three-quarter",
+     "why": "Mina in frame at the three-quarter angle shown"
+    },
+    {
+     "ref": "Spirit@v1#three-quarter",
+     "kind": "character",
+     "subject": "Spirit",
+     "view": "three-quarter",
+     "why": "Spirit in frame at the three-quarter angle shown"
+    },
+    {
+     "ref": "market-lane@v1#exterior-night",
+     "kind": "place",
+     "subject": "market-lane",
+     "view": "exterior-night",
+     "why": "the night exterior view shown in this shot"
+    },
+    {
+     "ref": "market-lane#market stalls",
+     "kind": "prop",
+     "subject": "market stalls",
+     "view": "close-up",
+     "why": "visible background element the panel depends on: market stalls"
+    }
+   ]
+  }
+ ],
+ "planned_places": [
+  "market-lane",
+  "alley",
+  "memory-rain"
+ ],
+ "place_library_complete": true
+}

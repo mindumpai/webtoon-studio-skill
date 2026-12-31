@@ -1,0 +1,104 @@
+{
+  "registry_version": 1,
+  "characters": [
+    {
+      "name": "Mina",
+      "main": true,
+      "role": "lead",
+      "sheet": "characters/sheets/mina.md",
+      "identity_block": "Mina, lead in a locked night market coat, torn umbrella she carries for the spirit, storm-bell key on a cord, calm heavy movements.",
+      "palette": [
+        "#14555a",
+        "#c9a227",
+        "#2b2b2b"
+      ],
+      "voice": "low, unhurried, few words",
+      "status": "locked",
+      "version": 1,
+      "reference_pack": {
+        "front": "characters/references/mina/reference-pack.md#front",
+        "side": "characters/references/mina/reference-pack.md#side",
+        "back": "characters/references/mina/reference-pack.md#back",
+        "three_quarter": "characters/references/mina/reference-pack.md#three-quarter",
+        "close_face": "characters/references/mina/reference-pack.md#close-face",
+        "full_body": "characters/references/mina/reference-pack.md#full-body",
+        "expressions": [
+          "neutral",
+          "joy",
+          "anger",
+          "grief",
+          "shock",
+          "fear"
+        ],
+        "poses_actions": [
+          "idle",
+          "signature action",
+          "weakened"
+        ],
+        "scale_vs_others": "Mina stands one head taller than the spirit",
+        "outfit_variants": [
+          "night market coat, locked"
+        ],
+        "signature_details": [
+          "torn umbrella she carries for the spirit",
+          "storm-bell key on a cord"
+        ],
+        "do_drift": [
+          "expression and pose variation within the pack"
+        ],
+        "dont_drift": [
+          "no change to silhouette, palette, or signature details"
+        ]
+      }
+    },
+    {
+      "name": "Spirit",
+      "main": false,
+      "role": "support",
+      "sheet": "characters/sheets/spirit.md",
+      "identity_block": "Spirit, translucent rain-spirit outline with no outfit, reaching Mina's shoulder, drifting movements.",
+      "palette": [
+        "#bcd8e8",
+        "#eef6fa",
+        "#5a7a8a"
+      ],
+      "voice": "soft, echoing, few words",
+      "status": "locked",
+      "version": 1,
+      "reference_pack": {
+        "front": "characters/references/spirit/reference-pack.md#front",
+        "side": "characters/references/spirit/reference-pack.md#side",
+        "back": "characters/references/spirit/reference-pack.md#back",
+        "three_quarter": "characters/references/spirit/reference-pack.md#three-quarter",
+        "close_face": "characters/references/spirit/reference-pack.md#close-face",
+        "full_body": "characters/references/spirit/reference-pack.md#full-body",
+        "expressions": [
+          "neutral",
+          "joy",
+          "anger",
+          "grief",
+          "shock",
+          "fear"
+        ],
+        "poses_actions": [
+          "idle",
+          "signature action",
+          "weakened"
+        ],
+        "scale_vs_others": "the spirit reaches Mina's shoulder",
+        "outfit_variants": [
+          "no outfit; rain outline only"
+        ],
+        "signature_details": [
+          "translucent rain-spirit outline"
+        ],
+        "do_drift": [
+          "expression and pose variation within the pack"
+        ],
+        "dont_drift": [
+          "no change to silhouette, palette, or signature details"
+        ]
+      }
+    }
+  ]
+}

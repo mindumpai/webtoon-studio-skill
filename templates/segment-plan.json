@@ -80,13 +80,203 @@
        "lines": 1,
        "w": 520,
        "placement": "in-art",
-       "tail_target": "TODO Name"
+       "tail_target": "TODO Name",
+       "reading_order": 1
       }
      ],
      "sfx": null,
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "TODO what is happening in this place",
+     "background_elements": [
+      {
+       "element": "TODO visible background element",
+       "relevance": "TODO why this element is in frame; nothing irrelevant or random"
+      }
+     ],
+     "place_state": {
+      "time": "TODO",
+      "weather": "TODO",
+      "damage": "TODO",
+      "props": [
+       "TODO"
+      ],
+      "crowd": "TODO",
+      "layout": "TODO"
+     },
+     "place_reference_attached": "TODO-place@v1",
+     "character_references_attached": [
+      "TODO Name@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "TODO Name@v1#three-quarter",
+       "kind": "character",
+       "subject": "TODO Name",
+       "view": "three-quarter",
+       "expression": "TODO expression shown",
+       "why": "TODO Name in frame at this angle/expression"
+      },
+      {
+       "ref": "TODO-place@v1#exterior-night",
+       "kind": "place",
+       "subject": "TODO-place",
+       "view": "exterior-night",
+       "why": "the place view shown in this shot"
+      }
+     ],
+     "establishing_shot": true
     }
    ]
   }
- ]
+ ],
+ "places": [
+  {
+   "place_id": "TODO-place",
+   "name": "TODO place name",
+   "sheet": "places/sheets/TODO-place.md",
+   "status": "proposed",
+   "version": 1,
+   "fixed_elements": [
+    "TODO fixed background element"
+   ],
+   "state": {
+    "time": "TODO",
+    "weather": "TODO",
+    "damage": "TODO",
+    "props": [
+     "TODO"
+    ],
+    "crowd": "TODO",
+    "layout": "TODO"
+   },
+   "library": {
+    "top_view_map": "places/library/TODO-place-library.md#top-view-map",
+    "close_ups": [
+     "places/library/TODO-place-library.md#close-ups"
+    ],
+    "angle_views": [
+     "places/library/TODO-place-library.md#angle-views",
+     "places/library/TODO-place-library.md#angle-views-reverse"
+    ],
+    "interior": "places/library/TODO-place-library.md#interior",
+    "exterior": "places/library/TODO-place-library.md#exterior",
+    "day_variant": "places/library/TODO-place-library.md#day-variant",
+    "night_variant": "places/library/TODO-place-library.md#night-variant"
+   },
+   "situations": [
+    "TODO registered situation in this place"
+   ],
+   "detail_elements": [
+    "TODO registered detail element"
+   ],
+   "planned_variants": [
+    "TODO day or night variant the story uses"
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "name": "TODO Name",
+   "main": true,
+   "role": "lead",
+   "sheet": "characters/sheets/TODO-name.md",
+   "identity_block": "TODO verbatim identity block, copied exactly into every prompt",
+   "palette": [
+    "#000000",
+    "#ffffff"
+   ],
+   "voice": "TODO locked voice description or sample path",
+   "status": "proposed",
+   "version": 1,
+   "reference_pack": {
+    "front": "characters/references/TODO-name/reference-pack.md#front",
+    "side": "characters/references/TODO-name/reference-pack.md#side",
+    "back": "characters/references/TODO-name/reference-pack.md#back",
+    "three_quarter": "characters/references/TODO-name/reference-pack.md#three-quarter",
+    "close_face": "characters/references/TODO-name/reference-pack.md#close-face",
+    "full_body": "characters/references/TODO-name/reference-pack.md#full-body",
+    "expressions": [
+     "TODO neutral",
+     "TODO joy",
+     "TODO anger",
+     "TODO grief",
+     "TODO shock",
+     "TODO fear"
+    ],
+    "poses_actions": [
+     "TODO idle",
+     "TODO signature action",
+     "TODO weakened"
+    ],
+    "scale_vs_others": "TODO scale vs the rest of the cast",
+    "outfit_variants": [
+     "TODO locked outfit"
+    ],
+    "signature_details": [
+     "TODO signature detail"
+    ],
+    "do_drift": [
+     "TODO allowed variation"
+    ],
+    "dont_drift": [
+     "TODO forbidden drift"
+    ]
+   }
+  }
+ ],
+ "place_character_note": "STANDALONE PLAN REGISTRIES: embedded places/characters are the registry for a plan-only file; inside an episode folder the shared places/ + characters/ registries win and embedded copies must not shadow them. planned_places covers every place used and every background/room for the entire story; place library (top-view map, close-ups, angle views, interior/exterior, and day/night variants the story uses or plans) complete before production. Per panel/shot reference_selection is minimal sufficient and capped: only characters in frame at the needed angle/expression/outfit, the one place view shown (or top-view-map/situation-still when that is the view), relevant props, each ref tracing to the pack/library at the registry version, why each in specific words (never 'consistency in general'); never dump-all, never off-frame refs. A second ref for one character only for focal face/signature/scale with why. Background elements must trace to the place fixed_elements/detail_elements in full (exact registered name or whole words; a substring does not trace), each with a meaningful relevance phrase; a place_state change needs a story_beat naming what changed (never 'x', 'stuff', or 'change'); situation must match a registered situation; angle/camera required. Place change needs transition {from, to, route, landmarks, establishing_beat} following the map, never teleport. Legacy character_references_attached/place_reference_attached/sheets_attached list only the minimal selected in-frame refs at the registry version. Main-character packs need at least 6 expressions.",
+ "video_shots": [
+  {
+   "id": "V01",
+   "duration_s": 0,
+   "action": "TODO one action",
+   "camera": "TODO camera",
+   "characters": [
+    "TODO Name"
+   ],
+   "place_id": "TODO-place",
+   "situation": "TODO what is happening in this place",
+   "background_elements": [
+    {
+     "element": "TODO visible background element",
+     "relevance": "TODO why this element is in frame; nothing irrelevant or random"
+    }
+   ],
+   "place_state": {
+    "time": "TODO",
+    "weather": "TODO",
+    "damage": "TODO",
+    "props": [
+     "TODO"
+    ],
+    "crowd": "TODO",
+    "layout": "TODO"
+   },
+   "place_reference_attached": "TODO-place@v1",
+   "character_references_attached": [
+    "TODO Name@v1"
+   ],
+   "reference_selection": [
+    {
+     "ref": "TODO Name@v1#three-quarter",
+     "kind": "character",
+     "subject": "TODO Name",
+     "view": "three-quarter",
+     "expression": "TODO expression shown",
+     "why": "TODO Name in frame at this angle/expression"
+    },
+    {
+     "ref": "TODO-place@v1#exterior-night",
+     "kind": "place",
+     "subject": "TODO-place",
+     "view": "exterior-night",
+     "why": "the place view shown in this shot"
+    }
+   ]
+  }
+ ],
+ "planned_places": [
+  "TODO-place"
+ ],
+ "place_library_complete": false
 }

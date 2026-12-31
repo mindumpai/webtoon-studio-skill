@@ -16,19 +16,36 @@ For a library of webtoons and episodes (episodes 2, 3, 4, ...):
 |---|---|---|
 | intake.md | intake.md | input as given, locks, rights, open choices |
 | story-bible.md | world/story-bible.md | world law, map, places, travel, reuse |
-| character-sheet.md | characters/sheets/ | one sheet per character |
-| character-registry.json | characters/registry.json | single source for the cast |
-| background-plate.md | backgrounds/ | one plate record per place |
+| character-sheet.md | characters/sheets/<slug>.md | one detailed sheet per character |
+| character-registry.json | characters/registry.json | single source for the cast: main + reference_pack{} anchors into characters/references/<slug>/reference-pack.md |
+| place-sheet.md | places/sheets/<place_id>.md | one detailed sheet per place |
+| place-registry.json | places/registry.json | single source for places: planned_places, library_complete, fixed_elements, state, library{} anchors into places/library/<place_id>-library.md |
+| situation-reference.md | with the place sheet in places/ | prose note per recurring moment; plan field is `situation` text, no situation registry |
+| background-plate.md | backgrounds/ | one plate record per place/angle/variant |
 | episode-plan.json | episode-plan.json | division: segments, panels, beats |
+| segment-plan.json | segment-plan.json | canonical panel/shot schema: panels_detail + video_shots (place_id, situation, angle/camera, background_elements, place_state, reference_selection, transition) |
+| world-rules.md | world/world-rules.md | world rules, cost, limits |
+| source-ledger.md | script/source-ledger.md | claim-by-claim source status |
+| resource-ledger.md | world/resource-ledger.md | legal resource log |
 | director-breakdown.md | script/director-breakdown.md | shot per panel, eyelines, rhythm |
 | dialogue-script.md | script/dialogue-script.md | exact text per panel |
 | continuity-ledger.md | script/continuity-ledger.md | locks, state chains, checklist |
 | reader-criteria.md | script/reader-criteria.md | questions a first reader must answer |
 | blind-audit.md | webtoon/blind-audit.md | blind retell, scores, must-fixes |
-| metadata.json | metadata.json | what the reader and library consume |
+| metadata.json | metadata.json | what the reader and library consume; pins character/place registry versions (shared ../ pointers in a library) |
 | video-clip-plan.md | video/clip-plan.md | clips, seconds, audio-first plan |
 | library.json | library.json (library root) | webtoons -> episodes in order |
 | library.html | index.html (library root) | library page: webtoon -> episodes -> reader |
+
+The scaffold copies the episode templates and also generates the
+shared-workspace starters itself: places/registry.json,
+places/sheets/EXAMPLE-place.md, places/library/EXAMPLE-place-library.md,
+and characters/references/EXAMPLE-character/reference-pack.md.
+place-sheet.md, place-registry.json, and situation-reference.md are
+the fill-in originals for those generated files and for later
+places. One schema everywhere: templates/segment-plan.json is the
+canonical panel/shot shape and scripts/validate.py is the checker;
+registries use the same characters[] / places[] row shapes.
 
 Replace every EXAMPLE and TODO. Delete guidance lines as you fill a
 file in. A fresh scaffold fails validation on purpose, with no PASS

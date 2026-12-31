@@ -19,6 +19,11 @@ Copy that block exactly into every generation prompt, unchanged.
 
 ## Silhouette and differentiation
 
+- v1: locked for reuse across all episodes. Per generation,
+  select only the minimal sufficient reference for this character
+  when in frame (needed angle/expression; why recorded, cap
+  held); never attach the whole pack, never when off-screen.
+  Change = new version + registry bump, keep v1.
 - Silhouette: tall green column with a soft dome top and puddle base, no human anatomy.
 - Height and mass: medium column, squash limits locked, wobble leaks emotion visibly.
 - Palette values: leaf green #7ec850 with deep green #2e5e2e shading only.

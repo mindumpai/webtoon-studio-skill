@@ -59,11 +59,69 @@
        "lines": 1,
        "w": 520,
        "placement": "art",
-       "tail_target": "Girl"
+       "tail_target": "Girl",
+       "reading_order": 1
       }
      ],
      "sfx": null,
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "rooftop talk (medium shot)",
+     "background_elements": [
+      {
+       "element": "market-lane fixed landmark",
+       "relevance": "anchors the panel in market-lane so the place reads the same in every panel"
+      },
+      {
+       "element": "market-lane entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for market-lane",
+      "weather": "locked weather for market-lane",
+      "damage": "none",
+      "props": [
+       "market-lane fixed landmark",
+       "market-lane entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the market-lane place sheet"
+     },
+     "place_reference_attached": "market-lane@v1",
+     "character_references_attached": [
+      "Girl@v1",
+      "Boy@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Girl@v1#three-quarter",
+       "kind": "character",
+       "subject": "Girl",
+       "view": "three-quarter",
+       "why": "Girl in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "Boy@v1#three-quarter",
+       "kind": "character",
+       "subject": "Boy",
+       "view": "three-quarter",
+       "why": "Boy in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "market-lane@v1#exterior-day",
+       "kind": "place",
+       "subject": "market-lane",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "market-lane#market-lane fixed landmark",
+       "kind": "prop",
+       "subject": "market-lane fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: market-lane fixed landmark"
+      }
+     ]
     },
     {
      "id": "P02",
@@ -93,11 +151,69 @@
        "lines": 1,
        "w": 520,
        "placement": "art",
-       "tail_target": "Girl"
+       "tail_target": "Girl",
+       "reading_order": 1
       }
      ],
      "sfx": null,
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "rooftop talk (medium shot)",
+     "background_elements": [
+      {
+       "element": "market-lane fixed landmark",
+       "relevance": "anchors the panel in market-lane so the place reads the same in every panel"
+      },
+      {
+       "element": "market-lane entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for market-lane",
+      "weather": "locked weather for market-lane",
+      "damage": "none",
+      "props": [
+       "market-lane fixed landmark",
+       "market-lane entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the market-lane place sheet"
+     },
+     "place_reference_attached": "market-lane@v1",
+     "character_references_attached": [
+      "Girl@v1",
+      "Boy@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Girl@v1#three-quarter",
+       "kind": "character",
+       "subject": "Girl",
+       "view": "three-quarter",
+       "why": "Girl in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "Boy@v1#three-quarter",
+       "kind": "character",
+       "subject": "Boy",
+       "view": "three-quarter",
+       "why": "Boy in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "market-lane@v1#exterior-day",
+       "kind": "place",
+       "subject": "market-lane",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "market-lane#market-lane fixed landmark",
+       "kind": "prop",
+       "subject": "market-lane fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: market-lane fixed landmark"
+      }
+     ]
     },
     {
      "id": "P03",
@@ -127,11 +243,69 @@
        "lines": 1,
        "w": 520,
        "placement": "art",
-       "tail_target": "Girl"
+       "tail_target": "Girl",
+       "reading_order": 1
       }
      ],
      "sfx": null,
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "rooftop talk (medium shot)",
+     "background_elements": [
+      {
+       "element": "market-lane fixed landmark",
+       "relevance": "anchors the panel in market-lane so the place reads the same in every panel"
+      },
+      {
+       "element": "market-lane entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for market-lane",
+      "weather": "locked weather for market-lane",
+      "damage": "none",
+      "props": [
+       "market-lane fixed landmark",
+       "market-lane entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the market-lane place sheet"
+     },
+     "place_reference_attached": "market-lane@v1",
+     "character_references_attached": [
+      "Girl@v1",
+      "Boy@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Girl@v1#three-quarter",
+       "kind": "character",
+       "subject": "Girl",
+       "view": "three-quarter",
+       "why": "Girl in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "Boy@v1#three-quarter",
+       "kind": "character",
+       "subject": "Boy",
+       "view": "three-quarter",
+       "why": "Boy in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "market-lane@v1#exterior-day",
+       "kind": "place",
+       "subject": "market-lane",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "market-lane#market-lane fixed landmark",
+       "kind": "prop",
+       "subject": "market-lane fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: market-lane fixed landmark"
+      }
+     ]
     },
     {
      "id": "P04",
@@ -161,11 +335,69 @@
        "lines": 1,
        "w": 520,
        "placement": "art",
-       "tail_target": "Girl"
+       "tail_target": "Girl",
+       "reading_order": 1
       }
      ],
      "sfx": null,
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "rooftop talk (medium shot)",
+     "background_elements": [
+      {
+       "element": "market-lane fixed landmark",
+       "relevance": "anchors the panel in market-lane so the place reads the same in every panel"
+      },
+      {
+       "element": "market-lane entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for market-lane",
+      "weather": "locked weather for market-lane",
+      "damage": "none",
+      "props": [
+       "market-lane fixed landmark",
+       "market-lane entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the market-lane place sheet"
+     },
+     "place_reference_attached": "market-lane@v1",
+     "character_references_attached": [
+      "Girl@v1",
+      "Boy@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Girl@v1#three-quarter",
+       "kind": "character",
+       "subject": "Girl",
+       "view": "three-quarter",
+       "why": "Girl in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "Boy@v1#three-quarter",
+       "kind": "character",
+       "subject": "Boy",
+       "view": "three-quarter",
+       "why": "Boy in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "market-lane@v1#exterior-day",
+       "kind": "place",
+       "subject": "market-lane",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "market-lane#market-lane fixed landmark",
+       "kind": "prop",
+       "subject": "market-lane fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: market-lane fixed landmark"
+      }
+     ]
     }
    ]
   }
@@ -177,5 +409,148 @@
   "change": "choice made, cost paid",
   "ending_type": "dilemma",
   "recap_panels": 0
- }
+ },
+ "places": [
+  {
+   "place_id": "market-lane",
+   "name": "market lane",
+   "sheet": "places/sheets/market-lane.md",
+   "status": "locked",
+   "version": 1,
+   "fixed_elements": [
+    "market-lane fixed landmark",
+    "market-lane entrance"
+   ],
+   "state": {
+    "time": "locked scene time for market-lane",
+    "weather": "locked weather for market-lane",
+    "damage": "none",
+    "props": [
+     "market-lane fixed landmark",
+     "market-lane entrance"
+    ],
+    "crowd": "scripted characters only, no extras",
+    "layout": "fixed layout from the market-lane place sheet"
+   },
+   "library": {
+    "top_view_map": "places/library/market-lane-library.md#top-view-map",
+    "close_ups": [
+     "places/library/market-lane-library.md#close-ups"
+    ],
+    "angle_views": [
+     "places/library/market-lane-library.md#angle-views",
+     "places/library/market-lane-library.md#angle-views-reverse"
+    ],
+    "interior": "places/library/market-lane-library.md#interior",
+    "exterior": "places/library/market-lane-library.md#exterior",
+    "day_variant": "places/library/market-lane-library.md#day-variant",
+    "night_variant": "places/library/market-lane-library.md#night-variant"
+   },
+   "situations": [
+    "rooftop talk"
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "name": "Girl",
+   "main": true,
+   "role": "lead",
+   "sheet": "characters/sheets/girl.md",
+   "identity_block": "Girl, lead character in the locked outfit from the character sheet, signature details locked on the sheet, copied verbatim into every prompt.",
+   "palette": [
+    "#2a5a8a",
+    "#d8e8f2"
+   ],
+   "voice": "sharp and clipped",
+   "status": "locked",
+   "version": 1,
+   "reference_pack": {
+    "front": "characters/references/girl/reference-pack.md#front",
+    "side": "characters/references/girl/reference-pack.md#side",
+    "back": "characters/references/girl/reference-pack.md#back",
+    "three_quarter": "characters/references/girl/reference-pack.md#three-quarter",
+    "close_face": "characters/references/girl/reference-pack.md#close-face",
+    "full_body": "characters/references/girl/reference-pack.md#full-body",
+    "expressions": [
+     "neutral",
+     "joy",
+     "anger",
+     "grief",
+     "shock",
+     "fear"
+    ],
+    "poses_actions": [
+     "idle",
+     "signature action",
+     "weakened"
+    ],
+    "scale_vs_others": "Girl at locked height and mass against the rest of the cast lineup",
+    "outfit_variants": [
+     "locked outfit from the character sheet"
+    ],
+    "signature_details": [
+     "signature details locked on the sheet"
+    ],
+    "do_drift": [
+     "expression and pose variation within the pack"
+    ],
+    "dont_drift": [
+     "no change to silhouette, palette, or signature details"
+    ]
+   }
+  },
+  {
+   "name": "Boy",
+   "main": false,
+   "role": "support",
+   "sheet": "characters/sheets/boy.md",
+   "identity_block": "Boy, support character in the locked outfit from the character sheet, signature details locked on the sheet, copied verbatim into every prompt.",
+   "palette": [
+    "#5a8a2a",
+    "#eef2d8"
+   ],
+   "voice": "soft and steady",
+   "status": "locked",
+   "version": 1,
+   "reference_pack": {
+    "front": "characters/references/boy/reference-pack.md#front",
+    "side": "characters/references/boy/reference-pack.md#side",
+    "back": "characters/references/boy/reference-pack.md#back",
+    "three_quarter": "characters/references/boy/reference-pack.md#three-quarter",
+    "close_face": "characters/references/boy/reference-pack.md#close-face",
+    "full_body": "characters/references/boy/reference-pack.md#full-body",
+    "expressions": [
+     "neutral",
+     "joy",
+     "anger",
+     "grief",
+     "shock",
+     "fear"
+    ],
+    "poses_actions": [
+     "idle",
+     "signature action",
+     "weakened"
+    ],
+    "scale_vs_others": "Boy at locked height and mass against the rest of the cast lineup",
+    "outfit_variants": [
+     "locked outfit from the character sheet"
+    ],
+    "signature_details": [
+     "signature details locked on the sheet"
+    ],
+    "do_drift": [
+     "expression and pose variation within the pack"
+    ],
+    "dont_drift": [
+     "no change to silhouette, palette, or signature details"
+    ]
+   }
+  }
+ ],
+ "planned_places": [
+  "market-lane"
+ ],
+ "place_library_complete": true
 }

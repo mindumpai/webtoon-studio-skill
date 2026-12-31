@@ -47,7 +47,47 @@
      "bubbles": [],
      "sfx": null,
      "offset": "left",
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "Paper Boat Storm beat 1: a paper boat sails up a waterfall (wide shot)",
+     "background_elements": [
+      {
+       "element": "animation-place-1 fixed landmark",
+       "relevance": "anchors the panel in animation-place-1 so the place reads the same in every panel"
+      },
+      {
+       "element": "animation-place-1 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for animation-place-1",
+      "weather": "locked weather for animation-place-1",
+      "damage": "none",
+      "props": [
+       "animation-place-1 fixed landmark",
+       "animation-place-1 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the animation-place-1 place sheet"
+     },
+     "place_reference_attached": "animation-place-1@v1",
+     "character_references_attached": [],
+     "reference_selection": [
+      {
+       "ref": "animation-place-1@v1#exterior-day",
+       "kind": "place",
+       "subject": "animation-place-1",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "animation-place-1#animation-place-1 fixed landmark",
+       "kind": "prop",
+       "subject": "animation-place-1 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: animation-place-1 fixed landmark"
+      }
+     ]
     },
     {
      "id": "P02",
@@ -72,7 +112,56 @@
       "placement": "in-art"
      },
      "offset": "right",
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "Paper Boat Storm beat 1: a paper boat sails up a waterfall (detail shot)",
+     "background_elements": [
+      {
+       "element": "animation-place-1 fixed landmark",
+       "relevance": "anchors the panel in animation-place-1 so the place reads the same in every panel"
+      },
+      {
+       "element": "animation-place-1 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for animation-place-1",
+      "weather": "locked weather for animation-place-1",
+      "damage": "none",
+      "props": [
+       "animation-place-1 fixed landmark",
+       "animation-place-1 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the animation-place-1 place sheet"
+     },
+     "place_reference_attached": "animation-place-1@v1",
+     "character_references_attached": [
+      "Pip@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Pip@v1#three-quarter",
+       "kind": "character",
+       "subject": "Pip",
+       "view": "three-quarter",
+       "why": "Pip in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "animation-place-1@v1#exterior-day",
+       "kind": "place",
+       "subject": "animation-place-1",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "animation-place-1#animation-place-1 fixed landmark",
+       "kind": "prop",
+       "subject": "animation-place-1 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: animation-place-1 fixed landmark"
+      }
+     ]
     },
     {
      "id": "P03",
@@ -100,11 +189,62 @@
        "lines": 1,
        "w": 520,
        "placement": "white",
-       "tail_target": "Pip"
+       "tail_target": "Pip",
+       "reading_order": 1
       }
      ],
      "sfx": null,
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "Paper Boat Storm beat 1: a paper boat sails up a waterfall (close shot)",
+     "background_elements": [
+      {
+       "element": "animation-place-1 fixed landmark",
+       "relevance": "anchors the panel in animation-place-1 so the place reads the same in every panel"
+      },
+      {
+       "element": "animation-place-1 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for animation-place-1",
+      "weather": "locked weather for animation-place-1",
+      "damage": "none",
+      "props": [
+       "animation-place-1 fixed landmark",
+       "animation-place-1 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the animation-place-1 place sheet"
+     },
+     "place_reference_attached": "animation-place-1@v1",
+     "character_references_attached": [
+      "Pip@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Pip@v1#three-quarter",
+       "kind": "character",
+       "subject": "Pip",
+       "view": "three-quarter",
+       "why": "Pip in frame at the three-quarter angle shown with the shock expression shown",
+       "expression": "shock"
+      },
+      {
+       "ref": "animation-place-1@v1#exterior-day",
+       "kind": "place",
+       "subject": "animation-place-1",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "animation-place-1#animation-place-1 fixed landmark",
+       "kind": "prop",
+       "subject": "animation-place-1 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: animation-place-1 fixed landmark"
+      }
+     ]
     }
    ]
   },
@@ -137,10 +277,50 @@
        "lines": 1,
        "w": 520,
        "placement": "white",
-       "tail_target": "none-overheard"
+       "tail_target": "none-overheard",
+       "reading_order": 1
       }
      ],
-     "sfx": null
+     "sfx": null,
+     "situation": "Paper Boat Storm beat 2: Nia becomes the wind by letting go (none shot)",
+     "background_elements": [
+      {
+       "element": "white void around the overheard bubbles",
+       "relevance": "sound before source; no background art competes with the overheard line"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for animation-place-2",
+      "weather": "locked weather for animation-place-2",
+      "damage": "none",
+      "props": [
+       "animation-place-2 fixed landmark",
+       "animation-place-2 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the animation-place-2 place sheet"
+     },
+     "place_reference_attached": "animation-place-2@v1",
+     "character_references_attached": [],
+     "reference_selection": [
+      {
+       "ref": "animation-place-2@v1#exterior-day",
+       "kind": "place",
+       "subject": "animation-place-2",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      }
+     ],
+     "transition": {
+      "from": "animation-place-1",
+      "to": "animation-place-2",
+      "route": "follow the mapped route from animation-place-1 past animation-place-1 fixed landmark into animation-place-2",
+      "landmarks": [
+       "animation-place-1 fixed landmark",
+       "animation-place-2 fixed landmark"
+      ],
+      "establishing_beat": "wide establishing view of animation-place-2 on arrival, animation-place-2 fixed landmark in frame"
+     }
     },
     {
      "id": "P05",
@@ -162,7 +342,57 @@
      "bubbles": [],
      "sfx": null,
      "border": "thin-black",
-     "tilt_deg": 4
+     "tilt_deg": 4,
+     "situation": "Paper Boat Storm beat 2: Nia becomes the wind by letting go (close shot)",
+     "background_elements": [
+      {
+       "element": "animation-place-2 fixed landmark",
+       "relevance": "anchors the panel in animation-place-2 so the place reads the same in every panel"
+      },
+      {
+       "element": "animation-place-2 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for animation-place-2",
+      "weather": "locked weather for animation-place-2",
+      "damage": "none",
+      "props": [
+       "animation-place-2 fixed landmark",
+       "animation-place-2 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the animation-place-2 place sheet"
+     },
+     "place_reference_attached": "animation-place-2@v1",
+     "character_references_attached": [
+      "Pip@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Pip@v1#three-quarter",
+       "kind": "character",
+       "subject": "Pip",
+       "view": "three-quarter",
+       "why": "Pip in frame at the three-quarter angle shown with the neutral expression shown",
+       "expression": "neutral"
+      },
+      {
+       "ref": "animation-place-2@v1#exterior-day",
+       "kind": "place",
+       "subject": "animation-place-2",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "animation-place-2#animation-place-2 fixed landmark",
+       "kind": "prop",
+       "subject": "animation-place-2 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: animation-place-2 fixed landmark"
+      }
+     ]
     },
     {
      "id": "P06",
@@ -187,7 +417,56 @@
       "placement": "in-art"
      },
      "offset": "left",
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "Paper Boat Storm beat 2: Nia becomes the wind by letting go (detail shot)",
+     "background_elements": [
+      {
+       "element": "animation-place-2 fixed landmark",
+       "relevance": "anchors the panel in animation-place-2 so the place reads the same in every panel"
+      },
+      {
+       "element": "animation-place-2 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for animation-place-2",
+      "weather": "locked weather for animation-place-2",
+      "damage": "none",
+      "props": [
+       "animation-place-2 fixed landmark",
+       "animation-place-2 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the animation-place-2 place sheet"
+     },
+     "place_reference_attached": "animation-place-2@v1",
+     "character_references_attached": [
+      "Nia@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Nia@v1#three-quarter",
+       "kind": "character",
+       "subject": "Nia",
+       "view": "three-quarter",
+       "why": "Nia in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "animation-place-2@v1#exterior-day",
+       "kind": "place",
+       "subject": "animation-place-2",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "animation-place-2#animation-place-2 fixed landmark",
+       "kind": "prop",
+       "subject": "animation-place-2 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: animation-place-2 fixed landmark"
+      }
+     ]
     }
    ]
   },
@@ -220,7 +499,74 @@
      "bubbles": [],
      "sfx": null,
      "offset": "right",
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "Paper Boat Storm beat 3: Nia becomes the wind by letting go (medium shot)",
+     "background_elements": [
+      {
+       "element": "animation-place-3 fixed landmark",
+       "relevance": "anchors the panel in animation-place-3 so the place reads the same in every panel"
+      },
+      {
+       "element": "animation-place-3 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for animation-place-3",
+      "weather": "locked weather for animation-place-3",
+      "damage": "none",
+      "props": [
+       "animation-place-3 fixed landmark",
+       "animation-place-3 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the animation-place-3 place sheet"
+     },
+     "place_reference_attached": "animation-place-3@v1",
+     "character_references_attached": [
+      "Pip@v1",
+      "Nia@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Pip@v1#three-quarter",
+       "kind": "character",
+       "subject": "Pip",
+       "view": "three-quarter",
+       "why": "Pip in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "Nia@v1#three-quarter",
+       "kind": "character",
+       "subject": "Nia",
+       "view": "three-quarter",
+       "why": "Nia in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "animation-place-3@v1#exterior-day",
+       "kind": "place",
+       "subject": "animation-place-3",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "animation-place-3#animation-place-3 fixed landmark",
+       "kind": "prop",
+       "subject": "animation-place-3 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: animation-place-3 fixed landmark"
+      }
+     ],
+     "transition": {
+      "from": "animation-place-2",
+      "to": "animation-place-3",
+      "route": "follow the mapped route from animation-place-2 past animation-place-2 fixed landmark into animation-place-3",
+      "landmarks": [
+       "animation-place-2 fixed landmark",
+       "animation-place-3 fixed landmark"
+      ],
+      "establishing_beat": "wide establishing view of animation-place-3 on arrival, animation-place-3 fixed landmark in frame"
+     }
     },
     {
      "id": "P08",
@@ -250,7 +596,8 @@
        "lines": 1,
        "w": 520,
        "placement": "art",
-       "tail_target": "Nia"
+       "tail_target": "Nia",
+       "reading_order": 1
       },
       {
        "speaker": "Pip",
@@ -260,11 +607,69 @@
        "lines": 1,
        "w": 520,
        "placement": "white",
-       "tail_target": "Pip"
+       "tail_target": "Pip",
+       "reading_order": 2
       }
      ],
      "sfx": null,
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "Paper Boat Storm beat 3: Nia becomes the wind by letting go (medium shot)",
+     "background_elements": [
+      {
+       "element": "animation-place-3 fixed landmark",
+       "relevance": "anchors the panel in animation-place-3 so the place reads the same in every panel"
+      },
+      {
+       "element": "animation-place-3 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for animation-place-3",
+      "weather": "locked weather for animation-place-3",
+      "damage": "none",
+      "props": [
+       "animation-place-3 fixed landmark",
+       "animation-place-3 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the animation-place-3 place sheet"
+     },
+     "place_reference_attached": "animation-place-3@v1",
+     "character_references_attached": [
+      "Pip@v1",
+      "Nia@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Pip@v1#three-quarter",
+       "kind": "character",
+       "subject": "Pip",
+       "view": "three-quarter",
+       "why": "Pip in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "Nia@v1#three-quarter",
+       "kind": "character",
+       "subject": "Nia",
+       "view": "three-quarter",
+       "why": "Nia in frame at the three-quarter angle shown"
+      },
+      {
+       "ref": "animation-place-3@v1#exterior-day",
+       "kind": "place",
+       "subject": "animation-place-3",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "animation-place-3#animation-place-3 fixed landmark",
+       "kind": "prop",
+       "subject": "animation-place-3 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: animation-place-3 fixed landmark"
+      }
+     ]
     },
     {
      "id": "P09",
@@ -292,11 +697,62 @@
        "lines": 1,
        "w": 520,
        "placement": "white",
-       "tail_target": "Pip"
+       "tail_target": "Pip",
+       "reading_order": 1
       }
      ],
      "sfx": null,
-     "border": "fade"
+     "border": "fade",
+     "situation": "Paper Boat Storm beat 3: Nia becomes the wind by letting go (close shot)",
+     "background_elements": [
+      {
+       "element": "animation-place-3 fixed landmark",
+       "relevance": "anchors the panel in animation-place-3 so the place reads the same in every panel"
+      },
+      {
+       "element": "animation-place-3 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for animation-place-3",
+      "weather": "locked weather for animation-place-3",
+      "damage": "none",
+      "props": [
+       "animation-place-3 fixed landmark",
+       "animation-place-3 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the animation-place-3 place sheet"
+     },
+     "place_reference_attached": "animation-place-3@v1",
+     "character_references_attached": [
+      "Pip@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Pip@v1#three-quarter",
+       "kind": "character",
+       "subject": "Pip",
+       "view": "three-quarter",
+       "why": "Pip in frame at the three-quarter angle shown with the neutral expression shown",
+       "expression": "neutral"
+      },
+      {
+       "ref": "animation-place-3@v1#exterior-day",
+       "kind": "place",
+       "subject": "animation-place-3",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "animation-place-3#animation-place-3 fixed landmark",
+       "kind": "prop",
+       "subject": "animation-place-3 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: animation-place-3 fixed landmark"
+      }
+     ]
     }
    ]
   },
@@ -335,6 +791,73 @@
       "form": "rain canopy",
       "cost": "one memory",
       "state_change": "rain stops over market"
+     },
+     "situation": "Paper Boat Storm beat 4: Nia becomes the wind by letting go (wide shot)",
+     "background_elements": [
+      {
+       "element": "animation-place-4 fixed landmark",
+       "relevance": "anchors the panel in animation-place-4 so the place reads the same in every panel"
+      },
+      {
+       "element": "animation-place-4 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for animation-place-4",
+      "weather": "locked weather for animation-place-4",
+      "damage": "none",
+      "props": [
+       "animation-place-4 fixed landmark",
+       "animation-place-4 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the animation-place-4 place sheet"
+     },
+     "place_reference_attached": "animation-place-4@v1",
+     "character_references_attached": [
+      "Pip@v1",
+      "Nia@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Pip@v1#full-body",
+       "kind": "character",
+       "subject": "Pip",
+       "view": "full-body",
+       "why": "Pip in frame at the full-body angle shown"
+      },
+      {
+       "ref": "Nia@v1#full-body",
+       "kind": "character",
+       "subject": "Nia",
+       "view": "full-body",
+       "why": "Nia in frame at the full-body angle shown"
+      },
+      {
+       "ref": "animation-place-4@v1#exterior-day",
+       "kind": "place",
+       "subject": "animation-place-4",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "animation-place-4#animation-place-4 fixed landmark",
+       "kind": "prop",
+       "subject": "animation-place-4 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: animation-place-4 fixed landmark"
+      }
+     ],
+     "transition": {
+      "from": "animation-place-3",
+      "to": "animation-place-4",
+      "route": "follow the mapped route from animation-place-3 past animation-place-3 fixed landmark into animation-place-4",
+      "landmarks": [
+       "animation-place-3 fixed landmark",
+       "animation-place-4 fixed landmark"
+      ],
+      "establishing_beat": "wide establishing view of animation-place-4 on arrival, animation-place-4 fixed landmark in frame"
      }
     },
     {
@@ -365,11 +888,71 @@
        "lines": 1,
        "w": 520,
        "placement": "white",
-       "tail_target": "Nia"
+       "tail_target": "Nia",
+       "reading_order": 1
       }
      ],
      "sfx": null,
-     "border": "thin-black"
+     "border": "thin-black",
+     "situation": "Paper Boat Storm beat 4: Nia becomes the wind by letting go (ecu shot)",
+     "background_elements": [
+      {
+       "element": "animation-place-4 fixed landmark",
+       "relevance": "anchors the panel in animation-place-4 so the place reads the same in every panel"
+      },
+      {
+       "element": "animation-place-4 entrance",
+       "relevance": "shows where characters enter and keeps movement direction consistent"
+      }
+     ],
+     "place_state": {
+      "time": "locked scene time for animation-place-4",
+      "weather": "locked weather for animation-place-4",
+      "damage": "none",
+      "props": [
+       "animation-place-4 fixed landmark",
+       "animation-place-4 entrance"
+      ],
+      "crowd": "scripted characters only, no extras",
+      "layout": "fixed layout from the animation-place-4 place sheet"
+     },
+     "place_reference_attached": "animation-place-4@v1",
+     "character_references_attached": [
+      "Pip@v1",
+      "Nia@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Pip@v1#three-quarter",
+       "kind": "character",
+       "subject": "Pip",
+       "view": "three-quarter",
+       "why": "Pip in frame at the three-quarter angle shown with the neutral expression shown",
+       "expression": "neutral"
+      },
+      {
+       "ref": "Nia@v1#three-quarter",
+       "kind": "character",
+       "subject": "Nia",
+       "view": "three-quarter",
+       "why": "Nia in frame at the three-quarter angle shown with the shock expression shown",
+       "expression": "shock"
+      },
+      {
+       "ref": "animation-place-4@v1#exterior-day",
+       "kind": "place",
+       "subject": "animation-place-4",
+       "view": "exterior-day",
+       "why": "the day exterior view shown in this shot"
+      },
+      {
+       "ref": "animation-place-4#animation-place-4 fixed landmark",
+       "kind": "prop",
+       "subject": "animation-place-4 fixed landmark",
+       "view": "close-up",
+       "why": "visible background element the panel depends on: animation-place-4 fixed landmark"
+      }
+     ]
     }
    ]
   }
@@ -408,12 +991,385 @@
   {
    "duration_s": 2.5,
    "action": "boat climbs waterfall, sail snaps",
-   "camera": "low tracking up"
+   "camera": "low tracking up",
+   "id": "V01",
+   "characters": [
+    "Pip"
+   ],
+   "place_id": "animation-place-1",
+   "situation": "boat climbs waterfall, sail snaps",
+   "background_elements": [
+    {
+     "element": "animation-place-1 fixed landmark",
+     "relevance": "anchors the panel in animation-place-1 so the place reads the same in every panel"
+    },
+    {
+     "element": "animation-place-1 entrance",
+     "relevance": "shows where characters enter and keeps movement direction consistent"
+    }
+   ],
+   "place_state": {
+    "time": "locked scene time for animation-place-1",
+    "weather": "locked weather for animation-place-1",
+    "damage": "none",
+    "props": [
+     "animation-place-1 fixed landmark",
+     "animation-place-1 entrance"
+    ],
+    "crowd": "scripted characters only, no extras",
+    "layout": "fixed layout from the animation-place-1 place sheet"
+   },
+   "place_reference_attached": "animation-place-1@v1",
+   "character_references_attached": [
+    "Pip@v1"
+   ],
+   "reference_selection": [
+    {
+     "ref": "Pip@v1#three-quarter",
+     "kind": "character",
+     "subject": "Pip",
+     "view": "three-quarter",
+     "why": "Pip in frame at the three-quarter angle shown"
+    },
+    {
+     "ref": "animation-place-1@v1#exterior-day",
+     "kind": "place",
+     "subject": "animation-place-1",
+     "view": "exterior-day",
+     "why": "the day exterior view shown in this shot"
+    },
+    {
+     "ref": "animation-place-1#animation-place-1 fixed landmark",
+     "kind": "prop",
+     "subject": "animation-place-1 fixed landmark",
+     "view": "close-up",
+     "why": "visible background element the panel depends on: animation-place-1 fixed landmark"
+    }
+   ]
   },
   {
    "duration_s": 3,
    "action": "rain chase, Nia lets go",
-   "camera": "wide pull back"
+   "camera": "wide pull back",
+   "id": "V02",
+   "characters": [
+    "Pip"
+   ],
+   "place_id": "animation-place-1",
+   "situation": "rain chase, Nia lets go",
+   "background_elements": [
+    {
+     "element": "animation-place-1 fixed landmark",
+     "relevance": "anchors the panel in animation-place-1 so the place reads the same in every panel"
+    },
+    {
+     "element": "animation-place-1 entrance",
+     "relevance": "shows where characters enter and keeps movement direction consistent"
+    }
+   ],
+   "place_state": {
+    "time": "locked scene time for animation-place-1",
+    "weather": "locked weather for animation-place-1",
+    "damage": "none",
+    "props": [
+     "animation-place-1 fixed landmark",
+     "animation-place-1 entrance"
+    ],
+    "crowd": "scripted characters only, no extras",
+    "layout": "fixed layout from the animation-place-1 place sheet"
+   },
+   "place_reference_attached": "animation-place-1@v1",
+   "character_references_attached": [
+    "Pip@v1"
+   ],
+   "reference_selection": [
+    {
+     "ref": "Pip@v1#three-quarter",
+     "kind": "character",
+     "subject": "Pip",
+     "view": "three-quarter",
+     "why": "Pip in frame at the three-quarter angle shown"
+    },
+    {
+     "ref": "animation-place-1@v1#exterior-day",
+     "kind": "place",
+     "subject": "animation-place-1",
+     "view": "exterior-day",
+     "why": "the day exterior view shown in this shot"
+    },
+    {
+     "ref": "animation-place-1#animation-place-1 fixed landmark",
+     "kind": "prop",
+     "subject": "animation-place-1 fixed landmark",
+     "view": "close-up",
+     "why": "visible background element the panel depends on: animation-place-1 fixed landmark"
+    }
+   ]
   }
- ]
+ ],
+ "places": [
+  {
+   "place_id": "animation-place-1",
+   "name": "animation place 1",
+   "sheet": "places/sheets/animation-place-1.md",
+   "status": "locked",
+   "version": 1,
+   "fixed_elements": [
+    "animation-place-1 fixed landmark",
+    "animation-place-1 entrance"
+   ],
+   "state": {
+    "time": "locked scene time for animation-place-1",
+    "weather": "locked weather for animation-place-1",
+    "damage": "none",
+    "props": [
+     "animation-place-1 fixed landmark",
+     "animation-place-1 entrance"
+    ],
+    "crowd": "scripted characters only, no extras",
+    "layout": "fixed layout from the animation-place-1 place sheet"
+   },
+   "library": {
+    "top_view_map": "places/library/animation-place-1-library.md#top-view-map",
+    "close_ups": [
+     "places/library/animation-place-1-library.md#close-ups"
+    ],
+    "angle_views": [
+     "places/library/animation-place-1-library.md#angle-views",
+     "places/library/animation-place-1-library.md#angle-views-reverse"
+    ],
+    "interior": "places/library/animation-place-1-library.md#interior",
+    "exterior": "places/library/animation-place-1-library.md#exterior",
+    "day_variant": "places/library/animation-place-1-library.md#day-variant",
+    "night_variant": "places/library/animation-place-1-library.md#night-variant"
+   },
+   "situations": [
+    "Paper Boat Storm beat 1: a paper boat sails up a waterfall",
+    "boat climbs waterfall, sail snaps",
+    "rain chase, Nia lets go"
+   ]
+  },
+  {
+   "place_id": "animation-place-2",
+   "name": "animation place 2",
+   "sheet": "places/sheets/animation-place-2.md",
+   "status": "locked",
+   "version": 1,
+   "fixed_elements": [
+    "animation-place-2 fixed landmark",
+    "animation-place-2 entrance"
+   ],
+   "state": {
+    "time": "locked scene time for animation-place-2",
+    "weather": "locked weather for animation-place-2",
+    "damage": "none",
+    "props": [
+     "animation-place-2 fixed landmark",
+     "animation-place-2 entrance"
+    ],
+    "crowd": "scripted characters only, no extras",
+    "layout": "fixed layout from the animation-place-2 place sheet"
+   },
+   "library": {
+    "top_view_map": "places/library/animation-place-2-library.md#top-view-map",
+    "close_ups": [
+     "places/library/animation-place-2-library.md#close-ups"
+    ],
+    "angle_views": [
+     "places/library/animation-place-2-library.md#angle-views",
+     "places/library/animation-place-2-library.md#angle-views-reverse"
+    ],
+    "interior": "places/library/animation-place-2-library.md#interior",
+    "exterior": "places/library/animation-place-2-library.md#exterior",
+    "day_variant": "places/library/animation-place-2-library.md#day-variant",
+    "night_variant": "places/library/animation-place-2-library.md#night-variant"
+   },
+   "situations": [
+    "Paper Boat Storm beat 2: Nia becomes the wind by letting go"
+   ]
+  },
+  {
+   "place_id": "animation-place-3",
+   "name": "animation place 3",
+   "sheet": "places/sheets/animation-place-3.md",
+   "status": "locked",
+   "version": 1,
+   "fixed_elements": [
+    "animation-place-3 fixed landmark",
+    "animation-place-3 entrance"
+   ],
+   "state": {
+    "time": "locked scene time for animation-place-3",
+    "weather": "locked weather for animation-place-3",
+    "damage": "none",
+    "props": [
+     "animation-place-3 fixed landmark",
+     "animation-place-3 entrance"
+    ],
+    "crowd": "scripted characters only, no extras",
+    "layout": "fixed layout from the animation-place-3 place sheet"
+   },
+   "library": {
+    "top_view_map": "places/library/animation-place-3-library.md#top-view-map",
+    "close_ups": [
+     "places/library/animation-place-3-library.md#close-ups"
+    ],
+    "angle_views": [
+     "places/library/animation-place-3-library.md#angle-views",
+     "places/library/animation-place-3-library.md#angle-views-reverse"
+    ],
+    "interior": "places/library/animation-place-3-library.md#interior",
+    "exterior": "places/library/animation-place-3-library.md#exterior",
+    "day_variant": "places/library/animation-place-3-library.md#day-variant",
+    "night_variant": "places/library/animation-place-3-library.md#night-variant"
+   },
+   "situations": [
+    "Paper Boat Storm beat 3: Nia becomes the wind by letting go"
+   ]
+  },
+  {
+   "place_id": "animation-place-4",
+   "name": "animation place 4",
+   "sheet": "places/sheets/animation-place-4.md",
+   "status": "locked",
+   "version": 1,
+   "fixed_elements": [
+    "animation-place-4 fixed landmark",
+    "animation-place-4 entrance"
+   ],
+   "state": {
+    "time": "locked scene time for animation-place-4",
+    "weather": "locked weather for animation-place-4",
+    "damage": "none",
+    "props": [
+     "animation-place-4 fixed landmark",
+     "animation-place-4 entrance"
+    ],
+    "crowd": "scripted characters only, no extras",
+    "layout": "fixed layout from the animation-place-4 place sheet"
+   },
+   "library": {
+    "top_view_map": "places/library/animation-place-4-library.md#top-view-map",
+    "close_ups": [
+     "places/library/animation-place-4-library.md#close-ups"
+    ],
+    "angle_views": [
+     "places/library/animation-place-4-library.md#angle-views",
+     "places/library/animation-place-4-library.md#angle-views-reverse"
+    ],
+    "interior": "places/library/animation-place-4-library.md#interior",
+    "exterior": "places/library/animation-place-4-library.md#exterior",
+    "day_variant": "places/library/animation-place-4-library.md#day-variant",
+    "night_variant": "places/library/animation-place-4-library.md#night-variant"
+   },
+   "situations": [
+    "Paper Boat Storm beat 4: Nia becomes the wind by letting go"
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "name": "Pip",
+   "main": true,
+   "role": "lead",
+   "sheet": "characters/sheets/pip.md",
+   "identity_block": "Pip, lead character in the locked outfit from the character sheet, signature details locked on the sheet, copied verbatim into every prompt.",
+   "palette": [
+    "#2a5a8a",
+    "#d8e8f2"
+   ],
+   "voice": "low and dry",
+   "status": "locked",
+   "version": 1,
+   "reference_pack": {
+    "front": "characters/references/pip/reference-pack.md#front",
+    "side": "characters/references/pip/reference-pack.md#side",
+    "back": "characters/references/pip/reference-pack.md#back",
+    "three_quarter": "characters/references/pip/reference-pack.md#three-quarter",
+    "close_face": "characters/references/pip/reference-pack.md#close-face",
+    "full_body": "characters/references/pip/reference-pack.md#full-body",
+    "expressions": [
+     "neutral",
+     "joy",
+     "anger",
+     "grief",
+     "shock",
+     "fear"
+    ],
+    "poses_actions": [
+     "idle",
+     "signature action",
+     "weakened"
+    ],
+    "scale_vs_others": "Pip at locked height and mass against the rest of the cast lineup",
+    "outfit_variants": [
+     "locked outfit from the character sheet"
+    ],
+    "signature_details": [
+     "signature details locked on the sheet"
+    ],
+    "do_drift": [
+     "expression and pose variation within the pack"
+    ],
+    "dont_drift": [
+     "no change to silhouette, palette, or signature details"
+    ]
+   }
+  },
+  {
+   "name": "Nia",
+   "main": false,
+   "role": "support",
+   "sheet": "characters/sheets/nia.md",
+   "identity_block": "Nia, support character in the locked outfit from the character sheet, signature details locked on the sheet, copied verbatim into every prompt.",
+   "palette": [
+    "#5a8a2a",
+    "#eef2d8"
+   ],
+   "voice": "warm and unhurried",
+   "status": "locked",
+   "version": 1,
+   "reference_pack": {
+    "front": "characters/references/nia/reference-pack.md#front",
+    "side": "characters/references/nia/reference-pack.md#side",
+    "back": "characters/references/nia/reference-pack.md#back",
+    "three_quarter": "characters/references/nia/reference-pack.md#three-quarter",
+    "close_face": "characters/references/nia/reference-pack.md#close-face",
+    "full_body": "characters/references/nia/reference-pack.md#full-body",
+    "expressions": [
+     "neutral",
+     "joy",
+     "anger",
+     "grief",
+     "shock",
+     "fear"
+    ],
+    "poses_actions": [
+     "idle",
+     "signature action",
+     "weakened"
+    ],
+    "scale_vs_others": "Nia at locked height and mass against the rest of the cast lineup",
+    "outfit_variants": [
+     "locked outfit from the character sheet"
+    ],
+    "signature_details": [
+     "signature details locked on the sheet"
+    ],
+    "do_drift": [
+     "expression and pose variation within the pack"
+    ],
+    "dont_drift": [
+     "no change to silhouette, palette, or signature details"
+    ]
+   }
+  }
+ ],
+ "planned_places": [
+  "animation-place-1",
+  "animation-place-2",
+  "animation-place-3",
+  "animation-place-4"
+ ],
+ "place_library_complete": true
 }

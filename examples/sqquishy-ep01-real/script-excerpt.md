@@ -35,9 +35,11 @@ Theme: imagination cannot be outsourced. Want: save Lumi. Price: memory, then se
 
 ## Hard locks (every segment prompt)
 
-- Exact sheet-v5 for every character in the segment, attached as reference:
-  character sheet-v5 reference per character (project workspace).
-  Sheet identity wins over every older description in any other file.
+- Exact sheet-v5 governs every character in the segment: select
+  only the minimal sufficient sheet-v5 reference per in-frame
+  character (needed angle/expression; why recorded, cap held),
+  never the whole pack and never off-screen characters. Sheet
+  identity wins over every older description in any other file.
 - Kiro: teal, curled tip on top, navy eyes, nub arms. The curl is his identity.
   Nano straightens it. That change must be readable at phone width.
 - Lumi: pink face and body in every panel, pink lotus crest. Never pale, never

@@ -1,0 +1,161 @@
+{
+  "registry_version": 1,
+  "library_complete": true,
+  "planned_places": [
+    "market-lane",
+    "alley",
+    "memory-rain"
+  ],
+  "places": [
+    {
+      "place_id": "market-lane",
+      "name": "night market lane",
+      "sheet": "places/sheets/market-lane.md",
+      "status": "locked",
+      "version": 1,
+      "fixed_elements": [
+        "market stalls",
+        "storm bell",
+        "lane entrance"
+      ],
+      "state": {
+        "time": "night",
+        "weather": "dry before the storm",
+        "damage": "none",
+        "props": [
+          "market stalls",
+          "storm bell"
+        ],
+        "crowd": "market crowd thinning for the night",
+        "layout": "stalls both sides, bell at the far end, lane entrance behind camera"
+      },
+      "library": {
+        "top_view_map": "places/library/market-lane-library.md#top-view-map",
+        "close_ups": [
+          "places/library/market-lane-library.md#close-ups"
+        ],
+        "angle_views": [
+          "places/library/market-lane-library.md#angle-views",
+          "places/library/market-lane-library.md#angle-views-reverse"
+        ],
+        "interior": {
+          "not_applicable": "open-air place; no interior view appears in the story"
+        },
+        "exterior": "places/library/market-lane-library.md#exterior",
+        "day_variant": "places/library/market-lane-library.md#day-variant",
+        "night_variant": "places/library/market-lane-library.md#night-variant"
+      },
+      "situations": [
+        "night market lane scene at night"
+      ],
+      "detail_elements": [
+        "stall",
+        "lanterns",
+        "counter"
+      ],
+      "planned_variants": [
+        "night",
+        "day"
+      ]
+    },
+    {
+      "place_id": "alley",
+      "name": "side alley",
+      "sheet": "places/sheets/alley.md",
+      "status": "locked",
+      "version": 1,
+      "fixed_elements": [
+        "alley mouth",
+        "drain channel",
+        "blank wall"
+      ],
+      "state": {
+        "time": "night",
+        "weather": "dry before the storm",
+        "damage": "none",
+        "props": [
+          "drain channel"
+        ],
+        "crowd": "empty except Mina and the spirit",
+        "layout": "narrow walls, alley mouth behind, blank wall at the end"
+      },
+      "library": {
+        "top_view_map": "places/library/alley-library.md#top-view-map",
+        "close_ups": [
+          "places/library/alley-library.md#close-ups"
+        ],
+        "angle_views": [
+          "places/library/alley-library.md#angle-views",
+          "places/library/alley-library.md#angle-views-reverse"
+        ],
+        "interior": {
+          "not_applicable": "open-air place; no interior view appears in the story"
+        },
+        "exterior": "places/library/alley-library.md#exterior",
+        "day_variant": "places/library/alley-library.md#day-variant",
+        "night_variant": "places/library/alley-library.md#night-variant"
+      },
+      "situations": [
+        "side alley scene at night"
+      ],
+      "detail_elements": [
+        "alley mouth",
+        "drain channel",
+        "blank wall"
+      ],
+      "planned_variants": [
+        "night",
+        "day"
+      ]
+    },
+    {
+      "place_id": "memory-rain",
+      "name": "memory rain curtain",
+      "sheet": "places/sheets/memory-rain.md",
+      "status": "locked",
+      "version": 1,
+      "fixed_elements": [
+        "upward rain curtain",
+        "memory shapes in rain"
+      ],
+      "state": {
+        "time": "night, outside normal time",
+        "weather": "rain falling upward",
+        "damage": "none",
+        "props": [
+          "torn umbrella"
+        ],
+        "crowd": "Mina alone with the spirit's voice",
+        "layout": "rain curtain fills the background, no ground line"
+      },
+      "library": {
+        "top_view_map": "places/library/memory-rain-library.md#top-view-map",
+        "close_ups": [
+          "places/library/memory-rain-library.md#close-ups"
+        ],
+        "angle_views": [
+          "places/library/memory-rain-library.md#angle-views",
+          "places/library/memory-rain-library.md#angle-views-reverse"
+        ],
+        "interior": {
+          "not_applicable": "open-air place; no interior view appears in the story"
+        },
+        "exterior": "places/library/memory-rain-library.md#exterior",
+        "day_variant": "places/library/memory-rain-library.md#day-variant",
+        "night_variant": "places/library/memory-rain-library.md#night-variant"
+      },
+      "situations": [
+        "memory rain curtain scene at night, outside normal time"
+      ],
+      "detail_elements": [
+        "rain curtain",
+        "puddles",
+        "street"
+      ],
+      "planned_variants": [
+        "night",
+        "day"
+      ]
+    }
+  ]
+}

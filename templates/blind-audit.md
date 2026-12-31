@@ -35,6 +35,7 @@ episode fail.
 - [ ] Exact text matches the script, no unscripted words or pseudo-text
 - [ ] Every bubble tail present and aimed at the right speaker
 - [ ] Identity matches sheets (no drift in hair, palette, age, marks)
+- [ ] Reference selections minimal, why each, cap held, no dump-all
 - [ ] Form law and style law held, no blended locks
 - [ ] Prop states, geography, wardrobe unbroken
 - [ ] Support and crowd characters consistent, none sheet-less
@@ -45,6 +46,20 @@ episode fail.
 - [ ] Mute/speaker test at 390px: speaker clear with text covered
 - [ ] Gutter map: gap intent matches pixels and story time
 - [ ] AI disclosure plain and specific; asset/licence manifest complete
+
+## Real-webtoon craft checks (per segment, pass/fail by name)
+
+General scroll craft only, no copied art/text (see
+references/design-structure-lettering-writing.md section 5).
+
+- [ ] Vertical-scroll pacing: one beat/screen, reveal after scroll
+- [ ] Panel rhythm/gutters: varied, pause before reveal, scene gap
+- [ ] Hook (panels 1-3) and cliffhanger/soft close per profile
+- [ ] Dialogue/bubbles readable at 390px, tails/order unambiguous
+- [ ] Establishing shots: entry/scene change/return, landmark reads
+- [ ] Place relatability: routes/landmarks/maps followed, reader
+      can say how characters got there, no teleport confusion
+- [ ] Continuity: cast/place/prop/light/geography chains unbroken
 
 ## Verdict
 

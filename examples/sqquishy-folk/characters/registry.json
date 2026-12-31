@@ -11,7 +11,42 @@
       "sheet": "characters/sheets/lead-slime.md",
       "status": "locked",
       "version": 1,
-      "voice": "one storyteller, subtle shade"
+      "voice": "one storyteller, subtle shade",
+      "main": true,
+      "reference_pack": {
+        "front": "characters/references/lead-slime/reference-pack.md#front",
+        "side": "characters/references/lead-slime/reference-pack.md#side",
+        "back": "characters/references/lead-slime/reference-pack.md#back",
+        "three_quarter": "characters/references/lead-slime/reference-pack.md#three-quarter",
+        "close_face": "characters/references/lead-slime/reference-pack.md#close-face",
+        "full_body": "characters/references/lead-slime/reference-pack.md#full-body",
+        "expressions": [
+          "neutral",
+          "joy",
+          "anger",
+          "grief",
+          "shock",
+          "fear"
+        ],
+        "poses_actions": [
+          "idle",
+          "signature action",
+          "weakened"
+        ],
+        "scale_vs_others": "Lead Slime at locked height and mass against the rest of the cast lineup",
+        "outfit_variants": [
+          "locked outfit from the character sheet"
+        ],
+        "signature_details": [
+          "signature details locked on the sheet"
+        ],
+        "do_drift": [
+          "expression and pose variation within the pack"
+        ],
+        "dont_drift": [
+          "no change to silhouette, palette, or signature details"
+        ]
+      }
     },
     {
       "identity_block": "Neighbour Slime: original slime column, palette ['#f2b04e', '#7a4a12'], distinct silhouette, sheet-locked.",
@@ -24,7 +59,42 @@
       "sheet": "characters/sheets/neighbour-slime.md",
       "status": "locked",
       "version": 1,
-      "voice": "one storyteller, subtle shade"
+      "voice": "one storyteller, subtle shade",
+      "main": false,
+      "reference_pack": {
+        "front": "characters/references/neighbour-slime/reference-pack.md#front",
+        "side": "characters/references/neighbour-slime/reference-pack.md#side",
+        "back": "characters/references/neighbour-slime/reference-pack.md#back",
+        "three_quarter": "characters/references/neighbour-slime/reference-pack.md#three-quarter",
+        "close_face": "characters/references/neighbour-slime/reference-pack.md#close-face",
+        "full_body": "characters/references/neighbour-slime/reference-pack.md#full-body",
+        "expressions": [
+          "neutral",
+          "joy",
+          "anger",
+          "grief",
+          "shock",
+          "fear"
+        ],
+        "poses_actions": [
+          "idle",
+          "signature action",
+          "weakened"
+        ],
+        "scale_vs_others": "Neighbour Slime at locked height and mass against the rest of the cast lineup",
+        "outfit_variants": [
+          "locked outfit from the character sheet"
+        ],
+        "signature_details": [
+          "signature details locked on the sheet"
+        ],
+        "do_drift": [
+          "expression and pose variation within the pack"
+        ],
+        "dont_drift": [
+          "no change to silhouette, palette, or signature details"
+        ]
+      }
     }
   ],
   "registry_version": 1
