@@ -30,7 +30,7 @@ to install, no accounts, no paid tools.
 
 First run intake (references/intake-questions.md): answer or delegate
 the questions, confirm what each reference is for, lock form preset
-sqquishy-a-h. Then plan panels and check the plan before generating:
+a-h-scroll (genre-neutral default). Then plan panels and check the plan before generating:
 
     python3 scripts/validate.py examples/dry-test-fresh-profile/segment-plan-good.json
     python3 scripts/validate.py examples/dry-test-fresh-profile/segment-plan-stiff-bad.json

@@ -1,5 +1,22 @@
 {
- "form_preset": "sqquishy-a-h",
+ "form_preset": "a-h-scroll",
+ "genre_profile": "TODO romance|action|comedy|horror|drama|slice|fantasy|sci-fi|anime|animation",
+ "setting_profile": "TODO",
+ "style_lock": "TODO",
+ "medium": "scroll",
+ "world_profile": {
+  "rules": [
+   "TODO rule"
+  ],
+  "cost": "TODO",
+  "limits": "TODO"
+ },
+ "source_ledger": [
+  {
+   "claim": "TODO",
+   "status": "unknown"
+  }
+ ],
  "canvas": {
   "w": 800,
   "segment_h": 3200,
@@ -11,359 +28,59 @@
    1,
    3
   ],
-  "image": "torn umbrella drips upward",
-  "open_question": "why does the rain fall up?"
+  "image": "TODO hook image",
+  "open_question": "TODO question"
  },
  "cliffhanger": {
   "panels": [
    10,
    11
   ],
-  "unresolved": "spirit offers to stop the rain for one memory",
+  "unresolved": "TODO",
   "resolution": false
  },
- "title": "Umbrella for the Rain Spirit (fresh-profile dry test, plan only)",
+ "episode_job": {
+  "question": "TODO",
+  "change": "TODO",
+  "ending_type": "dilemma",
+  "recap_panels": 0
+ },
+ "title": "TODO series episode",
  "segments": [
   {
    "file": "webtoon/01.webp",
-   "beat": "hook: rain falls upward over night market",
-   "cause": "storm bell rings",
-   "consequence": "Mina sees impossible drip",
-   "panels": 3,
+   "beat": "TODO beat",
+   "cause": "TODO",
+   "consequence": "TODO",
+   "panels": 1,
    "panels_detail": [
     {
      "id": "P01",
-     "type": "A",
-     "w": 480,
-     "h": 140,
-     "gap_after_px": 420,
-     "gap_intent": "normal",
-     "shot": "wide",
-     "angle": "high",
-     "subjects": 0,
-     "characters": [],
-     "sheets_attached": [],
-     "place_id": "market-lane",
-     "bubbles": [],
-     "sfx": null,
-     "offset": "left",
-     "border": "thin-black"
-    },
-    {
-     "id": "P02",
-     "type": "D",
-     "w": 460,
-     "h": 420,
-     "gap_after_px": 180,
-     "gap_intent": "quick",
-     "shot": "detail",
-     "angle": "eye",
-     "subjects": 1,
-     "characters": [
-      "Mina"
-     ],
-     "sheets_attached": [
-      "Mina@v1"
-     ],
-     "place_id": "market-lane",
-     "bubbles": [],
-     "sfx": {
-      "text": "tok",
-      "placement": "in-art"
-     },
-     "offset": "right",
-     "border": "thin-black"
-    },
-    {
-     "id": "P03",
      "type": "C",
      "w": 800,
      "h": 800,
-     "gap_after_px": 550,
+     "gap_after_px": 400,
      "gap_intent": "normal",
      "shot": "close",
      "angle": "eye",
      "subjects": 1,
      "characters": [
-      "Mina"
+      "TODO Name"
      ],
      "sheets_attached": [
-      "Mina@v1"
+      "TODO Name@v1"
      ],
-     "place_id": "market-lane",
+     "place_id": "TODO-place",
      "bubbles": [
       {
-       "speaker": "Mina",
-       "type": "spiky",
-       "text": "Rain does not fall up.",
-       "words": 5,
-       "lines": 1,
-       "w": 520,
-       "placement": "white",
-       "tail_target": "Mina"
-      }
-     ],
-     "sfx": null,
-     "border": "thin-black"
-    }
-   ]
-  },
-  {
-   "file": "webtoon/02.webp",
-   "beat": "overheard spirit, tilted shock, torn umbrella detail",
-   "cause": "voice from alley",
-   "consequence": "Mina follows sound",
-   "panels": 3,
-   "panels_detail": [
-    {
-     "id": "P04",
-     "type": "H",
-     "w": 0,
-     "h": 0,
-     "gap_after_px": 300,
-     "gap_intent": "normal",
-     "shot": "none",
-     "angle": "none",
-     "subjects": 0,
-     "characters": [],
-     "sheets_attached": [],
-     "place_id": "market-lane",
-     "bubbles": [
-      {
-       "speaker": "Spirit",
-       "type": "jagged",
-       "text": "Fix my umbrella.",
+       "speaker": "TODO Name",
+       "type": "oval",
+       "text": "TODO exact line",
        "words": 3,
        "lines": 1,
        "w": 520,
-       "placement": "white",
-       "tail_target": "none-overheard"
-      }
-     ],
-     "sfx": null
-    },
-    {
-     "id": "P05",
-     "type": "E",
-     "w": 640,
-     "h": 650,
-     "gap_after_px": 200,
-     "gap_intent": "quick",
-     "shot": "close",
-     "angle": "low",
-     "subjects": 1,
-     "characters": [
-      "Mina"
-     ],
-     "sheets_attached": [
-      "Mina@v1"
-     ],
-     "place_id": "market-lane",
-     "bubbles": [],
-     "sfx": null,
-     "border": "thin-black",
-     "tilt_deg": 4
-    },
-    {
-     "id": "P06",
-     "type": "D",
-     "w": 420,
-     "h": 380,
-     "gap_after_px": 600,
-     "gap_intent": "pause",
-     "shot": "detail",
-     "angle": "high",
-     "subjects": 1,
-     "characters": [
-      "Spirit"
-     ],
-     "sheets_attached": [
-      "Spirit@v1"
-     ],
-     "place_id": "market-lane",
-     "bubbles": [],
-     "sfx": {
-      "text": "rip",
-      "placement": "white-before"
-     },
-     "offset": "left",
-     "border": "thin-black"
-    }
-   ]
-  },
-  {
-   "file": "webtoon/03.webp",
-   "beat": "inset alley, bargain dialogue, memory fade",
-   "cause": "spirit shows torn canopy",
-   "consequence": "price named: one memory",
-   "panels": 3,
-   "panels_detail": [
-    {
-     "id": "P07",
-     "type": "B",
-     "w": 620,
-     "h": 520,
-     "gap_after_px": 320,
-     "gap_intent": "normal",
-     "shot": "medium",
-     "angle": "eye",
-     "subjects": 2,
-     "characters": [
-      "Mina",
-      "Spirit"
-     ],
-     "sheets_attached": [
-      "Mina@v1",
-      "Spirit@v1"
-     ],
-     "place_id": "alley",
-     "bubbles": [],
-     "sfx": null,
-     "offset": "right",
-     "border": "thin-black"
-    },
-    {
-     "id": "P08",
-     "type": "C",
-     "w": 800,
-     "h": 900,
-     "gap_after_px": 180,
-     "gap_intent": "quick",
-     "shot": "medium",
-     "angle": "profile",
-     "subjects": 2,
-     "characters": [
-      "Mina",
-      "Spirit"
-     ],
-     "sheets_attached": [
-      "Mina@v1",
-      "Spirit@v1"
-     ],
-     "place_id": "alley",
-     "bubbles": [
-      {
-       "speaker": "Spirit",
-       "type": "oval",
-       "text": "One memory. Then dry streets.",
-       "words": 5,
-       "lines": 1,
-       "w": 520,
-       "placement": "art",
-       "tail_target": "Spirit"
-      },
-      {
-       "speaker": "Mina",
-       "type": "dotted",
-       "text": "Which memory?",
-       "words": 2,
-       "lines": 1,
-       "w": 520,
-       "placement": "white",
-       "tail_target": "Mina"
-      }
-     ],
-     "sfx": null,
-     "border": "thin-black"
-    },
-    {
-     "id": "P09",
-     "type": "G",
-     "w": 700,
-     "h": 700,
-     "gap_after_px": 550,
-     "gap_intent": "normal",
-     "shot": "close",
-     "angle": "eye",
-     "subjects": 1,
-     "characters": [
-      "Mina"
-     ],
-     "sheets_attached": [
-      "Mina@v1"
-     ],
-     "place_id": "memory-rain",
-     "bubbles": [
-      {
-       "speaker": "Mina",
-       "type": "black-fuzzy",
-       "text": "Not the last rainy day with her.",
-       "words": 7,
-       "lines": 1,
-       "w": 520,
-       "placement": "white",
-       "tail_target": "Mina"
-      }
-     ],
-     "sfx": null,
-     "border": "fade"
-    }
-   ]
-  },
-  {
-   "file": "webtoon/04.webp",
-   "beat": "tall peak spirit reveal, cliffhanger choice",
-   "cause": "canopy opens over market",
-   "consequence": "Mina must choose, unresolved",
-   "panels": 2,
-   "panels_detail": [
-    {
-     "id": "P10",
-     "type": "F",
-     "w": 800,
-     "h": 1400,
-     "gap_after_px": 550,
-     "gap_intent": "pause",
-     "shot": "wide",
-     "angle": "low",
-     "subjects": 2,
-     "characters": [
-      "Mina",
-      "Spirit"
-     ],
-     "sheets_attached": [
-      "Mina@v1",
-      "Spirit@v1"
-     ],
-     "place_id": "market-lane",
-     "bubbles": [],
-     "sfx": null,
-     "border": "none",
-     "reveal_lower_pct": 40,
-     "power": {
-      "user": "Spirit",
-      "form": "rain canopy",
-      "cost": "one memory",
-      "state_change": "rain stops over market"
-     }
-    },
-    {
-     "id": "P11",
-     "type": "C",
-     "w": 800,
-     "h": 700,
-     "gap_after_px": 120,
-     "gap_intent": "quick",
-     "shot": "ecu",
-     "angle": "eye",
-     "subjects": 1,
-     "characters": [
-      "Mina"
-     ],
-     "sheets_attached": [
-      "Mina@v1"
-     ],
-     "place_id": "market-lane",
-     "bubbles": [
-      {
-       "speaker": "Spirit",
-       "type": "jagged",
-       "text": "Choose before the bell ends.",
-       "words": 5,
-       "lines": 1,
-       "w": 520,
-       "placement": "white",
-       "tail_target": "Spirit"
+       "placement": "in-art",
+       "tail_target": "TODO Name"
       }
      ],
      "sfx": null,
@@ -371,14 +88,5 @@
     }
    ]
   }
- ],
- "total_panels": 11,
- "genre_profile": "drama",
- "episode_job": {
-  "question": "TODO question reader asks all episode",
-  "change": "information/relationship/cost/decision different at end",
-  "ending_type": "revelation",
-  "recap_panels": 0
- },
- "adaptation_notes": []
+ ]
 }

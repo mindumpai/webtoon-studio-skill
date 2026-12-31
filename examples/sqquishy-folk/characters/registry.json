@@ -1,1 +1,30 @@
-{"characters":[{"identity_block":"PLACEHOLDER identity block: describe silhouette, material, palette values, eye system, motif, and movement signature here, verbatim in every prompt.","name":"Lead Slime","palette":["#7ec850","#2e5e2e"],"role":"lead (placeholder)","sheet":"characters/sheets/lead-slime.md","status":"locked (example)","version":1,"voice":"placeholder voice note"},{"identity_block":"PLACEHOLDER identity block for the support character, distinct silhouette and colour value from the lead.","name":"Neighbour Slime","palette":["#f2b04e","#7a4a12"],"role":"support (placeholder)","sheet":"characters/sheets/neighbour-slime.md","status":"locked (example)","version":1,"voice":"placeholder voice note"}]}
+{
+ "characters": [
+  {
+   "identity_block": "Lead Slime: original slime column, palette ['#7ec850', '#2e5e2e'], distinct silhouette, sheet-locked.",
+   "name": "Lead Slime",
+   "palette": [
+    "#7ec850",
+    "#2e5e2e"
+   ],
+   "role": "lead",
+   "sheet": "characters/sheets/lead-slime.md",
+   "status": "locked",
+   "version": 1,
+   "voice": "one storyteller, subtle shade"
+  },
+  {
+   "identity_block": "Neighbour Slime: original slime column, palette ['#f2b04e', '#7a4a12'], distinct silhouette, sheet-locked.",
+   "name": "Neighbour Slime",
+   "palette": [
+    "#f2b04e",
+    "#7a4a12"
+   ],
+   "role": "support",
+   "sheet": "characters/sheets/neighbour-slime.md",
+   "status": "locked",
+   "version": 1,
+   "voice": "one storyteller, subtle shade"
+  }
+ ]
+}

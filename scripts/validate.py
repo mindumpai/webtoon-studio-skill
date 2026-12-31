@@ -67,7 +67,7 @@ CONTINUITY_SECTIONS = ["Cast locks", "Geography locks", "Prop locks",
 MAX_PANELS_PER_SEGMENT = 5
 SPEAKER_RE = re.compile(r"\*\*([^*:\n]+):\*\*")
 # Uppercase markers only, so the word "example" in normal prose is fine.
-PLACEHOLDER_RE = re.compile(r"\b(TODO|EXAMPLE)\b|todo-")
+PLACEHOLDER_RE = re.compile(r"(?-i:\b(TODO|EXAMPLE)\b)|(?i:\b(TBD|PLACEHOLDER|XXX)\b|todo-|lorem ipsum|your text here|\[fill)")
 AUDIT_STATUS_RE = re.compile(r"^(not audited|pass|fail)\b", re.IGNORECASE)
 PUBLISH_STATUS_RE = re.compile(r"^(unpublished|published|scheduled)\b",
                                re.IGNORECASE)
@@ -75,9 +75,10 @@ DATE_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 
 
 class Result:
-    def __init__(self):
+    def __init__(self, mode='episode'):
         self.passes = []
         self.failures = []
+        self.mode = mode
 
     def ok(self, message):
         self.passes.append(message)
@@ -92,8 +93,11 @@ class Result:
     def report(self):
         lines = ["PASS: " + m for m in self.passes]
         lines += ["FAIL: " + m for m in self.failures]
+        label = {"plan": "PLAN PASS (art not checked)",
+                 "demo": "DEMO PASS (structure only, not publishable)"}.get(
+                     self.mode, "PASS") if self.passed else "FAIL"
         lines.append("RESULT: %s (%d passed, %d failed)"
-                     % ("PASS" if self.passed else "FAIL",
+                     % (label,
                         len(self.passes), len(self.failures)))
         return "\n".join(lines)
 
@@ -165,6 +169,31 @@ GENRE_PROFILES = {
               "min_silent_ratio": 0.15, "max_words_per_panel": 10},
     "slice": {"endings": {"soft", "emotional"},
               "min_silent_ratio": 0.25, "max_words_per_panel": 8},
+    "fantasy": {"endings": {"danger", "revelation", "dilemma", "twist"},
+                "min_silent_ratio": 0.20, "max_words_per_panel": 8},
+    "sci-fi": {"endings": {"danger", "revelation", "dilemma", "twist"},
+               "min_silent_ratio": 0.20, "max_words_per_panel": 8},
+    "anime": {"endings": {"danger", "revelation", "emotional", "twist", "dilemma"},
+              "min_silent_ratio": 0.20, "max_words_per_panel": 7},
+    "animation": {"endings": {"danger", "revelation", "emotional", "twist", "soft"},
+                  "min_silent_ratio": 0.25, "max_words_per_panel": 6},
+    "thriller": {"endings": {"danger", "revelation", "twist"},
+                 "min_silent_ratio": 0.25, "max_words_per_panel": 6},
+    "mystery": {"endings": {"revelation", "twist", "dilemma"},
+                "min_silent_ratio": 0.20, "max_words_per_panel": 9},
+}
+SETTING_PROFILES = {"fantasy", "sci-fi", "contemporary", "historical",
+                    "mythic", "dystopian", "slice-world"}
+STYLE_LOCKS = {"anime", "manhwa", "flat", "painterly", "cel", "chibi",
+               "cinematic", "minimal"}
+MEDIUMS = {"scroll", "animation", "video"}
+FORM_PRESETS = {
+    "a-h-scroll": None,
+    "sqquishy-a-h": None,
+    "borderless-cinematic": {"A": (400, 800, 90, 260), "B": (560, 800, 350, 800),
+        "C": (800, 800, 600, 1100), "D": (380, 700, 300, 700),
+        "E": (560, 800, 500, 950), "F": (800, 800, 1150, 1700),
+        "G": (560, 800, 500, 1100), "H": (0, 0, 0, 0)},
 }
 ENDING_TYPES = {"danger", "revelation", "dilemma", "interrupted",
                 "twist", "emotional", "soft"}
@@ -173,12 +202,15 @@ ENDING_TYPES = {"danger", "revelation", "dilemma", "interrupted",
 def _check_profile(plan, panels, result, label):
     """Genre-profile + episode-job checks. Only when plan declares them;
     template and SKILL.md require them for new plans."""
+    before = len(result.failures)
     profile_name = plan.get("genre_profile")
     job = plan.get("episode_job") or {}
     if profile_name is None and not job:
         result.fail("%s needs genre_profile + episode_job (STOP gate)" % label)
         return
-    notes = " ".join(n for n in (plan.get("adaptation_notes") or []) if isinstance(n,str) and len(n)>25).lower()
+    notes = " ".join(str(n.get("rule")) for n in (plan.get("adaptation_notes") or [])
+                     if isinstance(n, dict) and len(str(n.get("reason") or "")) > 25
+                     and n.get("compensation")).lower()
     if profile_name not in GENRE_PROFILES:
         result.fail("%s genre_profile %r is not one of %s"
                     % (label, profile_name, sorted(GENRE_PROFILES)))
@@ -215,7 +247,34 @@ def _check_profile(plan, panels, result, label):
                         "%d; cut lines repeating the image"
                         % (label, profile_name, words / len(panels),
                            prof["max_words_per_panel"]))
-    result.ok("%s genre profile %s + episode job" % (label, profile_name))
+    for field, allowed in (("setting_profile", SETTING_PROFILES),
+                           ("style_lock", STYLE_LOCKS), ("medium", MEDIUMS)):
+        v = plan.get(field)
+        if v is not None and v not in allowed:
+            result.fail("%s %s %r not in %s" % (label, field, v, sorted(allowed)))
+    for sp in plan.get("secondary_profiles") or []:
+        if sp not in GENRE_PROFILES:
+            result.fail("%s secondary profile %r unknown" % (label, sp))
+    if profile_name in ("fantasy", "sci-fi", "anime", "animation") or plan.get("setting_profile") in ("fantasy", "sci-fi"):
+        wp = plan.get("world_profile") or {}
+        if not (wp.get("rules") and wp.get("cost") and wp.get("limits")):
+            result.fail("%s %s needs world_profile {rules, cost, limits}; magic/tech without limits breaks stakes" % (label, profile_name))
+    for entry in plan.get("source_ledger") or []:
+        if not isinstance(entry, dict) or not entry.get("claim"):
+            result.fail("%s source_ledger entry needs a claim" % label); continue
+        st = entry.get("status")
+        if st not in ("verified", "inferred", "invented-fiction", "unknown"):
+            result.fail("%s source_ledger %r status must be verified/inferred/invented-fiction/unknown" % (label, entry.get("claim")))
+        elif st == "verified" and not str(entry.get("source_url") or "").startswith("http"):
+            result.fail("%s verified claim %r needs source_url; unverified facts are how hallucination enters" % (label, entry.get("claim")))
+        elif st == "unknown" and plan.get("publish_ready"):
+            result.fail("%s unknown claim %r blocks publish_ready" % (label, entry.get("claim")))
+    if profile_name == "animation":
+        shots = plan.get("animation_shots") or []
+        if not shots or any(not (isinstance(x, dict) and x.get("duration_s") and x.get("action") and x.get("camera")) for x in shots):
+            result.fail("%s animation needs animation_shots with duration_s, action, camera; panels alone do not validate motion" % label)
+    if len(result.failures) == before:
+        result.ok("%s genre profile %s + episode job" % (label, profile_name))
 
 
 def _check_form_plan(plan, result, label="segment plan"):
@@ -229,9 +288,20 @@ def _check_form_plan(plan, result, label="segment plan"):
     if not panels:
         return False
     before = len(result.failures)
-    if plan.get("form_preset") != "sqquishy-a-h":
-        result.fail("%s form_preset must be 'sqquishy-a-h' (or lock a "
-                    "different preset with its own geometry table)" % label)
+    preset = plan.get("form_preset") or "a-h-scroll"
+    geometry = PANEL_GEOMETRY
+    if isinstance(preset, dict):
+        geo = preset.get("geometry") or {}
+        if not preset.get("name") or set(geo) != set("ABCDEFGH"):
+            result.fail("%s custom form_preset needs name + geometry for A-H" % label)
+        else:
+            geometry = {k: tuple(v) for k, v in geo.items()}
+    elif preset not in FORM_PRESETS:
+        result.fail("%s form_preset %r not one of %s (or a custom preset object with its own geometry)" % (label, preset, sorted(FORM_PRESETS)))
+    elif FORM_PRESETS[preset]:
+        geometry = FORM_PRESETS[preset]
+    if _is_placeholder(str(plan)):
+        result.fail("%s plan still holds placeholder text" % label)
     hook = plan.get("hook") or {}
     if not hook.get("image") or not hook.get("open_question"):
         result.fail("%s hook needs image + open_question in panels 1-3" % label)
@@ -268,10 +338,10 @@ def _check_form_plan(plan, result, label="segment plan"):
         result.fail("%s hook panels %r must be within 1-3" % (label,hp))
     for x in panels:
         pid, t = x.get("id", "?"), x.get("type")
-        if t not in PANEL_GEOMETRY:
+        if t not in geometry:
             result.fail("%s panel %s type %r is not A-H" % (label, pid, t))
             continue
-        wmin, wmax, hmin, hmax = PANEL_GEOMETRY[t]
+        wmin, wmax, hmin, hmax = geometry[t]
         if not (_is_int(x.get("w")) and wmin <= x["w"] <= wmax
                 and _is_int(x.get("h")) and hmin <= x["h"] <= hmax):
             result.fail("%s panel %s type %s geometry %sx%s outside "
@@ -300,15 +370,43 @@ def _check_form_plan(plan, result, label="segment plan"):
             if b.get("type") in WHITE_BUBBLES and b.get("placement") != "white":
                 result.fail("%s panel %s %s bubble must sit alone in white"
                             % (label, pid, b.get("type")))
-            if (b.get("words") or 0) > 12 or (b.get("lines") or 0) > 4:
+            actual_words = len(str(b.get("text") or "").split())
+            if actual_words > 12 or (b.get("lines") or 0) > 4:
                 result.fail("%s panel %s bubble over 12 words / 4 lines; split with white" % (label, pid))
+            if b.get("words") is not None and b.get("words") != actual_words:
+                result.fail("%s panel %s bubble words %r != actual %d; word counts are derived, not declared" % (label, pid, b.get("words"), actual_words))
+            if b.get("w") is not None and not 450 <= b["w"] <= 680:
+                result.fail("%s panel %s bubble width %r outside 450-680" % (label, pid, b.get("w")))
             if not b.get("tail_target"):
                 result.fail("%s panel %s bubble has no tail_target" % (label, pid))
+            elif b["tail_target"] not in (b.get("speaker"), "none-overheard"):
+                result.fail("%s panel %s tail_target %r is not its speaker" % (label, pid, b["tail_target"]))
+            if b.get("speaker") and chars and b["speaker"] not in chars and b.get("tail_target") != "none-overheard":
+                result.fail("%s panel %s speaker %s not in panel characters" % (label, pid, b["speaker"]))
         power = x.get("power")
         if power and not (power.get("cost") and power.get("state_change")):
             result.fail("%s panel %s power beat needs cost + state_change" % (label, pid))
+    white_moment = any(b.get("placement") == "white" for x in panels for b in (x.get("bubbles") or []))
+    if "H" not in types and not white_moment:
+        result.fail("%s needs an H overheard or white-bubble moment; sound before source builds curiosity" % label)
+    for x in panels:
+        if x.get("type") == "H" and not any(b.get("type") in ("jagged", "spiky") and b.get("placement") == "white" for b in (x.get("bubbles") or [])):
+            result.fail("%s H panel %s needs jagged/spiky bubbles in white before speakers appear" % (label, x.get("id")))
+        if not x.get("shot"):
+            result.fail("%s panel %s has no shot; framing must be declared" % (label, x.get("id")))
+        ri = x.get("repeat_intent")
+        if ri is not None and not (isinstance(ri, str) and len(ri) >= 10):
+            result.fail("%s panel %s repeat_intent must be a reason string, not a blanket exemption" % (label, x.get("id")))
+    if sum(1 for x in panels if x.get("repeat_intent")) > 2:
+        result.fail("%s repeat_intent used over 2x; repetition is a beat, not a layout" % label)
+    for i in range(len(panels) - 2):
+        a, b, c = panels[i:i + 3]
+        def near(u, v):
+            return u and v and abs(u - v) <= 0.10 * max(u, v)
+        if all(near(a.get(k), b.get(k)) and near(b.get(k), c.get(k)) for k in ("w", "h", "gap_after_px")) and not b.get("repeat_intent"):
+            result.fail("%s panels %s-%s near-identical geometry 3x (stiff)" % (label, a.get("id"), c.get("id")))
     bubble_total = sum(len(x.get("bubbles") or []) for x in panels)
-    min_bt = 2 if plan.get("genre_profile") in ("slice","comedy","horror") else 3
+    min_bt = 2 if plan.get("genre_profile") in ("slice","comedy","horror","animation") else 3
     if bubble_total >= 4 and len(bubble_types) < min_bt:
         result.fail("%s uses only bubble type(s) %s; shape is emotion, "
                     "use at least %d" % (label, sorted(str(t) for t in bubble_types), min_bt))
@@ -365,6 +463,8 @@ def _check_metadata(series, result):
         if not isinstance(value, str):
             result.fail("metadata %s must be a file path, not %r"
                         % (field, value))
+        elif series.resolve() not in (series / value).resolve().parents:
+            result.fail("metadata %s path escapes episode folder: %s" % (field, value))
         elif not (series / value).is_file():
             result.fail("metadata %s file does not exist: %s"
                         % (field, value))
@@ -385,6 +485,23 @@ def _check_metadata(series, result):
         result.fail("metadata publish_status must start with "
                     "'unpublished', 'published', or 'scheduled', not %r"
                     % publish)
+    pub = str(publish or "").lower(); aud = str(audit or "").lower()
+    if pub.startswith(("published", "scheduled")):
+        if not aud.startswith("pass"):
+            result.fail("publish gate: %r but audit_status is %r; published unaudited work is how defects ship" % (publish, audit))
+        if meta.get("structure_demo"):
+            result.fail("publish gate: structure demo cannot be published")
+        proof = meta.get("render_proof") or {}
+        for view in ("phone", "tablet", "desktop"):
+            rel = proof.get(view)
+            if not rel or not (series / str(rel)).is_file():
+                result.fail("publish gate: render_proof.%s screenshot missing; code inspection is not render proof" % view)
+    if aud.startswith(("pass", "fail")):
+        m = DATE_RE.search(aud)
+        if m:
+            import datetime
+            try: datetime.date.fromisoformat(m.group(0))
+            except ValueError: result.fail("audit date %s is not a real date" % m.group(0))
     if len(result.failures) == before:
         result.ok("metadata fields complete, paths resolve, statuses valid")
     return meta
@@ -437,7 +554,17 @@ def _check_division(series, meta, result):
         files.append(rel)
         if not (series / rel).is_file():
             result.fail("segment file does not exist: " + rel)
-    _check_form_plan(plan, result, "episode plan")
+    has_detail = _check_form_plan(plan, result, "episode plan")
+    if not has_detail:
+        seg_path = series / "segment-plan.json"
+        if seg_path.is_file():
+            seg_plan = _load_json(seg_path, result, "segment plan")
+            has_detail = bool(seg_plan) and _check_form_plan(seg_plan, result, "segment plan")
+        if not has_detail:
+            if (meta or {}).get("structure_demo"):
+                result.mode = "demo"
+            else:
+                result.fail("STOP gate: episode has no panels_detail segment plan (segment-plan.json); anti-stiff/genre checks cannot be skipped")
     if math_ok and total != summed:
         result.fail("division math: segment panels sum to %s but "
                     "total_panels is %s" % (summed, total))
@@ -451,6 +578,20 @@ def _check_division(series, meta, result):
                     "in episode plan" % (meta.get("segments"), len(segments)))
     if len(files) != len(set(files)):
         result.fail("segment files are not unique")
+    import hashlib
+    hashes = {}
+    for rel in files + ([meta["cover"]] if meta and meta.get("cover") else []):
+        fp = series / rel
+        if fp.is_file():
+            data = fp.read_bytes()
+            if len(data) < 50:
+                result.fail("image %s is near-empty (%d bytes)" % (rel, len(data)))
+            if fp.suffix.lower() == ".svg" and _is_placeholder(data.decode("utf-8", "ignore")):
+                result.fail("image %s still holds placeholder text" % rel)
+            h = hashlib.sha256(data).hexdigest()
+            if h in hashes:
+                result.fail("image %s duplicates %s (cover/segment reuse)" % (rel, hashes[h]))
+            hashes[h] = rel
     if len(result.failures) == before:
         result.ok("episode division math (%s panels in %d segments)"
                   % (total, len(segments)))
@@ -660,6 +801,9 @@ def _check_reader(series, meta, segment_files, result):
         result.fail("reader cannot be checked for cover order: metadata "
                     "cover is missing")
     expected += [(rel, (series / rel).resolve()) for rel in segment_files]
+    rtext = _read_text(reader, result, "reader") or ""
+    if "display:none" in rtext.replace(" ", "") or 'alt=""' in rtext:
+        result.fail("reader hides images or has empty alt text")
     links = _resolved_links(reader, result, "reader")
     expected_targets = [t for _, t in expected]
     actual = [t for _, t in links if t in expected_targets]
@@ -781,6 +925,7 @@ def validate_series(series_dir):
     series = Path(series_dir)
     result = Result()
     if series.is_file() and series.suffix == ".json":
+        result.mode = "plan"
         plan = _load_json(series, result, "segment plan")
         if plan is not None and not _check_form_plan(plan, result):
             result.fail("segment plan has no panels_detail; plan panels "

@@ -348,10 +348,12 @@
      "angle": "eye",
      "subjects": 1,
      "characters": [
-      "Mina"
+      "Mina",
+      "Spirit"
      ],
      "sheets_attached": [
-      "Mina@v1"
+      "Mina@v1",
+      "Spirit@v1"
      ],
      "place_id": "market-lane",
      "bubbles": [

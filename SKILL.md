@@ -1,6 +1,6 @@
 ---
 name: webtoon
-description: Build a vertical-scroll webtoon end to end from any story - intake and locks, episode division, characters and registry, backgrounds, director breakdown, dialogue and communication, continuity, reader criteria, blind audit, scroll reader and library, metadata, and video clip handoff. Use when someone wants to create, plan, check, or continue a webtoon, manhwa-style scroll comic, or episodic panel story, with free tools and no copied art or text.
+description: Build, plan, fix, or audit a vertical-scroll webtoon/manhwa episode from any story, any genre (romance, action, fantasy, sci-fi, horror, comedy, drama, anime style, animation). Use whenever someone says comic from my story, storyboard my panels, fix stiff panels, character sheet consistency, lettering/bubbles, episode plan, or webtoon library/reader, even if they do not say webtoon. Intake, world/genre/style locks, anti-stiff segment plan validator, blind audit, publish gate. Not for print page comics or copying existing art/dialogue. Free tools, original work only.
 ---
 
 # Webtoon
@@ -31,7 +31,11 @@ once.
    (references/adaptive-genre-profiles.md). Empty change = filler.
    Off-profile choices need adaptation_notes, never silent drift.
 5. Sample segment passes before batch. Neutral auditor (not the
-   generator) passes before delivery. Owner approves before upload.
+   generator) passes before delivery, because self-audit misses its
+   own drift. Owner approves before upload. Publish gate: validator
+   fails published/scheduled without audit PASS and phone/tablet/
+   desktop render-proof screenshots, because code inspection is not
+   render proof and placeholder demos must never ship as episodes.
 
 | Step | Reference | Template |
 |---|---|---|
@@ -41,6 +45,10 @@ once.
 | 2c Adaptive genre profiles + decision matrix | references/adaptive-genre-profiles.md | templates/segment-plan.json |
 | Research evidence (readers/creators/platforms) | references/research-reader-creator-evidence.md | - |
 | 7b Generation, QC, fix loop | references/generation-qc.md | templates/segment-plan.json |
+| Genre/world/style/medium axes | references/genre-world-profiles.md | templates/world-rules.md |
+| Resource library (legal, verified) | references/resource-library.md | templates/resource-ledger.md |
+| Anti-hallucination + writing rubric | references/anti-hallucination-writing.md | templates/source-ledger.md |
+| Benchmark famous webtoons | references/benchmark-famous-webtoons.md | - |
 | 2 Episodes and division | references/episodes-division.md | templates/episode-plan.json |
 | 3 Characters | references/characters-consistency.md | templates/character-sheet.md, character-registry.json |
 | 4 Backgrounds and world | references/backgrounds-world.md | templates/background-plate.md |
@@ -72,7 +80,7 @@ in every generation prompt block. An episode never blends two locks.
 - **Audience and reading direction.** Left-to-right by default,
   right-to-left only on request. Never infer direction from dialogue
   language, and never flip finished art to change it.
-- **Form law.** Default preset `sqquishy-a-h`: bordered A-E,
+- **Form law.** Default preset `a-h-scroll` (genre-neutral; `sqquishy-a-h` is a legacy alias, `borderless-cinematic` and custom preset objects also pass): bordered A-E,
   borderless F/G, no-panel H, geometry and spacing in
   references/form-grammar-anti-stiff.md (governing). Another preset
   needs its own written geometry table at intake.
@@ -86,7 +94,7 @@ in every generation prompt block. An episode never blends two locks.
   full story in one episode about 56, long drama up to about 66-76.
   Length is a parameter, not a constant. Divide with
   `scripts/divide_episodes.py`.
-- **Genre profile.** romance/action/comedy/horror/drama/slice by
+- **Genre profile.** romance/action/comedy/horror/drama/slice/fantasy/sci-fi/anime/animation/thriller/mystery by
   what episode 1 delivers (decision matrix in adaptive profiles);
   secondary flavours scenes only. Density, dialogue load, silent
   ratio, and ending type adapt to profile; readability and form

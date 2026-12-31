@@ -13,7 +13,10 @@ SKILL.md ("Parameters and locks": form law, style law, canvas and
 segment size), references/intake-story.md (form/style lock intake),
 references/episodes-division.md (canvas and segment form, form law), and
 references/reader-library.md (one scroll page per library, cover
-first, segments in reading order).
+first, segments in reading order), references/form-grammar-anti-stiff.md
+(A-H grammar), references/generation-qc.md (segment/layout method),
+the geometry tables in scripts/validate.py, and the A-H shape of
+templates/segment-plan.json.
 
 Changes from the source material: generalised from one project's
 form law into per-series parameters (bordered, borderless fade, or

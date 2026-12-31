@@ -22,11 +22,11 @@
   "unresolved": "spirit offers to stop the rain for one memory",
   "resolution": false
  },
- "title": "Horror dry test (plan only)",
+ "title": "Flat 404 (horror plan)",
  "segments": [
   {
    "file": "webtoon/01.webp",
-   "beat": "hook: rain falls upward over night market",
+   "beat": "Flat 404 (horror plan) beat: The hall light is on.",
    "cause": "storm bell rings",
    "consequence": "Mina sees impossible drip",
    "panels": 3,
@@ -95,7 +95,7 @@
       {
        "speaker": "Mina",
        "type": "spiky",
-       "text": "Rain does not fall up.",
+       "text": "The hall light is on.",
        "words": 5,
        "lines": 1,
        "w": 520,
@@ -110,7 +110,7 @@
   },
   {
    "file": "webtoon/02.webp",
-   "beat": "overheard spirit, tilted shock, torn umbrella detail",
+   "beat": "Flat 404 (horror plan) beat: Nobody lives there.",
    "cause": "voice from alley",
    "consequence": "Mina follows sound",
    "panels": 3,
@@ -128,7 +128,18 @@
      "characters": [],
      "sheets_attached": [],
      "place_id": "market-lane",
-     "bubbles": [],
+     "bubbles": [
+      {
+       "speaker": "Neighbour",
+       "type": "jagged",
+       "text": "It knocked first.",
+       "words": 3,
+       "lines": 1,
+       "w": 520,
+       "placement": "white",
+       "tail_target": "none-overheard"
+      }
+     ],
      "sfx": null
     },
     {
@@ -182,7 +193,7 @@
   },
   {
    "file": "webtoon/03.webp",
-   "beat": "inset alley, bargain dialogue, memory fade",
+   "beat": "Flat 404 (horror plan) beat: Nobody lives there.",
    "cause": "spirit shows torn canopy",
    "consequence": "price named: one memory",
    "panels": 3,
@@ -259,7 +270,7 @@
   },
   {
    "file": "webtoon/04.webp",
-   "beat": "tall peak spirit reveal, cliffhanger choice",
+   "beat": "Flat 404 (horror plan) beat: Nobody lives there.",
    "cause": "canopy opens over market",
    "consequence": "Mina must choose, unresolved",
    "panels": 2,

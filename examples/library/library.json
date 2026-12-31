@@ -1,24 +1,24 @@
 {
-  "title": "Example Library",
-  "slug": "example-library",
-  "webtoons": [
+ "title": "Ferry Bell Library",
+ "slug": "ferry-bell-library",
+ "webtoons": [
+  {
+   "title": "The Last Ferry Bell",
+   "slug": "the-last-ferry-bell",
+   "episodes": [
     {
-      "title": "The Last Ferry Bell",
-      "slug": "the-last-ferry-bell",
-      "episodes": [
-        {
-          "episode_number": 1,
-          "title": "The Last Ferry Bell",
-          "path": "the-last-ferry-bell/episode-01",
-          "cover": "webtoon/cover.svg"
-        },
-        {
-          "episode_number": 2,
-          "title": "The Last Ferry Bell - Episode 2",
-          "path": "the-last-ferry-bell/episode-02",
-          "cover": "webtoon/cover.svg"
-        }
-      ]
+     "episode_number": 1,
+     "title": "The Last Ferry Bell",
+     "path": "the-last-ferry-bell/episode-01",
+     "cover": "webtoon/cover.svg"
+    },
+    {
+     "episode_number": 2,
+     "title": "The Last Ferry Bell - Episode 2",
+     "path": "the-last-ferry-bell/episode-02",
+     "cover": "webtoon/cover.svg"
     }
-  ]
+   ]
+  }
+ ]
 }

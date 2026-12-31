@@ -42,7 +42,7 @@
 
 ## Copy-paste generation prompt block (fill brackets, keep the rest)
 ONE vertical scroll webtoon segment [800x3200], pure white page, one
-column, phone zoom. Form preset sqquishy-a-h: varied panel types
+column, phone zoom. Form preset a-h-scroll: varied panel types
 [types for this segment with widths/heights/offsets], thin black
 square borders on bordered panels, borderless peak/fade if listed,
 wide varied white gaps [gap px per panel], lone [bubble type] in

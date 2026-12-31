@@ -1,0 +1,407 @@
+{
+ "form_preset": "a-h-scroll",
+ "canvas": {
+  "w": 800,
+  "segment_h": 3200,
+  "page": "white"
+ },
+ "ending": "cliffhanger",
+ "hook": {
+  "panels": [
+   1,
+   3
+  ],
+  "image": "a falling star lands in the school pool",
+  "open_question": "why does it hum Yuna name?"
+ },
+ "cliffhanger": {
+  "panels": [
+   10,
+   11
+  ],
+  "unresolved": "will Yuna hide the star or show the club?",
+  "resolution": false
+ },
+ "title": "After School Star Club (anime plan)",
+ "segments": [
+  {
+   "file": "webtoon/01.webp",
+   "beat": "After School Star Club beat 1: a falling star lands in the school pool",
+   "cause": "why does it hum Yuna name?",
+   "consequence": "Ren already knew and kept her secret",
+   "panels": 3,
+   "panels_detail": [
+    {
+     "id": "P01",
+     "type": "A",
+     "w": 480,
+     "h": 140,
+     "gap_after_px": 420,
+     "gap_intent": "normal",
+     "shot": "wide",
+     "angle": "high",
+     "subjects": 0,
+     "characters": [],
+     "sheets_attached": [],
+     "place_id": "anime-place-1",
+     "bubbles": [],
+     "sfx": null,
+     "offset": "left",
+     "border": "thin-black"
+    },
+    {
+     "id": "P02",
+     "type": "D",
+     "w": 460,
+     "h": 420,
+     "gap_after_px": 180,
+     "gap_intent": "quick",
+     "shot": "detail",
+     "angle": "eye",
+     "subjects": 1,
+     "characters": [
+      "Yuna"
+     ],
+     "sheets_attached": [
+      "Yuna@v1"
+     ],
+     "place_id": "anime-place-1",
+     "bubbles": [],
+     "sfx": {
+      "text": "hum",
+      "placement": "in-art"
+     },
+     "offset": "right",
+     "border": "thin-black"
+    },
+    {
+     "id": "P03",
+     "type": "C",
+     "w": 800,
+     "h": 800,
+     "gap_after_px": 550,
+     "gap_intent": "normal",
+     "shot": "close",
+     "angle": "eye",
+     "subjects": 1,
+     "characters": [
+      "Yuna"
+     ],
+     "sheets_attached": [
+      "Yuna@v1"
+     ],
+     "place_id": "anime-place-1",
+     "bubbles": [
+      {
+       "speaker": "Yuna",
+       "type": "spiky",
+       "text": "Stars do not hum.",
+       "words": 4,
+       "lines": 1,
+       "w": 520,
+       "placement": "white",
+       "tail_target": "Yuna"
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black"
+    }
+   ]
+  },
+  {
+   "file": "webtoon/02.webp",
+   "beat": "After School Star Club beat 2: Ren already knew and kept her secret",
+   "cause": "why does it hum Yuna name?",
+   "consequence": "Ren already knew and kept her secret",
+   "panels": 3,
+   "panels_detail": [
+    {
+     "id": "P04",
+     "type": "H",
+     "w": 0,
+     "h": 0,
+     "gap_after_px": 300,
+     "gap_intent": "normal",
+     "shot": "none",
+     "angle": "none",
+     "subjects": 0,
+     "characters": [],
+     "sheets_attached": [],
+     "place_id": "anime-place-2",
+     "bubbles": [
+      {
+       "speaker": "Ren",
+       "type": "jagged",
+       "text": "It knows my name.",
+       "words": 4,
+       "lines": 1,
+       "w": 520,
+       "placement": "white",
+       "tail_target": "none-overheard"
+      }
+     ],
+     "sfx": null
+    },
+    {
+     "id": "P05",
+     "type": "E",
+     "w": 640,
+     "h": 650,
+     "gap_after_px": 200,
+     "gap_intent": "quick",
+     "shot": "close",
+     "angle": "low",
+     "subjects": 1,
+     "characters": [
+      "Yuna"
+     ],
+     "sheets_attached": [
+      "Yuna@v1"
+     ],
+     "place_id": "anime-place-2",
+     "bubbles": [],
+     "sfx": null,
+     "border": "thin-black",
+     "tilt_deg": 4
+    },
+    {
+     "id": "P06",
+     "type": "D",
+     "w": 420,
+     "h": 380,
+     "gap_after_px": 600,
+     "gap_intent": "pause",
+     "shot": "detail",
+     "angle": "high",
+     "subjects": 1,
+     "characters": [
+      "Ren"
+     ],
+     "sheets_attached": [
+      "Ren@v1"
+     ],
+     "place_id": "anime-place-2",
+     "bubbles": [],
+     "sfx": {
+      "text": "hum",
+      "placement": "in-art"
+     },
+     "offset": "left",
+     "border": "thin-black"
+    }
+   ]
+  },
+  {
+   "file": "webtoon/03.webp",
+   "beat": "After School Star Club beat 3: Ren already knew and kept her secret",
+   "cause": "why does it hum Yuna name?",
+   "consequence": "Ren already knew and kept her secret",
+   "panels": 3,
+   "panels_detail": [
+    {
+     "id": "P07",
+     "type": "B",
+     "w": 620,
+     "h": 520,
+     "gap_after_px": 320,
+     "gap_intent": "normal",
+     "shot": "medium",
+     "angle": "eye",
+     "subjects": 2,
+     "characters": [
+      "Yuna",
+      "Ren"
+     ],
+     "sheets_attached": [
+      "Yuna@v1",
+      "Ren@v1"
+     ],
+     "place_id": "anime-place-3",
+     "bubbles": [],
+     "sfx": null,
+     "offset": "right",
+     "border": "thin-black"
+    },
+    {
+     "id": "P08",
+     "type": "C",
+     "w": 800,
+     "h": 900,
+     "gap_after_px": 180,
+     "gap_intent": "quick",
+     "shot": "medium",
+     "angle": "profile",
+     "subjects": 2,
+     "characters": [
+      "Yuna",
+      "Ren"
+     ],
+     "sheets_attached": [
+      "Yuna@v1",
+      "Ren@v1"
+     ],
+     "place_id": "anime-place-3",
+     "bubbles": [
+      {
+       "speaker": "Ren",
+       "type": "oval",
+       "text": "Hide it before sensei comes.",
+       "words": 5,
+       "lines": 1,
+       "w": 520,
+       "placement": "art",
+       "tail_target": "Ren"
+      },
+      {
+       "speaker": "Yuna",
+       "type": "dotted",
+       "text": "You knew all along?",
+       "words": 4,
+       "lines": 1,
+       "w": 520,
+       "placement": "white",
+       "tail_target": "Yuna"
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black"
+    },
+    {
+     "id": "P09",
+     "type": "G",
+     "w": 700,
+     "h": 700,
+     "gap_after_px": 550,
+     "gap_intent": "normal",
+     "shot": "close",
+     "angle": "eye",
+     "subjects": 1,
+     "characters": [
+      "Yuna"
+     ],
+     "sheets_attached": [
+      "Yuna@v1"
+     ],
+     "place_id": "anime-place-3",
+     "bubbles": [
+      {
+       "speaker": "Yuna",
+       "type": "black-fuzzy",
+       "text": "I kept your secret.",
+       "words": 4,
+       "lines": 1,
+       "w": 520,
+       "placement": "white",
+       "tail_target": "Yuna"
+      }
+     ],
+     "sfx": null,
+     "border": "fade"
+    }
+   ]
+  },
+  {
+   "file": "webtoon/04.webp",
+   "beat": "After School Star Club beat 4: Ren already knew and kept her secret",
+   "cause": "why does it hum Yuna name?",
+   "consequence": "Ren already knew and kept her secret",
+   "panels": 2,
+   "panels_detail": [
+    {
+     "id": "P10",
+     "type": "F",
+     "w": 800,
+     "h": 1400,
+     "gap_after_px": 550,
+     "gap_intent": "pause",
+     "shot": "wide",
+     "angle": "low",
+     "subjects": 2,
+     "characters": [
+      "Yuna",
+      "Ren"
+     ],
+     "sheets_attached": [
+      "Yuna@v1",
+      "Ren@v1"
+     ],
+     "place_id": "anime-place-4",
+     "bubbles": [],
+     "sfx": null,
+     "border": "none",
+     "reveal_lower_pct": 40,
+     "power": {
+      "user": "Spirit",
+      "form": "rain canopy",
+      "cost": "one memory",
+      "state_change": "rain stops over market"
+     }
+    },
+    {
+     "id": "P11",
+     "type": "C",
+     "w": 800,
+     "h": 700,
+     "gap_after_px": 120,
+     "gap_intent": "quick",
+     "shot": "ecu",
+     "angle": "eye",
+     "subjects": 1,
+     "characters": [
+      "Yuna",
+      "Ren"
+     ],
+     "sheets_attached": [
+      "Yuna@v1",
+      "Ren@v1"
+     ],
+     "place_id": "anime-place-4",
+     "bubbles": [
+      {
+       "speaker": "Ren",
+       "type": "jagged",
+       "text": "Stars do not hum.",
+       "words": 4,
+       "lines": 1,
+       "w": 520,
+       "placement": "white",
+       "tail_target": "Ren"
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black"
+    }
+   ]
+  }
+ ],
+ "total_panels": 11,
+ "genre_profile": "anime",
+ "episode_job": {
+  "question": "will Yuna hide the star or show the club?",
+  "change": "Ren already knew and kept her secret",
+  "ending_type": "emotional",
+  "recap_panels": 0
+ },
+ "setting_profile": "contemporary",
+ "style_lock": "anime",
+ "medium": "scroll",
+ "world_profile": {
+  "rules": [
+   "fallen stars grant one wish",
+   "wish fades at dawn"
+  ],
+  "cost": "wisher forgets one day",
+  "limits": "one wish per star"
+ },
+ "source_ledger": [
+  {
+   "claim": "episode world rules are invented for this series",
+   "status": "invented-fiction"
+  },
+  {
+   "claim": "vertical scroll reads top to bottom on phones",
+   "status": "verified",
+   "source_url": "https://tips.clip-studio.com/en-us/articles/7417"
+  }
+ ]
+}

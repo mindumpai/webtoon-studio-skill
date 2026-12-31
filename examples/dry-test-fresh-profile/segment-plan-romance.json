@@ -22,11 +22,11 @@
   "unresolved": "spirit offers to stop the rain for one memory",
   "resolution": false
  },
- "title": "Romance dry test (plan only)",
+ "title": "The Umbrella Returned (romance plan)",
  "segments": [
   {
    "file": "webtoon/01.webp",
-   "beat": "hook: rain falls upward over night market",
+   "beat": "The Umbrella Returned (romance plan) beat: You kept my umbrella.",
    "cause": "storm bell rings",
    "consequence": "Mina sees impossible drip",
    "panels": 3,
@@ -95,8 +95,8 @@
       {
        "speaker": "Mina",
        "type": "spiky",
-       "text": "Rain does not fall up.",
-       "words": 5,
+       "text": "You kept my umbrella.",
+       "words": 4,
        "lines": 1,
        "w": 520,
        "placement": "white",
@@ -110,7 +110,7 @@
   },
   {
    "file": "webtoon/02.webp",
-   "beat": "overheard spirit, tilted shock, torn umbrella detail",
+   "beat": "The Umbrella Returned (romance plan) beat: It still smells of rain.",
    "cause": "voice from alley",
    "consequence": "Mina follows sound",
    "panels": 3,
@@ -132,8 +132,8 @@
       {
        "speaker": "Spirit",
        "type": "jagged",
-       "text": "Fix my umbrella.",
-       "words": 3,
+       "text": "It still smells of rain.",
+       "words": 5,
        "lines": 1,
        "w": 520,
        "placement": "white",
@@ -193,7 +193,7 @@
   },
   {
    "file": "webtoon/03.webp",
-   "beat": "inset alley, bargain dialogue, memory fade",
+   "beat": "The Umbrella Returned (romance plan) beat: One coffee. Then decide.",
    "cause": "spirit shows torn canopy",
    "consequence": "price named: one memory",
    "panels": 3,
@@ -245,8 +245,8 @@
       {
        "speaker": "Spirit",
        "type": "oval",
-       "text": "One memory. Then dry streets.",
-       "words": 5,
+       "text": "One coffee. Then decide.",
+       "words": 4,
        "lines": 1,
        "w": 520,
        "placement": "art",
@@ -255,8 +255,8 @@
       {
        "speaker": "Mina",
        "type": "dotted",
-       "text": "Which memory?",
-       "words": 2,
+       "text": "I already decided.",
+       "words": 3,
        "lines": 1,
        "w": 520,
        "placement": "white",
@@ -287,8 +287,8 @@
       {
        "speaker": "Mina",
        "type": "black-fuzzy",
-       "text": "Not the last rainy day with her.",
-       "words": 7,
+       "text": "Then stay.",
+       "words": 2,
        "lines": 1,
        "w": 520,
        "placement": "white",
@@ -302,7 +302,7 @@
   },
   {
    "file": "webtoon/04.webp",
-   "beat": "tall peak spirit reveal, cliffhanger choice",
+   "beat": "The Umbrella Returned (romance plan) beat: You kept my umbrella.",
    "cause": "canopy opens over market",
    "consequence": "Mina must choose, unresolved",
    "panels": 2,
@@ -348,18 +348,20 @@
      "angle": "eye",
      "subjects": 1,
      "characters": [
-      "Mina"
+      "Mina",
+      "Spirit"
      ],
      "sheets_attached": [
-      "Mina@v1"
+      "Mina@v1",
+      "Spirit@v1"
      ],
      "place_id": "market-lane",
      "bubbles": [
       {
        "speaker": "Spirit",
        "type": "jagged",
-       "text": "Choose before the bell ends.",
-       "words": 5,
+       "text": "You kept my umbrella.",
+       "words": 4,
        "lines": 1,
        "w": 520,
        "placement": "white",
