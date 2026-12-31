@@ -1,5 +1,8 @@
 # Webtoon Skill
 
+Version: 1.1.0 (see `VERSION` + `CHANGELOG.md`; tag/release only
+after review, fixes, test/compare, and merge).
+
 Build a vertical-scroll webtoon end to end from any story: intake,
 episode division, characters, backgrounds, director breakdown, dialogue
 and communication (exact words, bubbles, tails, and who hands what to
@@ -101,7 +104,9 @@ shows the same structure with real Ep01 segment thumbnails.
 library page -> episodes in order -> episode readers.
 
 A real run goes: scaffold, fill intake and lock form/style/length,
-divide the story, design and register the cast, plate the backgrounds,
+create detailed character sheets for the WHOLE cast first in the
+shared series workspace (`characters/`, versioned, reused every
+episode), divide the story, plate the backgrounds,
 write director breakdown and exact dialogue, keep the continuity
 ledger beside the script, generate segments, blind-audit at phone
 width, fix by editing, reaudit, build the scroll reader, write
@@ -111,6 +116,8 @@ clips come after the webtoon is approved, never before.
 ## Layout
 
     SKILL.md          entry point: workflow, locks, gates
+    VERSION           skill version (matches SKILL + CHANGELOG)
+    CHANGELOG.md      version history + release gate
     references/       one file per topic, read the step you are on
     templates/        fill-in files for every production document
     scripts/          scaffold, divide, validate (stdlib Python)

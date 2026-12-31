@@ -1,5 +1,6 @@
 ---
 name: webtoon
+version: 1.1.0
 description: Build, plan, fix, or audit a vertical-scroll webtoon/manhwa episode from any story, any genre (romance, action, fantasy, sci-fi, horror, comedy, drama, anime style, animation). Use whenever someone says comic from my story, storyboard my panels, fix stiff panels, character sheet consistency, lettering/bubbles, episode plan, or webtoon library/reader, even if they do not say webtoon. Intake, world/genre/style locks, anti-stiff segment plan validator, blind audit, publish gate. Not for print page comics or copying existing art/dialogue. Free tools, original work only.
 ---
 
@@ -24,8 +25,17 @@ once.
    (references/form-grammar-anti-stiff.md, templates/segment-plan.json).
    Uniform grid, same framing 3x, uniform gutters, one bubble type:
    FAIL, fix the plan, never generate and hope.
-3. No panel with a character who has no sheet attached to that
-   generation. New character = sheet first. Weak sheet = extend first.
+3. CHARACTER SHEETS FIRST, WHOLE CAST, BEFORE THE WEBTOON. Before
+   episode division, panel planning, or any generation, create a
+   detailed sheet for EVERY character (lead, support, recurring,
+   speaking, mentioned-only who may appear) from the worked examples
+   plus more detail (references/characters-consistency.md,
+   templates/character-sheet.md). Keep sheets + registry in the
+   series workspace (`characters/`, shared across episodes, never
+   copied per episode) and reuse them for the whole story. Attach the
+   exact sheet version to every generation. New character later =
+   stop, sheet + registry first, then panels. Weak sheet = extend
+   first. No sheet, no panel, no exceptions.
 4. No plan without genre_profile + episode_job (question, change,
    ending_type, recap_panels) validated against its own profile
    (references/adaptive-genre-profiles.md). Empty change = filler.
@@ -50,7 +60,8 @@ once.
 | Anti-hallucination + writing rubric | references/anti-hallucination-writing.md | templates/source-ledger.md |
 | Benchmark famous webtoons | references/benchmark-famous-webtoons.md | - |
 | 2 Episodes and division | references/episodes-division.md | templates/episode-plan.json |
-| 3 Characters | references/characters-consistency.md | templates/character-sheet.md, character-registry.json |
+| Versioning + release gate | references/versioning-release.md | VERSION, CHANGELOG.md |
+| 3 Characters (first, whole cast) | references/characters-consistency.md | templates/character-sheet.md, character-registry.json |
 | 4 Backgrounds and world | references/backgrounds-world.md | templates/background-plate.md |
 | 5 Director and dialogue | references/director-dialogue.md | templates/director-breakdown.md, dialogue-script.md |
 | 5b Design, lettering, writing | references/design-structure-lettering-writing.md | templates/blind-audit.md (compliance gate) |
@@ -134,16 +145,22 @@ thing never audits it.
    visual reminder, under 15% of panels, never replayed panels.
    Beats connect with "but / therefore", never "and then".
    Gate: causality chain has no jumps, episode_job written.
-3. **Episode division.** Segment map first: segment, panels, beat,
+3. **Characters first (whole cast).** From the story cast list,
+   create detailed versioned sheets for every character in the shared
+   series workspace before dividing episodes or planning panels
+   (step 4 detail). Gate: registry complete, every sheet locked and
+   detailed, versions pinned; only then continue.
+4. **Episode division.** Segment map first: segment, panels, beat,
    cause, consequence. 3-4 panels per segment, 5 at most. Panel numbers
    run continuously (P01, P02, ...) and are the shared reference for
    script, director file, criteria, audit, and metadata. Gate:
    `scripts/divide_episodes.py` math matches the episode plan.
-4. **Characters.** Brief before drawing. Silhouette first, options
-   before lock, sheet before panels. Every character goes in the
-   registry, which is the single source of truth for the cast. Gate:
-   silhouette, phone-width, grayscale, and same-face checks pass; no
-   character exists in a panel before they exist in the registry.
+   Brief before drawing. Silhouette first, options before lock.
+   Every character goes in the registry, the single source of truth,
+   kept once in the workspace and reused every episode; episode
+   metadata pins `character_registry_version` + `character_versions`.
+   Gate: silhouette, phone-width, grayscale, same-face checks pass;
+   validator registry/sheet/version checks pass.
 5. **Backgrounds and world.** Small mapped world, reused places,
    empty-of-people plates for stable locations, travel logic with no
    teleporting. Gate: geography and screen-direction locks written in
@@ -222,6 +239,7 @@ wins.
   library, add episodes to a library, refresh library links.
 - `scripts/divide_episodes.py` - story length to episodes and segments,
   with the math documented.
+- `VERSION` / `CHANGELOG.md` - skill version; release only after review + merge (references/versioning-release.md).
 - `scripts/validate.py` - check an episode or library folder: division
   math, registry completeness, continuity checklist, reader order
   (cover first), library links/order, metadata paths and statuses,

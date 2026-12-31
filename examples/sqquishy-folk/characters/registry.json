@@ -1,30 +1,31 @@
 {
- "characters": [
-  {
-   "identity_block": "Lead Slime: original slime column, palette ['#7ec850', '#2e5e2e'], distinct silhouette, sheet-locked.",
-   "name": "Lead Slime",
-   "palette": [
-    "#7ec850",
-    "#2e5e2e"
-   ],
-   "role": "lead",
-   "sheet": "characters/sheets/lead-slime.md",
-   "status": "locked",
-   "version": 1,
-   "voice": "one storyteller, subtle shade"
-  },
-  {
-   "identity_block": "Neighbour Slime: original slime column, palette ['#f2b04e', '#7a4a12'], distinct silhouette, sheet-locked.",
-   "name": "Neighbour Slime",
-   "palette": [
-    "#f2b04e",
-    "#7a4a12"
-   ],
-   "role": "support",
-   "sheet": "characters/sheets/neighbour-slime.md",
-   "status": "locked",
-   "version": 1,
-   "voice": "one storyteller, subtle shade"
-  }
- ]
+  "characters": [
+    {
+      "identity_block": "Lead Slime: original slime column, palette ['#7ec850', '#2e5e2e'], distinct silhouette, sheet-locked.",
+      "name": "Lead Slime",
+      "palette": [
+        "#7ec850",
+        "#2e5e2e"
+      ],
+      "role": "lead",
+      "sheet": "characters/sheets/lead-slime.md",
+      "status": "locked",
+      "version": 1,
+      "voice": "one storyteller, subtle shade"
+    },
+    {
+      "identity_block": "Neighbour Slime: original slime column, palette ['#f2b04e', '#7a4a12'], distinct silhouette, sheet-locked.",
+      "name": "Neighbour Slime",
+      "palette": [
+        "#f2b04e",
+        "#7a4a12"
+      ],
+      "role": "support",
+      "sheet": "characters/sheets/neighbour-slime.md",
+      "status": "locked",
+      "version": 1,
+      "voice": "one storyteller, subtle shade"
+    }
+  ],
+  "registry_version": 1
 }

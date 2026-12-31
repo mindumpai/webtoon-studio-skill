@@ -1,5 +1,33 @@
 # Characters, registry, consistency
 
+## Rule: all character sheets first, in the workspace, reused
+
+Before creating the entire webtoon (episode division, panel plans,
+generation), create detailed sheets for the WHOLE cast first: leads,
+support, recurring, speaking, and mentioned-only characters who may
+appear. Start from the worked examples in this repo
+(`examples/mini-example/characters/sheets/`) and add MORE detail, not
+less: brief, verbatim identity block, silhouette/differentiation,
+turnaround, 6-12 expressions, poses/alternate/weakened forms, detail
+callouts, palette values, construction/do-not-drift, movement, voice,
+power limits where used, checks, version history.
+
+Keep them once in the series workspace and reuse throughout every
+episode and the whole story:
+
+    series-workspace/
+      characters/registry.json        registry_version + one row each
+      characters/sheets/<name>.md     detailed sheet, versioned
+      characters/sheets/<name>-v1.md  superseded versions kept
+      episode-01/metadata.json        pins registry + sheet versions
+      episode-02/metadata.json        same shared sheets, pinned
+
+Never copy sheets into each episode folder (copies drift). A library
+webtoon shares `characters/` across its episodes; episode metadata
+points at it with `character_registry`. A new character mid-story
+stops production: sheet + registry row + version bump first, panels
+after. Attach the exact pinned sheet version to every generation.
+
 ## Brief before drawing
 
 Role, age, job, home, flaw, desire, lane. Every visual choice needs a
@@ -55,8 +83,11 @@ grayscale versions, beside the sheets.
 ## Registry: single source of truth
 
 One row per character or recurring asset in
-`characters/registry.json`: name, role, sheet path, identity block,
-palette, voice, status, version. Every other file references the
+`characters/registry.json`, under a top-level `registry_version`:
+name, role, sheet path, identity block, palette, voice, status
+(locked before use), version. Episode metadata pins
+`character_registry_version` and `character_versions` so an old
+episode stays reproducible after a sheet changes. Every other file references the
 registry. When cast data conflicts between files (height or palette in
 a sheet against a continuity file, say), the registry wins and the
 loser is fixed before generation.

@@ -1,1 +1,19 @@
-{"characters":[{"identity_block":"TODO verbatim identity block, copied exactly into every prompt","name":"EXAMPLE Name","palette":["#000000","#ffffff"],"role":"lead / support / mentioned-only","sheet":"characters/sheets/EXAMPLE-character.md","status":"proposed / locked / superseded","version":1,"voice":"TODO locked voice description or sample path"}],"note":"Single source of truth for the cast. Sheet first, registry row second, panels third. Every cast member and every speaker in the script must appear here, and every sheet file must be registered. scripts/validate.py checks all of it."}
+{
+  "registry_version": 1,
+  "characters": [
+    {
+      "identity_block": "TODO verbatim identity block, copied exactly into every prompt",
+      "name": "EXAMPLE Name",
+      "palette": [
+        "#000000",
+        "#ffffff"
+      ],
+      "role": "lead / support / mentioned-only",
+      "sheet": "characters/sheets/EXAMPLE-character.md",
+      "status": "proposed / locked / superseded",
+      "version": 1,
+      "voice": "TODO locked voice description or sample path"
+    }
+  ],
+  "note": "CHARACTER SHEETS FIRST: detailed sheet for EVERY character in the shared series workspace before episode/panel generation; reuse across all episodes, pin versions in episode metadata. Sheet first, registry row second, panels third."
+}

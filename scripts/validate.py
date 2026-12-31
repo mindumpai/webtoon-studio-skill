@@ -598,18 +598,40 @@ def _check_division(series, meta, result):
     return files
 
 
+SHEET_REQUIRED = ["brief", "identity block", "silhouette",
+                  "turnaround", "expression", "poses", "palette",
+                  "drift", "checks", "version history"]
+
+
 def _check_registry(series, meta, result):
+    """Character-sheet-first gate: detailed locked versioned sheets for
+    the whole cast, kept in the shared workspace, pinned per episode."""
     before = len(result.failures)
-    data = _load_json(series / "characters" / "registry.json", result,
-                      "character registry")
+    meta = meta or {}
+    reg_rel = meta.get("character_registry") or "characters/registry.json"
+    if not isinstance(reg_rel, str) or not reg_rel:
+        result.fail("metadata character_registry must be a path to the "
+                    "shared workspace registry")
+        return
+    reg_path = (series / reg_rel).resolve()
+    # workspace root = parent of characters/ ; sheets resolve from there
+    root = reg_path.parent.parent
+    data = _load_json(reg_path, result, "character registry")
     if data is None:
         return
+    reg_version = data.get("registry_version")
+    if not _is_int(reg_version) or reg_version < 1:
+        result.fail("character registry needs registry_version (whole "
+                    "number >= 1); sheets are versioned in the workspace")
+    if meta.get("character_registry_version") != reg_version:
+        result.fail("episode must pin character_registry_version %r "
+                    "(metadata has %r); reuse the shared sheets, pinned"
+                    % (reg_version, meta.get("character_registry_version")))
     entries = data.get("characters")
     if not isinstance(entries, list) or not entries:
         result.fail("character registry characters must be a non-empty list")
         return
-    names = []
-    registered_sheets = set()
+    names, registered_sheets, by_name = [], set(), {}
     for entry in entries:
         if not isinstance(entry, dict):
             result.fail("registry entry must be an object, not %r" % (entry,))
@@ -623,23 +645,68 @@ def _check_registry(series, meta, result):
                 result.fail("registry entry %r field %s still holds a "
                             "TODO/EXAMPLE placeholder"
                             % (entry.get("name"), field))
-        names.append(entry.get("name"))
+        name = entry.get("name"); names.append(name); by_name[name] = entry
+        if entry.get("status") != "locked":
+            result.fail("character %s sheet status %r is not locked; "
+                        "all sheets lock before the webtoon starts"
+                        % (name, entry.get("status")))
+        if not _is_int(entry.get("version")) or entry.get("version", 0) < 1:
+            result.fail("character %s needs a sheet version (whole "
+                        "number >= 1)" % name)
         sheet = entry.get("sheet")
         if isinstance(sheet, str) and sheet:
+            if not sheet.startswith("characters/sheets/"):
+                result.fail("character %s sheet %r must live in the "
+                            "shared workspace characters/sheets/"
+                            % (name, sheet))
             registered_sheets.add(Path(sheet).name)
-            if not (series / sheet).is_file():
+            sheet_path = root / sheet
+            if not sheet_path.is_file():
                 result.fail("character sheet does not exist for %s: %s"
-                            % (entry.get("name"), sheet))
+                            % (name, sheet))
+            else:
+                text = _read_text(sheet_path, result,
+                                  "character sheet " + str(name)) or ""
+                low = text.lower()
+                for need in SHEET_REQUIRED:
+                    if need not in low:
+                        result.fail("character sheet %s is not detailed: "
+                                    "missing %r (sheets first, more "
+                                    "detail than the examples)"
+                                    % (name, need))
+                if _is_placeholder(text):
+                    result.fail("character sheet %s still holds "
+                                "TODO/EXAMPLE placeholders" % name)
+                vm = re.search(r"version:?\s*(\d+)", low)
+                if not vm or int(vm.group(1)) != entry.get("version"):
+                    result.fail("character sheet %s version does not "
+                                "match registry version %r"
+                                % (name, entry.get("version")))
+                ident = str(entry.get("identity_block") or "")
+                norm = lambda s: re.sub(r"\s+", " ", s).strip().lower()
+                if ident and norm(ident) not in norm(text):
+                    result.fail("character sheet %s does not contain the "
+                                "registry identity block verbatim" % name)
         elif sheet is not None:
-            result.fail("registry entry %r sheet must be a file path"
-                        % (entry.get("name"),))
+            result.fail("registry entry %r sheet must be a file path" % (name,))
     if len(names) != len(set(names)):
         result.fail("registry has duplicate character names")
-    cast = (meta or {}).get("cast")
+    cast = meta.get("cast")
+    pins = meta.get("character_versions")
+    if not isinstance(pins, dict) or not pins:
+        result.fail("episode metadata must pin character_versions "
+                    "{name: sheet_version} for the whole cast")
+        pins = {}
     if isinstance(cast, list):
         for person in cast:
             if person not in names:
-                result.fail("cast member %s is not in the registry" % person)
+                result.fail("cast member %s has no character sheet in "
+                            "the registry (all sheets first)" % person)
+            elif pins.get(person) != by_name[person].get("version"):
+                result.fail("episode pin for %s is %r, registry sheet "
+                            "version is %r"
+                            % (person, pins.get(person),
+                               by_name[person].get("version")))
     script = series / "script" / "dialogue-script.md"
     if not script.is_file():
         result.fail("dialogue script is missing (script/dialogue-script.md)")
@@ -649,21 +716,21 @@ def _check_registry(series, meta, result):
             speakers = set(SPEAKER_RE.findall(text))
             unregistered = [s for s in sorted(speakers) if s not in names]
             for speaker in unregistered:
-                result.fail("speaker %s speaks in the script but is not in "
-                            "the registry (sheet first, then panels)"
-                            % speaker)
+                result.fail("speaker %s speaks in the script but has no "
+                            "character sheet (all sheets first)" % speaker)
             if speakers and not unregistered:
-                result.ok("every speaker is registered (%s)"
+                result.ok("every speaker has a locked sheet (%s)"
                           % ", ".join(sorted(speakers)))
-    sheets_dir = series / "characters" / "sheets"
+    sheets_dir = root / "characters" / "sheets"
     if sheets_dir.is_dir():
         for sheet_file in sorted(sheets_dir.glob("*.md")):
-            if sheet_file.name not in registered_sheets:
+            if sheet_file.name not in registered_sheets and "-v" not in sheet_file.stem:
                 result.fail("sheet file %s is not in the registry"
                             % sheet_file.name)
     if len(result.failures) == before:
-        result.ok("registry complete (%d characters)" % len(entries))
-
+        result.ok("character sheets first: %d detailed locked sheets, "
+                  "registry v%s, episode pins match"
+                  % (len(entries), reg_version))
 
 def _check_continuity(series, result):
     before = len(result.failures)

@@ -240,12 +240,38 @@ def add_episode(library_dir, webtoon_title, episode_number,
     old_page = page_path.read_text(encoding="utf-8") \
         if page_path.is_file() else None
     created = scaffold(target, title=title, episode_number=episode_number)
+    # Character sheets first, shared workspace: one characters/ per
+    # webtoon, reused by every episode (never copied per episode).
+    shared = library_dir / slug / "characters"
+    shared_created = False
+    try:
+        if not shared.exists():
+            shutil.move(str(target / "characters"), str(shared))
+            shared_created = True
+        else:
+            shutil.rmtree(target / "characters")
+        meta_path = target / "metadata.json"
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        meta["character_registry"] = "../characters/registry.json"
+        meta_path.write_text(json.dumps(meta, indent=2) + "\n",
+                             encoding="utf-8")
+        created = [c for c in created if "/characters/" not in c]
+        if shared_created:
+            created += [str(shared / "registry.json"),
+                        str(shared / "sheets" / "EXAMPLE-character.md")]
+    except BaseException:
+        shutil.rmtree(target, ignore_errors=True)
+        if shared_created:
+            shutil.rmtree(shared, ignore_errors=True)
+        raise
     try:
         _write_atomic(library_path,
                       json.dumps(library, indent=2) + "\n")
         _write_atomic(page_path, render_library_page(library))
     except BaseException:
         shutil.rmtree(target, ignore_errors=True)
+        if shared_created:
+            shutil.rmtree(shared, ignore_errors=True)
         _write_atomic(library_path, old_library)
         if old_page is None:
             page_path.unlink(missing_ok=True)
@@ -318,7 +344,10 @@ def main(argv=None):
             created = add_episode(args.target, args.webtoon,
                                   args.add_episode,
                                   episode_title=args.episode_title)
-            next_step = ("Next: fill in the new episode folder, then run "
+            next_step = ("Next: CHARACTER SHEETS FIRST - complete detailed "
+                         "sheets for the whole cast in the shared "
+                         "characters/ workspace, lock + pin versions, "
+                         "then fill the episode and run "
                          "validate.py on the library.")
         elif args.refresh:
             created = refresh_library(args.target)
