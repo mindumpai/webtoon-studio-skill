@@ -93,11 +93,10 @@ Run the tests:
 `examples/mini-example/` is a complete tiny series, "The Last Ferry
 Bell": 12 panels, 3 segments, 2 characters, with intake, story bible,
 character sheets and registry, dialogue script, continuity ledger,
-reader page, and metadata. Segment files are simple placeholder
-images so the structure validates end to end; replace them with real
-art in your own series. `examples/sqquishy-folk/` shows the same
-structure for a slime-town drama series. Structure only: no art, text,
-or character designs are copied from that project.
+reader page, and metadata. It is a labelled synthetic structure demo.
+`examples/sqquishy-ep01-real/` is the real example: original Sqquishy
+Folk Ep01 thumbnails, script excerpt, and plan. `examples/sqquishy-folk/`
+shows the same structure with real Ep01 segment thumbnails.
 `examples/library/` is a library with one webtoon and two episodes:
 library page -> episodes in order -> episode readers.
 

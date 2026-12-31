@@ -11,3 +11,5 @@ validate it, sample segment, then generate.
 - segment-plan-stiff-bad.json: uniform 4-box grid, same framing, oval
   bubbles only, 60px gutters. Must FAIL with plain-word reasons.
 Plan only; no art generated for this test.
+
+All plans here are synthetic dry tests, labelled as such; romance/horror test genre adaptation, stiff-bad is the anti-example. Real example: ../sqquishy-ep01-real/

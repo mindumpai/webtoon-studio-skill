@@ -220,7 +220,7 @@ wins.
   blind audit. Plain-word failures, never tracebacks.
 - `examples/mini-example/` - a tiny original story that passes
   validation. `examples/sqquishy-folk/` - the same structure shown for
-  a slime-town series, structure only, no art or text copied.
+  a slime-town series with real Ep01 thumbnails; examples/sqquishy-ep01-real/ is the real excerpt.
   `examples/library/` - one webtoon, two episodes, library page.
 
 Python 3 standard library only. No dependencies, nothing to install.

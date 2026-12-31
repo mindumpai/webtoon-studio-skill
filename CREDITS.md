@@ -60,4 +60,4 @@ that notice.
   story written for this repo.
 - Sqquishy Folk (`examples/sqquishy-folk/`) is a slime-town webtoon
   project used as a structure example only: folder shape, locks, and
-  division. No cast, art, dialogue, or story from it appears here.
+  division. Real Ep01 thumbnails + script excerpt included with owner approval; original project material.

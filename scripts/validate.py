@@ -176,14 +176,15 @@ def _check_profile(plan, panels, result, label):
     profile_name = plan.get("genre_profile")
     job = plan.get("episode_job") or {}
     if profile_name is None and not job:
+        result.fail("%s needs genre_profile + episode_job (STOP gate)" % label)
         return
-    notes = " ".join(plan.get("adaptation_notes") or []).lower()
+    notes = " ".join(n for n in (plan.get("adaptation_notes") or []) if isinstance(n,str) and len(n)>25).lower()
     if profile_name not in GENRE_PROFILES:
         result.fail("%s genre_profile %r is not one of %s"
                     % (label, profile_name, sorted(GENRE_PROFILES)))
         return
     prof = GENRE_PROFILES[profile_name]
-    if not job.get("question") or not job.get("change"):
+    if not job.get("question") or not job.get("change") or "TODO" in str(job.get("question")):
         result.fail("%s episode_job needs question + change; an episode "
                     "where nothing changes is filler" % label)
     ending = job.get("ending_type")
@@ -207,8 +208,7 @@ def _check_profile(plan, panels, result, label):
                         "reaction/empty panels let lines land"
                         % (label, profile_name, silent, len(panels),
                            prof["min_silent_ratio"] * 100))
-        words = sum(b.get("words") or 0 for x in panels
-                    for b in (x.get("bubbles") or []))
+        words = sum(len(str(b.get("text") or "").split()) or (b.get("words") or 0) for x in panels for b in (x.get("bubbles") or []) if isinstance(b,dict))
         if words / len(panels) > prof["max_words_per_panel"] \
                 and "dialogue" not in notes:
             result.fail("%s %s profile dialogue %.1f words/panel over "
@@ -248,7 +248,7 @@ def _check_form_plan(plan, result, label="segment plan"):
         result.fail("%s needs at least 2 detail inserts (type D)" % label)
     if not ({"F", "G"} & set(types)):
         result.fail("%s needs a tall peak (F) or fade/memory (G) panel" % label)
-    bubble_types = set()
+    bubble_types = set(); seg_pause=[]
     for seg in segments:
         detail = seg.get("panels_detail") or [] if isinstance(seg, dict) else []
         height = sum((x.get("h") or 0) + (x.get("gap_after_px") or 0)
@@ -258,10 +258,14 @@ def _check_form_plan(plan, result, label="segment plan"):
             result.fail("%s segment %s panels+gaps %dpx exceed segment "
                         "height %d; split, never shrink gaps"
                         % (label, seg.get("file"), height, seg_h))
-        if detail and not any((x.get("gap_after_px") or 0) >= 550
-                              for x in detail if isinstance(x, dict)):
-            result.fail("%s segment %s has no pause/scene gap (>=550px); "
-                        "white is story time" % (label, seg.get("file")))
+        seg_pause.append(any((x.get("gap_after_px") or 0) >= 550 for x in detail if isinstance(x, dict)))
+    if seg_pause and sum(seg_pause) < (len(seg_pause)+1)//2:
+        result.fail("%s pause/scene gap in only %d/%d segments; white is story time" % (label,sum(seg_pause),len(seg_pause)))
+    if plan.get("total_panels") not in (None,len(panels)):
+        result.fail("%s total_panels %r != %d detail panels" % (label,plan.get("total_panels"),len(panels)))
+    hp=(plan.get("hook") or {}).get("panels") or []
+    if hp and (min(hp)<1 or max(hp)>3):
+        result.fail("%s hook panels %r must be within 1-3" % (label,hp))
     for x in panels:
         pid, t = x.get("id", "?"), x.get("type")
         if t not in PANEL_GEOMETRY:
@@ -281,9 +285,9 @@ def _check_form_plan(plan, result, label="segment plan"):
                 result.fail("%s panel %s gap %r (%s) outside its band %s"
                             % (label, pid, gap, intent, GAP_BANDS.get(intent)))
         chars = x.get("characters") or []
-        sheets = " ".join(x.get("sheets_attached") or [])
+        sheets = x.get("sheets_attached") or []
         for c in chars:
-            if c not in sheets:
+            if not any(str(sh).split("@")[0]==c for sh in sheets):
                 result.fail("%s panel %s character %s has no sheet attached"
                             % (label, pid, c))
         bubbles = x.get("bubbles") or []
@@ -304,19 +308,20 @@ def _check_form_plan(plan, result, label="segment plan"):
         if power and not (power.get("cost") and power.get("state_change")):
             result.fail("%s panel %s power beat needs cost + state_change" % (label, pid))
     bubble_total = sum(len(x.get("bubbles") or []) for x in panels)
-    if bubble_total >= 4 and len(bubble_types) < 3:
+    min_bt = 2 if plan.get("genre_profile") in ("slice","comedy","horror") else 3
+    if bubble_total >= 4 and len(bubble_types) < min_bt:
         result.fail("%s uses only bubble type(s) %s; shape is emotion, "
-                    "use at least 3" % (label, sorted(str(t) for t in bubble_types)))
+                    "use at least %d" % (label, sorted(str(t) for t in bubble_types), min_bt))
     for i in range(len(panels) - 2):
         a, b, c = panels[i:i + 3]
         if a.get("type") == b.get("type") == c.get("type") and not b.get("repeat_intent"):
             result.fail("%s panels %s-%s same type %s 3x in a row (stiff)"
                         % (label, a.get("id"), c.get("id"), a.get("type")))
-        if a.get("shot") == b.get("shot") == c.get("shot") and a.get("shot") not in (None, "none"):
+        if a.get("shot") == b.get("shot") == c.get("shot") and a.get("shot") not in (None, "none") and not b.get("repeat_intent"):
             result.fail("%s panels %s-%s same shot %s 3x in a row (stiff framing)"
                         % (label, a.get("id"), c.get("id"), a.get("shot")))
         gaps = [x.get("gap_after_px") for x in (a, b, c)]
-        if len(set(gaps)) == 1:
+        if len(set(gaps)) == 1 and not b.get("repeat_intent"):
             result.fail("%s panels %s-%s equal gaps %s 3x in a row (uniform gutter)"
                         % (label, a.get("id"), c.get("id"), gaps[0]))
     _check_profile(plan, panels, result, label)

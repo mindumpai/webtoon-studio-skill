@@ -4,10 +4,11 @@ Sqquishy Folk is a slime-town webtoon project. This folder shows how
 that kind of series sits inside this skill's structure: locks, registry,
 division, continuity, reader, metadata.
 
-Structure only. No cast, art, dialogue, story, town map, or designs
-from the project appear here. Character names below are placeholders
-("Lead Slime", "Neighbour Slime"), segment images are placeholders,
-and the beats are generic shape markers, not episode content.
+Segment images are REAL compressed thumbnails from Ep01 "One Drop"
+(segments 01/08/18/28, embedded JPEG data). Full real excerpt:
+examples/sqquishy-ep01-real/ (script, plan, thumbnails). Cast names
+in registry docs here are structure labels; real cast is Kiro, Lumi,
+Veno, Ondo, Nox.
 
 What it demonstrates against the mini example: a different form lock
 (borderless fade instead of bordered), a longer episode shape
