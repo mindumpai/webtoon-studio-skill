@@ -62,41 +62,9 @@ Naming: zero-padded segment files in reading order (`01.webp`,
 (`03-1`), but filenames alone do not sort the story; order lives in the
 metadata and episode plan.
 
-## Form grammar
+## Form grammar (geometry owner: form-grammar-anti-stiff.md)
 
-Form law is a per-series lock: bordered panels, borderless fade, or a
-declared full-bleed mix. Whatever the lock, panel width, position, and
-height vary; never a uniform grid. Width and tilt carry intensity.
-
-Panel types worth naming in plans:
-
-- Place or sky strip: narrow, offset left or right. Two widening strips
-  make a zoom-in opening.
-- Inset scene: offset, establishes place and people at a distance.
-- Full-width action or dialogue panel.
-- Detail insert: close crop (hand, feet, object, door), character
-  cropped by the edge.
-- Tilted panel: anger, shock, rush; close face.
-- Tall peak: borderless emotion colour field, reveal in the lower part.
-- Fade or memory band: fade to white marks a scene or time change.
-- Overheard: no panel at all; bubbles alone in white before the
-  speakers appear.
-
-Spacing is story time. White gaps: quick sequence about 120-200px,
-normal about 300-550, pause or suspense about 550-700, scene change or
-reveal up to about 600-1000. A lone bubble or sound effect sits in the
-gap and is read before the next panel. Never uniform gutters. In
-review, measure planned against visible white space by eye; white
-artwork can masquerade as gap.
-
-Sequences that work: place strip, inset scene, thought in white,
-action with sound, reaction close-up, detail insert, dialogue in white,
-speaker reveal, face peak. Entering: exterior, door detail with sound,
-interior, speaker. Overheard: bubbles in white, listener detail (feet
-halt), listener face, speakers.
-
-When a requirement exceeds this catalogue, adapt from the same
-principles: width and tilt mean intensity, white means pause, bubble
-shape means emotion, sound before source, detail before reveal,
-emotion before action. Adapt without breaking character, background, or
-quality locks.
+Panel types, geometry, gutter bands, and anti-stiff variation are
+owned by form-grammar-anti-stiff.md and locked per series in the
+LOCK sheet. This file does not restate them. Division only decides
+how many panels and segments; form decides what each panel is.

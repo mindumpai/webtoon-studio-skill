@@ -1,45 +1,21 @@
 {
  "episode": 1,
- "note": "Division plan for one episode. Segment panels must sum to total_panels, each segment 1-5 panels. Plan with scripts/divide_episodes.py, check with scripts/validate.py. Panels are numbered continuously across the episode (P01, P02, ...) in the script.",
+ "note": "Division view for one episode: segment panels sum to total_panels, each segment 1-5 panels. Canonical detail (locks, lettering, panels_detail, bubble_space, captions, stage gates) lives in segment-plan.json; keep the two in agreement, counts derived not declared. Plan with scripts/divide_episodes.py, check with scripts/validate.py. Panels numbered continuously (P01, P02, ...).",
  "segments": [
   {
    "beat": "TODO hook: conflict image, want and price",
    "file": "webtoon/01.webp",
-   "panels": 4,
-   "place_id": "TODO-place",
-   "situation": "TODO what is happening in this place",
-   "background_elements": [
-    {
-     "element": "TODO visible background element",
-     "relevance": "TODO why this element is in frame; nothing irrelevant or random"
-    }
-   ]
+   "panels": 4
   },
   {
    "beat": "TODO midpoint reversal",
    "file": "webtoon/02.webp",
-   "panels": 4,
-   "place_id": "TODO-place",
-   "situation": "TODO what is happening in this place",
-   "background_elements": [
-    {
-     "element": "TODO visible background element",
-     "relevance": "TODO why this element is in frame; nothing irrelevant or random"
-    }
-   ]
+   "panels": 4
   },
   {
    "beat": "TODO cliffhanger or closing callback",
    "file": "webtoon/03.webp",
-   "panels": 4,
-   "place_id": "TODO-place",
-   "situation": "TODO what is happening in this place",
-   "background_elements": [
-    {
-     "element": "TODO visible background element",
-     "relevance": "TODO why this element is in frame; nothing irrelevant or random"
-    }
-   ]
+   "panels": 4
   }
  ],
  "total_panels": 12,

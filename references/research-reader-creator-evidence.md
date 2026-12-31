@@ -150,7 +150,7 @@ panel by default; break dialogue columns with hands/objects/room
 every 4-5 panels; silent reaction panels let lines land. Bubble
 shape signals emotion but consistency beats variety; tails clear;
 reading order downward. Word caps in guides range 10-35/bubble:
-heuristic. This skill's 12-word cap is a strict house choice.
+heuristic. This skill's house budget (target 14, flag over 20, hard 35) is stricter than the widest guide cap; see v1.3.0 section below.
 https://www.multic.com/guides/dialogue-writing-for-comics/
 https://tips.clip-studio.com/en-us/articles/9420
 
@@ -199,3 +199,99 @@ from forums, large comment threads, podcast/critique sources, and
 guides codifying reader feedback. No reliable YouTube transcript was
 accessible. Re-check platform specs in the uploader before export;
 specs and Tapas status are time-sensitive.
+
+## v1.3.0 lettering/rendering research (accessed 2026-12-31)
+
+Evidence only, never rules by itself: the LOCK sheet and design
+section 2 decide what this skill locks. Labels: [SOURCED] stated in
+the cited source; [INFERRED] synthesis/conversion/house gate, not
+claimed by the source. Numbers at 800px delivery width unless
+stated; scale linearly with canvas width. Phone reference 390px.
+
+- [SOURCED] Gutter = story time: handbook guidance at least 200px
+  between panels same scene, 600-1000px for location/time change at
+  800 width, at most 2 panels on screen. Finer studio taxonomy at
+  1080 (800-equivalent in brackets): continuous 40 [30], cut 90
+  [67], beat 170 [126], breath 280 [207], fade 900 [667], fall
+  1100 [815]; contemplation gets 10-20x action space. Uniform gaps
+  are the common spacing mistake; judge on phone.
+  https://frametoon.com/en/blog/webtoon-panel-spacing
+  https://www.clipstudio.net/en/comics-manga/design-tips/
+- [SOURCED] Plan bubbles at storyboard stage and reserve empty
+  space; final lettering last, on its own layer. One idea per
+  panel; panel size signals importance; impact panels for reveals.
+  https://tips.clip-studio.com/en-us/articles/7417
+  https://tips.clip-studio.com/en-us/articles/10294
+- [SOURCED] Text sizes: most creators 12-30px standard text at 800
+  depending on canvas/font, tested in mobile preview; field table
+  dialogue 22-28, whisper 17-20, shout 34-46, caption 20-24 at 800.
+  [INFERRED, superseded] Earlier house floor dialogue 24 at 800,
+  standard lock 24-28. Superseded by evidence-ledger Rules 29-30:
+  standard dialogue 26-32 (floor 26), whisper 20-24, shout 36-48,
+  caption 22-26; declared large-form lock 34-38 with bubble space
+  to fit; never shrink type to fit words.
+  https://bubbleloom.com/guides/webtoon-speech-bubble-sizing-and-pacing/
+  https://frametoon.com/en/blog/webtoon-lettering-speech-bubbles
+- [SOURCED] Balloon shape signals volume/mood before words: smooth
+  oval normal, dashed whisper, spiky shout, cloud + circle trail
+  thought, wavy weak/trembling, rectangle narration/caption,
+  angular + zigzag device. Padding about one letter width on every
+  side; set text first, draw balloon around it; centre-aligned
+  diamond text block. At most 3 bubbles/panel; at most 35
+  words/balloon ceiling; about 20 words reads as a paragraph on
+  phone. [INFERRED] House budget target 14, flag over 20, hard 35;
+  no rounded-rectangle speech pills (oval is the normal shape).
+  https://blambot.com/pages/comic-book-grammar-tradition/
+  https://www.paneloai.com/guides/speech-bubble-types
+  https://bublate.com/guides/how-to-letter-a-webtoon
+- [SOURCED, superseded as house law by nano-default preset: stubby
+  triangle, tip 12-45px short of the head] Tail points to the mouth
+  (thought: head; device: device) and terminates 50-60% of the
+  distance to the head; tails
+  never cross each other, necks, or faces; placement on the
+  speaker's side in the emptiest art, never covering faces; reading
+  order by height, staircase top-to-bottom.
+  https://blambot.com/pages/comic-book-grammar-tradition/
+  https://voicedpanels.com/guides/how-to-letter-a-comic
+- [SOURCED, superseded as house law by nano-default preset: bare
+  gutter caption, capsule only adapted on dark LOCK] Captions:
+  rectangle, no tail; location/time, internal
+  monologue, spoken off-camera, editorial types; shorter than
+  bubbles. [INFERRED] House budget at most 12 words, one per panel,
+  clock captions only on time change, dialogue panels at least 50%
+  unless a structured waiver is recorded.
+  https://blambot.com/pages/comic-book-grammar-tradition/
+  https://blankcomic.com/blog/comic-lettering-guide
+- [SOURCED] SFX: no balloon/tail, at the source, size = volume,
+  integrated with art (occluded, breaking borders, matching line
+  quality); letter in post and warp to integrate. [INFERRED] One
+  major SFX per action panel; sound-first in white only with the
+  source as the next panel.
+  https://nettoon.one/color-lettering/sound-effects-as-visual-design/
+  https://captainepub.com/blog/comic-sound-effects/
+- [INFERRED] Face/character floors: speaking face at least 120px
+  and emotional face at least 200px at 800, at most 3 named
+  characters in close/medium, group wide establishing only. These
+  convert phone-readability guidance (800 strip renders about
+  0.49x on a 390px phone; small faces lose expression) into a
+  measurable house gate; no source states these exact numbers.
+  https://www.clipstudio.net/en/comics-manga/design-tips/
+- [SOURCED] AI failure modes: generators are stateless per panel;
+  identity/style drift, hands/count errors, gibberish baked text,
+  and pasted lettering are the recurring failures. Prevention:
+  character/environment sheets attached every generation, verbatim
+  lock lists, textless art with post lettering, state ledger,
+  independent reviewer. Full table: generation-qc.md.
+  https://www.jenova.ai/en/resources/ai-comic-character-consistency
+  https://picvault.asia/blog/character-consistency-across-webtoon-panels
+  https://frametoon.com/en/blog/fix-ai-webtoon-panels-inpainting
+- [SOURCED] Famous-form structure only: fast cliffhanger serials
+  end on new tension; slower arcs end reflective. [INFERRED] Hook
+  in panels 1-3, declared ending type, tall impact panel after a
+  breath gutter. No art/text copied.
+  https://koreascience.kr/article/JAKO202435143254292.page
+
+Caveat: several numeric guides are secondary summaries of platform
+handbooks; verify upload specs on the live upload screen before
+encoding them as hard platform limits. Studio/secondary values are
+labelled as such, not platform-official.

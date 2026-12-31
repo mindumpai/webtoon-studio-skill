@@ -1,0 +1,29 @@
+{
+ "original_only": false,
+ "assets": [
+  {
+   "name": "Patrick Hand font",
+   "source_url": "https://fonts.google.com/specimen/Patrick+Hand",
+   "licence": "SIL OFL 1.1",
+   "attribution": "Patrick Hand by Patrick Wagesreiter, SIL OFL 1.1",
+   "creator": "Patrick Wagesreiter",
+   "date_checked": "2026-12-29"
+  },
+  {
+   "name": "Source Serif 4 font",
+   "source_url": "https://fonts.google.com/specimen/Source+Serif+4",
+   "licence": "SIL OFL 1.1",
+   "attribution": "Source Serif 4 by Adobe, SIL OFL 1.1",
+   "creator": "Adobe",
+   "date_checked": "2026-12-29"
+  },
+  {
+   "name": "Segment and cover art",
+   "source_url": "original production record in this episode folder",
+   "licence": "original own work",
+   "attribution": "Original code-rendered art for this reference episode",
+   "creator": "reference episode production",
+   "date_checked": "2026-12-31"
+  }
+ ]
+}

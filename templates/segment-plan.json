@@ -1,8 +1,8 @@
 {
  "form_preset": "a-h-scroll",
- "genre_profile": "TODO romance|action|comedy|horror|drama|slice|fantasy|sci-fi|anime|animation",
- "setting_profile": "TODO",
- "style_lock": "TODO",
+ "genre_profile": "TODO romance|action|comedy|horror|drama|slice|fantasy|sci-fi|anime|animation|thriller|mystery",
+ "setting_profile": "TODO fantasy|sci-fi|contemporary|historical|mythic|dystopian|slice-world",
+ "style_lock": "flat",
  "medium": "scroll",
  "world_profile": {
   "rules": [
@@ -34,56 +34,46 @@
  "cliffhanger": {
   "panels": [
    10,
-   11
+   12
   ],
-  "unresolved": "TODO",
+  "unresolved": "TODO unresolved choice or threat",
   "resolution": false
  },
  "episode_job": {
   "question": "TODO",
   "change": "TODO",
   "ending_type": "dilemma",
-  "recap_panels": 0
+  "recap_panels": 0,
+  "ending": "the episode ends on the declared dilemma beat, paid honestly in the final panels",
+  "causality": [
+   "TODO opening beat text",
+   "TODO complication beat text",
+   "TODO consequence beat text"
+  ]
  },
  "title": "TODO series episode",
  "segments": [
   {
    "file": "webtoon/01.webp",
-   "beat": "TODO beat",
-   "cause": "TODO",
-   "consequence": "TODO",
-   "panels": 1,
+   "beat": "TODO hook: conflict image, want and price",
+   "cause": "TODO cause",
+   "consequence": "TODO consequence",
+   "panels": 4,
    "panels_detail": [
     {
      "id": "P01",
-     "type": "C",
-     "w": 800,
-     "h": 800,
-     "gap_after_px": 400,
+     "type": "A",
+     "w": 480,
+     "h": 140,
+     "gap_after_px": 420,
      "gap_intent": "normal",
-     "shot": "close",
-     "angle": "eye",
-     "subjects": 1,
-     "characters": [
-      "TODO Name"
-     ],
-     "sheets_attached": [
-      "TODO Name@v1"
-     ],
+     "shot": "wide",
+     "angle": "high",
+     "subjects": 0,
+     "characters": [],
+     "sheets_attached": [],
      "place_id": "TODO-place",
-     "bubbles": [
-      {
-       "speaker": "TODO Name",
-       "type": "oval",
-       "text": "TODO exact line",
-       "words": 3,
-       "lines": 1,
-       "w": 520,
-       "placement": "in-art",
-       "tail_target": "TODO Name",
-       "reading_order": 1
-      }
-     ],
+     "bubbles": [],
      "sfx": null,
      "border": "thin-black",
      "situation": "TODO what is happening in this place",
@@ -114,17 +104,781 @@
        "subject": "TODO Name",
        "view": "three-quarter",
        "expression": "TODO expression shown",
-       "why": "TODO Name in frame at this angle/expression"
+       "why": "TODO Name in frame at this angle/expression",
+       "role_number": 1
       },
       {
        "ref": "TODO-place@v1#exterior-night",
        "kind": "place",
        "subject": "TODO-place",
        "view": "exterior-night",
-       "why": "the place view shown in this shot"
+       "why": "the place view shown in this shot",
+       "role_number": 2
       }
      ],
-     "establishing_shot": true
+     "establishing_shot": true,
+     "offset": "left",
+     "story_beat": "TODO what changes in this panel",
+     "composition": "TODO framing, bubble zone, face position",
+     "continuity_link": "TODO cause from previous panel, consequence to next",
+     "camera_purpose": "TODO why this shot size and angle",
+     "face_px_at_800": 0,
+     "caption": null,
+     "bubble_space": {
+      "reserved": false,
+      "reason": "silent or sound beat, no lettering in this panel"
+     },
+     "panel_spec": {
+      "subject": "TODO who, with disambiguating traits",
+      "subject_motion": "TODO actions in time order",
+      "scene": "TODO place, point of view, time",
+      "spatial_framing": "TODO shot size, position, depth layers, camera height",
+      "camera": "TODO angle, height, focus, movement"
+     },
+     "visual_cause": "TODO concrete choices that cause the feeling",
+     "transition_in": "TODO revealing, disappearing, switching, or complex-alternating, plus mechanism"
+    },
+    {
+     "id": "P02",
+     "type": "D",
+     "w": 460,
+     "h": 420,
+     "gap_after_px": 180,
+     "gap_intent": "quick",
+     "shot": "detail",
+     "angle": "eye",
+     "subjects": 1,
+     "characters": [
+      "TODO Lead"
+     ],
+     "sheets_attached": [
+      "TODO Lead@v1"
+     ],
+     "place_id": "TODO-place",
+     "bubbles": [],
+     "sfx": null,
+     "offset": "right",
+     "border": "thin-black",
+     "story_beat": "TODO what changes in this panel",
+     "composition": "TODO framing, bubble zone, face position",
+     "continuity_link": "TODO cause from previous panel, consequence to next",
+     "camera_purpose": "TODO why this shot size and angle",
+     "face_px_at_800": 0,
+     "caption": null,
+     "bubble_space": {
+      "reserved": false,
+      "reason": "silent or sound beat, no lettering in this panel"
+     },
+     "panel_spec": {
+      "subject": "TODO who, with disambiguating traits",
+      "subject_motion": "TODO actions in time order",
+      "scene": "TODO place, point of view, time",
+      "spatial_framing": "TODO shot size, position, depth layers, camera height",
+      "camera": "TODO angle, height, focus, movement"
+     },
+     "visual_cause": "TODO concrete choices that cause the feeling",
+     "transition_in": "TODO revealing, disappearing, switching, or complex-alternating, plus mechanism"
+    },
+    {
+     "id": "P03",
+     "type": "C",
+     "w": 800,
+     "h": 800,
+     "gap_after_px": 550,
+     "gap_intent": "normal",
+     "shot": "close",
+     "angle": "eye",
+     "subjects": 1,
+     "characters": [
+      "TODO Lead"
+     ],
+     "sheets_attached": [
+      "TODO Lead@v1"
+     ],
+     "place_id": "TODO-place",
+     "bubbles": [
+      {
+       "speaker": "TODO Lead",
+       "type": "wavy",
+       "text": "TODO exact line",
+       "words": 3,
+       "lines": 1,
+       "w": 239,
+       "placement": "in-panel-top",
+       "tail_target": "TODO Lead",
+       "tail_to": "mouth",
+       "reading_order": 1,
+       "register": "weak",
+       "h": 114,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "triangle",
+       "tail_length_px": 42,
+       "tail_base_px": 26,
+       "tail_tip_gap_px": 24,
+       "in_panel_pct": 100,
+       "speaker_distance_px": 80,
+       "x": 40,
+       "y": 30,
+       "tail_connected": true
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black",
+     "story_beat": "TODO what changes in this panel",
+     "composition": "TODO framing, bubble zone, face position",
+     "continuity_link": "TODO cause from previous panel, consequence to next",
+     "camera_purpose": "TODO why this shot size and angle",
+     "face_px_at_800": 190,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "top-center",
+      "w": 239,
+      "h": 144,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "TODO who, with disambiguating traits",
+      "subject_motion": "TODO actions in time order",
+      "scene": "TODO place, point of view, time",
+      "spatial_framing": "TODO shot size, position, depth layers, camera height",
+      "camera": "TODO angle, height, focus, movement"
+     },
+     "visual_cause": "TODO concrete choices that cause the feeling",
+     "transition_in": "TODO revealing, disappearing, switching, or complex-alternating, plus mechanism"
+    },
+    {
+     "id": "P04",
+     "type": "H",
+     "w": 0,
+     "h": 0,
+     "gap_after_px": 300,
+     "gap_intent": "normal",
+     "shot": "none",
+     "angle": "none",
+     "subjects": 0,
+     "characters": [],
+     "sheets_attached": [],
+     "place_id": "TODO-place",
+     "bubbles": [],
+     "sfx": null,
+     "story_beat": "TODO what changes in this panel",
+     "composition": "TODO framing, bubble zone, face position",
+     "continuity_link": "TODO cause from previous panel, consequence to next",
+     "camera_purpose": "TODO why this shot size and angle",
+     "face_px_at_800": 0,
+     "caption": {
+      "text": "TODO caption, max twelve words",
+      "kind": "off-camera",
+      "shape": "bare",
+      "placement": "gutter-above",
+      "speaker": "TODO Second",
+      "words": 5,
+      "w": 460,
+      "reading_order": 1,
+      "mode": "bare-gutter",
+      "clearance_px": 64,
+      "lines": 1,
+      "alignment": "center",
+      "caption_beat_id": "P04",
+      "panel_beat_id": "P04",
+      "caption_audit": {
+       "beat_match": true,
+       "visual_match": true,
+       "time_place_match": true,
+       "auditor": "neutral-auditor"
+      }
+     },
+     "bubble_space": {
+      "reserved": true,
+      "zone": "white-gutter",
+      "w": 460,
+      "h": 90,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "TODO who, with disambiguating traits",
+      "subject_motion": "TODO actions in time order",
+      "scene": "TODO place, point of view, time",
+      "spatial_framing": "TODO shot size, position, depth layers, camera height",
+      "camera": "TODO angle, height, focus, movement"
+     },
+     "visual_cause": "TODO concrete choices that cause the feeling",
+     "transition_in": "TODO revealing, disappearing, switching, or complex-alternating, plus mechanism"
+    }
+   ]
+  },
+  {
+   "file": "webtoon/02.webp",
+   "beat": "TODO midpoint reversal",
+   "cause": "TODO cause",
+   "consequence": "TODO consequence",
+   "panels": 4,
+   "panels_detail": [
+    {
+     "id": "P05",
+     "type": "E",
+     "w": 640,
+     "h": 500,
+     "gap_after_px": 120,
+     "gap_intent": "quick",
+     "shot": "close",
+     "angle": "low",
+     "subjects": 1,
+     "characters": [
+      "TODO Lead"
+     ],
+     "sheets_attached": [
+      "TODO Lead@v1"
+     ],
+     "place_id": "TODO-place",
+     "bubbles": [
+      {
+       "speaker": "TODO Lead",
+       "type": "oval",
+       "text": "TODO exact line",
+       "words": 3,
+       "lines": 1,
+       "w": 239,
+       "placement": "in-panel-top",
+       "tail_target": "TODO Lead",
+       "tail_to": "mouth",
+       "reading_order": 1,
+       "register": "speech",
+       "h": 114,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "triangle",
+       "tail_length_px": 42,
+       "tail_base_px": 26,
+       "tail_tip_gap_px": 24,
+       "in_panel_pct": 100,
+       "speaker_distance_px": 80,
+       "x": 40,
+       "y": 30,
+       "tail_connected": true
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black",
+     "tilt_deg": 4,
+     "story_beat": "TODO what changes in this panel",
+     "composition": "TODO framing, bubble zone, face position",
+     "continuity_link": "TODO cause from previous panel, consequence to next",
+     "camera_purpose": "TODO why this shot size and angle",
+     "face_px_at_800": 230,
+     "emotional_turn": true,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "top-center",
+      "w": 239,
+      "h": 144,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "TODO who, with disambiguating traits",
+      "subject_motion": "TODO actions in time order",
+      "scene": "TODO place, point of view, time",
+      "spatial_framing": "TODO shot size, position, depth layers, camera height",
+      "camera": "TODO angle, height, focus, movement"
+     },
+     "visual_cause": "TODO concrete choices that cause the feeling",
+     "transition_in": "TODO revealing, disappearing, switching, or complex-alternating, plus mechanism"
+    },
+    {
+     "id": "P06",
+     "type": "D",
+     "w": 420,
+     "h": 300,
+     "gap_after_px": 550,
+     "gap_intent": "pause",
+     "shot": "detail",
+     "angle": "high",
+     "subjects": 1,
+     "characters": [
+      "TODO Second"
+     ],
+     "sheets_attached": [
+      "TODO Second@v1"
+     ],
+     "place_id": "TODO-place",
+     "bubbles": [],
+     "sfx": {
+      "text": "rip",
+      "placement": "gutter-before",
+      "source_next_panel": true,
+      "size_band": "small",
+      "size_px": 40,
+      "source": "the visible sound source in the next panel"
+     },
+     "offset": "left",
+     "border": "thin-black",
+     "story_beat": "TODO what changes in this panel",
+     "composition": "TODO framing, bubble zone, face position",
+     "continuity_link": "TODO cause from previous panel, consequence to next",
+     "camera_purpose": "TODO why this shot size and angle",
+     "face_px_at_800": 0,
+     "caption": null,
+     "bubble_space": {
+      "reserved": false,
+      "reason": "silent or sound beat, no lettering in this panel"
+     },
+     "panel_spec": {
+      "subject": "TODO who, with disambiguating traits",
+      "subject_motion": "TODO actions in time order",
+      "scene": "TODO place, point of view, time",
+      "spatial_framing": "TODO shot size, position, depth layers, camera height",
+      "camera": "TODO angle, height, focus, movement"
+     },
+     "visual_cause": "TODO concrete choices that cause the feeling",
+     "transition_in": "TODO revealing, disappearing, switching, or complex-alternating, plus mechanism"
+    },
+    {
+     "id": "P07",
+     "type": "B",
+     "w": 620,
+     "h": 350,
+     "gap_after_px": 300,
+     "gap_intent": "normal",
+     "shot": "medium",
+     "angle": "eye",
+     "subjects": 2,
+     "characters": [
+      "TODO Lead",
+      "TODO Second"
+     ],
+     "sheets_attached": [
+      "TODO Lead@v1",
+      "TODO Second@v1"
+     ],
+     "place_id": "TODO-place",
+     "bubbles": [
+      {
+       "speaker": "TODO Second",
+       "type": "oval",
+       "text": "TODO exact line",
+       "words": 3,
+       "lines": 1,
+       "w": 239,
+       "placement": "in-panel-top",
+       "tail_target": "TODO Second",
+       "tail_to": "mouth",
+       "reading_order": 1,
+       "register": "speech",
+       "h": 114,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "triangle",
+       "tail_length_px": 42,
+       "tail_base_px": 26,
+       "tail_tip_gap_px": 24,
+       "in_panel_pct": 100,
+       "speaker_distance_px": 80,
+       "x": 40,
+       "y": 30,
+       "tail_connected": true
+      }
+     ],
+     "sfx": null,
+     "offset": "right",
+     "border": "thin-black",
+     "story_beat": "TODO what changes in this panel",
+     "composition": "TODO framing, bubble zone, face position",
+     "continuity_link": "TODO cause from previous panel, consequence to next",
+     "camera_purpose": "TODO why this shot size and angle",
+     "face_px_at_800": 150,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "top-center",
+      "w": 239,
+      "h": 144,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "TODO who, with disambiguating traits",
+      "subject_motion": "TODO actions in time order",
+      "scene": "TODO place, point of view, time",
+      "spatial_framing": "TODO shot size, position, depth layers, camera height",
+      "camera": "TODO angle, height, focus, movement"
+     },
+     "visual_cause": "TODO concrete choices that cause the feeling",
+     "transition_in": "TODO revealing, disappearing, switching, or complex-alternating, plus mechanism"
+    },
+    {
+     "id": "P08",
+     "type": "C",
+     "w": 800,
+     "h": 600,
+     "gap_after_px": 120,
+     "gap_intent": "quick",
+     "shot": "medium",
+     "angle": "profile",
+     "subjects": 2,
+     "characters": [
+      "TODO Lead",
+      "TODO Second"
+     ],
+     "sheets_attached": [
+      "TODO Lead@v1",
+      "TODO Second@v1"
+     ],
+     "place_id": "TODO-place",
+     "bubbles": [
+      {
+       "speaker": "TODO Second",
+       "type": "oval",
+       "text": "TODO exact line",
+       "words": 3,
+       "lines": 1,
+       "w": 239,
+       "placement": "in-panel-top",
+       "tail_target": "TODO Second",
+       "tail_to": "mouth",
+       "reading_order": 1,
+       "register": "speech",
+       "h": 114,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "triangle",
+       "tail_length_px": 42,
+       "tail_base_px": 26,
+       "tail_tip_gap_px": 24,
+       "in_panel_pct": 100,
+       "speaker_distance_px": 80,
+       "x": 40,
+       "y": 30,
+       "tail_connected": true
+      },
+      {
+       "speaker": "TODO Lead",
+       "type": "dashed",
+       "text": "TODO exact line",
+       "words": 3,
+       "lines": 1,
+       "w": 239,
+       "placement": "in-panel-top",
+       "tail_target": "TODO Lead",
+       "tail_to": "mouth",
+       "reading_order": 2,
+       "register": "whisper",
+       "h": 114,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "triangle",
+       "tail_length_px": 42,
+       "tail_base_px": 26,
+       "tail_tip_gap_px": 24,
+       "in_panel_pct": 100,
+       "speaker_distance_px": 80,
+       "x": 40,
+       "y": 174,
+       "tail_connected": true
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black",
+     "story_beat": "TODO what changes in this panel",
+     "composition": "TODO framing, bubble zone, face position",
+     "continuity_link": "TODO cause from previous panel, consequence to next",
+     "camera_purpose": "TODO why this shot size and angle",
+     "face_px_at_800": 150,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "top-center",
+      "w": 239,
+      "h": 258,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "TODO who, with disambiguating traits",
+      "subject_motion": "TODO actions in time order",
+      "scene": "TODO place, point of view, time",
+      "spatial_framing": "TODO shot size, position, depth layers, camera height",
+      "camera": "TODO angle, height, focus, movement"
+     },
+     "visual_cause": "TODO concrete choices that cause the feeling",
+     "transition_in": "TODO revealing, disappearing, switching, or complex-alternating, plus mechanism"
+    }
+   ]
+  },
+  {
+   "file": "webtoon/03.webp",
+   "beat": "TODO cliffhanger or closing callback",
+   "cause": "TODO cause",
+   "consequence": "TODO consequence",
+   "panels": 4,
+   "panels_detail": [
+    {
+     "id": "P09",
+     "type": "G",
+     "w": 700,
+     "h": 500,
+     "gap_after_px": 100,
+     "gap_intent": "cut",
+     "shot": "close",
+     "angle": "eye",
+     "subjects": 1,
+     "characters": [
+      "TODO Lead"
+     ],
+     "sheets_attached": [
+      "TODO Lead@v1"
+     ],
+     "place_id": "TODO-place",
+     "bubbles": [
+      {
+       "speaker": "TODO Lead",
+       "type": "scalloped-cloud",
+       "text": "TODO exact line",
+       "words": 3,
+       "lines": 1,
+       "w": 239,
+       "placement": "in-panel-top",
+       "tail_target": "TODO Lead",
+       "tail_to": "head",
+       "reading_order": 1,
+       "fill": "white",
+       "text_color": "black",
+       "register": "quiet-thought",
+       "h": 114,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "dotted-chain",
+       "tail_circles_px": [
+        18,
+        12,
+        8
+       ],
+       "in_panel_pct": 100,
+       "speaker_distance_px": 80,
+       "x": 40,
+       "y": 30,
+       "tail_connected": true
+      }
+     ],
+     "sfx": null,
+     "border": "fade",
+     "story_beat": "TODO what changes in this panel",
+     "composition": "TODO framing, bubble zone, face position",
+     "continuity_link": "TODO cause from previous panel, consequence to next",
+     "camera_purpose": "TODO why this shot size and angle",
+     "face_px_at_800": 230,
+     "emotional_turn": true,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "top-center",
+      "w": 239,
+      "h": 144,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "TODO who, with disambiguating traits",
+      "subject_motion": "TODO actions in time order",
+      "scene": "TODO place, point of view, time",
+      "spatial_framing": "TODO shot size, position, depth layers, camera height",
+      "camera": "TODO angle, height, focus, movement"
+     },
+     "visual_cause": "TODO concrete choices that cause the feeling",
+     "transition_in": "TODO revealing, disappearing, switching, or complex-alternating, plus mechanism"
+    },
+    {
+     "id": "P10",
+     "type": "F",
+     "w": 800,
+     "h": 1150,
+     "gap_after_px": 300,
+     "gap_intent": "normal",
+     "shot": "wide",
+     "angle": "low",
+     "subjects": 2,
+     "characters": [
+      "TODO Lead",
+      "TODO Second"
+     ],
+     "sheets_attached": [
+      "TODO Lead@v1",
+      "TODO Second@v1"
+     ],
+     "place_id": "TODO-place",
+     "bubbles": [],
+     "sfx": null,
+     "border": "none",
+     "reveal_lower_pct": 40,
+     "power": {
+      "user": "TODO Second",
+      "form": "TODO power form",
+      "cost": "TODO visible cost",
+      "state_change": "TODO changed state"
+     },
+     "story_beat": "TODO what changes in this panel",
+     "composition": "TODO framing, bubble zone, face position",
+     "continuity_link": "TODO cause from previous panel, consequence to next",
+     "camera_purpose": "TODO why this shot size and angle",
+     "face_px_at_800": 90,
+     "establishing": true,
+     "caption": null,
+     "bubble_space": {
+      "reserved": false,
+      "reason": "silent or sound beat, no lettering in this panel"
+     },
+     "panel_spec": {
+      "subject": "TODO who, with disambiguating traits",
+      "subject_motion": "TODO actions in time order",
+      "scene": "TODO place, point of view, time",
+      "spatial_framing": "TODO shot size, position, depth layers, camera height",
+      "camera": "TODO angle, height, focus, movement"
+     },
+     "visual_cause": "TODO concrete choices that cause the feeling",
+     "transition_in": "TODO revealing, disappearing, switching, or complex-alternating, plus mechanism"
+    },
+    {
+     "id": "P11",
+     "type": "C",
+     "w": 800,
+     "h": 600,
+     "gap_after_px": 100,
+     "gap_intent": "cut",
+     "shot": "ecu",
+     "angle": "eye",
+     "subjects": 2,
+     "characters": [
+      "TODO Lead",
+      "TODO Second"
+     ],
+     "sheets_attached": [
+      "TODO Lead@v1",
+      "TODO Second@v1"
+     ],
+     "place_id": "TODO-place",
+     "bubbles": [
+      {
+       "speaker": "TODO Second",
+       "type": "jagged",
+       "text": "TODO exact line",
+       "words": 3,
+       "lines": 1,
+       "w": 239,
+       "placement": "in-panel-top",
+       "tail_target": "TODO Second",
+       "tail_to": "mouth",
+       "reading_order": 1,
+       "register": "shout",
+       "h": 114,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "triangle",
+       "tail_length_px": 42,
+       "tail_base_px": 26,
+       "tail_tip_gap_px": 24,
+       "in_panel_pct": 100,
+       "speaker_distance_px": 80,
+       "x": 40,
+       "y": 30,
+       "tail_connected": true
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black",
+     "story_beat": "TODO what changes in this panel",
+     "composition": "TODO framing, bubble zone, face position",
+     "continuity_link": "TODO cause from previous panel, consequence to next",
+     "camera_purpose": "TODO why this shot size and angle",
+     "face_px_at_800": 270,
+     "emotional_turn": true,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "top-center",
+      "w": 239,
+      "h": 144,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "TODO who, with disambiguating traits",
+      "subject_motion": "TODO actions in time order",
+      "scene": "TODO place, point of view, time",
+      "spatial_framing": "TODO shot size, position, depth layers, camera height",
+      "camera": "TODO angle, height, focus, movement"
+     },
+     "visual_cause": "TODO concrete choices that cause the feeling",
+     "transition_in": "TODO revealing, disappearing, switching, or complex-alternating, plus mechanism"
+    },
+    {
+     "id": "P12",
+     "type": "D",
+     "w": 460,
+     "h": 300,
+     "gap_after_px": 100,
+     "gap_intent": "cut",
+     "shot": "medium",
+     "angle": "eye",
+     "subjects": 2,
+     "characters": [
+      "TODO Lead",
+      "TODO Second"
+     ],
+     "sheets_attached": [
+      "TODO Lead@v1",
+      "TODO Second@v1"
+     ],
+     "place_id": "TODO-place",
+     "bubbles": [
+      {
+       "speaker": "TODO Second",
+       "type": "oval",
+       "text": "TODO exact line",
+       "words": 3,
+       "lines": 1,
+       "w": 239,
+       "placement": "in-panel-top",
+       "tail_target": "TODO Second",
+       "tail_to": "mouth",
+       "reading_order": 1,
+       "register": "speech",
+       "h": 114,
+       "padding_side_px": 48,
+       "padding_vertical_px": 34,
+       "tail_kind": "triangle",
+       "tail_length_px": 42,
+       "tail_base_px": 26,
+       "tail_tip_gap_px": 24,
+       "in_panel_pct": 100,
+       "speaker_distance_px": 80,
+       "x": 40,
+       "y": 30,
+       "tail_connected": true
+      }
+     ],
+     "sfx": null,
+     "offset": "right",
+     "border": "thin-black",
+     "story_beat": "TODO what changes in this panel",
+     "composition": "TODO framing, bubble zone, face position",
+     "continuity_link": "TODO cause from previous panel, consequence to next",
+     "camera_purpose": "TODO why this shot size and angle",
+     "face_px_at_800": 150,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "top-center",
+      "w": 239,
+      "h": 144,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "TODO who, with disambiguating traits",
+      "subject_motion": "TODO actions in time order",
+      "scene": "TODO place, point of view, time",
+      "spatial_framing": "TODO shot size, position, depth layers, camera height",
+      "camera": "TODO angle, height, focus, movement"
+     },
+     "visual_cause": "TODO concrete choices that cause the feeling",
+     "transition_in": "TODO revealing, disappearing, switching, or complex-alternating, plus mechanism"
     }
    ]
   }
@@ -278,5 +1032,244 @@
  "planned_places": [
   "TODO-place"
  ],
- "place_library_complete": false
+ "place_library_complete": false,
+ "production_stage": "plan",
+ "batch_allowed": false,
+ "scaling_allowed": false,
+ "series_lock": {
+  "version": 1,
+  "file": "world/series-lock.md",
+  "form_preset": "a-h-scroll",
+  "style_lock": "flat",
+  "lettering_system_id": "lettering-v1",
+  "locked_before_batch": true
+ },
+ "lettering": {
+  "preset": "nano-default",
+  "system_id": "lettering-v1",
+  "mode": "text-free-post",
+  "dialogue_locked_before_layout": true,
+  "script_ref": "script/dialogue-script.md",
+  "scale": "nano-default",
+  "font": {
+   "name": "TODO named dialogue font",
+   "fallback": "TODO fallback font, sans-serif",
+   "licence": "TODO allowlisted licence spelling, e.g. SIL OFL 1.1",
+   "fallback_licence": "TODO allowlisted licence spelling for the fallback font, e.g. SIL OFL 1.1",
+   "licence_checked": false,
+   "checked_date": "TODO YYYY-MM-DD"
+  },
+  "caption_font": {
+   "name": "TODO caption serif font",
+   "fallback": "TODO fallback serif",
+   "licence": "TODO allowlisted licence spelling, e.g. SIL OFL 1.1",
+   "fallback_licence": "TODO allowlisted licence spelling for the fallback font, e.g. SIL OFL 1.1",
+   "licence_checked": false,
+   "checked_date": "TODO YYYY-MM-DD"
+  },
+  "sizes_px_at_800": {
+   "dialogue": 36,
+   "whisper": 34,
+   "shout": 54,
+   "caption": 40,
+   "sfx_small": 40,
+   "sfx_medium": 72,
+   "sfx_peak": 130
+  },
+  "shapes": [
+   "oval",
+   "spike-rim",
+   "scalloped-cloud",
+   "jagged",
+   "black-fuzzy",
+   "system-oval",
+   "vote-oval",
+   "dashed",
+   "wavy",
+   "angular"
+  ],
+  "registers": {
+   "speech": "oval",
+   "urgent-thought": "spike-rim",
+   "quiet-thought": "scalloped-cloud",
+   "shout": "jagged",
+   "despair": "black-fuzzy",
+   "system": "system-oval",
+   "vote": "vote-oval",
+   "whisper": "dashed",
+   "weak": "wavy",
+   "device": "angular"
+  },
+  "placement": "in-panel-first",
+  "caption_mode": "bare-gutter",
+  "caption_alignment": "center",
+  "page_gutter": "light",
+  "bubble_width_px": [
+   220,
+   680
+  ],
+  "bubble_aspect": [
+   1.25,
+   2.3
+  ],
+  "padding_px": {
+   "side_min": 40,
+   "vertical_min": 28
+  },
+  "tail": {
+   "form": "stubby-triangle",
+   "length_px": [
+    28,
+    60
+   ],
+   "base_px": [
+    18,
+    36
+   ],
+   "tip_gap_px": [
+    12,
+    45
+   ],
+   "cross_faces": false,
+   "cross_tails": false,
+   "cross_bubbles": false
+  },
+  "reading_order": "top-bottom",
+  "colours": {
+   "page": "#ffffff",
+   "bubble_fill": "#ffffff",
+   "bubble_border": "#14181f",
+   "text": "#14181f",
+   "caption_ink": "#14181f",
+   "system_fill": "#d7dde6",
+   "despair_fill": "#14181f",
+   "despair_text": "#ffffff",
+   "sfx_ink": "#14181f"
+  },
+  "contrast_min_ratio": 4.5,
+  "register_locks": [
+   "shout"
+  ]
+ },
+ "rendering_lock": {
+  "style": "flat",
+  "single_style": true,
+  "forbidden_drift": [
+   "rendering drift away from the locked style",
+   "glossy or painterly slide unless that is the locked style",
+   "lettering style change between batches"
+  ],
+  "lock_change": "regenerate-not-patch",
+  "patch_policy": "minor-fixes-only"
+ },
+ "gates": {
+  "sample_segment": {
+   "status": "pending",
+   "file": "",
+   "generator": "generator-a",
+   "auditor": "auditor-b",
+   "date": "",
+   "phone_width_checked": false,
+   "exact_text_diff": "",
+   "locked_base": "flat"
+  },
+  "episode_gate": {
+   "status": "pending",
+   "file": "",
+   "generator": "generator-a",
+   "auditor": "auditor-b",
+   "date": "",
+   "phone_width_checked": false,
+   "exact_text_diff": "",
+   "locked_base": "flat"
+  },
+  "inserts_declared": false,
+  "reaudit_after_inserts": false
+ },
+ "total_panels": 12,
+ "note": "Canonical detail for the episode in templates/episode-plan.json: same 3 segments, same files, 4 panels each, 12 total. Replace every fill-in, keep counts derived. Worked passing example: examples/dry-test-fresh-profile/segment-plan-good.json.",
+ "adaptation_notes": [],
+ "story": {
+  "premise": "TODO one plain sentence: person wants goal, but flaw or world forces price, so they must learn need or lose stake",
+  "theme": "TODO what the story argues, plain words",
+  "feeling": "TODO feeling the reader leaves with",
+  "lead": {
+   "name": "TODO lead",
+   "want": "TODO visible goal",
+   "need": "TODO internal need",
+   "flaw": "TODO wound and false belief",
+   "price": "TODO what choice costs"
+  },
+  "episode_sentence": {
+   "who": "TODO who",
+   "wants": "TODO want-step",
+   "blocked_by": "TODO blocker",
+   "changes": "TODO choice, price, change",
+   "open_question": "TODO specific open question"
+  },
+  "beats": [
+   {
+    "id": "B1",
+    "text": "TODO opening beat text",
+    "cause_link": "opening",
+    "cause_from": ""
+   },
+   {
+    "id": "B2",
+    "text": "TODO complication beat text",
+    "cause_link": "but",
+    "cause_from": "B1"
+   },
+   {
+    "id": "B3",
+    "text": "TODO consequence beat text",
+    "cause_link": "therefore",
+    "cause_from": "B2"
+   }
+  ],
+  "threads": [
+   {
+    "id": "T1",
+    "kind": "setup",
+    "setup_episode": "TODO episode",
+    "payoff_episode": "TODO episode",
+    "status": "planted"
+   }
+  ],
+  "retell": {
+   "author": "TODO author",
+   "auditors": [
+    {
+     "age": 10,
+     "auditor": "TODO independent auditor",
+     "score": 0,
+     "confusion": []
+    },
+    {
+     "age": 15,
+     "auditor": "TODO independent auditor",
+     "score": 0,
+     "confusion": []
+    },
+    {
+     "age": 20,
+     "auditor": "TODO independent auditor",
+     "score": 0,
+     "confusion": []
+    }
+   ],
+   "mute_test": {
+    "status": "pending",
+    "auditor": "TODO auditor"
+   },
+   "text_only_test": {
+    "status": "pending",
+    "auditor": "TODO auditor"
+   },
+   "combined_relay": {
+    "status": "pending",
+    "auditor": "TODO auditor"
+   }
+  }
+ }
 }

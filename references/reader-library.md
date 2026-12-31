@@ -61,12 +61,16 @@ alone is not verification; if a screenshot shows a problem, fix and
 re-render before calling it ready.
 
 Check the joined scroll, not only single segments: adjoining edges
-match in background tone and spacing, white gaps read as planned
-pauses, and no two dialogue panels land readable in one phone screen.
+match in background tone and spacing, gutters read as planned story
+time, bubbles stay inside panels with tails and reading order
+correct at phone width (design section 4 checklist), and no two
+dialogue panels land readable in one phone screen.
 
 ## Serial queue discipline
 
-For serial publishing, keep finished episodes ahead of the publish
-cadence (a working rule: 3 ahead for daily). Judge performance by the
-median over 10-20 episodes, not by one hit. Nothing publishes before
-the owner's approval, however deep the queue is.
+One episode passes neutral audit before scaling to a queue or swarm.
+For serial publishing after that, keep finished episodes ahead of
+the publish cadence (a working rule: 3 ahead for daily). Judge
+performance by the median over 10-20 episodes, not by one hit.
+Nothing publishes before the owner's approval, however deep the
+queue is.

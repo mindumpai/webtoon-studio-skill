@@ -22,6 +22,19 @@ templates/metadata.json) that the library and reader consume:
 - Credits: idea-library credit, adaptation note, licence notes.
 - Gap-fix and revision log.
 - Audit status and date. Publish status.
+- Gate artifacts: `gates.sample_segment` and `gates.episode_gate`
+  (status, file, generator, auditor, date, phone-width check,
+  exact-text diff). Publish requires both PASS; batch requires
+  sample PASS and scaling requires episode PASS in the plan. A
+  named gate `file` must exist inside the episode folder, and the
+  auditor must differ from the generator as an identity, not just
+  as a string (alias dressing fails).
+- Length waiver, when the episode runs over the 76-panel ceiling:
+  a structured waiver in metadata (`adaptation_notes` entry with
+  rule `length`, or a `length_waiver` object; reason over 25
+  characters, compensation, approved_by). The metadata ceiling
+  honours it exactly as the plan check does; without it, over 76
+  panels fails in both places.
 
 Canonical asset paths only. Metadata ready does not mean published.
 `scripts/validate.py` checks the required fields and their types,
@@ -43,9 +56,13 @@ Project folder pattern per story:
            (whole-story library, shared, reused every episode;
            in a library these sit at webtoon level, episodes pin
            them with ../ registry paths in metadata)
+    world/story-bible.md, world/series-lock.md
+    characters/registry.json, characters/sheets/
+    backgrounds/            plates
     script/dialogue-script.md, director-breakdown.md,
            continuity-ledger.md, reader-criteria.md
-    episode-plan.json, metadata.json
+    episode-plan.json, segment-plan.json, metadata.json,
+    asset-manifest.json
     webtoon/                cover, segments, blind-audit.md, reaudit notes
     reader/index.html
     video/clip-plan.md
@@ -129,6 +146,15 @@ never blind whole-episode recreation. Fix in edit or code first (trim,
 crop, cutaway, overlay, code insert, audio match); regenerate only the
 broken hero part. Cap batches per agent (a working cap is 4 image calls
 per batch) with generators in parallel.
+No-regeneration rule, hard: dialogue locked before layout, reference
+pack and still approved, sample segment neutral PASS before any
+batch, one episode PASS before scaling/swarm/inserts, one generation
+per planned panel or clip. Failure is a reported gap, re-queued,
+never a silent regeneration and never blind whole-episode recreation.
+Defined minor fixes in edit first; regenerate only the broken panel
+in the lock. Patch/overlay restyling is banned. Batch cap per agent
+(a working cap is 4 image calls per batch) applies only after the
+sample gate; parallel generators never outrun the gates.
 
 Keep a generation log per episode (agent or tool, prompt, calls spent,
 keep or reject, remaining pool) and a rights log per episode. Update
@@ -136,3 +162,25 @@ the registry in the same turn as any asset or decision change. A lesson
 becomes a skill update in the same turn. One collector owns assembly,
 audio, story order, and quality. The owner approves the final cut
 before any upload.
+
+## Video handoff fields (only after webtoon approval)
+
+Video needs never distort panel design. Each clip declares: a
+motion verb per element (impact, directional, reveal, organic,
+mechanical; no verb means the shot is not designed), easing as
+adverb (out = enter, in = exit, in-out = move), speed as weight,
+and build / breathe / resolve timing (entrance, one ambient
+motion, exit faster than entrance). Choreography is hierarchy:
+first mover is most important, stagger by importance. Starting
+defaults, owner and tool limits win: anticipation 2-3 frames,
+overshoot 10-15% settling in 3-5 frames, hold a key pose
+0.2-0.4s and 1.5-3s after a reveal, never linear easing for
+motion, stagger 100-200ms. Exit speed and direction match the
+next shot's entry. Audio layers (dialogue, music, ambient,
+effects) are declared per clip; remove music at a reveal and let
+sound lead the visual slightly. Identity anchoring is the same
+as panels: verbatim identity block plus sheet reference every
+shot, one reference one job, regenerate on drift, never accept a
+near-miss as canon. Deterministic preview: the same plan renders
+the same reader; snapshot phone, tablet, and desktop from the
+actual reader file, not the plan.

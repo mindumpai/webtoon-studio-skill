@@ -15,9 +15,9 @@ table; travel logic (walk, drive, or journey; no teleporting between
 social or geographic worlds without a travel beat); reuse rules; the
 plate list with status; and a quality checklist.
 
-The owner's world law beats older bibles, research, and agent
-proposals. Proposals stay labelled "proposed, awaiting pick" until
-chosen. When a lock changes, record the winner and mark the loser
+Conflicts follow the ONE governing order in SKILL.md. Proposals
+stay labelled "proposed, awaiting pick" until chosen. When a lock
+changes, record the new LOCK version and mark the loser
 superseded; never mix both in one episode.
 
 ## STOP gate: place/background library first, whole story
@@ -247,23 +247,19 @@ character through it. Rules:
   somewhere else now" is a defect, fixed with route/establishing
   panels, not explained in a caption alone.
 
-## Look lock, parameterised per series
+## Look lock: one per series (rendering owner: design section 1)
 
-Style law is chosen at intake. Two worked shapes:
-
-- **Clean flat serial look.** Thin crisp outlines, heavier on eyelids
-  and overlaps; vivid base colours; one cel shadow; small sharp
-  highlights; no airbrush or volumetric render; simple background
-  detail near characters; empty top third for text; phone zoom, so
-  characters are large, faces readable, wide establishing shots rare
-  and short.
-- **Cinematic lane.** Real space depth, soft depth of field, one
-  dominant colour feeling per scene, cast colours stay true. Same
-  workflow, different look law. Keep lanes separate; never blend two
-  look laws in one episode.
-
-Known drift to audit every episode: generations sliding glossy or
-semi-painterly away from a flat lock.
+The rendering lock lives on the LOCK sheet; backgrounds carry the
+same lock as characters. Default clean-flat serial: thin crisp
+outlines, vivid base colours, one cel shadow, small sharp
+highlights, simple background detail near characters, reserved
+`bubble_space` zones kept empty of focal detail, faces large and
+readable at phone width, wide establishing shots rare and short.
+Cinematic, painterly, or another rendering is allowed only when
+locked before the sample. Known drift to audit: generations sliding
+away from the lock (for a flat lock: glossy, semi-painterly,
+airbrush, blur). Drift is regenerated in the lock, never patched
+or filtered into compliance.
 
 Light is emotion, stated as a visual cause: morning gold, rain blue,
 store white-green, sunset, neon. One dominant feeling per scene. Taste

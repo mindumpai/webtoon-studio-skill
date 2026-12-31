@@ -61,6 +61,7 @@ TEMPLATES = REPO / "templates"
 LAYOUT = {
     "intake.md": "intake.md",
     "story-bible.md": "world/story-bible.md",
+    "series-lock.md": "world/series-lock.md",
     "character-sheet.md": "characters/sheets/EXAMPLE-character.md",
     "character-registry.json": "characters/registry.json",
     "background-plate.md": "backgrounds/EXAMPLE-plate.md",
@@ -71,11 +72,17 @@ LAYOUT = {
     "resource-ledger.md": "world/resource-ledger.md",
     "director-breakdown.md": "script/director-breakdown.md",
     "dialogue-script.md": "script/dialogue-script.md",
+    "task-packet.md": "script/task-packet.md",
     "continuity-ledger.md": "script/continuity-ledger.md",
     "reader-criteria.md": "script/reader-criteria.md",
     "blind-audit.md": "webtoon/blind-audit.md",
     "metadata.json": "metadata.json",
+    "asset-manifest.json": "asset-manifest.json",
     "video-clip-plan.md": "video/clip-plan.md",
+    "beat-sheet.md": "world/beat-sheet.md",
+    "thread-ledger.md": "world/thread-ledger.md",
+    "retell-audit.md": "world/retell-audit.md",
+    "production-state.json": "production-state.json",
 }
 
 READER_HTML = """<!DOCTYPE html>

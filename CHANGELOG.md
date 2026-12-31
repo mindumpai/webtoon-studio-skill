@@ -5,7 +5,189 @@ Semantic Versioning. A version is published only after review, fixes,
 re-test/compare, and merge; the GitHub tag/release is created from the
 merged commit, never from an unreviewed branch.
 
+## [1.3.0] - Unreleased
+
+> Rebased and reconciled/rebased onto that merged main (v1.2.0,
+> commit 626f141: PR6 + PR8, place/character consistency). Both
+> lines are kept: v1.2.0 place/character gates and v1.3.0
+> story/lettering gates. Version 1.3.0 everywhere; not pushed,
+> not merged, pending other-agent review.
+
+### Add
+- Lettering hard gates from owner screenshots (plate 22, 8 fails):
+  in-panel-only bubbles, no clipping/overlap/blob, connected stubby
+  tail, black/spiky only with register lock, no text on props,
+  narration beat-match audit, no clock-box repetition. Bundled OFL
+  fonts in assets/fonts/ with licences. Bundle index mapping every
+  instruction markdown to tool+image+template+example+test
+  (scripts/bundle_check.py).
+ed
+- Story-first module (references/story-first.md) governing before
+  form: premise sentence, theme/feeling, want/need/flaw/price,
+  five stages at season/arc/episode scale, but/therefore cause
+  chain with shuffle test, setup-payoff ledger, subplot cap
+  B + 2, episode sentence, subtext hides feeling never basics,
+  human-touch specifics, machine-story failure prevention, length
+  flexes never crams. Templates: story-bible story lock,
+  beat-sheet, thread-ledger, retell-audit. Gates: story lock
+  before sheets/art; blind retell ages 10/15/20 by non-author
+  auditors with confusion list; mute, text-only, and combined
+  relay tests; unresolved confusion FAILs. Validator fields:
+  story.episode_sentence, beat cause links (and-then FAIL),
+  thread setup/payoff pairing, retell scores with auditor !=
+  author.
+- Evidence ledger (references/evidence-ledger.md): 54 graded
+  rules, adopt 25 / adapt 18 / reject 11, with sources, access
+  dates, and verdicts. Font decision recorded there: ledger
+  bands are the standard scale (dialogue 26-32, whisper 20-24,
+  shout 36-48, caption 22-26 at 800; floor 26), declared
+  large-form house scale kept (34-38 dialogue, hierarchy
+  preserved), older 24-28 standard superseded. Word budget:
+  target 14, flag over 20, reject over 35; older 12-word,
+  80-character, and 18-words-per-panel caps removed as
+  superseded, reading-order checks kept.
+- Self-contained routing: companions are optional enhancements
+  with fallbacks, series presets stay named presets only.
+  Integration absorption, idea-level or licence-credited in
+  CREDITS.md/NOTICE with a documented reject list: 5-aspect panel
+  spec, visual-cause lint, subject transitions, palette cleanser,
+  checkpoint production-state, reviewer findings with severity
+  and two-round cap (OpenMontage AGPL, idea-level only, no text
+  or code); motion verb, transition meaning, video handoff
+  fields (HyperFrames Apache-2.0, adapted with credit); segment
+  math, reference role numbering, prepare-generate-joined
+  review-measure-revise loop (agent-comic-kit Apache-2.0);
+  differentiation map and stress tests (character_design MIT).
+- Tools, plain errors, no paid APIs: scripts/story_check.py,
+  scripts/lettering_render.py (bubbles/tails/caption/SFX overlay
+  from plan JSON onto text-free panel, SVG stdlib, PNG via
+  Pillow, 390px proof mode), scripts/image_index_check.py
+  (plates links/alt/size), scripts/reader_build.py (static
+  scroll reader from an episode folder). Existing scaffold,
+  validate, and divide tools kept.
+- Genre dry plans with story fields pass for drama, romance,
+  action, fantasy, sci-fi, anime, comedy, horror, and slice
+  (plus animation); not series-preset only. Image reference
+  plates 01-20 with index.
+- Nano-default lettering preset (DEFAULT for all webtoons, owner
+  direction): register shapes (spike-rim urgent thought, scalloped
+  quiet thought, jagged shout, black-fuzzy despair, system oval,
+  vote pair), oval aspect 1.25-2.3, width 220-680 at 800, padding
+  side 40+ / vertical 28+, stubby tail stopping short, bare gutter
+  caption (capsule only as badged adapted fallback on dark LOCK),
+  SFX size bands at source, strict top-bottom reading order,
+  computed contrast. Nano Tech is a visual/structure example only,
+  never a story model; plates 17-20 embed the owner's Nano
+  segments as direct annotated visual reference (each under
+  600KB), plates 05-08 redrawn to the preset. Ledger/large-form
+  font bands superseded by the preset.
+- Ops hardening: one publishable end-to-end reference episode
+  (examples/reference-episode, RESULT PASS non-demo, CI-asserted);
+  validator reads intake + story bible (deleting them fails) with
+  meaningful-text floors; blind-audit content checked (unticked,
+  retell/criteria, generator/auditor ids, H1-H6); render proof
+  magic bytes + min widths 390/768/1280; named owner_approver;
+  status state machine draft -> published with validated
+  revision_log, sample_gate record, task-packet template;
+  OpenMontage stage map (idea-level AGPL); SKILL one numbered
+  pipeline; script/plan exact-text diff; licence source URLs +
+  checked dates; companions_used metadata; sample gate locked
+  base named; validate --checklist grouped fix list.
+
+### Changed
+- Director breakdown, continuity ledger, generation QC, metadata/
+  video handoff, story bible, and background-plate templates carry
+  place/situation/relevance fields and place-state continuity.
+- One governing order in SKILL.md (owner pick > series LOCK sheet >
+  STOP gates > single-owner references > genre profile > validator
+  machine subset > examples/research as evidence). Every other
+  precedence statement removed; references are single-owner
+  (form = geometry/spacing, design = rendering/lettering/writing,
+  genre = density/ending, axes, director, division, generation,
+  audit) and point to the owner instead of restating rules.
+- Series LOCK sheet template (`templates/series-lock.md`, scaffolded
+  to `world/series-lock.md`): one lock per series for form, style,
+  lettering law, caption budget, length ceiling, language. Lock
+  change = new version + regenerate + sample re-pass, never patch.
+- Lettering law (design section 2, restored): dialogue locked
+  before layout, reserved `bubble_space` per panel, one lettering
+  system per series, text-free art + post lettering default
+  (integrated only with sample exact-text proof), locked shapes
+  (oval/dashed/spiky/cloud/wavy/angular, rectangle caption-only, no
+  rounded-rect pills), bubbles inside the panel (white gutter only
+  for the H narration-alone beat), padding about 1 letter width,
+  tails to mouth stopping 50-60% with `tail_target` +
+  `reading_order`, named font + fallback + both licences checked
+  before batch (default source Google Fonts OFL families, default
+  route SVG/HTML overlay script or Krita/Inkscape), canvas-relative
+  sizes at 800 in one declared scale (standard dialogue 26-32,
+  whisper 20-24, shout 36-48, caption 22-26; declared large-form
+  dialogue 34-38, whisper 24-30, shout 46-60, caption 28-34;
+  floor 26; see evidence-ledger decision), at most 3 bubbles/panel, target 14 words, flag
+  over 20, hard 35, caption at most 12 words, SFX at most 4 words
+  counted in words/panel, dialogue panels at
+  least 50% unless structured caption-ratio waiver, clock captions
+  only on time change.
+- Rendering/form gates: one style lock per series, patch/overlay
+  ban except defined minor fixes, anti-tagged-AI-image panel fields
+  (story_beat, composition, continuity_link, bubble_space,
+  camera_purpose), max 3 named characters in close/medium, speaking
+  face 120px / emotional 200px at 800 (inferred gate, labelled),
+  group wide establishing only or structured waiver, gutter = story
+  time bands from research, uniform panels/gutters FAIL, contrast
+  floor 4.5:1 at phone 390px.
+- STOP gates with artifacts: sample segment neutral PASS
+  (auditor != generator) before batch, one episode PASS before
+  scaling/swarm/inserts, length ceiling, phone-width placement/
+  tail/reading-order audit checklist, AI-mistake prevention table
+  with a check per failure. Validator enforces plan stage gates and
+  publish sample/episode artifacts; new adversarial tests include a
+  Night-Ledger-like plan (rounded pills, gutter bubbles, no
+  bubble_space, caption-heavy, 108 panels, 8-character dialogue
+  panel, same generator/auditor, no font lock) failing with named
+  reasons while good plans pass and stiff-bad still fails.
+- Research section with source URLs, access date 2026-12-31, and
+  sourced vs inferred labels for gutter, lettering, face-floor, and
+  AI-failure numbers.
+
+### Changed
+- Examples migrated to the 1.3.0 schema (in-panel lettering, H
+  narration-alone caption, locks, gates pending at plan stage;
+  horror records a caption-ratio waiver). Historical
+  sqquishy-ep01-real excerpt annotated superseded instead of
+  rewritten. Templates, evals, README, and metadata pins updated to
+  1.3.0. Pre-1.3.0 plans without the lock/gate fields fail the new
+  checks by design; migration steps are in
+  references/versioning-release.md.
+- `templates/segment-plan.json` is now a valid multi-panel schema
+  example aligned with `templates/episode-plan.json` (same 3
+  segments, 4 panels each, 12 total), not a 1-panel fragment.
+  Scaffold LAYOUT copies `asset-manifest.json`; the metadata
+  folder pattern names `segment-plan.json` and
+  `world/series-lock.md`.
+
+### Fixed
+- Independent reviewer items, each with a permanent adversarial
+  test (`tests/test_v130_lettering_gates.py`): SFX caption bypass
+  (`sfx.text` capped at 4 words, counted in profile words/panel;
+  19-word narration as SFX on 7/11 panels fails by name);
+  auditor alias dressing (identities normalized for punctuation,
+  spaces, and case; token-subset aliases such as gen-a vs
+  gen-a (neutral auditor) / Gen-A. / gen_a / auditor-gen-a fail);
+  gate artifact existence (`gates.*.file` must exist in folder and
+  publish validation, plan-only resolves relative to the plan
+  file; `series_lock.file` must exist in folder validation;
+  fabricated paths fail); length waiver honoured consistently in
+  metadata and plan; fallback font licence validator-checked;
+  banned-placement phrases (pill, floating in white, straddling,
+  rounded rect) in composition/story_beat prose fail by name;
+  declared large-form scaling bands for the whole hierarchy
+  (dialogue 34-38, whisper 24-30, caption 28-34, shout 46-60)
+  validator-enforced, standard bands unchanged, reconciling the
+  lettering proof (36/28/32/54) with the law.
+
 ## [1.2.0] - Unreleased
+
 
 ### Added
 - Place-sheet-first gate, mirroring the character gate: detailed,
@@ -56,11 +238,6 @@ merged commit, never from an unreviewed branch.
   gutters, hook/cliffhanger, readable dialogue/bubbles, establishing
   shots, place relatability, continuity. Researched general craft,
   credited; no copied art or text.
-
-### Changed
-- Director breakdown, continuity ledger, generation QC, metadata/
-  video handoff, story bible, and background-plate templates carry
-  place/situation/relevance fields and place-state continuity.
 
 ## [1.1.1] - Unreleased
 

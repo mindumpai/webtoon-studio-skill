@@ -1,4 +1,8 @@
-# Benchmark: what readers love in famous webtoons (structure only)
+# Benchmark: what readers love in famous webtoons (evidence only)
+
+Evidence, never rules: mechanics below are structure observations
+to test under the LOCK sheet and STOP gates, not locks to copy.
+Conflicts follow the ONE governing order in SKILL.md.
 
 Researched 2026-12-31 from reader guides, reviews, and social
 recommendation posts. Reddit site search returned no usable results
@@ -12,7 +16,7 @@ compare mechanics, never assets.
 | Tower of God | deep worldbuilding, mystery, answers raise bigger questions, theory discussion | layered mystery, factions, long-arc payoff | world_profile, episode question, recap <15% |
 | Lore Olympus | bold flat colour identity, emotional storytelling, trauma/consent handled with care | instant visual identity, reaction space, subtext | style_lock, silent ratio, rubric subtext |
 | Omniscient Reader | smart twists, story-about-stories hook | meta hook in panels 1-3, fair-play clues | hook, mystery fair-play |
-| Sweet Home | dread, repeated panels with slight movement, monster bubbles, single-location claustrophobia | repetition with intent, lettering as horror, mapped place | repeat_intent reason, bubble types, geography lock |
+| Sweet Home | dread, repeated panels with slight movement, monster voice lettering, single-location claustrophobia | repetition with intent, locked angular/cloud voice shape, mapped place | repeat_intent reason, lettering.shapes, geography lock |
 | True Beauty / Lookism | huge subscriber counts, relatable identity themes | clear genre promise in episode 1 | primary profile = cover promise |
 
 Sources: https://senpaisite.com/manga-guides/the-best-manhwas-of-all-time-korean-webt

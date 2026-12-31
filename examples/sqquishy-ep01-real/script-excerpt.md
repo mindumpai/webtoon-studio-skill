@@ -1,6 +1,8 @@
 # Real script excerpt — Sqquishy Folk Ep01 "One Drop"
 
 Source: EP01-SCRIPT-DETAILED-v2.md (original project script, excerpted for this skill example; full episode = 28 generated segments, 76 panels).
+SUPERSEDED: historical pre-1.3.0 excerpt; gutter-bubble and lock
+wording below is history, not current law. See README.md.
 
 # Sqquishy Folk Drama Ep01 — "One Drop" — Detailed Script v2
 

@@ -32,6 +32,8 @@ after. The pinned sheet version governs; per generation, attach
 only the minimal sufficient set selected from the pack for that
 frame (see "Selecting references per generation" below), never the
 whole pack.
+after. Attach the exact pinned sheet version for every in-frame character
+to every generation (selected extras only beyond that).
 
 ## Brief before drawing
 
@@ -193,6 +195,12 @@ Rules that prevent the common failures:
   layout, previous segment). Dump-all attachment, and attaching
   anyone not in frame, are defects. A cast lineup alone is not a
   pack, and a pack attached whole is not selection.
+- Every generation attaches one locked sheet per in-frame
+  character (mandatory); a cast lineup alone is not enough. Place,
+  prop, layout, and previous-segment references are selected extras
+  with numbered roles; dump-all attachment is a defect. Sheet
+  identity wins over bible/script text; a story-state override is
+  stated in the prompt and audit.
 - Compare sheet against panel before delivery. Drift means reject,
   never accept a near-miss as canon.
 - A design change is a new version note plus the owner's pick. Old
@@ -227,3 +235,36 @@ Any fail means fix before delivery:
   (why each image, cap respected, nobody off-screen attached).
 - Originality check against references and libraries.
 - Owner gate: the owner's pick locks, nobody else's.
+
+## Differentiation map and stress tests (absorbed, self-contained)
+
+Brief before drawing: role, age, job, home, flaw, desire. Every
+visual choice needs a character reason. Set five shared world
+style rules first, cast second. Explore silhouettes before lock
+(many thumbnails for mains, fewer per direction); owner pick is
+recorded, options come before lock, never after.
+
+**Differentiation map:** table the cast on silhouette, mass,
+surface, eyes, mouth, colour value, motif, movement, and voice.
+No two mains share more than two; recolour-only difference is a
+fail, same-face is a fail. Tests: black-fill silhouette read,
+390px and 64px shrink read, grayscale value read (material
+identity survives grayscale). Movement signature per character:
+locomotion, squash/stretch limits, emotion leak, timing as
+weight.
+
+**Sheet completeness:** turnaround, 6-12 expressions, signature
+poses, detail callouts, construction notes, do/don't drift panel
+naming the three common errors, and a verbatim identity block
+that is never paraphrased per generation. Cast lineup at true
+scale, plus phone-shrink and grayscale versions.
+
+**Stress test:** generate the character in a new pose and scene
+from the identity block plus sheet only. Still recognisable
+means the sheet works. Drift check is side-by-side against the
+locked sheet. A sheet change is a new version plus owner pick;
+the old version stays, marked superseded.
+
+Pitfalls: accessory as identity, over-detail that dies at phone
+size, hero then clones, skipped back view or expressions,
+pretty but unreadable, motion as decoration.

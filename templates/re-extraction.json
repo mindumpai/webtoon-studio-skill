@@ -1,0 +1,8 @@
+{"source": "TODO", "rights_basis": "own|licence-safe|study-only",
+ "design_theme": "TODO", "palette_sampled_hex": [],
+ "panels": [{"id": "P01", "shot": "TODO", "character_positions": "TODO",
+   "transition_in": "TODO", "reaction": "TODO",
+   "situation_means": "shown|caption|dialogue|sfx",
+   "narration": "TODO", "bubble": "TODO", "font": "TODO",
+   "panel_h": 0, "gap_after_px": 0, "story_beat": "TODO"}],
+ "adapt": [], "do_not_copy": []}

@@ -3,9 +3,11 @@
 World in one line: a small mapped miniature town of slime residents,
 reused homes, lanes, and marketplace, no humans.
 
-Locks: borderless fade form; clean flat style; cliffhanger serial;
-left-to-right. The owner's world law file governs; proposals stay
-labelled proposed until picked.
+Locks live on the series LOCK sheet: borderless fade custom form
+preset, clean flat style, one lettering system (bubbles in-panel,
+H narration-alone caption), cliffhanger serial, left-to-right.
+Conflicts follow the ONE governing order in SKILL.md; proposals
+stay labelled proposed until picked.
 
 Geography: fixed zones and routes, same neighbours every episode, new
 places added one at a time with a plate record. Travel is shown, never

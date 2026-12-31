@@ -43,9 +43,11 @@ final state. Count and identity fixed.
 
 ## Time and light
 
-TODO: time and light per segment. Every change captioned; no light
-change without its caption. Transition captions placed so they cannot
-be misread as the current scene's time.
+TODO: time and light state per segment (state ledger). Shown in art
+and gutter first; caption only when the reader cannot tell, within
+caption budget; clock captions only on a real time change.
+Transition captions in the H beat or new scene, never misreadable
+as current time.
 
 ## Wardrobe
 
@@ -81,7 +83,7 @@ the auditor.
       nothing irrelevant (random props/signs/people/objects)
 - [ ] Place-state chains unbroken; changes have story beats/skips
 - [ ] Prop state chains unbroken, counts fixed
-- [ ] Time and light changes captioned, captions unambiguous
+- [ ] Time/light state ledgered; captions within budget, clock only on time change, unambiguous
 - [ ] Wardrobe and form states match segment by segment
 - [ ] Hard bans respected, no logos or pseudo-text
 - [ ] State changes ledgered and carried into the next episode

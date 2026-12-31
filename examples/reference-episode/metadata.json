@@ -1,0 +1,121 @@
+{
+ "audit_status": "pass 2026-12-31",
+ "cast": [
+  "Mina",
+  "Jonah"
+ ],
+ "cover": "webtoon/cover.png",
+ "credits": "Original story and code-rendered art made for this skill reference episode. Fonts Patrick Hand and Source Serif 4 under SIL OFL 1.1.",
+ "director": "script/director-breakdown.md",
+ "episode_number": 1,
+ "mentioned_only": [],
+ "panels": 11,
+ "publish_status": "published",
+ "revision_log": [
+  {
+   "date": "2026-12-29",
+   "from_status": "draft",
+   "to_status": "story-locked",
+   "by": "generator-rin",
+   "note": "Story lock passed retell and relay checks; intake and bible written."
+  },
+  {
+   "date": "2026-12-30",
+   "from_status": "story-locked",
+   "to_status": "sample",
+   "by": "auditor-sam",
+   "note": "Sample segment passed neutral audit against locked base flat."
+  },
+  {
+   "date": "2026-12-30",
+   "from_status": "sample",
+   "to_status": "generated",
+   "by": "generator-rin",
+   "note": "All four segments generated and lettered; exact-text diff zero."
+  },
+  {
+   "date": "2026-12-31",
+   "from_status": "generated",
+   "to_status": "audited",
+   "by": "auditor-sam",
+   "note": "Blind audit passed with H1-H6 lettering checks ticked."
+  },
+  {
+   "date": "2026-12-31",
+   "from_status": "audited",
+   "to_status": "approved",
+   "by": "Rin Alvarez",
+   "note": "Owner approved after phone tablet desktop render proof review."
+  },
+  {
+   "date": "2026-12-31",
+   "from_status": "approved",
+   "to_status": "published",
+   "by": "Rin Alvarez",
+   "note": "Published with disclosure and licence manifest complete."
+  }
+ ],
+ "script": "script/dialogue-script.md",
+ "segments": 4,
+ "slug": "the-last-ferry-bell",
+ "synopsis": "The last ferry of the season leaves at dusk. One late traveller, one bell, one rule about to bend.",
+ "title": "The Last Ferry Bell",
+ "character_registry": "characters/registry.json",
+ "character_registry_version": 1,
+ "character_versions": {
+  "Mina": 1,
+  "Jonah": 1
+ },
+ "skill_version": "1.3.0",
+ "place_registry": "places/registry.json",
+ "place_registry_version": 1,
+ "place_versions": {
+  "ferry-dock": 1
+ },
+ "gates": {
+  "sample_segment": {
+   "status": "pass",
+   "file": "webtoon/blind-audit.md",
+   "generator": "generator-rin",
+   "auditor": "auditor-sam",
+   "date": "2026-12-30",
+   "phone_width_checked": true,
+   "exact_text_diff": "zero",
+   "locked_base": "flat"
+  },
+  "episode_gate": {
+   "status": "pass",
+   "file": "webtoon/blind-audit.md",
+   "generator": "generator-rin",
+   "auditor": "auditor-sam",
+   "date": "2026-12-31",
+   "phone_width_checked": true,
+   "exact_text_diff": "zero",
+   "locked_base": "flat"
+  },
+  "inserts_declared": false,
+  "reaudit_after_inserts": false
+ },
+ "status": "published",
+ "companions_used": [],
+ "owner_approver": "Rin Alvarez",
+ "sample_gate": {
+  "segment": "webtoon/01.png",
+  "verdict": "pass",
+  "by": "auditor-sam",
+  "generator": "generator-rin",
+  "date": "2026-12-30",
+  "locked_base": "flat"
+ },
+ "video_planned": false,
+ "owner_approved_by": "Rin Alvarez",
+ "owner_approved_date": "2026-12-31",
+ "ai_disclosure": "This episode was made with AI assistance for art and lettering, then reviewed and approved by the owner before publishing.",
+ "render_proof": {
+  "phone": "proofs/phone.png",
+  "tablet": "proofs/tablet.png",
+  "desktop": "proofs/desktop.png"
+ },
+ "video_plan": "",
+ "asset_manifest": "asset-manifest.json"
+}

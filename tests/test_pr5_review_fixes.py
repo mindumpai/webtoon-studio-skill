@@ -286,8 +286,8 @@ class DivideGate(unittest.TestCase):
 class DocsGate(unittest.TestCase):
     def test_skill_table_sheets_before_form_and_companion_routing(self):
         skill = (REPO / "SKILL.md").read_text()
-        self.assertLess(skill.index("Characters (first"),
-                        skill.index("Form grammar"))
+        self.assertLess(skill.index("| 2 Story lock"),
+                        skill.index("| 5 Form, genre"))
         self.assertIn("Companion skills", skill)
         for name in ("build-scroll-webtoon", "base-webtoon-style",
                      "character_design_reusable", "webtoon_storyboard"):

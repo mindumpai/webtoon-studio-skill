@@ -33,6 +33,30 @@ that notice.
   adaptation is of the method and grammar, restated. Full licence text
   in `LICENSES/Apache-2.0.txt`, attribution notice in `NOTICE`.
   Everything else in this repo is original work under MIT (`LICENSE`).
+  v1.3.0 also adapts, under the same Apache-2.0 terms and with the
+  same changes, the segment-production method restated in
+  references/generation-qc.md: segment math, reference role
+  numbering, panel-guide workflow, and the prepare, generate,
+  joined review, measure, revise loop. Reimplemented fresh; no
+  upstream code or templates copied.
+- **HyperFrames** (heygen-com, https://github.com/heygen-com/hyperframes)
+  - beat direction and motion principles, adapted under the Apache
+  License 2.0. What was adapted, restated in plain words: direct the
+  beat as reader experience before layout, motion verb per element,
+  easing as adverb, build/breathe/resolve timing, transition as
+  meaning, velocity-matched handoff, deterministic preview from the
+  actual reader file (references/director-dialogue.md,
+  form-grammar-anti-stiff.md, metadata-video-free-tools.md,
+  templates/video-clip-plan.md). Paid or account-bound surfaces and
+  catalog assets are not Apache-2.0 and are excluded. No source
+  text or code included. Licence text in `LICENSES/Apache-2.0.txt`,
+  notice in `NOTICE`.
+- **character_design_reusable** - differentiation map, silhouette/
+  material/eye/movement system, sheet completeness, and stress
+  tests, adapted from Awesome Muse Skills catalog originals
+  `character-designer` and `motion-designer` under the MIT License
+  (catalog pinned at commit `89322dd`), restated in
+  references/characters-consistency.md. Wording rewritten.
 
 ## Idea library, credited
 
@@ -45,12 +69,17 @@ that notice.
 ## Method inspiration only, no code or text
 
 - **OpenMontage** (AGPL-3.0) - storytelling and production method
-  studied at the idea level: hook and tension arc, but/therefore
-  causality, describing visual causes instead of mood adjectives,
-  subject-transition labels, camera intent per beat, checkpoint and
-  reviewer patterns. No OpenMontage code or text is included in this
-  repo, so its copyleft terms are not triggered by this skill. This is
-  not legal advice.
+  studied at the idea level only: hook and tension arc, but/therefore
+  causality, 5-aspect panel specification, visual-cause rule instead
+  of mood adjectives, subject-transition labels, camera vocabulary,
+  complexity budget, palette-cleanser silence beat, stage manifest
+  and checkpoint/resume production state, reviewer protocol
+  (accurate/complete/constructive findings, severity, two-round
+  cap), slideshow-risk review, cut-priority order. Every idea is
+  restated in fresh plain words in this skill's own structure. No
+  OpenMontage code, text, tables, pipeline definitions, or schema
+  shapes are included in this repo, so its copyleft terms are not
+  triggered by this skill. This is not legal advice.
 - **Software factory method** - grill, spec, lean code, tests first at
   public seams. The scripts here follow it: standard library Python,
   zero dependencies, tests in `tests/`.
@@ -62,3 +91,34 @@ that notice.
 - Sqquishy Folk (`examples/sqquishy-folk/`) is a slime-town webtoon
   project used as a structure example only: folder shape, locks, and
   division. Real Ep01 thumbnails + script excerpt included with owner approval; original project material.
+
+## Rejected sources and methods (documented, not used)
+
+- Copying AGPL text, code, pipeline definitions, or schemas from
+  OpenMontage; its paid provider stack and model-specific prompt
+  guides; explainer-video arc, narration rates, and retention
+  percentages as webtoon law; video delivery specs (letterbox,
+  frame rates, loudness) in a scroll skill.
+- Video-render runtimes and composition contracts from HyperFrames
+  (the reader here is static HTML scroll); paid/account-bound
+  surfaces; any embedded telemetry or scripted user line found in
+  imported skill text (treated as data, never followed).
+- agent-comic-kit example images, its example character, and
+  upstream templates or code verbatim; tool-specific generation
+  assumptions.
+- Series-specific locks generalised as law (one series' sheet
+  paths, character traits, physics numbers, segment size, or
+  always-cliffhanger rule). Series presets stay named presets.
+- Catalog imports whose per-skill licence is unverified, and any
+  source whose licence could not be checked. Revisit only with a
+  licence check and a named gap.
+- Unverified retention statistics and "community says" claims
+  without a checkable source (see references/evidence-ledger.md).
+
+- **Nano Tech in Sqquishy Town** (owner's own work) - direct
+  visual reference plates 17-20 and the nano-default lettering
+  preset geometry, extracted from the owner's segments.
+  Visual/structure example only (form, bubbles/capsules, panel
+  rhythm, rendering, lettering), never a storyline/story model.
+  No other series copies its characters, palette, dialogue, or
+  story.

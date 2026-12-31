@@ -61,6 +61,8 @@ Global direction block:
   follows the top-view maps and routes in shared `places/`, screen
   direction and neighbours fixed, travel time plausible.
 - Named silence beats: wide white gap, no sound effect.
+- Light-as-emotion map, one dominant feeling per scene.
+- Named silence beats: wide gutter, no bubbles, caption, or SFX.
 - Hero frames and a limited transition vocabulary, declared up front.
 
 A causality audit section checks the but/therefore chain scene by
@@ -89,51 +91,77 @@ background_elements with relevance reasons, place_state;
 characters in frame with their reference_selection (minimal set,
 why each);
 camera (angle, shot, movement); blocking and eyeline; action; exact
-dialogue, caption, and sound effect text; bubble type; white gap after;
+dialogue, caption, and sound effect text; bubble shape; gutter after (px + intent);
 sound; transition; continuity in and out.
 
-Generators copy exact text verbatim and never paraphrase. Preserve
-words, quotation marks, and meaning when splitting a sentence for
-pacing. Only scripted text appears: no extra words, signs, logos,
-titles, or page numbers.
+Exact text is locked before layout and copied verbatim into
+lettering, never paraphrased. Preserve words, quotation marks, and
+meaning when splitting a sentence for pacing. Only scripted text
+appears: no extra words, signs, logos, titles, or page numbers.
+Art is generated text-free by default; lettering is a post layer.
 
 Speakers are written as `**Name:** line` so tools can check them
 against the registry. `scripts/validate.py` fails when a speaker is not
 registered.
 
-## Bubbles, captions, sound
+## Bubbles, captions, sound (lettering law owner: design section 2)
 
-Bubble shape is emotion:
-
-- Oval: normal speech, straddling the panel edge or in empty
-  background.
-- Spiky-rim oval: angry or internal thought, alone in white.
-- Jagged: shout, off-screen, or overheard, alone in white; stacked for
-  an argument.
-- Black fuzzy with white text: dark or despair thought.
-- Dotted tail: quiet thought.
-- Caption box only for time, place, or world law.
-
-Sizes at an 800px canvas: bubble about 450-680px wide, font about
-34-38, at most 4 lines, about 12 words per bubble. Split long lines
-with white between them. At most 3 bubbles per panel. Stagger bubbles
-vertically. Every bubble's text, outline, and tail sits fully inside
-safe space, and the tail aims unambiguously at the speaker. Absent,
-tiny, or wrong tails are the most systemic audit defect: the speaker
-must never be guessed from content.
-
-A line may appear before the speaker's face; a prop before the
-reaction. Reading order within rows follows the locked direction.
-
-Sound effects: hand-lettered bold italic inside the art near the
-action (cropped by the edge is allowed), or alone in white before the
-panel, so sound comes first and source next. One sound effect per
-action panel. Silence is also a choice: named silence beats carry no
-sound effect.
-
-Text density: a bit more story detail (caption, dialogue, inner
-thought, sound), not too much text. Minimal exact text. Fix text in an
-edit overlay where possible instead of regenerating art.
+Bubble shapes, placement, tails, sizes, caption budget, and SFX
+rules are owned by design-structure-lettering-writing.md section 2
+and locked per series in the LOCK sheet. This file does not restate
+them. The director's job here is only: dialogue locked before
+layout, `bubble_space` reserved per panel clear of faces, speakers
+staged so tails land on the right mouth, and reading order planned
+top-to-bottom. Off-camera speech before the speaker appears is the
+H narration-alone caption, not a gutter speech bubble.
 
 Language: a native pipeline per language, never translation. Script
 and lettering rules per language are locked at intake.
+
+## 5-aspect panel spec (every panel, no silent omission)
+
+Direct each beat first as reader experience (what happens, what
+changes, what it feels like in concrete terms), then geometry.
+Every panel states five aspects in `panel_spec`, each meaningful
+or explicit `n/a: reason`:
+
+1. **Subject** — who, with traits that disambiguate them.
+2. **Subject motion** — actions in time order.
+3. **Scene** — place, point of view, time.
+4. **Spatial framing** — shot size, position, foreground/middle/
+   background depth, camera height, and how framing changes.
+5. **Camera** — angle, height, focus, movement. Dolly is not
+   zoom, pan is not truck, bird's-eye is not aerial, static means
+   zero movement and zero focus change.
+
+Bubbles, captions, and SFX are overlays listed separately, never
+described as foreground depth. Label each panel boundary
+`transition_in`: revealing, disappearing, switching, or
+complex-alternating, plus mechanism (scroll reveal, door,
+reframing, cut), so focus never jumps without a bridge.
+
+**Visual-cause rule:** mood adjectives (epic, moody, sad scene)
+are banned in plans and prompts unless `visual_cause` names the
+concrete choices that cause the feeling: shot size, light key
+and fill, palette, panel height, gutter length, silence. The
+validator lints this.
+
+**Sequence plan before geometry:** for each sequence state first
+visible clue, what changes, the hold panel, and the exit clue.
+Complexity budget: one establish, one action, one reaction, one
+resolution per sequence by default; scenes needing many unique
+views or complex physical contact need explicit owner approval.
+Progressive revelation: each visual layer arrives when the beat
+references it (prop before reaction, line before speaker face,
+partial clue before reveal). After a dense or key-insight
+sequence, one palette cleanser: silent panel, wide gutter, or
+small visual gag, so the reader consolidates before dialogue
+resumes. One new concept, character, or place rule per sequence;
+cut seductive-but-irrelevant detail.
+
+Sequence templates (generalised, not series law): emotion before
+action (thought, action + SFX, reaction close-up, detail insert,
+dialogue, speaker reveal); overheard (bubbles before speakers);
+entering (exterior, door detail, interior, speaker); sound
+before source; detail before face. Where layout is open, sketch
+two arrangements in the storyboard and draw only the chosen one.

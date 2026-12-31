@@ -24,6 +24,15 @@ full-bleed mix), and rewritten in plain words. No source text, code,
 art, or templates from build-scroll-webtoon or base-webtoon-style
 are included; the adaptation is of the method and grammar, restated.
 
+This product also includes method adapted from HyperFrames
+(heygen-com/hyperframes), licensed under the Apache License,
+Version 2.0: beat direction and motion principles restated in
+references/director-dialogue.md, references/form-grammar-anti-stiff.md,
+references/metadata-video-free-tools.md, and
+templates/video-clip-plan.md. Changes: generalised to vertical
+scroll and video handoff, rewritten in plain words. No source
+text or code is included.
+
 Everything else in this repository - scripts, tests, templates,
 examples, and the remaining references - is original work licensed
 under the MIT License (see LICENSE). Craft adapted from Awesome Muse

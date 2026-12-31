@@ -10,8 +10,9 @@ examples/sqquishy-ep01-real/ (script, plan, thumbnails). Cast names
 in registry docs here are structure labels; real cast is Kiro, Lumi,
 Veno, Ondo, Nox.
 
-What it demonstrates against the mini example: a different form lock
-(borderless fade instead of bordered), a longer episode shape
+What it demonstrates against the mini example: a different series
+form lock (borderless fade custom preset instead of a-h-scroll,
+locked on its LOCK sheet; lettering law unchanged), a longer episode shape
 (16 panels in 4 segments here; a full drama episode in this lane runs
 far longer, divided with scripts/divide_episodes.py), a cliffhanger
 serial ending instead of a closed arc, and world rules where shape
