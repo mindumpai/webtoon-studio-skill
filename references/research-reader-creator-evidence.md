@@ -225,6 +225,8 @@ stated; scale linearly with canvas width. Phone reference 390px.
 - [SOURCED] Text sizes: most creators 12-30px standard text at 800
   depending on canvas/font, tested in mobile preview; field table
   dialogue 22-28, whisper 17-20, shout 34-46, caption 20-24 at 800.
+  [v1.5.0 house rule, supersedes the lines below] floor 34px at
+  800 for all text (Bangla 36), chosen for 390px phone reading.
   [INFERRED, superseded] Earlier house floor dialogue 24 at 800,
   standard lock 24-28. Superseded by evidence-ledger Rules 29-30:
   standard dialogue 26-32 (floor 26), whisper 20-24, shout 36-48,

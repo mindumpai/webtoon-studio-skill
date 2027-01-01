@@ -1,5 +1,12 @@
 # Story skill tournament: five options before visuals
 
+> **v1.5.0: optional.** The five options are now built in
+> (references/story-methods.md, `scripts/story_options.py`): five
+> methods, no installs, no network. The five external skills below
+> remain an optional way to write the options when they can be
+> installed safely; nothing in the skill requires them. Where this
+> page says "install first", read "if you choose to use them".
+
 Owner rule (2026-12-31): whenever a new story or series idea is
 introduced, the agent runs a five-option story tournament BEFORE any
 visual production. Always five different options, five different

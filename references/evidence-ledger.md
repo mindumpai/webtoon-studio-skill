@@ -36,7 +36,9 @@ Decision: **Adopt** (encode as-is) · **Adapt** (encode modified, modification s
 
 Counts: **54 rules — Adopt 25, Adapt 18, Reject 11.** (Counted by first Decision verb per rule; Rules 9/12 reject the absolute form and encode a qualified replacement.)
 
-> **Implementation resolution (v1.3.0, 2026-12-31).** Font bands: the
+> **Superseded in v1.5.0**: the text floor is 34px at 800 (Bangla 36),
+> enforced by `scripts/letter.py` and `validate.py`; the 26-32 band
+> below is history. **Implementation resolution (v1.3.0, 2026-12-31).** Font bands: the
 > ledger bands win as the **standard** scale — dialogue 26-32px,
 > whisper 20-24, shout 36-48, caption 22-26 at 800 width (Rules
 > 29-30). The pre-ledger branch standard (24-28 / 17-20 / 34-46 /
@@ -211,7 +213,7 @@ Counts: **54 rules — Adopt 25, Adapt 18, Reject 11.** (Counted by first Decisi
 - Strength: Nano production + repeated community. Verdict: **Not-best** as default.
 - Applies when: overheard-before-seen, sound-before-source, transition caption, lone thought in white — gutter placement is a timing device.
 - Harms when: default — dialogue detached from speaker, tails point into empty sky (repeated Nano audit failures), reading order ambiguous, panels feel empty.
-- Decision: **Reject** as default. Bubbles inside panel safe area or straddling edge; white/gutter only for declared H-overheard, sound-first SFX, transition caption. Validator caps white-bubble share. See Conflict 4.
+- Decision (v1.5.0, superseding v1.2-1.4): **Reject**. Every dialogue balloon sits fully inside its panel next to its speaker; straddling the edge is banned too, because the owner's evidence (plate 22, remnant sheets) shows it drifting into the gutter. Only a caption or a sound-first SFX may sit in a declared narration-only strip. Enforced by `scripts/letter.py` (BUBBLE-OUTSIDE-PANEL). See Conflict 4.
 
 ### 23. Episode length: 40–60 panels standard
 - Source: WEBTOON contest signal 40+ action/romance/thriller, 15+ comedy/slice (v120-research §1); Nano production 66–76 panels (v120-nano §6); honeytoon 40–90 range https://honeytoon.blog/webtoon-art-styles-explained/ .
@@ -476,8 +478,9 @@ bordered becomes its signal, and gap/palette must carry scene-change clarity ins
 
 **Conflict 4 — Bubbles in gutter vs inside panel.**
 Skill validator mandated white bubbles; Nano production put bubbles in/astride panels and audits
-caught tails into empty sky when bubbles detached. Resolution (Rule 22): inside/straddle default;
-gutter only for overheard, sound-first, transition caption. Gutter lettering is timing, not layout.
+caught tails into empty sky when bubbles detached. Resolution (Rule 22, v1.5.0): inside the panel only;
+no straddle. Captions and sound-first SFX may use a declared narration-only strip. Timing comes from
+gap size and panel order, never from stranded balloons.
 
 **Conflict 5 — Caption amount: "caption every change" vs "caption economy."**
 Continuity files demanded captioning every change; design file demanded economy; validator counted

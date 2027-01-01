@@ -1,0 +1,245 @@
+{
+ "canvas": {
+  "w": 800,
+  "h": 1760
+ },
+ "panels": [
+  {
+   "id": "P01",
+   "x": 80,
+   "y": 60,
+   "w": 640,
+   "h": 360,
+   "beat": "P01",
+   "bg": [
+    250,
+    206,
+    160
+   ],
+   "ground": 0.62,
+   "ground_color": [
+    112,
+    150,
+    178
+   ],
+   "establishing": true
+  },
+  {
+   "id": "P02",
+   "x": 170,
+   "y": 540,
+   "w": 460,
+   "h": 420,
+   "beat": "P02",
+   "bg": [
+    250,
+    206,
+    160
+   ],
+   "gap_intent": "beat"
+  },
+  {
+   "id": "P03",
+   "x": 0,
+   "y": 1040,
+   "w": 800,
+   "h": 680,
+   "beat": "P03",
+   "bg": [
+    250,
+    206,
+    160
+   ],
+   "ground": 0.7,
+   "ground_color": [
+    164,
+    128,
+    96
+   ]
+  }
+ ],
+ "faces": [
+  {
+   "panel": "P01",
+   "who": "Mina",
+   "box": [
+    200,
+    250,
+    44,
+    50
+   ],
+   "body_color": [
+    24,
+    92,
+    96
+   ],
+   "skin": [
+    246,
+    206,
+    170
+   ],
+   "hair": [
+    40,
+    30,
+    28
+   ],
+   "expression": "neutral"
+  },
+  {
+   "panel": "P03",
+   "who": "Mina",
+   "box": [
+    330,
+    1300,
+    170,
+    190
+   ],
+   "body_color": [
+    24,
+    92,
+    96
+   ],
+   "skin": [
+    246,
+    206,
+    170
+   ],
+   "hair": [
+    40,
+    30,
+    28
+   ],
+   "expression": "neutral"
+  }
+ ],
+ "keep_clear": [
+  {
+   "panel": "P01",
+   "box": [
+    150,
+    110,
+    18,
+    260
+   ],
+   "what": "bell post",
+   "color": [
+    60,
+    50,
+    40
+   ]
+  },
+  {
+   "panel": "P01",
+   "box": [
+    130,
+    100,
+    60,
+    50
+   ],
+   "what": "bell",
+   "color": [
+    214,
+    170,
+    60
+   ]
+  },
+  {
+   "panel": "P02",
+   "box": [
+    350,
+    540,
+    100,
+    80
+   ],
+   "what": "bell",
+   "color": [
+    214,
+    170,
+    60
+   ]
+  },
+  {
+   "panel": "P02",
+   "box": [
+    390,
+    620,
+    20,
+    300
+   ],
+   "what": "bell rope",
+   "color": [
+    190,
+    160,
+    110
+   ]
+  },
+  {
+   "panel": "P02",
+   "box": [
+    340,
+    800,
+    120,
+    90
+   ],
+   "what": "Mina's hand",
+   "color": [
+    246,
+    206,
+    170
+   ],
+   "sleeve": [
+    24,
+    92,
+    96
+   ]
+  },
+  {
+   "panel": "P03",
+   "box": [
+    110,
+    1100,
+    40,
+    560
+   ],
+   "what": "bell post",
+   "color": [
+    60,
+    50,
+    40
+   ]
+  },
+  {
+   "panel": "P03",
+   "box": [
+    85,
+    1070,
+    90,
+    70
+   ],
+   "what": "bell",
+   "color": [
+    214,
+    170,
+    60
+   ]
+  }
+ ],
+ "items": [
+  {
+   "kind": "caption",
+   "panel": "P01",
+   "order": 1,
+   "beat": "P01",
+   "text": "Last ferry of the season. Almost sundown."
+  },
+  {
+   "kind": "bubble",
+   "panel": "P03",
+   "order": 1,
+   "speaker": "Mina",
+   "register": "speech",
+   "text": "The last bell rings at sundown."
+  }
+ ],
+ "lang": "en"
+}

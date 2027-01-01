@@ -1,31 +1,58 @@
-# Reverse-engineer a reference (image / episode / link / video)
+# Reverse-engineer a reference (image / episode / video)
 
-Adapted method from rea_video + design_reverse_engineering skills
-(qualities/tokens, never copy IP). Goal: extract every webtoon
-decision so an agent adapts ideas, not imagines slop.
+Goal: learn the structure and method of a webtoon that works, so an
+agent adapts decisions instead of guessing. Never its art, characters,
+words or an exact layout clone.
 
-## Rights gate first
-Own work / licence-safe: extract freely. Published webtoon/video:
-study structure only, store notes + measurements, never bundle
-their panels, characters, dialogue, logo, or exact layout clone.
-Record source, date, rights basis in the extraction file.
+## 1. Rights gate first (the script refuses to run without it)
 
-## Workflow
-1. Get real source: image file, episode segments, download, or
-   video frames (`scripts/re_extract.py --frames` via ffmpeg if
-   present). Link only: fetch text/screenshots through browser
-   agent; never invent unseen panels.
-2. Run `python3 scripts/re_extract.py <image> --out extraction.json`:
-   size, palette tokens (sampled hex), white-gutter row bands
-   (panel split candidates), contact sheet. OCR only if tesseract
-   installed; otherwise text fields stay MANUAL, never guessed.
-3. Fill templates/re-extraction.md per panel: design theme,
-   rendering/palette/line, character positions + face size,
-   camera/shot, transition in/out, reaction beats, situation
-   explanation means (shown / caption / dialogue / SFX),
-   narration system + beat match, bubble shape/placement/tail,
-   font roles/sizes, panel rhythm (heights/gaps), story beat
-   cause link. Label verified / sampled / inferred.
-4. Adapt list: what to take (structure, rhythm, register system),
-   what NOT to take (IP, characters, dialogue, flaws in plate 22).
-5. Store extraction beside the series; LOCK sheet cites it.
+`--rights` is required:
+
+| Basis | What may be stored |
+|---|---|
+| own | measurements, notes, a contact sheet |
+| licensed / public-domain | same, and `--licence` names the licence or source |
+| study-only (anyone else's published work) | numbers and your own notes only: no images, no thumbnails, quotes of 6 words or fewer |
+
+The script never downloads. For a web link, save the file yourself
+only where the site's terms allow it; otherwise take notes by reading
+in a browser and mark every note `seen`.
+
+## 2. Measure (machine, reproducible)
+
+```
+python3 scripts/re_extract.py extract SOURCE --rights study-only --out refs/ref-name/
+```
+
+SOURCE may be one image, a folder of segment images (read in name
+order) or a video (frames every 2 s via ffmpeg). It measures, per
+image: size, sampled palette, the gutter colour, panel bands between
+gutters, panel heights, gaps, panels per 1000 px, distinct heights and
+gaps, and thin text bands sitting in the gutter (captions).
+
+Honest limit: it does not find faces, speakers, balloons or story
+beats. Those are manual.
+
+## 3. Look and fill the manual fields (agent, labelled)
+
+Open `refs/ref-name/extraction.json` and fill every `manual` field,
+labelling each point `seen` or `inferred`: design theme, rendering /
+palette / line, character positions and face size, camera shots,
+transitions, reactions, how each situation is explained (shown /
+caption / dialogue / SFX), narration system, balloon grammar (shape,
+placement, tail, in-panel or not), font roles and sizes at 390 px,
+story beats with their cause links, hook and cliffhanger. Fill
+`adapt` (structure to take, for example "gap grows before every
+reveal") and `do_not_copy` (characters, dialogue, art, logo, exact
+layouts, and any flaw from plate 22).
+
+## 4. Check, then use
+
+```
+python3 scripts/re_extract.py check refs/ref-name/extraction.json
+```
+
+FAILs: manual field empty, `adapt` or `do_not_copy` empty, a stored
+quote over 6 words, or any image stored beside a study-only bundle.
+The series LOCK sheet cites the bundle path for every rule it takes.
+Template for hand notes: `templates/re-extraction.md`.

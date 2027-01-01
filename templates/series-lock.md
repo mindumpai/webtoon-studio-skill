@@ -65,40 +65,42 @@ references/images/ show the structure.
 - Lettering route: SVG/HTML overlay script route (default) /
   Krita / Inkscape, TODO pick one; overlay source kept in the
   episode folder (design reference section 2 owns the law).
-- Sizes at 800px delivery width, no text below 34px: dialogue
-  34-38, whisper 34-38, shout 46-60, caption 36-42, SFX small
-  34-52 / medium 56-90 / peak 100-170.
-- Bubble geometry (fixed): smooth horizontal oval, aspect
-  1.25-2.3, width follows text clamped 220-680, padding side
-  at least 40 / vertical at least 28, at most 4 centred lines.
-  Placement in-panel only, adjacent to speaker
-  (gutter/straddle bubble = FAIL, plate 22);
-  register_locks TODO [] or [shout/despair/urgent-thought]
-  only if truly used; never over a face.
-- Registers, shape = register, one shape per register: speech
-  oval; urgent thought spike-rim oval italic in-panel, no tail, lock required;
-  quiet thought scalloped cloud + dotted link 18/12/8; shout
-  jagged bold; despair black fuzzy, light text; system flat
-  tinted oval (LOCK fill: TODO hex); vote plain oval ALL-CAPS
-  equal pair; whisper dashed; weak wavy; device angular.
-  No rounded-rectangle speech pills.
-- Tail (fixed): one straight stubby triangle, length 28-60,
-  base 18-36, tip stopping 12-45px short of the head, never
-  crossing faces/tails/bubbles. Every bubble carries
-  `tail_target`; reading order is strict top-to-bottom.
-- Caption: BARE text in the gutter by default, no box/capsule,
-  law/place/time only, 1-2 lines, clearance at least 56px,
-  alignment TODO center / panel-edge-left (never mixed).
-  Capsule only as the badged ADAPTED fallback when this LOCK
-  page is dark/full-bleed: page gutter TODO light / dark /
-  full-bleed; caption mode TODO bare-gutter / capsule.
+- Lettering engine (v1.5.0): `scripts/letter.py` places and
+  measures every balloon, tail and caption; the numbers below are
+  what it enforces (references/lettering-law.md owns them). Do not
+  type pixel positions by hand; keep `lettering/NN.layout.json`.
+- Sizes at 800px delivery width, no text below 34px (Bangla 36):
+  dialogue 34-38, shout 42+, caption 34-42, SFX 40+ (Bangla 44+).
+- Balloons: fully inside their own panel (14px margin), next to
+  the speaker and nearer them than anyone else, never over a face
+  or key prop; at most 3 per panel, 2 sentences and 20 words
+  each. Gutter or edge-crossing balloons FAIL (plate 22).
+  register_locks TODO [] or [despair/urgent-thought] only if
+  truly used.
+- Registers, shape = register: speech oval; whisper dashed oval;
+  shout burst; thought cloud with dots to the thinker; urgent
+  thought spike-rim with dots (lock required); system tinted box,
+  no tail (LOCK fill: TODO hex); device angular, tail to the
+  device; despair black oval, light text (lock required).
+- Tail: from the balloon toward the mouth, 28-60px, tip at least
+  12px short of the face, its line meeting the speaker's face
+  first; never crossing faces, tails or balloons. An off-panel
+  voice's tail touches the panel border on the named side.
+- Caption mode: box-inside (default: a light box in a corner of its
+  own panel) / bare-gutter (bare text 0-70px above or below its
+  panel) / capsule (dark or full-bleed pages). TODO pick one. One
+  caption per panel, 1-2 lines,
+  says what THIS beat needs; never between panels, never on a
+  prop. Alignment TODO center / panel-edge-left (never mixed).
+  A declared narration-only strip may hold a caption or a
+  sound-first SFX.
 - Colours (LOCK picks, #rrggbb): page TODO, bubble fill TODO,
   bubble border TODO, text TODO, caption ink TODO, system fill
   TODO, despair fill TODO, despair text TODO, SFX ink TODO.
   Contrast at least 4.5:1 for every text-on-fill pair;
   readable at phone 390px with no zoom.
 - Budget: at most 3 bubbles per panel; target at most 14 words
-  per bubble, flag over 20, hard ceiling 35. SFX at most 4
+  per bubble, engine ceiling 20 words and 2 sentences. SFX at most 4
   words, one per visible source, max 2 per panel (counted in
   words/panel). Caption at most 12 words, one per panel; clock
   captions only on a real time change. Dialogue panels at

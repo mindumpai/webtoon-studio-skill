@@ -36,6 +36,14 @@ attaching the whole pack.
 - Voice:
 - Traits shared with other mains (max 2, list them):
 
+## Sheet contents
+
+- Turnaround: TODO front / three-quarter / side / back, same scale.
+- Expressions: TODO at least 6 (neutral, joy, anger, grief, shock, fear).
+- Poses: TODO at least 3 actions this character really does.
+- Palette: TODO hex for skin, hair, main outfit, accent.
+- Drift to refuse: TODO what must never change between panels.
+
 ## Reference pack (many images, shared characters/references/TODO-name/)
 
 This pack is a selection pool, not an attachment bundle. Per

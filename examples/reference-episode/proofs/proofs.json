@@ -1,0 +1,13 @@
+{
+ "segments": [
+  "/root/work/webtoon-studio-skill/examples/reference-episode/webtoon/cover.png",
+  "/root/work/webtoon-studio-skill/examples/reference-episode/webtoon/01.png",
+  "/root/work/webtoon-studio-skill/examples/reference-episode/webtoon/02.png",
+  "/root/work/webtoon-studio-skill/examples/reference-episode/webtoon/03.png",
+  "/root/work/webtoon-studio-skill/examples/reference-episode/webtoon/04.png"
+ ],
+ "segment_count": 5,
+ "master_width": 800,
+ "strip_height_at_master": 9560,
+ "phone_height": 4660
+}

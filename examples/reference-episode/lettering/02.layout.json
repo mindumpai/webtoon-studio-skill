@@ -1,0 +1,220 @@
+{
+ "canvas": {
+  "w": 800,
+  "h": 1650
+ },
+ "panels": [
+  {
+   "id": "P04",
+   "x": 120,
+   "y": 30,
+   "w": 560,
+   "h": 180,
+   "beat": "P04",
+   "bg": [
+    250,
+    206,
+    160
+   ],
+   "ground": 0.7,
+   "ground_color": [
+    164,
+    128,
+    96
+   ]
+  },
+  {
+   "id": "P05",
+   "x": 0,
+   "y": 250,
+   "w": 800,
+   "h": 700,
+   "beat": "P05",
+   "bg": [
+    250,
+    206,
+    160
+   ],
+   "ground": 0.8,
+   "ground_color": [
+    164,
+    128,
+    96
+   ]
+  },
+  {
+   "id": "P06",
+   "x": 120,
+   "y": 1110,
+   "w": 560,
+   "h": 380,
+   "beat": "P06",
+   "bg": [
+    250,
+    206,
+    160
+   ]
+  }
+ ],
+ "faces": [
+  {
+   "panel": "P04",
+   "who": "Jonah",
+   "box": [
+    560,
+    80,
+    50,
+    56
+   ],
+   "body_color": [
+    170,
+    66,
+    48
+   ],
+   "skin": [
+    214,
+    160,
+    120
+   ],
+   "hair": [
+    70,
+    50,
+    36
+   ],
+   "expression": "fear",
+   "motion": "left"
+  },
+  {
+   "panel": "P05",
+   "who": "Jonah",
+   "box": [
+    120,
+    650,
+    150,
+    170
+   ],
+   "body_color": [
+    170,
+    66,
+    48
+   ],
+   "skin": [
+    214,
+    160,
+    120
+   ],
+   "hair": [
+    70,
+    50,
+    36
+   ],
+   "expression": "fear"
+  },
+  {
+   "panel": "P05",
+   "who": "Mina",
+   "box": [
+    540,
+    620,
+    200,
+    230
+   ],
+   "body_color": [
+    24,
+    92,
+    96
+   ],
+   "skin": [
+    246,
+    206,
+    170
+   ],
+   "hair": [
+    40,
+    30,
+    28
+   ],
+   "expression": "neutral"
+  }
+ ],
+ "keep_clear": [
+  {
+   "panel": "P06",
+   "box": [
+    560,
+    1110,
+    36,
+    380
+   ],
+   "what": "bell rope",
+   "color": [
+    190,
+    160,
+    110
+   ]
+  },
+  {
+   "panel": "P06",
+   "box": [
+    510,
+    1270,
+    140,
+    110
+   ],
+   "what": "Mina's hand",
+   "color": [
+    246,
+    206,
+    170
+   ],
+   "sleeve": [
+    24,
+    92,
+    96
+   ]
+  }
+ ],
+ "items": [
+  {
+   "kind": "caption",
+   "panel": "P04",
+   "order": 1,
+   "beat": "P04",
+   "text": "Running feet on the dock boards."
+  },
+  {
+   "kind": "bubble",
+   "panel": "P05",
+   "order": 1,
+   "speaker": "Jonah",
+   "register": "speech",
+   "text": "Wait, Mina! One more crossing, please!"
+  },
+  {
+   "kind": "bubble",
+   "panel": "P05",
+   "order": 2,
+   "speaker": "Mina",
+   "register": "speech",
+   "text": "The rule is the rule, Jonah."
+  },
+  {
+   "kind": "caption",
+   "panel": "P06",
+   "order": 1,
+   "beat": "P06",
+   "text": "Sundown. She has not rung it yet."
+  },
+  {
+   "kind": "sfx",
+   "panel": "P06",
+   "order": 2,
+   "x": 420,
+   "y": 1395,
+   "size": 56,
+   "text": "creak",
+   "source": "bell rope"
+  }
+ ],
+ "lang": "en"
+}

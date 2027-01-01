@@ -1,0 +1,274 @@
+{
+ "_note": "Segment 01 of রেডিও দাদি. Written from script/dialogue-script.md (locked 2027-01-02) before any art. Coordinates on the 800px master.",
+ "canvas": {
+  "w": 800,
+  "h": 4760
+ },
+ "lang": "bn",
+ "panels": [
+  {
+   "id": "P01",
+   "x": 0,
+   "y": 60,
+   "w": 800,
+   "h": 720,
+   "beat": "P01",
+   "establishing": true,
+   "beat_text": "Old Dhaka lane; Dadi's radio predicts Shirin will mention Dadi's hair"
+  },
+  {
+   "id": "P02",
+   "x": 160,
+   "y": 940,
+   "w": 640,
+   "h": 540,
+   "beat": "P02",
+   "beat_text": "Shirin teases Dadi about her henna, exactly as predicted"
+  },
+  {
+   "id": "P03",
+   "x": 0,
+   "y": 1570,
+   "w": 540,
+   "h": 420,
+   "beat": "P03",
+   "beat_text": "Silent detail: Dadi's eyes slide toward the radio"
+  },
+  {
+   "id": "P04",
+   "x": 120,
+   "y": 2230,
+   "w": 680,
+   "h": 640,
+   "beat": "P04",
+   "beat_text": "Tilted: the radio's next bulletin says the whole lane will learn it knows the future"
+  },
+  {
+   "id": "P05",
+   "x": 0,
+   "y": 3430,
+   "w": 800,
+   "h": 1250,
+   "beat": "P05",
+   "gap_intent": "pause",
+   "beat_text": "Dadi shouts the secret to the lane; Montu repeats it"
+  }
+ ],
+ "faces": [
+  {
+   "panel": "P01",
+   "who": "radio",
+   "kind": "device",
+   "box": [
+    200,
+    580,
+    220,
+    160
+   ],
+   "expression": "neutral"
+  },
+  {
+   "panel": "P01",
+   "who": "dadi",
+   "box": [
+    50,
+    300,
+    110,
+    120
+   ],
+   "expression": "neutral",
+   "name_on_page": "দাদি",
+   "age": "old"
+  },
+  {
+   "panel": "P01",
+   "who": "shirin",
+   "box": [
+    650,
+    170,
+    100,
+    110
+   ],
+   "expression": "neutral",
+   "name_on_page": "শিরিন"
+  },
+  {
+   "panel": "P02",
+   "who": "shirin",
+   "box": [
+    470,
+    1230,
+    170,
+    180
+   ],
+   "expression": "joy",
+   "name_on_page": "শিরিন"
+  },
+  {
+   "panel": "P03",
+   "who": "dadi",
+   "box": [
+    90,
+    1630,
+    330,
+    300
+   ],
+   "expression": "anger",
+   "name_on_page": "দাদি",
+   "age": "old"
+  },
+  {
+   "panel": "P04",
+   "who": "radio",
+   "kind": "device",
+   "box": [
+    300,
+    2660,
+    300,
+    190
+   ],
+   "expression": "neutral"
+  },
+  {
+   "panel": "P05",
+   "who": "dadi",
+   "box": [
+    20,
+    3760,
+    210,
+    220
+   ],
+   "expression": "anger",
+   "name_on_page": "দাদি",
+   "age": "old"
+  },
+  {
+   "panel": "P05",
+   "who": "montu",
+   "box": [
+    540,
+    4440,
+    150,
+    160
+   ],
+   "expression": "joy"
+  }
+ ],
+ "keep_clear": [
+  {
+   "panel": "P02",
+   "box": [
+    290,
+    1360,
+    110,
+    90
+   ],
+   "what": "Shirin's pointing hand"
+  },
+  {
+   "panel": "P03",
+   "box": [
+    420,
+    1800,
+    110,
+    180
+   ],
+   "what": "edge of the radio"
+  },
+  {
+   "panel": "P05",
+   "box": [
+    300,
+    4130,
+    150,
+    120
+   ],
+   "what": "Dadi's radio"
+  },
+  {
+   "panel": "P05",
+   "box": [
+    380,
+    4540,
+    110,
+    100
+   ],
+   "what": "Montu's tea kettle"
+  }
+ ],
+ "register_locks": [
+  "shout"
+ ],
+ "items": [
+  {
+   "kind": "caption",
+   "panel": "P01",
+   "order": 1,
+   "beat": "P01",
+   "text": "পুরান ঢাকা, বিকেল।"
+  },
+  {
+   "kind": "bubble",
+   "panel": "P01",
+   "order": 2,
+   "speaker": "radio",
+   "register": "device",
+   "text": "এখন শিরিন ভাবি দাদির চুল নিয়ে মন্তব্য করবেন।",
+   "device": "radio"
+  },
+  {
+   "kind": "bubble",
+   "panel": "P02",
+   "order": 1,
+   "speaker": "shirin",
+   "register": "speech",
+   "text": "দাদি, মেহেদি আইজ বেশি লাল হইছে!"
+  },
+  {
+   "kind": "bubble",
+   "panel": "P04",
+   "order": 1,
+   "speaker": "radio",
+   "register": "device",
+   "text": "পরের খবর: গোটা মহল্লা জানবে, দাদির রেডিও ভবিষ্যৎ জানে।",
+   "device": "radio"
+  },
+  {
+   "kind": "sfx",
+   "panel": "P04",
+   "order": 2,
+   "source": "radio",
+   "text": "খরখর",
+   "x": 614,
+   "y": 2690,
+   "size": 64
+  },
+  {
+   "kind": "bubble",
+   "panel": "P05",
+   "order": 1,
+   "speaker": "dadi",
+   "register": "shout",
+   "text": "খবরদার!",
+   "size": 38
+  },
+  {
+   "kind": "bubble",
+   "panel": "P05",
+   "order": 2,
+   "speaker": "dadi",
+   "register": "speech",
+   "text": "আমার রেডিও ভবিষ্যৎ জানে! কাউরে কইবা না!",
+   "cx": 534,
+   "cy": 3778
+  },
+  {
+   "kind": "bubble",
+   "panel": "P05",
+   "order": 3,
+   "speaker": "montu",
+   "register": "speech",
+   "text": "দাদির রেডিও ভবিষ্যৎ জানে!"
+  }
+ ]
+}

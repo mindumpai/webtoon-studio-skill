@@ -48,7 +48,7 @@ import math
 
 MAX_PANELS_PER_SEGMENT = 5
 MAX_EPISODE_PANELS = 76
-LENGTH_CLASSES = {"indie": (20, 40), "standard": (40, 60),
+LENGTH_CLASSES = {"short": (8, 20), "indie": (20, 40), "standard": (40, 60),
                   "full-story": (48, 64), "long-drama": (60, 76)}
 
 

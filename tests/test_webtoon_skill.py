@@ -496,7 +496,9 @@ class AntiStiffFormPlan(unittest.TestCase):
     def test_stiff_plan_fails(self):
         r = self._run("segment-plan-stiff-bad.json")
         self.assertEqual(r.returncode, 1, r.stdout)
-        for word in ("uniform", "same shot", "bubble"):
+        # v1.5.0: "bubble" dropped - the bubble-shape quota was removed
+        # on purpose (finding F-D7); stiffness still fails by name.
+        for word in ("uniform", "same shot"):
             self.assertIn(word, r.stdout)
 
 

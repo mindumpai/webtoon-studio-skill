@@ -1,8 +1,31 @@
-{"source": "TODO", "rights_basis": "own|licence-safe|study-only",
- "design_theme": "TODO", "palette_sampled_hex": [],
- "panels": [{"id": "P01", "shot": "TODO", "character_positions": "TODO",
-   "transition_in": "TODO", "reaction": "TODO",
-   "situation_means": "shown|caption|dialogue|sfx",
-   "narration": "TODO", "bubble": "TODO", "font": "TODO",
-   "panel_h": 0, "gap_after_px": 0, "story_beat": "TODO"}],
- "adapt": [], "do_not_copy": []}
+{
+ "source": "TODO",
+ "source_kind": "image|episode-folder|video",
+ "rights_basis": "own|licensed|public-domain|study-only",
+ "licence_or_source": "",
+ "stored_images": [],
+ "measured": [],
+ "summary": {},
+ "manual": {
+  "design_theme": "TODO (label each point seen or inferred)",
+  "rendering_palette_line": "TODO (label each point seen or inferred)",
+  "character_positions": "TODO (label each point seen or inferred)",
+  "camera_shots": "TODO (label each point seen or inferred)",
+  "transitions": "TODO (label each point seen or inferred)",
+  "reactions": "TODO (label each point seen or inferred)",
+  "situation_means": "TODO (label each point seen or inferred)",
+  "narration_system": "TODO (label each point seen or inferred)",
+  "bubble_grammar": "TODO (label each point seen or inferred)",
+  "font_roles_sizes": "TODO (label each point seen or inferred)",
+  "story_beats_cause_links": "TODO (label each point seen or inferred)",
+  "hook_and_cliffhanger": "TODO (label each point seen or inferred)"
+ },
+ "quotes": [],
+ "adapt": [
+  "TODO"
+ ],
+ "do_not_copy": [
+  "TODO"
+ ],
+ "_note": "Made by scripts/re_extract.py extract; checked by re_extract.py check."
+}

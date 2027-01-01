@@ -47,7 +47,7 @@ episode fail.
       and system bubbles included
 - [ ] H6 caption law/place/time only; deleting it loses only set-up
 - [ ] Nano-default geometry held: oval aspect, width 220-680,
-      padding side/vertical, bare gutter caption (capsule only on
+      padding side/vertical, caption in its LOCK mode (box-inside by default; capsule only on
       a dark LOCK, badged adapted), contrast at least 4.5:1
 - [ ] Locked fonts/sizes held; no rounded pills; no shrunk text
 - [ ] Identity matches sheets (no drift in hair, palette, age, marks)

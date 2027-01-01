@@ -5,6 +5,68 @@ Semantic Versioning. A version is published only after review, fixes,
 re-test/compare, and merge; the GitHub tag/release is created from the
 merged commit, never from an unreviewed branch.
 
+## [1.5.0] - Unreleased (branch fix/v1.5.0-readability-story-proof, not merged)
+
+Readability first, then reading satisfaction, story pull and skill
+quality. Full record: audit/v1.5.0/ (summary, failure catalogue, bug
+list, research, strategy, test results, gaps).
+
+### Added
+- Geometry lettering engine: `scripts/lettering_core.py` and the
+  `scripts/letter.py` CLI (place, check, render, blocking, proofs,
+  first-read). Every balloon is placed and measured inside its own
+  panel next to its speaker, with a short tail; a line that cannot
+  fit fails NO-ROOM instead of shrinking.
+- Staging gates from seven neutral first-read audits: small speaking
+  faces, missing expressions, tiny subjects in big panels, empty
+  scroll with no reason, off-panel voices nobody is shown, SFX with
+  no source or far from it, text on text, balloons under faces,
+  first speaker on the right, a later balloon higher than an earlier
+  one; in the validator: characters swapping sides, speakers never
+  named on the page, the plan's expression differing from the art's.
+- `scripts/art_check.py` (gutter, baked text or balloons, diff with
+  the text-free master), `scripts/story_options.py` (five options from
+  five methods, separate scorer, ranking), `scripts/controls.py`
+  (12 genre presets, plain conflict fails), `scripts/prompt_builder.py`
+  (identity and style repeated verbatim, empty balloon zones, one
+  action, no text, minimal references, sample-first file),
+  `scripts/story_check.py --pull` (hook, payoff, release, earned
+  cliffhanger), `scripts/re_extract.py` rewritten with a rights gate.
+- References: lettering-law, story-methods, story-pull,
+  image-prompting, audit-first-read, failure-gate-map and
+  research-sources-2027 (108 sourced items). Plates 23-25.
+- Bangla lettering on bundled OFL fonts with raqm shaping and wider
+  balloon padding.
+- Blocking (stand-in) art that tells characters apart, draws props by
+  name (bell, bottle, radio...) and draws devices as objects.
+- Validator `PENDING` lines: simulated or missing neutral judgements
+  are listed and never counted as passes.
+
+### Changed
+- Default caption is a box in a corner of its own panel; bare gutter
+  captions only when the series locks them (4 of 5 neutral readers
+  took gutter captions as floating).
+- Tails 28-60px (off-panel 48-60px), 12px short of the face; text
+  floor 34px at 800 (Bangla 36px); shout 46-60px; thought text
+  upright; SFX within 80px of its source.
+- Plates 05, 06, 07, 08, 14, 21, 22, 25 redrawn by the engine so each
+  DO example passes its own gates; plate 05 and 06 no longer teach
+  gutter or edge-straddling balloons.
+- SKILL.md rewritten (383 lines): one fast path with gates, a path
+  for a single agent with no neutral judge, engine-measured plans.
+
+### Fixed
+- Bugs B01-B15 (tests/test_v150_bypasses.py), the fresh-agent
+  findings (tests/test_v150_engine_tools.py) and the audit findings
+  (tests/test_v150_staging_gates.py); each has a test that fails
+  without the fix.
+- The reference episode claimed an audit and owner approval by
+  invented people (v1.3.0). It is rebuilt on the engine, its status is
+  now story-locked and unaudited, and the publish-gate tests use a
+  labelled fixture copy instead.
+- The reference plan held text from another story (umbrella spirit)
+  and contradicting expressions; both corrected.
+
 ## [1.4.1] - Unreleased
 
 ### Fixed

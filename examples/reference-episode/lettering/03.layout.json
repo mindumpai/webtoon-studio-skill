@@ -1,0 +1,275 @@
+{
+ "canvas": {
+  "w": 800,
+  "h": 2640
+ },
+ "panels": [
+  {
+   "id": "P07",
+   "x": 90,
+   "y": 60,
+   "w": 620,
+   "h": 520,
+   "beat": "P07",
+   "bg": [
+    250,
+    206,
+    160
+   ],
+   "ground": 0.78,
+   "ground_color": [
+    164,
+    128,
+    96
+   ]
+  },
+  {
+   "id": "P08",
+   "x": 0,
+   "y": 780,
+   "w": 800,
+   "h": 860,
+   "beat": "P08",
+   "bg": [
+    250,
+    206,
+    160
+   ],
+   "ground": 0.78,
+   "ground_color": [
+    164,
+    128,
+    96
+   ]
+  },
+  {
+   "id": "P09",
+   "x": 0,
+   "y": 1800,
+   "w": 800,
+   "h": 800,
+   "beat": "P09",
+   "bg": [
+    250,
+    206,
+    160
+   ],
+   "ground": 0.8,
+   "ground_color": [
+    164,
+    128,
+    96
+   ]
+  }
+ ],
+ "faces": [
+  {
+   "panel": "P07",
+   "who": "Mina",
+   "box": [
+    480,
+    290,
+    120,
+    136
+   ],
+   "body_color": [
+    24,
+    92,
+    96
+   ],
+   "skin": [
+    246,
+    206,
+    170
+   ],
+   "hair": [
+    40,
+    30,
+    28
+   ],
+   "expression": "fear"
+  },
+  {
+   "panel": "P07",
+   "who": "Jonah",
+   "box": [
+    150,
+    280,
+    120,
+    136
+   ],
+   "body_color": [
+    170,
+    66,
+    48
+   ],
+   "skin": [
+    214,
+    160,
+    120
+   ],
+   "hair": [
+    70,
+    50,
+    36
+   ],
+   "expression": "fear"
+  },
+  {
+   "panel": "P08",
+   "who": "Mina",
+   "box": [
+    480,
+    1220,
+    190,
+    210
+   ],
+   "body_color": [
+    24,
+    92,
+    96
+   ],
+   "skin": [
+    246,
+    206,
+    170
+   ],
+   "hair": [
+    40,
+    30,
+    28
+   ],
+   "expression": "neutral"
+  },
+  {
+   "panel": "P08",
+   "who": "Jonah",
+   "box": [
+    130,
+    1200,
+    190,
+    210
+   ],
+   "body_color": [
+    170,
+    66,
+    48
+   ],
+   "skin": [
+    214,
+    160,
+    120
+   ],
+   "hair": [
+    70,
+    50,
+    36
+   ],
+   "expression": "shock"
+  },
+  {
+   "panel": "P09",
+   "who": "Jonah",
+   "box": [
+    110,
+    2380,
+    150,
+    170
+   ],
+   "body_color": [
+    170,
+    66,
+    48
+   ],
+   "skin": [
+    214,
+    160,
+    120
+   ],
+   "hair": [
+    70,
+    50,
+    36
+   ],
+   "expression": "shock"
+  },
+  {
+   "panel": "P09",
+   "who": "Mina",
+   "box": [
+    540,
+    2390,
+    170,
+    190
+   ],
+   "body_color": [
+    24,
+    92,
+    96
+   ],
+   "skin": [
+    246,
+    206,
+    170
+   ],
+   "hair": [
+    40,
+    30,
+    28
+   ],
+   "expression": "grief"
+  }
+ ],
+ "keep_clear": [
+  {
+   "panel": "P07",
+   "box": [
+    300,
+    460,
+    110,
+    90
+   ],
+   "what": "medicine bottles",
+   "color": [
+    120,
+    170,
+    120
+   ]
+  }
+ ],
+ "items": [
+  {
+   "kind": "bubble",
+   "panel": "P07",
+   "order": 1,
+   "speaker": "Jonah",
+   "register": "speech",
+   "text": "Medicine. For the far bank."
+  },
+  {
+   "kind": "bubble",
+   "panel": "P08",
+   "order": 1,
+   "speaker": "Mina",
+   "register": "speech",
+   "text": "Then the medicine crosses tonight."
+  },
+  {
+   "kind": "bubble",
+   "panel": "P09",
+   "order": 1,
+   "speaker": "Jonah",
+   "register": "speech",
+   "text": "You'd break the harbour rule?"
+  },
+  {
+   "kind": "bubble",
+   "panel": "P09",
+   "order": 2,
+   "speaker": "Mina",
+   "register": "thought",
+   "text": "Not for pride. Not like last winter."
+  }
+ ],
+ "lang": "en"
+}

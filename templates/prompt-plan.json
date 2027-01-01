@@ -1,0 +1,34 @@
+{
+ "_note": "Fill from series-lock.md and the sheets, VERBATIM. Then: python3 scripts/prompt_builder.py prompt-plan.json --out-dir prompts/",
+ "style_lock": "TODO: paste the style block from series-lock.md word for word",
+ "characters": {
+  "ava": {
+   "identity": "TODO: paste Ava's identity block from her sheet word for word",
+   "sheet": "characters/ava-v1.png"
+  },
+  "bo": {
+   "identity": "TODO: paste Bo's identity block from his sheet word for word",
+   "sheet": "characters/bo-v1.png"
+  }
+ },
+ "places": {
+  "dock": {
+   "block": "TODO: paste the place block from the place sheet",
+   "view": "places/dock-dusk.png"
+  }
+ },
+ "layout": "lettering/01.layout.json",
+ "segment": "01",
+ "panels": {
+  "P01": {
+   "place": "dock",
+   "shot": "medium two-shot, eye level",
+   "action": "Bo steps onto the dock facing Ava"
+  },
+  "P02": {
+   "place": "dock",
+   "shot": "close-up, low angle",
+   "action": "Bo stares at the empty bell hook"
+  }
+ }
+}

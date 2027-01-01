@@ -1,27 +1,44 @@
 #!/usr/bin/env python3
-"""Code-rendered reference plates for Webtoon Studio v1.3.0.
+"""Code-rendered reference plates for Webtoon Studio (v1.5.0).
 
-All diagrams drawn with PIL primitives + DejaVu Sans (Bitstream Vera /
-public-domain DejaVu changes). Plates 11/12/17-20 embed only the owner's
-own segment thumbnails (paths below, overridable by env vars).
-Plates 17-20 are the owner's Nano Tech segments as DIRECT visual
-reference (visual/structure only, never storyline). Plates 05-08
-show the nano-default lettering preset at true-ish size.
-No external art is bundled. Run: python3 make_plates.py
+Portable: every font comes from ../../assets/fonts (SIL OFL 1.1), no
+system font paths, no owner machine paths. Lettering on plates 05-08,
+11 (new half), 22 (PASS half) and 23-25 is drawn by the SAME engine
+the skill uses (scripts/lettering_core.py) and every DO example is
+run through its checker before it is saved, so a plate can never
+teach what a gate fails. DON'T examples print the gate codes the
+checker actually returns.
+
+Plates 12 and 17-20 re-use the owner's thumbnails already inside the
+committed plate files (left column); only their notes are redrawn.
+If a committed plate is missing, the thumbnail slot says so.
+
+Run:  python3 make_plates.py [--out DIR] [--only 05,06]
 """
-import math, os, textwrap
+import math, os, sys, textwrap
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+sys.path.insert(0, os.path.join(REPO, "scripts"))
+import lettering_core as core   # noqa: E402
+import letter as letter_cli     # noqa: E402
+OUT = HERE
 W = 1000
 INK=(28,32,44); PAPER=(252,250,246); MUT=(95,102,120); LINE=(28,32,44)
 TEAL=(20,150,150); CORAL=(235,95,80); AMBER=(240,175,55); GREEN=(70,165,95)
 BLUE=(70,115,210); PINK=(240,140,175); LILAC=(150,130,215); CREAM=(255,243,214)
 PALE=(232,238,248); RED=(205,45,45)
-FD="/usr/share/fonts/truetype/dejavu/"
+FD=os.path.join(REPO,"assets","fonts")
+_FC={}
 def F(sz,bold=False,obl=False):
-    n="DejaVuSans-Bold.ttf" if bold else "DejaVuSans-Oblique.ttf" if obl else "DejaVuSans.ttf"
-    return ImageFont.truetype(FD+n,sz)
+    key=(sz,bold,obl)
+    if key not in _FC:
+        n=("comicneue/ComicNeue-Bold.ttf" if bold else
+           "comicneue/ComicNeue-Italic.ttf" if obl else
+           "comicneue/ComicNeue-Regular.ttf")
+        _FC[key]=ImageFont.truetype(os.path.join(FD,n),sz)
+    return _FC[key]
 def canvas(h,title,sub):
     im=Image.new("RGB",(W,h),PAPER); d=ImageDraw.Draw(im)
     d.rectangle([0,0,W,92],fill=INK)
@@ -29,8 +46,25 @@ def canvas(h,title,sub):
     d.text((36,58),sub,font=F(20),fill=(200,210,230))
     d.text((36,h-34),"Code-rendered plate - copy the structure, not a style. See README.md in this folder.",font=F(16),fill=MUT)
     return im,d
+FOOT="Code-rendered plate - copy the structure, not a style. See README.md in this folder."
+def _trim(im):
+    """Cut empty paper between the last content and the footer, so no plate
+    ships with a blank band (v1.5.0 review: 05/06/07 had 300-500px of it)."""
+    import numpy as np
+    a=np.asarray(im.convert("RGB")).astype(int)
+    h=a.shape[0]; body=a[:h-50]
+    diff=np.abs(body-np.array(PAPER)).sum(axis=2)>24
+    rows=np.where(diff.any(axis=1))[0]
+    last=int(rows.max()) if len(rows) else 120
+    newh=min(h,last+30+50)
+    if newh>=h-4: return im
+    out=Image.new("RGB",(im.width,newh),PAPER)
+    out.paste(im.crop((0,0,im.width,last+30)),(0,0))
+    ImageDraw.Draw(out).text((36,newh-34),FOOT,font=F(16),fill=MUT)
+    return out
 def save(im,name):
-    p=os.path.join(HERE,name)
+    im=_trim(im)
+    p=os.path.join(OUT,name)
     im.save(p,optimize=True)
     print(name,im.size,os.path.getsize(p)//1024,"KB")
 def wrap(d,txt,x,y,w,sz=21,bold=False,color=INK,lh=None,align="left",obl=False):
@@ -207,7 +241,7 @@ def p03():
         else:
             d.rectangle([x+5,y+10,x+215,y+80],outline=(200,205,215),width=2)
             caption(d,[x+35,y+95,x+185,y+155],"Three days later.",18)
-        if code not in "FGH": slime(d,x+110,y+185,38,TEAL)
+        if code not in "AFGH": slime(d,x+110,y+185,38,TEAL)   # A is a place strip: no figure
         d.ellipse([x,y+215,x+44,y+259],fill=INK); d.text((x+13,y+222),code,font=F(24,True),fill=(255,255,255))
         wrap(d,name,x+54,y+220,168,20,True)
         wrap(d,desc,x,y+272,222,18,color=MUT)
@@ -235,132 +269,6 @@ def p04():
         d.rectangle([x,y,x+110,y+h],fill=PALE,outline=LINE,width=3); x+=110+g
     wrap(d,"Vary panel height AND gap together. Deliberate repetition only with repeat_intent + reason, at most twice per episode.",36,y+196,928,20,color=MUT)
     save(im,"04-gutter-rhythm.png")
-# 05 -----------------------------------------------------------------
-def p05():
-    im,d=canvas(1720,"05  Bubble system: nano-default registers","Shape = register. Geometry fixed for all webtoons; colours/font adapt to the series LOCK")
-    rows=[
-      ("SPEECH oval","Short bubble stays short: width follows text, clamp 220-680 at 800. Aspect 1.25-2.3, padding side 40+ / vertical 28+, font 34-38, max 4 centred lines."),
-      ("URGENT THOUGHT spike-rim","Spike-rim oval, italic, alone in gutter, NO tail. Panic inside one head."),
-      ("QUIET THOUGHT scalloped cloud","Scalloped cloud + dotted link circles 18/12/8 to the head. Calm inner voice."),
-      ("SHOUT jagged","Jagged starburst, bold 46-60. One shout per beat."),
-      ("DESPAIR black fuzzy","Black fuzzy bubble, light text. Dread, grief, a voice going dark."),
-      ("SYSTEM flat tinted oval","Flat tinted oval (LOCK fill, never speech white). Game/system voice, short tail or none."),
-      ("VOTE equal pair","Plain ovals, ALL-CAPS, exactly equal width, no tails. The choice is the panel."),
-    ]
-    y=125
-    for i,(label,note) in enumerate(rows):
-        cx,cy=250,y+72
-        if i==0:
-            oval_bubble(d,[70,cy-52,300,cy+52],"Wait.",24)
-            oval_bubble(d,[330,cy-58,660,cy+58],"I kept the key\nthe whole time.",24)
-            cx=365
-        elif i==1: spike_rim(d,cx,cy,190,62,"Take mine. Take mine.",23)
-        elif i==2:
-            cloud(d,cx-30,cy,170,60,"he lied to me",23)
-            for r,dx in ((15,215),(11,262),(7,298)):
-                d.ellipse([cx+dx-r,cy+34-r,cx+dx+r,cy+34+r],fill=(255,255,255),outline=LINE,width=3)
-        elif i==3: spiky(d,cx,cy,190,68,"RUN!",40)
-        elif i==4: tinted_oval(d,[cx-190,cy-58,cx+190,cy+58],"no way back",fill=(24,20,18),sz=23,color=(247,242,231))
-        elif i==5: tinted_oval(d,[cx-200,cy-52,cx+200,cy+52],"QUEST UPDATED",(216,221,227),22)
-        elif i==6:
-            oval_bubble(d,[60,cy-52,320,cy+52],"STAY",24)
-            oval_bubble(d,[370,cy-52,630,cy+52],"RUN",24)
-        wrap(d,label,690,y+8,280,20,True)
-        y+=165
-        d.line([(36,y-14),(964,y-14)],fill=(222,226,235),width=2)
-    y+=6
-    for label,note in rows:
-        y=wrap(d,label+": "+note,36,y,928,19)+4
-    wrap(d,"Same geometry, LOCK colours: speech oval recolour test -",36,y+8,560,20,True)
-    tinted_oval(d,[610,y-2,830,y+58],"Wait.",fill=(255,243,214))
-    tinted_oval(d,[845,y-2,964,y+58],"Wait.",fill=(216,221,227))
-    save(im,"05-bubble-system.png")
-# 06 -----------------------------------------------------------------
-def p06():
-    im,d=canvas(1120,"06  Tails: stubby triangle, stops short","Length 28-60, base 18-36, tip stops 12-45px short of the head (at 800). H1: name the speaker")
-    box(d,[36,130,470,800],fill=(235,248,240),outline=GREEN,width=4); tag(d,60,152,"DO",GREEN)
-    d.rectangle([60,330,446,640],fill=PALE,outline=LINE,width=3)
-    person(d,170,640,230,BLUE); person(d,360,640,165,CORAL)
-    # straddle-top oval over panel edge, stubby tail stopping short
-    d.polygon([(196,318),(228,318),(186,382)],fill=(255,255,255),outline=LINE,width=3)
-    oval_bubble(d,[80,222,360,322],"You came back.",23)
-    d.polygon([(352,452),(378,452),(362,492)],fill=(255,255,255),outline=LINE,width=3)
-    oval_bubble(d,[245,368,455,456],"I promised.",23)
-    wrap(d,"Speech oval straddles the panel top edge. Tail base on the speaker-side bottom quadrant, tip short of the head, never touching the face. Higher bubble reads first.",60,655,386,20)
-    box(d,[530,130,964,800],fill=(253,238,238),outline=RED,width=4); tag(d,554,152,"DON'T",RED)
-    d.rectangle([554,330,940,640],fill=PALE,outline=LINE,width=3)
-    person(d,650,640,200,BLUE); person(d,830,640,200,CORAL)
-    oval_bubble(d,[570,222,860,310],"Who said this?",23)
-    d.polygon([(700,310),(720,310),(838,420)],fill=(255,255,255),outline=RED,width=3)
-    d.polygon([(640,560),(660,560),(655,452)],fill=(255,255,255),outline=RED,width=3)
-    wrap(d,"Tail into empty sky / wrong speaker / crossing a bubble / touching the face / over-long across the panel: all FAIL. A tail to nothing is the flaw never to copy.",554,655,386,20)
-    wrap(d,"Quiet thought uses the dotted link 18/12/8 instead of a tail. Urgent thought and vote take no tail. Every bubble names tail_target in the plan; the auditor names every speaker without guessing (H1).",36,825,928,21,True)
-    save(im,"06-tail-do-dont.png")
-# 07 -----------------------------------------------------------------
-def p07():
-    im,d=canvas(1180,"07  Captions bare in gutter + SFX at source","Caption = bare text, no box (nano-default). SFX hand-lettered on art beside its visible source")
-    # bare caption above panel
-    wrap(d,"Inside Kiro.",60,140,500,34,obl=True)
-    d.rectangle([36,205,600,560],fill=(238,232,220),outline=LINE,width=3)
-    d.rectangle([380,290,540,560],fill=(150,105,70),outline=LINE,width=4)
-    d.ellipse([498,420,524,446],fill=AMBER,outline=LINE,width=3)
-    person(d,190,560,280,BLUE)
-    d.text((110,300),"SLAM!",font=F(64,True),fill=CORAL,stroke_width=2,stroke_fill=INK)
-    wrap(d,"Bare serif caption in the white gutter, clearance 56+ from art. Serif 36-42, 1-2 lines, split never shrink, law/place/time only. Peak SFX 100-170 CAPS at its source, no box.",36,580,564,20)
-    wrap(d,"tap tap",60,700,300,40,obl=True,color=MUT)
-    wrap(d,"small 34-52 lowercase",60,752,300,19,color=MUT)
-    d.text((320,690),"stretch...",font=F(60,True),fill=TEAL)
-    wrap(d,"medium 56-90",330,770,300,19,color=MUT)
-    d.rectangle([36,820,340,930],fill=(40,44,60),outline=LINE,width=3)
-    d.text((80,845),"splash",font=F(52,True),fill=(255,255,255),stroke_width=2,stroke_fill=INK)
-    wrap(d,"light SFX on dark art, dark outline",36,942,340,19,color=MUT)
-    # right column: display, verdict, capsule adapted, sound-first
-    wrap(d,"This is the town.",620,140,344,34,True,align="center")
-    wrap(d,"Opening display caption 52-64, once per episode.",640,196,324,19,color=MUT,align="center")
-    d.rectangle([640,265,964,420],fill=PALE,outline=LINE,width=3)
-    person(d,800,420,150,CORAL)
-    wrap(d,"She had already decided.",620,438,344,27,obl=True,align="center")
-    wrap(d,"Verdict caption below the panel, same bare form.",640,514,324,19,color=MUT,align="center")
-    d.rounded_rectangle([655,565,949,640],radius=36,fill=(40,44,60),outline=LINE,width=3)
-    bubble_text(d,802,602,"That night.",26,color=(255,255,255))
-    tag(d,655,650,"ADAPTED",AMBER)
-    wrap(d,"Capsule ONLY on a dark/full-bleed LOCK page. Adapted fallback, not Nano-derived. Never mixed with bare in one series.",640,698,324,19)
-    wrap(d,"hiss...",640,815,324,40,obl=True,color=MUT,align="center")
-    arrow(d,(802,872),(802,920),RED,5)
-    d.rectangle([700,930,904,1010],fill=(255,243,214),outline=LINE,width=3)
-    wrap(d,"Sound-first gutter SFX: heard before its source panel. One SFX per source, max 2 per panel.",640,1025,324,19)
-    save(im,"07-caption-sfx.png")
-# 08 -----------------------------------------------------------------
-def p08():
-    im,d=canvas(1320,"08  Phone-width lettering proof","Same segment at 800 and 390. Every text element once. H1-H5 pass criteria on the plate")
-    def segment(ox,oy,scale):
-        w=int(560*scale)
-        d.text((ox,oy),"Inside Kiro.",font=F(max(12,int(38*scale)),False,True),fill=INK)
-        py=oy+int(190*scale)
-        d.rectangle([ox,py,ox+w,py+int(430*scale)],fill=(200,225,245),outline=LINE,width=3)
-        # straddle speech oval
-        bw,bh=int(330*scale),int(110*scale)
-        d.polygon([(ox+int(150*scale),py-int(6*scale)),(ox+int(185*scale),py-int(6*scale)),(ox+int(140*scale),py+int(52*scale))],fill=(255,255,255),outline=LINE,width=2)
-        d.ellipse([ox+int(40*scale),py-int(105*scale),ox+int(40*scale)+bw,py-int(105*scale)+bh],fill=(255,255,255),outline=LINE,width=3)
-        bubble_text(d,ox+int(40*scale)+bw//2,py-int(105*scale)+bh//2,"You came back.",max(11,int(36*scale)))
-        person(d,ox+int(150*scale),py+int(430*scale),int(300*scale),BLUE)
-        person(d,ox+int(430*scale),py+int(430*scale),int(240*scale),CORAL)
-        d.text((ox+int(330*scale),py+int(300*scale)),"tap tap",font=F(max(11,int(40*scale)),False,True),fill=INK)
-        # gutter thought below
-        gy=py+int(470*scale)
-        spike_rim(d,ox+w//2,gy+int(55*scale),int(200*scale),int(55*scale),"Take mine.",max(11,int(34*scale)))
-        return gy+int(130*scale)
-    wrap(d,"800 master (shown 560 wide)",36,120,560,20,True)
-    segment(36,180,1.0)
-    wrap(d,"390 phone (shown 390 wide)",620,120,344,20,True)
-    segment(620,180,390/560)
-    y=1010
-    for line in ["H1 tail target named without guessing.  H2 register read from shape alone.",
-                 "H3 reading order top-to-bottom: caption, straddle bubble, SFX at source, gutter thought.",
-                 "H4 no face/action covered; SFX beside its source.  H5 all text readable at 390, no zoom.",
-                 "No text below 34px at 800. Contrast at least 4.5:1. A proof never passes a sample gate."]:
-        y=wrap(d,line,36,y,928,21,True)+6
-    save(im,"08-lettering-proof-phone-width.png")
 # 09 -----------------------------------------------------------------
 def p09():
     im,d=canvas(1080,"09  Character sheet example (layout)","Own simple drawn example - every cast member gets a locked sheet before panels")
@@ -380,10 +288,10 @@ def p09():
         x=80+i*150; face(d,x+55,640,48,skin=TEAL,expr=expr); wrap(d,lab,x,700,110,18,align="center")
     wrap(d,"EXPRESSIONS",80,745,400,19,True,MUT)
     for i,c in enumerate([TEAL,PINK,AMBER,INK]):
-        d.rectangle([520+i*70,600,580+i*70,660],fill=c,outline=LINE,width=2)
-    wrap(d,"PALETTE (locked hex in registry)",520,675,420,19,True,MUT)
-    person(d,880,730,190,(190,195,205)); slime(d,790,730,42,TEAL)
-    wrap(d,"SCALE vs human",720,745,220,19,True,MUT,align="center")
+        d.rectangle([500+i*55,600,545+i*55,645],fill=c,outline=LINE,width=2)
+    wrap(d,"PALETTE\n(locked hex in registry)",500,660,220,19,True,MUT)
+    person(d,890,730,170,(190,195,205)); slime(d,805,730,40,TEAL)
+    wrap(d,"SCALE vs human",760,745,200,19,True,MUT,align="center")
     wrap(d,"Identity locks: teal body, one curled crest, pink cheek patch left side only, no arms in calm pose. Forbidden drift: no extra crest, no human hair, palette never shifts. Attach THIS sheet for every panel Milo is in.",60,800,880,21)
     wrap(d,"Sheet = front / 3-4 / side / back, expressions, palette, scale, identity locks, forbidden drift, version pin. Minor characters: same sections, less prose - never no sheet.",36,955,928,21,True)
     save(im,"09-character-sheet-example.png")
@@ -396,12 +304,13 @@ def p10():
     wrap(d,"RIVER",250,545,140,20,True,BLUE)
     d.rectangle([400,455,470,640],fill=(190,160,120),outline=LINE,width=3)
     wrap(d,"BRIDGE",385,645,120,17,True,MUT)
-    places=[(150,240,"POOL\n(plate P-01)",TEAL),(470,220,"MARKET\n(plate P-02)",AMBER),(180,665,"HOME (P-03)",CORAL),(520,665,"GATE (P-04)",LILAC)]
+    places=[(150,240,"POOL\n(plate P-01)",TEAL),(470,262,"MARKET\n(plate P-02)",AMBER),(180,665,"HOME (P-03)",CORAL),(520,665,"GATE (P-04)",LILAC)]
     for x,y,lab,c in places:
         d.ellipse([x-42,y-42,x+42,y+42],fill=c,outline=LINE,width=3)
-        wrap(d,lab,x-80,y+50,160,18,True,align="center")
+        ly = y-100 if y<400 else y+50          # top places: label above, clear of the route
+        wrap(d,lab,x-80,ly,160,18,True,align="center")
     # route
-    pts=[(150,240),(320,330),(435,470),(470,220)]
+    pts=[(150,240),(320,330),(435,470),(470,262)]
     for a,b in zip(pts,pts[1:]): d.line([a,b],fill=RED,width=4)
     wrap(d,"Ep.1 route: pool -> bridge -> market (screen direction L->R locked)",60,790,900,20,True)
     # right: plate card
@@ -412,47 +321,10 @@ def p10():
     wrap(d,"Empty-of-people plate.\nEntry: bottom-left steps.\nLight: dusk, from left.\nProps locked: stone rim,\nleaf cups stack (left).\nNever: extra pools,\nmirrored rim.",694,445,246,20)
     wrap(d,"Attach the place plate only for panels in that place. Travel is shown (arrive / enter / meet / decide / leave); geography and screen direction live in the continuity ledger.",36,850,928,22,True)
     save(im,"10-place-sheet-map-example.png")
-# 11 / 12 --------------------------------------------------------------
-def thumb_plate(src_path,name,title,sub,notes,footer,arrows=()):
-    im,d=canvas(1500,title,sub)
-    if os.path.exists(src_path):
-        src=Image.open(src_path).convert("RGB")
-        src.thumbnail((360,1330))
-        src=src.quantize(colors=160,method=Image.MEDIANCUT).convert("RGB")
-        im.paste(src,(36,120)); d.rectangle([36,120,36+src.width,120+src.height],outline=LINE,width=3)
-    else:
-        wrap(d,"Own-work thumbnail not found at build time.",36,160,360,22,True)
-    y=140
-    for head,body,col in notes:
-        tag(d,440,y,head,col); y+=52
-        y=wrap(d,body,440,y,524,21)+26
-    for ay in arrows:
-        arrow(d,(432,ay),(402,ay),RED,5)
-    wrap(d,footer,440,y,524,20,True)
-    save(im,name)
-def p11():
-    src=os.environ.get("GOOD_SEGMENT","/home/hatch/workspace/squishy-folk/drama-serial/nano-series/storyboard/ep01-final/07.webp")
-    thumb_plate(src,"11-good-segment-own-work.png","11  Good segment (own work, thumbnail)",
-      "Owner's Nano segment ep01/07, downscaled - structure to copy, art stays with its series",
-      [("VARIED PANELS","Full-width establishing panel, then an offset detail panel, then a reaction panel. Heights and widths change with the beat.",GREEN),
-       ("DETAIL BEFORE DECISION","The pool rim / water detail carries the price of the choice before anyone acts.",TEAL),
-       ("SFX AT SOURCE","'stretch...' sits at the droplet being pulled, no balloon, short.",BLUE),
-       ("FACES LARGE","Speaking faces read at phone width; expressions carry the emotion, captions do not explain them.",LILAC),
-       ("CAUSE CHAIN","Refusal -> cost named -> sacrifice offered. Each panel forces the next.",CORAL)],
-      "Copy: panel variety, detail insert, SFX placement, face size. Do NOT copy: these characters, palette, or dialogue into another series.")
-def p12():
-    src=os.environ.get("BAD_SEGMENT","/home/hatch/workspace/squishy-folk/anime/jelly-inspired-cast/webtoon-final/ep01/10.webp")
-    thumb_plate(src,"12-bad-segment-annotated-own-work.png","12  Bad segment, annotated (own work)",
-      "Owner's Night Ledger ep01/10, downscaled - kept as a failure example, not a style",
-      [("FAIL 1: GUTTER PILLS","Every speech bubble is a rounded-rect pill floating in the white gutter. Banned shape, banned place.",RED),
-       ("FAIL 2: STABBING TAILS","Long thin tails cross panel borders and stab into heads/hair. Tails stop 50-60% short, inside the panel.",RED),
-       ("FAIL 3: TINY GROUP FACES","Five named characters in one wide panel with dialogue. Max 3 in close/medium; group wide = establishing, no dialogue.",RED),
-       ("FAIL 4: UNIFORM PANELS","Same full-width boxes, same framing rhythm. No detail-first or pause beat; reads as slides.",RED),
-       ("FIX","Lock dialogue first, reserve bubble_space inside panels, oval bubbles, crop to 2-3 big faces, vary type/gap per beat.",GREEN)],
-      "Copy: nothing visual. Use as the audit checklist: gutter pills? crossing tails? tiny speakers? uniform boxes? Any yes = FAIL.",arrows=(185,455,330,900))
+# 11 / 12 : see the v1.5.0 block at the end of this file
 # 13 -----------------------------------------------------------------
 def p13():
-    im,d=canvas(920,"13  Anti-'tagged AI image' test","A pretty image with no beat is not a panel. A panel proves five fields.")
+    im,d=canvas(960,"13  Anti-'tagged AI image' test","A pretty image with no beat is not a panel. A panel proves five fields.")
     box(d,[36,130,470,760],fill=(235,248,240),outline=GREEN,width=4); tag(d,60,152,"PLANNED PANEL",GREEN)
     fields=[("story_beat","She decides to confess."),("composition","Close single, envelope detail lower-left."),
             ("continuity_link","Same envelope as P04; rain still falling."),("bubble_space","Top-right inside panel, clear of face."),
@@ -465,7 +337,7 @@ def p13():
     d.ellipse([700,250,800,350],fill=AMBER,outline=LINE,width=3)
     d.polygon([(580,500),(720,360),(830,460),(914,400),(914,500)],fill=(120,175,130),outline=LINE,width=3)
     wrap(d,"Beautiful sunset. Who is here? What changed? What happens next because of it? No beat, no link, no bubble space, no camera job.",580,525,340,21)
-    wrap(d,"Validator: missing any of the five fields = FAIL, however pretty the art. Fix the plan, then generate once per planned panel.",36,735,928,23,True)
+    wrap(d,"Validator: missing any of the five fields = FAIL, however pretty the art. Fix the plan, then generate once per planned panel.",36,785,928,23,True)
     save(im,"13-anti-tagged-ai-image.png")
 # 14 -----------------------------------------------------------------
 def p14():
@@ -482,8 +354,14 @@ def p14():
     for i,c in enumerate(cols): person(d,590+i*44,330,95,c)
     wrap(d,"Wide establishing, NO dialogue.",554,340,386,18,True,MUT)
     d.rectangle([554,385,940,600],fill=PALE,outline=LINE,width=3)
-    person(d,650,600,200,BLUE); person(d,800,600,200,CORAL)
-    tail(d,700,455,655,462,.55); oval_bubble(d,[575,395,790,470],"Then we go.",20)
+    # v1.5.0: the DO panel is engine-lettered, so the bubble can never cover
+    # a face (the v1.4.1 hand-drawn bubble hid the blue character's head).
+    do={"canvas":{"w":772,"h":430},
+        "panels":[{"id":"G","x":0,"y":0,"w":772,"h":430,"beat":"G","bg":list(PALE),"ground":0.99}],
+        "faces":[F_("ava","G",[140,240,125,135]),F_("bo","G",[480,230,120,130],color=list(CORAL))],
+        "items":[{"kind":"bubble","panel":"G","order":1,"speaker":"ava","text":"Then we go."}]}
+    good=must_pass(engine(do),"plate 14 DO").resize((386,215),Image.LANCZOS)
+    im.paste(good,(554,385)); d.rectangle([554,385,940,600],outline=LINE,width=3)
     wrap(d,"Dialogue lands on 2 big faces. Crowd behind = silhouettes, no dialogue from tiny faces.",554,615,386,20)
     wrap(d,"Sample segment must include group staging so this is proven before batch, judged by a neutral auditor.",36,720,928,22,True)
     save(im,"14-group-staging-do-dont.png")
@@ -524,58 +402,509 @@ def p16():
     y=220
     for name,why,c in items:
         d.rectangle([70,y,190,y+86],fill=(255,255,255),outline=c,width=4)
-        slime(d,130,y+82,30,c) if "Milo" in name else wrap(d,"▦",105,y+18,60,34,True,c,align="center")
+        if "Milo" in name: slime(d,130,y+82,30,c)
+        else:   # a drawn "document" icon (v1.4.1 used a glyph the bundled font lacks)
+            d.rectangle([110,y+14,150,y+72],fill=(255,255,255),outline=c,width=3)
+            for k in range(3): d.line([(118,y+28+k*12),(142,y+28+k*12)],fill=c,width=3)
         wrap(d,name,215,y+8,360,23,True); wrap(d,why,215,y+42,360,20,color=MUT)
         y+=112
     box(d,[630,130,964,720],fill=(253,238,238),outline=RED,width=4); tag(d,654,152,"LEAVE OUT",RED)
     outs=["Sheets of characters\nnot in this panel","Every place plate\nin the world","Whole episode /\nseason dumps","Unlabelled images\n(no role named)"]
     y=220
     for o in outs:
-        d.text((665,y),"\u2717",font=F(30,True),fill=RED)
+        d.line([(668,y+6),(690,y+28)],fill=RED,width=5); d.line([(690,y+6),(668,y+28)],fill=RED,width=5)
         y=wrap(d,o,710,y+2,230,21)+34
     wrap(d,"Name the role of every supplied image at intake: editing target, identity reference, layout reference, or previous segment. Extra references dilute identity and drift the style.",36,760,928,22,True)
     save(im,"16-reference-selection-minimal.png")
 
 
-# 17-20 Nano direct visual reference (owner's own work) -----------------
-NANO_DIR="/home/hatch/workspace/squishy-folk/drama-serial/nano-series/storyboard/ep01-final/"
-def nano_plate(env,default,name,title,notes,footer):
-    src=os.environ.get(env,NANO_DIR+default)
-    thumb_plate(src,name,title,
-      "Owner's Nano Tech segment - VISUAL/STRUCTURE ONLY, not storyline",
-      notes,footer)
+
+
+# =====================================================================
+# v1.5.0 block: plates drawn with the skill's own lettering engine.
+# =====================================================================
+import copy, json
+
+SKIN=[246,206,170]; SKIN2=[214,160,120]
+WHO={"ava":{"body_color":[70,110,200],"skin":SKIN,"hair":[40,30,28]},
+     "bo":{"body_color":[200,80,70],"skin":SKIN2,"hair":[70,50,36]},
+     "kai":{"body_color":[70,150,110],"skin":SKIN,"hair":[30,30,60]}}
+
+
+def F_(who, panel, box, **kw):
+    # plates state a face for every figure; calm unless the plate sets one
+    kw.setdefault("expression", "calm")
+    return dict({"panel":panel,"who":who,"box":box},**WHO.get(who,{}),**kw)
+
+
+def engine(layout_dict, place=True):
+    """Place (optional), check and draw a layout with the engine.
+    Returns (RGB image, [Fail])."""
+    data = copy.deepcopy(layout_dict)
+    layout, fails = core.load_layout(data)
+    if fails:
+        raise SystemExit("plate layout broken: %s" % fails)
+    if place:
+        fails += core.place(layout)
+    else:
+        for it in layout["items"]:
+            core.measure(layout, it)
+            for k in ("cx","cy","rx","ry","x","y","tail"):
+                if k in it.get("_manual",{}):
+                    it[k]=it["_manual"][k]
+    fails += core.check(layout)
+    art = letter_cli.blocking_image(layout)
+    return core.draw(art, layout), fails
+
+
+def must_pass(img_fails, what):
+    img, fails = img_fails
+    if fails:
+        raise SystemExit("DO example for %s fails its own gate:\n%s"
+                         % (what, "\n".join(map(str, fails))))
+    return img
+
+
+def paste_scaled(im, src, x, y, w):
+    h = int(src.height * w / src.width)
+    im.paste(src.resize((w, h), Image.LANCZOS), (x, y))
+    return h
+
+
+def codes(fails):
+    seen=[]
+    for f in fails:
+        if f.code not in seen: seen.append(f.code)
+    return seen
+
+
+# 05 ------------------------------------------------------------------
+def p05():
+    cells=[("speech","ava","You came back.","Speech: white oval, short tail to the mouth."),
+           ("whisper","ava","Don't wake him.","Whisper: dashed oval, italic."),
+           ("shout","bo","RUN!","Shout: burst outline, bigger bold text."),
+           ("thought","ava","He lied to me.","Thought: cloud + three shrinking dots."),
+           ("device","phone","Battery low.","Device/system: angular or tinted box."),
+           ("speech","offpanel:right","It's me, Bo! Over here!","Off-panel voice: tail reaches the border; the line names who calls.")]
+    panels,faces,items=[],[],[]
+    for k,(reg,who,txt,_) in enumerate(cells):
+        col,row=k%2,k//2
+        x,y=10+col*395,10+row*420
+        pid="R%d"%(k+1)
+        panels.append({"id":pid,"x":x,"y":y,"w":385,"h":400,"beat":pid,
+                       "bg":[232,238,248],"ground":0.82,"ground_color":[200,190,170]})
+        if who=="phone":
+            faces.append({"panel":pid,"who":"phone","kind":"device",
+                          "box":[x+230,y+270,90,110],"mouth":[x+275,y+280]})
+        elif not who.startswith("offpanel"):
+            faces.append(F_(who,pid,[x+145,y+280,96,104],
+                            expression="shout" if reg=="shout" else
+                            ("sad" if reg=="thought" else "calm")))
+        else:
+            faces.append(F_("ava",pid,[x+60,y+270,96,104],look=-6,
+                            expression="calm"))
+        item={"kind":"bubble","panel":pid,"order":1,"speaker":who,
+              "register":reg,"text":txt}
+        if who.startswith("offpanel"):
+            item.update(voice="bo", voice_named_in_line=True)
+        items.append(item)
+    lay={"canvas":{"w":800,"h":1280},"panels":panels,"faces":faces,"items":items}
+    seg=must_pass(engine(lay),"plate 05")
+    im,d=canvas(2110,"05  Bubble registers (v1.5.0)",
+                "Every bubble sits INSIDE its own panel next to its speaker. Shape says how the line is said.")
+    paste_scaled(im,seg,36,120,928)
+    y=120+int(1280*928/800)+24
+    for k,(reg,who,txt,note) in enumerate(cells):
+        y=wrap(d,"%d. %s"%(k+1,note),36,y,928,23)+6
+    y+=10
+    rules=("Rules the engine enforces (scripts/letter.py check): bubble fully inside its panel, "
+           "14px clear of the border; never in the gutter, never straddling the edge; off every face; "
+           "nearer its speaker than anyone else; tail 28-60px (off-panel 48-60px), stops 12px short of the face, aims at the mouth; "
+           "max 3 bubbles per panel, 20 words and 2 sentences per bubble; text at least 34px at 800 "
+           "(16.6px on a 390px phone). Despair (black bubble) and urgent-thought (spike-rim cloud with dots) "
+           "need a series lock, because at phone width a spike rim can read as a shout.")
+    y=wrap(d,rules,36,y,928,21,True)
+    save(im,"05-bubble-system.png")
+
+
+# 06 ------------------------------------------------------------------
+def p06():
+    do={"canvas":{"w":800,"h":760},
+        "panels":[{"id":"D","x":10,"y":10,"w":780,"h":740,"beat":"D","bg":[232,238,248],"ground":0.85}],
+        "faces":[F_("ava","D",[130,330,160,175],expression="joy"),F_("bo","D",[500,420,150,165],expression="calm")],
+        "items":[{"kind":"bubble","panel":"D","order":1,"speaker":"ava","text":"You came back."},
+                 {"kind":"bubble","panel":"D","order":2,"speaker":"bo","text":"I promised."}]}
+    good=must_pass(engine(do),"plate 06 DO")
+    # DON'T: same scene, hand-placed the wrong way, then measured.
+    # Shifted down 80px on a taller canvas so the straddling bubble is drawn
+    # whole: it must read as "sits across the panel border", not as a crop.
+    bad=copy.deepcopy(do); S=80
+    bad["canvas"]["h"]+=S; bad["panels"][0]["y"]+=S
+    for f in bad["faces"]:
+        f["box"][1]+=S
+        if "mouth" in f: f["mouth"][1]+=S
+    lay,_=core.load_layout(copy.deepcopy(bad))
+    for it in lay["items"]: core.measure(lay,it)
+    a,b=lay["items"]
+    ay=10+S
+    a.update(cx=400,cy=ay,tail={"kind":"triangle","base":(400,ay+a["ry"]),"tip":(575,480+S),
+             "poly":[(388,ay+a["ry"]),(412,ay+a["ry"]),(575,480+S)]})
+    b.update(cx=260,cy=290+S,tail={"kind":"triangle","base":(260,290+S+b["ry"]),"tip":(205,420+S),
+             "poly":[(248,290+S+b["ry"]),(272,290+S+b["ry"]),(205,420+S)]})
+    fails=core.check(lay)
+    badimg=core.draw(letter_cli.blocking_image(lay),lay)
+    im,d=canvas(1040,"06  Tails: short, aimed, stopped short (v1.5.0)",
+                "Left passes scripts/letter.py check. Right: same scene done wrong, with the checker's codes.")
+    box(d,[30,120,490,650],fill=(235,248,240),outline=GREEN,width=4); tag(d,50,136,"DO",GREEN)
+    paste_scaled(im,good,45,185,430)
+    box(d,[510,120,970,650],fill=(253,238,238),outline=RED,width=4); tag(d,530,136,"DON'T",RED)
+    paste_scaled(im,badimg,525,182,430)
+    y=wrap(d,"Tail leaves the bubble middle, points at the mouth, ends about half way, never touches the face. Higher bubble reads first.",45,665,430,20)
+    y2=665
+    for c in codes(fails):
+        y2=wrap(d,"FAIL "+c,525,y2,430,20,True,color=RED)+2
+    wrap(d,"Who spoke must be answerable at a glance (H1). The checker follows the tail ray: the first face it meets must be the speaker's, and the bubble must sit nearer its speaker than anyone else.",36,max(y,y2)+24,928,21,True)
+    save(im,"06-tail-do-dont.png")
+
+
+# 07 ------------------------------------------------------------------
+def p07():
+    do={"canvas":{"w":800,"h":1120},
+        "panels":[{"id":"C1","x":60,"y":90,"w":680,"h":330,"beat":"C1","bg":[250,206,160],"ground":0.7},
+                  {"id":"C2","x":0,"y":500,"w":800,"h":300,"beat":"C2","bg":[200,214,232],"ground":0.75},
+                  {"id":"C3","x":160,"y":880,"w":480,"h":220,"beat":"C3","bg":[230,226,214]}],
+        "faces":[F_("ava","C2",[120,590,80,90]),F_("bo","C3",[500,960,70,80],expression="shock")],
+        "keep_clear":[{"panel":"C3","box":[230,1000,80,90],"what":"door","color":[140,100,70]}],
+        "items":[{"kind":"caption","panel":"C1","order":1,"beat":"C1","text":"Sundown, the last ferry."},
+                 {"kind":"caption","panel":"C2","order":1,"beat":"C2","style":"box-inside","text":"Three years later."},
+                 {"kind":"sfx","panel":"C3","order":1,"x":190,"y":905,"size":48,"text":"knock knock","source":"door"}]}
+    good=must_pass(engine(do),"plate 07 DO")
+    im,d=canvas(1460,"07  Narration and SFX (v1.5.0)",
+                "Narration hugs the panel it narrates and says time, place or what THIS beat shows. SFX sits by its source.")
+    paste_scaled(im,good,36,110,560)
+    notes=[("BOX CAPTION","Default. Inside a corner of its own panel, off every face and prop; beat = that panel's beat (CAPTION-BEAT, TEXT-ON-PROP).",GREEN),
+           ("BARE CAPTION","Only when the series locks it: hugs its own panel, 0-70px gap (CAPTION-UNANCHORED). Neutral readers took bare gutter text as floating between panels.",TEAL),
+           ("SFX","Names its source and sits within 80px of it, never over a face or another text (SFX-NO-SOURCE, SFX-FAR-FROM-SOURCE, TEXT-OVERLAP).",BLUE),
+           ("NEVER","Narration printed on a prop or book page (TEXT-ON-PROP); a spoken line used as a caption (DIALOGUE-AS-CAPTION); a caption floating half way between two panels.",RED)]
+    y=130
+    for head,body,col in notes:
+        tag(d,620,y,head,col); y+=46
+        y=wrap(d,body,620,y,350,20)+20
+    y=max(y,110+int(1120*560/800))+20
+    wrap(d,"Narration is a voice, not a label: one system per series, at most one caption per panel, never repeating what the picture already shows.",36,y,928,22,True)
+    save(im,"07-caption-sfx.png")
+
+
+# 08 ------------------------------------------------------------------
+def p08():
+    seg={"canvas":{"w":800,"h":1580},
+         "panels":[{"id":"P1","x":0,"y":110,"w":800,"h":640,"beat":"P1","bg":[250,206,160],"ground":0.75},
+                   {"id":"P2","x":120,"y":840,"w":560,"h":640,"beat":"P2","bg":[232,238,248],"ground":0.8}],
+         "faces":[F_("ava","P1",[160,480,140,150]),F_("bo","P1",[510,490,130,140]),
+                  F_("bo","P2",[330,1200,140,150],expression="shock")],
+         "items":[{"kind":"caption","panel":"P1","order":1,"beat":"P1","text":"The night the ferry stopped."},
+                  {"kind":"bubble","panel":"P1","order":2,"speaker":"ava","text":"You came back."},
+                  {"kind":"bubble","panel":"P1","order":3,"speaker":"bo","text":"I promised."},
+                  {"kind":"bubble","panel":"P2","order":1,"speaker":"bo","register":"shout","text":"The bell is gone!"}]}
+    img=must_pass(engine(seg),"plate 08")
+    im,d=canvas(1700,"08  Phone-width proof: 800 master vs real 390px",
+                "Judge lettering only at the size readers get. Right column is pixel-true 390px (no zoom).")
+    wrap(d,"800 master (shown 520 wide)",36,112,520,20,True)
+    paste_scaled(im,img,36,140,520)
+    wrap(d,"390px phone, actual size",590,112,390,20,True)
+    phone=img.resize((390,int(img.height*390/800)),Image.LANCZOS)
+    im.paste(phone,(590,140))
+    y=140+max(int(1500*520/800),phone.height)+20
+    for q in ["First-read test (references/audit-first-read.md): scroll once at 390px, no zoom, no re-read.",
+              "P1: who spoke first? (Ava) then? (Bo). Where? (the ferry dock at night). What changed? (Bo is back).",
+              "P2: who shouts? (Bo). What changed? (the bell is missing). Any miss, squint or re-read = FAIL.",
+              "Text floor: 34px at 800 = 16.6px at 390. Every bubble inside its panel; captions hug their panel."]:
+        y=wrap(d,q,36,y,928,21,q.startswith("First"))+6
+    save(im,"08-lettering-proof-phone-width.png")
+
+
+# 11 / 12 / 17-20: owner thumbnails re-used, notes redrawn ----------------
+def _thumb(name):
+    # Source crops live in thumbs/ (cut once from the owner's v1.4.1 plates),
+    # so re-running this script never crops an already-annotated plate.
+    src=os.path.join(HERE,"thumbs",name)
+    if not os.path.exists(src):
+        return None
+    return Image.open(src).convert("RGB")
+
+
+def thumb_plate(name,title,sub,notes,footer,arrows=()):
+    th=_thumb(name)
+    im,d=canvas(1500,title,sub)
+    if th is not None:
+        im.paste(th,(36,120))
+    else:
+        wrap(d,"Owner thumbnail not available in this checkout.",36,160,360,22,True)
+    y=140
+    for head,body,col in notes:
+        tag(d,440,y,head,col); y+=52
+        y=wrap(d,body,440,y,524,21)+22
+    for ay in arrows:
+        arrow(d,(432,ay),(402,ay),RED,5)
+    wrap(d,footer,440,y,524,20,True)
+    save(im,name)
+
+
+def p11():
+    thumb_plate("11-good-segment-own-work.png","11  Own work: keep the rhythm, fix the lettering",
+      "Owner's Nano segment ep01/07 thumbnail. v1.5.0 re-audit: structure good, lettering fails two gates",
+      [("KEEP: PANEL RHYTHM","Full-width establishing panel, offset detail panel, reaction panel; heights change with the beat.",GREEN),
+       ("KEEP: DETAIL BEFORE DECISION","The water detail carries the price of the choice before anyone acts.",TEAL),
+       ("KEEP: SFX AT SOURCE","'stretch...' sits at the droplet being pulled.",BLUE),
+       ("FIX: BUBBLE OUTSIDE PANEL","The second speech oval sits above its panel in the white gap: BUBBLE-OUTSIDE-PANEL.",RED),
+       ("FIX: FLOATING THOUGHT","The last thought is not inside any panel and has no tail: who thinks it?",RED),
+       ("CHECK: TEXT SIZE","Dialogue looks small in this thumbnail; measure the real file with scripts/letter.py check (floor 34px at 800).",AMBER)],
+      "Copy the rhythm, the detail insert and SFX placement. Letter with scripts/letter.py, never like this thumbnail.",
+      arrows=(640,1380))
+
+
+def p12():
+    thumb_plate("12-bad-segment-annotated-own-work.png","12  Bad segment, annotated (own work)",
+      "Owner's Night Ledger ep01/10 thumbnail - a failure example, never a style",
+      [("FAIL 1: GUTTER PILLS","Every bubble is a rounded pill floating in the white gutter: BUBBLE-OUTSIDE-PANEL.",RED),
+       ("FAIL 2: STABBING TAILS","Long thin tails cross borders and stab heads: TAIL-TOO-LONG, TAIL-STABS-FACE, TAIL-OUTSIDE-PANEL.",RED),
+       ("FAIL 3: TINY GROUP FACES","Five named characters in one wide dialogue panel: faces too small to read who speaks.",RED),
+       ("FAIL 4: UNIFORM PANELS","Same full-width boxes and framing; reads as slides.",RED),
+       ("FIX","Lock dialogue first, prompt an empty bubble zone inside each panel, 2-3 big faces, letter with scripts/letter.py place.",GREEN)],
+      "Use as the audit checklist. Any of these = FAIL.",arrows=(185,455,330,900))
+
+
+def _nano(name,title,notes,footer,sub="Owner's Nano Tech segment thumbnail - visual/structure reference, never story"):
+    thumb_plate(name,title,sub,notes,footer)
+
+
 def p17():
-    nano_plate("NANO_01","01.webp","17-nano-opening-caption-rhythm.png",
-      "17  Nano visual: opening caption + panel rhythm",
-      [("BARE DISPLAY CAPTION","Opening line sits as bare text in the white gutter. No box, no capsule. This is the nano-default caption.",GREEN),
-       ("PANEL RHYTHM","Offset sky/town strips, varied panel widths and heights, large white gutters. Rhythm varies with the beat.",TEAL),
-       ("SFX AT SOURCE","Small lowercase SFX beside the small character's feet, on the art, no box.",BLUE),
-       ("STRADDLE SPEECH","Speech oval straddles the panel top edge, two centred lines. Check the tail target yourself (H1) - form is the lesson, aim must still name the speaker.",CORAL)],
-      "Copy: bare gutter caption, offset strips, gutter rhythm, SFX at feet. Do NOT copy: characters, palette, dialogue, or story.")
+    _nano("17-nano-opening-caption-rhythm.png","17  Nano visual: opening caption + rhythm",
+      [("KEEP: DISPLAY CAPTION","Opening line as bare text hugging the first panel.",GREEN),
+       ("KEEP: PANEL RHYTHM","Offset strips, varied widths and gaps that change with the beat.",TEAL),
+       ("KEEP: SFX AT FEET","Small lowercase SFX beside its source.",BLUE),
+       ("DO NOT COPY: EDGE BUBBLE","The speech oval crosses the panel's top edge. v1.5.0 fails it: BUBBLE-OUTSIDE-PANEL. Put it inside.",RED)],
+      "Copy the rhythm and caption placement; letter every bubble inside its panel.")
+
+
 def p18():
-    nano_plate("NANO_07","07.webp","18-nano-speech-thought-registers.png",
-      "18  Nano visual: speech + urgent thought registers",
-      [("IN-PANEL SPEECH","Speech oval in the panel top with a short stubby tail stopping short of the speaker.",GREEN),
-       ("STRADDLE SPEECH","Second oval straddles the detail panel top edge; reading order stays top-to-bottom.",TEAL),
-       ("SFX AT SOURCE","'stretch...' beside the droplet being pulled, medium band, no box.",BLUE),
-       ("URGENT THOUGHT","Spike-rim oval alone in the gutter, italic, no tail. Shape alone reads panic-thought.",LILAC)],
-      "Copy: register shapes, stubby tails, gutter thought beat. Do NOT copy: characters, palette, dialogue, or story.")
+    _nano("18-nano-speech-thought-registers.png","18  Nano visual: speech + thought",
+      [("KEEP: IN-PANEL SPEECH","Speech oval inside the panel top with a short tail.",GREEN),
+       ("KEEP: SFX AT SOURCE","'stretch...' beside the droplet.",BLUE),
+       ("DO NOT COPY: EDGE OVAL","Second oval crosses the detail panel edge: BUBBLE-OUTSIDE-PANEL.",RED),
+       ("DO NOT COPY: GUTTER THOUGHT","Spike-rim thought floats in the white gap with no tail; readers cannot tell whose thought. Use a thought cloud inside the panel with dots to the thinker.",RED)],
+      "Copy in-panel speech and SFX; never the edge oval or the floating thought.",
+      sub="Same source segment as plate 11 (v1.4.1 shipped it twice); read here for registers only")
+
+
 def p19():
-    nano_plate("NANO_14","14.webp","19-nano-caption-soundfirst-quietthought.png",
-      "19  Nano visual: bare caption, sound-first, quiet thought",
-      [("BARE SERIF CAPTION","Two-line serif caption, left-aligned in the gutter above the panel, clearance from art. One alignment per series.",GREEN),
-       ("SOUND-FIRST SFX","Gutter SFX heard before the next panel shows its source. Suspense without a caption.",BLUE),
-       ("QUIET THOUGHT","Scalloped cloud below the panel with a small dotted link circle toward the head. Calm register, distinct from spike-rim.",LILAC)],
-      "Copy: bare caption placement, sound-first beat, scalloped cloud + dotted link. Do NOT copy: characters, palette, dialogue, or story.")
+    _nano("19-nano-caption-soundfirst-quietthought.png","19  Nano visual: caption, sound-first, thought",
+      [("KEEP: SERIF CAPTION","Two-line caption hugging the panel it narrates, one alignment per series.",GREEN),
+       ("CARE: SOUND FIRST","A sound heard before its source: only if the next panel shows the source at once.",AMBER),
+       ("DO NOT COPY: THOUGHT OUTSIDE","The cloud sits outside the panel; put it inside, dots toward the head.",RED)],
+      "Copy the caption placement; keep thoughts inside their panel.")
+
+
 def p20():
-    nano_plate("NANO_25","25.webp","20-nano-system-shout-dark.png",
-      "20  Nano visual: system voice, shout, dark panels",
-      [("BARE CAPTION","Short bare serif caption in the white gutter over dark panels. Gutter stays light, caption stays bare.",GREEN),
-       ("SYSTEM OVAL","Silver-grey flat tinted oval in the panel top, short tail. Fill separates system voice from speech white.",TEAL),
-       ("SHOUT + SFX","Jagged shout bubble; light SFX with outline on dark art beside its source.",CORAL),
-       ("RENDERING","Dark panel values held inside the same form; lettering geometry unchanged by palette.",BLUE)],
-      "Copy: system fill, jagged shout, light-on-dark SFX, bare caption on dark. Do NOT copy: characters, palette, dialogue, or story.")
+    _nano("20-nano-system-shout-dark.png","20  Nano visual: system voice, shout, dark panels",
+      [("KEEP: SYSTEM FILL","A tinted fill separates system voice from speech white.",TEAL),
+       ("KEEP: LIGHT SFX ON DARK","Outlined SFX beside its source on dark art.",CORAL),
+       ("KEEP: SAME GEOMETRY","Dark values, same lettering geometry.",BLUE),
+       ("CHECK","Measure each bubble with scripts/letter.py check before copying any placement.",AMBER)],
+      "Copy the fill logic and dark-page SFX; placement always comes from the engine.")
+
+
+# 22: owner fail screenshots + gate codes + engine PASS ----------------
+def p22():
+    src=os.path.join(HERE,"22-gutter-bubble-fails.png")
+    if not os.path.exists(src):
+        return
+    old=Image.open(src).convert("RGB")
+    top=old.crop((0,0,1000,4265)) if old.height>=4300 else old
+    # if already rebuilt, keep only the owner part
+    if old.height>5000:
+        top=old.crop((0,0,1000,4265))
+    seg={"canvas":{"w":800,"h":760},
+         "panels":[{"id":"A","x":0,"y":20,"w":800,"h":720,"beat":"A","bg":[236,230,220],"ground":0.8}],
+         "faces":[F_("ava","A",[140,390,160,170]),F_("bo","A",[510,410,150,160])],
+         "keep_clear":[{"panel":"A","box":[330,560,140,60],"what":"book","color":[230,220,190]}],
+         "items":[{"kind":"bubble","panel":"A","order":1,"speaker":"ava","text":"Again. Slower."},
+                  {"kind":"bubble","panel":"A","order":2,"speaker":"bo","text":"I didn't take that one."}]}
+    img=must_pass(engine(seg),"plate 22 PASS")
+    add=1150
+    im=Image.new("RGB",(1000,top.height+add),PAPER)
+    im.paste(top,(0,0))
+    d=ImageDraw.Draw(im)
+    y=top.height+10
+    d.rectangle([0,y,1000,y+70],fill=(20,70,40))
+    d.text((24,y+16),"v1.5.0: each FAIL above now fails a named gate",font=F(30,True),fill=(255,255,255))
+    y+=90
+    rows=["1 gutter bubble, giant tail -> BUBBLE-OUTSIDE-PANEL, TAIL-TOO-LONG, FAR-FROM-SPEAKER",
+          "2 black oval, antenna tail -> REGISTER-LOCK (despair only, locked), TAIL-OUTSIDE-PANEL",
+          "3 spiky burst in gutter -> BUBBLE-OUTSIDE-PANEL; shout burst only inside its panel",
+          "4 bubble far from speaker -> FAR-FROM-SPEAKER, CLOSER-TO-WRONG-FACE",
+          "5 clipped / overlapping / white blob -> BUBBLE-OUTSIDE-PANEL, BUBBLE-OVERLAP; art_check baked",
+          "6 spear tail stabbing cheek -> TAIL-STABS-FACE, TAIL-TOO-LONG",
+          "7 narration on a book page -> TEXT-ON-PROP (caption system only)",
+          "8 detached floating tail -> DETACHED-TAIL, TAIL-WRONG-SPEAKER"]
+    for r in rows:
+        y=wrap(d,r,30,y,940,21)+4
+    y+=10
+    d.rectangle([0,y,1000,y+50],fill=(20,70,40))
+    d.text((24,y+10),"PASS: the same situation lettered by scripts/letter.py",font=F(24,True),fill=(255,255,255))
+    y+=60
+    paste_scaled(im,img,100,y,800)
+    save(im,"22-gutter-bubble-fails.png")
+
+
+# 23 story pull ---------------------------------------------------------
+def p23():
+    im,d=canvas(1500,"23  Story pull: hook, want, stakes, payoff, earned cliffhanger",
+                "Tension rises and releases in waves. Every wave is caused by the last. Never confuse to create suspense.")
+    # tension curve
+    x0,y0,x1,y1=60,160,940,620
+    d.rectangle([x0,y0,x1,y1],outline=LINE,width=2,fill=(255,255,255))
+    pts=[(0,.35),(.08,.6),(.15,.4),(.25,.62),(.31,.48),(.41,.74),(.55,.5),(.68,.82),(.75,.66),(.9,.95),(1,.9)]
+    P=[(x0+p*(x1-x0),y1-v*(y1-y0)) for p,v in pts]
+    d.line(P,fill=CORAL,width=6)
+    labels=[(0.08,"HOOK\npanels 1-3"),(0.25,"WANT\n+ price"),(0.41,"STAKES\nrise"),(0.55,"payoff /\nreversal"),(0.68,"crisis"),(0.9,"CLIFF-\nHANGER")]
+    for p,t in labels:
+        x=x0+p*(x1-x0)
+        d.line([(x,y0),(x,y1)],fill=(225,228,236),width=2)
+        for i,ln in enumerate(t.split("\n")):
+            d.text((x,y1+14+i*24),ln,font=F(19,True),fill=INK,anchor="ma")
+    d.text((x0+8,y0+8),"tension",font=F(18,True),fill=MUT)
+    y=y1+80
+    rules=[("HOOK BY PANEL 3","A question the reader wants answered: who, what is wrong, or what is at risk. Orientation first, mystery second.",GREEN),
+           ("WANT THE READER FEELS","Name what the lead wants and what it costs by the first third of the episode.",TEAL),
+           ("PAYOFF EVERY FEW PANELS","Every 3-6 panels something lands: a reveal, a laugh, a choice, a reversal. Release keeps the tension readable.",BLUE),
+           ("OPEN LOOPS, FAIRLY","Open at most 2-3 questions at once; close one before opening the next; every setup in the thread ledger pays off.",LILAC),
+           ("EARNED CLIFFHANGER","The last panel follows from established facts and raises the stakes of a choice. Never fake danger, never withhold who/where.",CORAL),
+           ("WHEN IT HARMS","Cliffhangers that depend on confusion, fake reveals or a swapped character damage trust more than a soft ending (research notes 3.8-3.11).",RED)]
+    for head,body,col in rules:
+        tag(d,36,y,head,col)
+        y=wrap(d,body,330,y+4,630,20)+16
+    save(im,"23-story-pull-rhythm.png")
+
+
+# 24 image prompting anatomy -------------------------------------------
+def p24():
+    lay={"canvas":{"w":800,"h":900},
+         "panels":[{"id":"P","x":0,"y":20,"w":800,"h":860,"beat":"P","bg":[232,238,248],"ground":0.78}],
+         "faces":[F_("ava","P",[190,470,130,140]),F_("bo","P",[500,490,120,130])],
+         "keep_clear":[{"panel":"P","box":[360,690,90,70],"what":"letter","color":[250,245,220]}],
+         "items":[{"kind":"bubble","panel":"P","order":1,"speaker":"ava","text":"You kept my letter?"},
+                  {"kind":"bubble","panel":"P","order":2,"speaker":"bo","text":"Every one of them."}]}
+    layout,_=core.load_layout(copy.deepcopy(lay)); core.place(layout)
+    guide=letter_cli.blocking_image(layout)
+    gd=ImageDraw.Draw(guide)
+    for it in layout["items"]:
+        if "cx" in it:
+            r=[it["cx"]-it["rx"],it["cy"]-it["ry"],it["cx"]+it["rx"],it["cy"]+it["ry"]]
+            for k in range(int(r[0]),int(r[2]),16):
+                gd.line([(k,r[1]),(k+40,r[3])],fill=(120,140,170),width=2)
+            gd.rectangle(r,outline=(60,90,150),width=3)
+    im,d=canvas(1460,"24  Image prompt anatomy (text-free art)",
+                "Layout first, art second, letters last. The image model never draws text or bubbles.")
+    paste_scaled(im,guide,36,120,420)
+    block=("[STYLE LOCK] copy verbatim from series-lock.md\n"
+           "[CHARACTERS] identity blocks verbatim for the 2 in frame; attach their sheets\n"
+           "[PLACE] place block verbatim; attach the one view shown\n"
+           "[SHOT] medium two-shot, eye level, one action: Bo hands Ava a letter\n"
+           "[LAYOUT] match the attached blocking guide: Ava left, Bo right, faces where the guide puts them\n"
+           "[EMPTY ZONES] keep the hatched upper area plain background, no objects, no faces\n"
+           "[NO TEXT] no words, letters, numbers, signs, logos, speech bubbles, captions or sound effects\n"
+           "[CHECK] same faces, hair, outfit, height as the sheets; 5 fingers; eyelines meet")
+    y=130
+    for ln in block.split("\n"):
+        y=wrap(d,ln,480,y,490,19)+8
+    y=max(y,120+int(900*420/800))+20
+    steps=["1  scripts/prompt_builder.py writes this block per panel from the plan; do not hand-write it.",
+           "2  Sample first: generate ONE panel, run scripts/art_check.py baked + a visual check, then batch.",
+           "3  Reject and regenerate (never paint over) any panel with text, a bubble, extra fingers, identity drift or faces in the empty zone.",
+           "4  Letter with scripts/letter.py place + render; keep the text-free master for art_check.py diff."]
+    for s_ in steps:
+        y=wrap(d,s_,36,y,928,21)+6
+    save(im,"24-image-prompt-anatomy.png")
+
+
+# 25 first-read audit ---------------------------------------------------
+def p25():
+    seg={"canvas":{"w":800,"h":1520},
+         "panels":[{"id":"P1","x":0,"y":100,"w":800,"h":660,"beat":"P1","bg":[250,206,160],"ground":0.75},
+                   {"id":"P2","x":100,"y":840,"w":600,"h":640,"beat":"P2","bg":[214,232,204],"ground":0.8}],
+         "faces":[F_("kai","P1",[140,470,150,160]),F_("ava","P1",[510,480,150,160]),
+                  F_("ava","P2",[320,1120,150,160],expression="sad")],
+         "items":[{"kind":"caption","panel":"P1","order":1,"beat":"P1","text":"The morning of the exam."},
+                  {"kind":"bubble","panel":"P1","order":2,"speaker":"kai","text":"You forgot your pass."},
+                  {"kind":"bubble","panel":"P1","order":3,"speaker":"ava","text":"No. I left it on purpose."},
+                  {"kind":"bubble","panel":"P2","order":1,"speaker":"ava","register":"thought","text":"If I fail, they let me go."}]}
+    img=must_pass(engine(seg),"plate 25")
+    im,d=canvas(1440,"25  First-read audit at phone width",
+                "A neutral auditor (not the generator) scrolls the 390px proof ONCE and answers. Any miss = FAIL.")
+    phone=img.resize((390,int(img.height*390/800)),Image.LANCZOS)
+    im.paste(phone,(36,120))
+    y=130
+    qa=[("P1 who spoke first?","Kai (tail names him; bubble on his side)"),
+        ("P1 who answered?","Ava"),("P1 where / when?","home, exam morning (caption)"),
+        ("P1 what changed?","Ava skips the exam on purpose"),
+        ("P2 whose thought?","Ava (dots lead to her head)"),
+        ("P2 why does it matter?","she wants out: the want + the price"),
+        ("Age 10 retell?","'She didn't want to take the test so they would let her leave.'")]
+    for q,a in qa:
+        y=wrap(d,q,460,y,500,21,True)
+        y=wrap(d,a,480,y,480,20,color=MUT)+10
+    y=max(y,120+phone.height)+20
+    wrap(d,"Record the answers in webtoon/blind-audit.md under 'First-read table' (template: templates/first-read-audit.md). "
+           "Re-reading, zooming, guessing a speaker or a place, or an age-10 retell that misses the want = FAIL for that segment.",36,y,928,21,True)
+    save(im,"25-first-read-audit.png")
+
+
+# 21 Bangla, engine-lettered (v1.4.1 plate had a detached tail, a
+# faceless figure and an SFX with no visible source) ----------------
+def p21():
+    seg={"canvas":{"w":800,"h":760},"lang":"bn",
+         "panels":[{"id":"B1","x":0,"y":110,"w":800,"h":620,"beat":"B1","bg":[250,214,165],"ground":0.8}],
+         "faces":[F_("ava","B1",[300,400,130,140])],
+         "keep_clear":[{"panel":"B1","box":[560,160,200,230],"what":"rainy window","color":[120,150,190]}],
+         "items":[{"kind":"caption","panel":"B1","order":1,"beat":"B1","text":"রাত ৩টা। ঢাকা।"},
+                  {"kind":"sfx","panel":"B1","order":2,"x":600,"y":200,"size":56,"text":"ঝমঝম","source":"rainy window"},
+                  {"kind":"bubble","panel":"B1","order":3,"speaker":"ava","text":"বৃষ্টি নামলেই ফেরি ছাড়বে।"}]}
+    lay,_=core.load_layout(copy.deepcopy(seg)); core.place(lay)
+    art=letter_cli.blocking_image(lay); ad=ImageDraw.Draw(art)
+    for k in range(9):       # the rain the SFX names, drawn in the window
+        x=575+k*21; ad.line([(x,175),(x-14,375)],fill=(225,235,250),width=3)
+    fails=core.check(lay)
+    if fails: raise SystemExit("plate 21 DO fails its own gate:\n"+"\n".join(map(str,fails)))
+    good=core.draw(art,lay)
+    im,d=canvas(1400,"21  Bangla lettering (v1.5.0, engine-lettered)",
+                "Hind Siliguri dialogue, Noto Sans Bengali captions, Baloo Da 2 SFX - all bundled OFL, shaped with raqm.")
+    paste_scaled(im,good,36,110,560)
+    notes=[("FLOOR","Bangla text 36px+ at 800 (SFX 44px+); the checker fails smaller (TEXT-TOO-SMALL).",GREEN),
+           ("SHAPING","Needs Pillow with raqm; without it letter.py STOPs instead of breaking conjuncts.",TEAL),
+           ("SFX SOURCE","The rain sound sits beside the window rain it names, never over a face.",BLUE),
+           ("NATIVE","Native Bangla script for story text; no Roman Banglish main text.",AMBER)]
+    y=130
+    for head,body,col in notes:
+        tag(d,620,y,head,col); y+=46
+        y=wrap(d,body,620,y,350,20)+20
+    y=max(y,110+int(760*560/800))+24
+    bn=core.font("caption",34,"bn")
+    d.text((36,y),"যুক্তাক্ষর পরীক্ষা: ক্ষত্রিয় স্ত্রী স্বপ্ন কৃষ্ণ",font=bn,fill=INK); y+=70
+    wrap(d,"Conjunct proof line: if any of these four words shows a broken or detached mark at 390px, the font or shaping is wrong. Fix before lettering a Bangla episode (references/bangla-lettering.md).",36,y,928,21,True)
+    save(im,"21-bangla-lettering.png")
+
+ALL=[p01,p02,p03,p04,p05,p06,p07,p08,p09,p10,p11,p12,p13,p14,p15,p16,
+     p17,p18,p19,p20,p21,p22,p23,p24,p25]
 
 if __name__=="__main__":
-    for fn in (p01,p02,p03,p04,p05,p06,p07,p08,p09,p10,p11,p12,p13,p14,p15,p16,p17,p18,p19,p20):
+    args=sys.argv[1:]
+    if "--out" in args:
+        OUT=os.path.abspath(args[args.index("--out")+1]); os.makedirs(OUT,exist_ok=True)
+    only=None
+    if "--only" in args:
+        only={x.zfill(2) for x in args[args.index("--only")+1].split(",")}
+    for fn in ALL:
+        if only and fn.__name__[1:] not in only:
+            continue
         fn()

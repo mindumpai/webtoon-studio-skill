@@ -392,11 +392,10 @@
      "camera_purpose": "delay the speaker reveal",
      "face_px_at_800": 0,
      "caption": {
-      "text": "\"Then something knocks back.\"",
-      "kind": "off-camera",
+      "text": "Then something knocked back.",
+      "kind": "narration",
       "shape": "bare",
       "placement": "gutter-above",
-      "speaker": "Bram",
       "words": 4,
       "w": 460,
       "reading_order": 1,

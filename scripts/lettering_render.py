@@ -73,6 +73,25 @@ def load_plan(path):
                 return None, ("STOP: item %r needs numeric %s "
                               "(position and size at canvas width)."
                               % (item.get("text"), field))
+    # v1.5.0: no default panel. Without its own panel rectangle a
+    # bubble in the gutter between two panels looked "inside" the
+    # whole canvas and passed (bypass B01).
+    if not isinstance(data.get("panel"), dict) and not isinstance(
+            data.get("panels"), list):
+        return None, ("STOP: the plan needs the panel rectangle "
+                      "(panel: {x, y, w, h}) or a panels list; lettering "
+                      "is checked against its own panel, never the "
+                      "whole canvas. Prefer scripts/letter.py place, "
+                      "which measures faces and tails too.")
+    if isinstance(data.get("panels"), list):
+        named = {p.get("id"): p for p in data["panels"]
+                 if isinstance(p, dict)}
+        for item in data["items"]:
+            if item.get("kind") == "caption":
+                continue
+            if item.get("panel") not in named:
+                return None, ("STOP: item %r must name its panel id "
+                              "from panels." % item.get("text"))
     canvas = data.get("canvas") or {}
     data["canvas"] = {"w": canvas.get("w", 800),
                       "h": canvas.get("h", 1200)}
@@ -84,6 +103,11 @@ def load_plan(path):
     # at the locked font size must fit inside the item box with
     # padding, or the lettering would spill over the bubble edge.
     size = data["font"]["size"]
+    if not isinstance(size, (int, float)) or size < 34:
+        return None, ("STOP: TEXT-TOO-SMALL: font size %r at 800 is "
+                      "under the 34px floor (about 16.6px on a 390px "
+                      "phone); raise it and split long lines instead of "
+                      "shrinking." % (size,))
     for item in data["items"]:
         inner_w = item["w"] - 80
         if inner_w <= 0:
@@ -110,15 +134,15 @@ def load_plan(path):
     # short stubby tail only, no black-fill / spiky bubble
     # without an explicit series lock. Bare narration caption
     # is the only gutter text allowed.
-    panel = data.get("panel") or {"x": 0, "y": 0,
-                                   "w": data["canvas"]["w"],
-                                   "h": data["canvas"]["h"]}
+    panels_by_id = {p.get("id"): p for p in data.get("panels") or []
+                    if isinstance(p, dict)}
     locks = set(data.get("register_locks") or [])
     shape_lock = {"black-fuzzy": "despair", "jagged": "shout",
                   "spike-rim": "urgent-thought"}
     for item in data["items"]:
         if item["kind"] == "caption" and item["shape"] == "bare":
             continue
+        panel = panels_by_id.get(item.get("panel")) or data.get("panel")
         ix = max(0, min(item["x"] + item["w"],
                         panel["x"] + panel["w"])
                - max(item["x"], panel["x"]))

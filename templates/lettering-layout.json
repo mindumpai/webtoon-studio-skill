@@ -1,0 +1,107 @@
+{
+ "_note": "One file per segment: lettering/NN.layout.json. Panels are rectangles on the 800px-wide segment canvas. Mark EVERY visible face (speaking or not) with its box [x,y,w,h] and its expression (neutral, joy, anger, grief, shock, fear); optional mouth [x,y]. A speaking face must be 90px+ wide. keep_clear = props or action the letters must not cover; give each a plain 'what' whose last word names the object (bell, rope, post, bottle, lamp, boat, radio, screen, door, window, hand) so the blocking guide draws it. Optional panel fields: beat_text (one line, printed by letter.py first-read); establishing: true (a real place-setting shot, exempt from the subject-size gate); gap_intent (breath, contemplation, pause, scene, reveal) or gap_reason for a gap over 240px; crosses_line: true when the camera deliberately swaps sides; narration_only: true for a strip with no art (use rarely). Optional face fields: age: old (grey hair, bun), hair_style (short, long, bun), body_color/skin/hair as [r,g,b] (otherwise each name gets its own stable colours), kind: device (a speaking radio or console, drawn and prompted as an object), name_on_page (the name as written in the script), motion (left/right speed lines), floor_y. Item fields: SFX needs source (a face who or keep_clear what in the same panel); an off-panel bubble needs voice, and that character appears in the next panel. Run: python3 scripts/letter.py place lettering/NN.layout.json --out lettering/NN.placed.json",
+ "canvas": {
+  "w": 800,
+  "h": 1480
+ },
+ "lang": "en",
+ "panels": [
+  {
+   "id": "P01",
+   "x": 0,
+   "y": 110,
+   "w": 800,
+   "h": 640,
+   "beat": "P01",
+   "beat_text": "Ava and Bo meet on the dock at dusk"
+  },
+  {
+   "id": "P02",
+   "x": 120,
+   "y": 840,
+   "w": 560,
+   "h": 600,
+   "beat": "P02",
+   "beat_text": "Bo sees the bell is gone"
+  }
+ ],
+ "faces": [
+  {
+   "panel": "P01",
+   "who": "ava",
+   "box": [
+    140,
+    470,
+    150,
+    160
+   ],
+   "expression": "joy"
+  },
+  {
+   "panel": "P01",
+   "who": "bo",
+   "box": [
+    510,
+    480,
+    150,
+    160
+   ],
+   "expression": "neutral"
+  },
+  {
+   "panel": "P02",
+   "who": "bo",
+   "box": [
+    330,
+    1220,
+    140,
+    150
+   ],
+   "expression": "shock"
+  }
+ ],
+ "keep_clear": [
+  {
+   "panel": "P02",
+   "box": [
+    160,
+    1300,
+    120,
+    110
+   ],
+   "what": "the empty bell hook"
+  }
+ ],
+ "register_locks": [],
+ "items": [
+  {
+   "kind": "caption",
+   "panel": "P01",
+   "order": 1,
+   "beat": "P01",
+   "text": "Last ferry of the season."
+  },
+  {
+   "kind": "bubble",
+   "panel": "P01",
+   "order": 2,
+   "speaker": "ava",
+   "text": "You came back, Bo."
+  },
+  {
+   "kind": "bubble",
+   "panel": "P01",
+   "order": 3,
+   "speaker": "bo",
+   "text": "I promised I would, Ava."
+  },
+  {
+   "kind": "bubble",
+   "panel": "P02",
+   "order": 1,
+   "speaker": "bo",
+   "register": "shout",
+   "text": "The bell is gone!"
+  }
+ ]
+}

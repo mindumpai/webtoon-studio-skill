@@ -29,7 +29,7 @@ LOCK version plus regenerate plus sample re-pass.
 - Lettering lock: nano-default preset (DEFAULT, geometry fixed);
   text-free-post default / integrated only with sample exact-text
   proof; named dialogue + caption fonts, fallbacks, licences
-  checked; LOCK colours; caption mode bare-gutter (capsule only
+  checked; LOCK colours; caption mode box-inside (bare-gutter or capsule only if chosen;
   on a dark/full-bleed page)
 - Canvas and segment size: 800 wide x TODO
 - Episode length class + ceiling: indie 20-40 / serial 40-60 /

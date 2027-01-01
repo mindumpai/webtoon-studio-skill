@@ -4,17 +4,17 @@
  "segments": [
   {
    "beat": "TODO hook: conflict image, want and price",
-   "file": "webtoon/01.webp",
+   "file": "webtoon/01.png",
    "panels": 4
   },
   {
    "beat": "TODO midpoint reversal",
-   "file": "webtoon/02.webp",
+   "file": "webtoon/02.png",
    "panels": 4
   },
   {
    "beat": "TODO cliffhanger or closing callback",
-   "file": "webtoon/03.webp",
+   "file": "webtoon/03.png",
    "panels": 4
   }
  ],

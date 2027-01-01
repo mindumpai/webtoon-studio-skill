@@ -23,6 +23,8 @@ from validate import validate_series  # noqa: E402
 
 GOOD = REPO / "examples/dry-test-fresh-profile/segment-plan-good.json"
 REF = REPO / "examples/reference-episode"
+sys.path.insert(0, str(REPO / "tests"))
+from fixtures.published import make_published  # noqa: E402
 
 
 def panels(plan):
@@ -134,7 +136,9 @@ class _RefCopy(unittest.TestCase):
         self.addCleanup(shutil.rmtree, tmp)
         dst = tmp / "episode"
         shutil.copytree(REF, dst)
-        return dst
+        # v1.5.0: the shipped example is honestly story-locked; the
+        # publish-gate tests run on a labelled published fixture copy
+        return make_published(dst)
 
     def fails(self, dst):
         return "\n".join(validate_series(dst).failures)
@@ -142,17 +146,30 @@ class _RefCopy(unittest.TestCase):
 
 class ReferenceEpisode(_RefCopy):
     def test_reference_episode_passes_non_demo(self):
+        """The shipped example passes at the status its evidence
+        supports, and claims no audit or approval nobody gave."""
         result = validate_series(REF)
         self.assertEqual(result.failures, [], result.report())
         meta = json.loads((REF / "metadata.json").read_text())
-        self.assertEqual(meta["publish_status"], "published")
-        self.assertEqual(meta["status"], "published")
+        self.assertEqual(meta["status"], "story-locked")
+        self.assertEqual(meta["publish_status"], "unpublished")
+        self.assertTrue(meta["audit_status"].startswith("not audited"))
+        for key in ("owner_approver", "owner_approved_by", "sample_gate"):
+            self.assertNotIn(key, meta)
         self.assertIs(meta["video_planned"], False)
         self.assertNotIn("structure_demo", meta)
         self.assertTrue((REF / "asset-manifest.json").is_file())
         for name in ("phone", "tablet", "desktop"):
             self.assertTrue((REF / "proofs" / (name + ".png"))
                             .is_file())
+
+    def test_published_fixture_passes(self):
+        dst = self.copy_ref()
+        result = validate_series(dst)
+        self.assertEqual(result.failures, [], result.report())
+        meta = json.loads((dst / "metadata.json").read_text())
+        self.assertEqual(meta["status"], "published")
+        self.assertIn("TEST FIXTURE", meta["_fixture"])
 
     def test_story_files_deletion_fails(self):
         for rel in ("intake.md", "world/story-bible.md"):
@@ -177,7 +194,8 @@ class ReferenceEpisode(_RefCopy):
         dst = self.copy_ref()
         audit = dst / "webtoon/blind-audit.md"
         audit.write_text(audit.read_text().replace(
-            "Auditor ID: auditor-sam", "Auditor ID: generator-rin"))
+            "Auditor ID: test-auditor-fixture",
+            "Auditor ID: test-generator-fixture"))
         self.assertIn("auditor", self.fails(dst).lower())
 
     def test_render_proof_magic_and_size(self):
@@ -244,7 +262,7 @@ class DocsAndPlates(unittest.TestCase):
             self.assertTrue(path.is_file(), name)
             self.assertLess(path.stat().st_size, 600 * 1024, name)
         readme = (folder / "README.md").read_text()
-        self.assertIn("Twenty-two plates", readme)
+        self.assertIn("Twenty-five plates", readme)  # v1.5.0: 01-25
         self.assertIn("visual/structure only", readme)
 
     def test_skill_one_pipeline_and_nano_label(self):

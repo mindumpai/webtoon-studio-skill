@@ -645,13 +645,13 @@ class FreshProfile(_Plan):
 
     def test_version_130_and_base_reconcile_note(self):
         self.assertEqual((REPO / "VERSION").read_text().strip(),
-                         "1.4.1")
+                         "1.5.0")  # bumped in v1.5.0
         changelog = (REPO / "CHANGELOG.md").read_text()
         self.assertIn("## [1.3.0]", changelog)
         self.assertNotIn("Version-collision flag", changelog)
         self.assertIn("reconciled/rebased onto that merged main",
                       changelog)
-        self.assertIn("version: 1.4.1",
+        self.assertIn("version: 1.5.0",
                       (REPO / "SKILL.md").read_text())
 
 
@@ -720,7 +720,9 @@ class GoodPlansStillPass(unittest.TestCase):
         path = (REPO / "examples" / "dry-test-fresh-profile"
                 / "segment-plan-stiff-bad.json")
         fails = "\n".join(validate_series(path).failures)
-        for word in ("uniform", "same shot", "bubble"):
+        # v1.5.0: "bubble" dropped - the bubble-shape quota was removed
+        # on purpose (finding F-D7); stiffness still fails by name.
+        for word in ("uniform", "same shot"):
             self.assertIn(word, fails)
 
     def test_series_lock_template_and_scaffold(self):

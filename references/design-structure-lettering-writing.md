@@ -283,8 +283,10 @@ dark outline on dark art, optional action tint from the LOCK
 palette. **One SFX per sound source, max 2 per panel**, each
 with its own visible source named in the plan (`source`,
 `size_band`, `size_px`, `placement: in-panel-at-source` or
-`gutter-before` with `source_next_panel: true` for sound-first
-SFX alone in the gutter, source in the next panel). No SFX
+`gutter-before` with `source_next_panel: true` for a sound-first
+SFX: it goes in its own declared narration-only strip (a panel
+with `narration_only: true` in the lettering layout), and the very
+next panel shows the source). No SFX
 without a source; silence is a deliberate beat, not a missing
 SFX. SFX text is at most 4 words (`sfx.text` cap,
 validator-enforced): SFX is a sound, not narration in
