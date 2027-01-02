@@ -552,5 +552,202 @@
   "tools": [
    "scripts/bundle_check.py"
   ]
+ },
+ "references/audit-first-read.md": {
+  "tools": [
+   "scripts/letter.py",
+   "scripts/validate.py"
+  ],
+  "images": [
+   "references/images/25-first-read-audit.png",
+   "references/images/08-lettering-proof-phone-width.png"
+  ],
+  "templates": [
+   "templates/first-read-audit.md",
+   "templates/blind-audit.md"
+  ],
+  "examples": [
+   "examples/reference-episode/proofs/phone.png",
+   "examples/reference-episode/webtoon/blind-audit.md"
+  ],
+  "tests": [
+   "tests/test_v150_staging_gates.py",
+   "tests/test_v150_engine_tools.py"
+  ]
+ },
+ "references/failure-gate-map.md": {
+  "tools": [
+   "scripts/lettering_core.py",
+   "scripts/validate.py"
+  ],
+  "images": [
+   "references/images/22-gutter-bubble-fails.png",
+   "references/images/12-bad-segment-annotated-own-work.png"
+  ],
+  "templates": [
+   "templates/lettering-layout.json"
+  ],
+  "examples": [
+   "examples/reference-episode/lettering/01.layout.json"
+  ],
+  "tests": [
+   "tests/test_v150_bypasses.py",
+   "tests/test_v151_issue14.py"
+  ]
+ },
+ "references/field-values.md": {
+  "tools": [
+   "scripts/field_values.py"
+  ],
+  "images": [
+   "references/images/05-bubble-system.png"
+  ],
+  "templates": [
+   "templates/segment-plan.json",
+   "templates/lettering-layout.json",
+   "templates/controls.json"
+  ],
+  "examples": [
+   "examples/dry-test-fresh-profile/segment-plan-good.json"
+  ],
+  "tests": [
+   "tests/test_v151_issue14.py"
+  ]
+ },
+ "references/font-library.md": {
+  "tools": [
+   "scripts/lettering_core.py",
+   "scripts/controls.py"
+  ],
+  "images": [
+   "references/images/27-font-library.png",
+   "references/images/26-professional-lettering.png"
+  ],
+  "templates": [
+   "templates/lettering-layout.json",
+   "templates/controls.json"
+  ],
+  "examples": [
+   "examples/reference-episode/lettering/01.layout.json"
+  ],
+  "tests": [
+   "tests/test_v151_issue14.py",
+   "tests/test_v151_typography.py"
+  ]
+ },
+ "references/image-prompting.md": {
+  "tools": [
+   "scripts/prompt_builder.py",
+   "scripts/art_check.py"
+  ],
+  "images": [
+   "references/images/24-image-prompt-anatomy.png",
+   "references/images/16-reference-selection-minimal.png"
+  ],
+  "templates": [
+   "templates/prompt-plan.json"
+  ],
+  "examples": [
+   "examples/reference-episode/art/01.textfree.png"
+  ],
+  "tests": [
+   "tests/test_v150_engine_tools.py",
+   "tests/test_v151_issue14.py"
+  ]
+ },
+ "references/lettering-law.md": {
+  "tools": [
+   "scripts/letter.py",
+   "scripts/lettering_core.py"
+  ],
+  "images": [
+   "references/images/05-bubble-system.png",
+   "references/images/06-tail-do-dont.png",
+   "references/images/26-professional-lettering.png",
+   "references/images/28-gutter-balloons-sfx.png"
+  ],
+  "templates": [
+   "templates/lettering-layout.json"
+  ],
+  "examples": [
+   "examples/reference-episode/lettering/01.placed.json",
+   "examples/reference-episode/webtoon/01.png"
+  ],
+  "tests": [
+   "tests/test_v150_engine_tools.py",
+   "tests/test_v151_issue14.py",
+   "tests/test_v151_typography.py"
+  ]
+ },
+ "references/real-webtoon-typography.md": {
+  "tools": [
+   "scripts/re_extract.py"
+  ],
+  "images": [
+   "references/images/26-professional-lettering.png"
+  ],
+  "templates": [
+   "templates/re-extraction.json"
+  ],
+  "examples": [
+   "references/real-webtoon-studies/lore-olympus-ep01/extraction.json"
+  ],
+  "tests": [
+   "tests/test_v151_typography.py"
+  ]
+ },
+ "references/research-sources-2027.md": {
+  "tools": [
+   "scripts/story_check.py"
+  ],
+  "images": [
+   "references/images/23-story-pull-rhythm.png"
+  ],
+  "templates": [
+   "templates/story-bible.md"
+  ],
+  "examples": [
+   "examples/dry-test-fresh-profile/segment-plan-good.json"
+  ],
+  "tests": [
+   "tests/test_v150_bypasses.py"
+  ]
+ },
+ "references/story-methods.md": {
+  "tools": [
+   "scripts/story_options.py"
+  ],
+  "images": [
+   "references/images/01-story-five-stage.png"
+  ],
+  "templates": [
+   "templates/story-options.json"
+  ],
+  "examples": [
+   "examples/dry-test-fresh-profile/segment-plan-good.json"
+  ],
+  "tests": [
+   "tests/test_v150_engine_tools.py"
+  ]
+ },
+ "references/story-pull.md": {
+  "tools": [
+   "scripts/story_check.py"
+  ],
+  "images": [
+   "references/images/23-story-pull-rhythm.png",
+   "references/images/02-beat-cause-effect.png"
+  ],
+  "templates": [
+   "templates/beat-sheet.md",
+   "templates/segment-plan.json"
+  ],
+  "examples": [
+   "examples/dry-test-fresh-profile/segment-plan-good.json"
+  ],
+  "tests": [
+   "tests/test_v151_review_fixes.py",
+   "tests/test_v151_copied_blocks.py"
+  ]
  }
 }

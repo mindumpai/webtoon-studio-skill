@@ -1163,10 +1163,10 @@
      "border": "none",
      "reveal_lower_pct": 40,
      "power": {
-      "user": "Spirit",
-      "form": "rain canopy",
-      "cost": "one memory",
-      "state_change": "rain stops over market"
+      "user": "Ivo",
+      "form": "the station relay loop",
+      "cost": "each loop erases one log",
+      "state_change": "the relay plays Ivo's own warning back"
      },
      "situation": "Signal From a Dead Station beat 4: the signal is his own warning, sent backward (wide shot)",
      "background_elements": [
@@ -1291,7 +1291,7 @@
       {
        "speaker": "Renn",
        "type": "jagged",
-       "text": "That is my voice.",
+       "text": "Do we board it?",
        "words": 4,
        "lines": 1,
        "w": 239,
@@ -1421,10 +1421,10 @@
   "recap_panels": 0,
   "ending": "the episode ends on the declared revelation beat, paid honestly in the final panels",
   "causality": [
-   "Mina works alone in the rain because nobody else will mend what the street breaks",
-   "The spirit offers a mend but names a memory as the price",
-   "Mina tries to bargain therefore the spirit shows what hiding costs",
-   "Mina pays openly because the street matters more than pride"
+   "A station dead for eleven years answers Ivo in Ivo's own voice",
+   "But Renn finds bay nine sealed and the signal says not to open it",
+   "Ivo asks why the warning exists, therefore Ivo sees bay nine was already opened",
+   "The signal is Ivo's own warning because the relay loops it back eleven years"
   ]
  },
  "setting_profile": "sci-fi",
@@ -1866,45 +1866,45 @@
   "reaudit_after_inserts": false
  },
  "story": {
-  "premise": "A young keeper wants the broken thing mended before night, but pride hides the real cost, so she must ask for help or lose the place she protects (sci-fi dry plan: Signal From a Dead Station (sci-fi plan)).",
-  "theme": "Asking for help is not losing; hiding the price is.",
-  "feeling": "Quiet relief after a hard, honest choice.",
+  "premise": "Ivo picks up a signal from a station dead for eleven years, but it speaks in Ivo's own voice and warns against bay nine, so Ivo must decide whether to board a station that knows the future (sci-fi dry plan: Signal From a Dead Station (sci-fi plan)).",
+  "theme": "You cannot outrun a warning you sent yourself.",
+  "feeling": "Cold, quiet unease under a humming relay.",
   "lead": {
-   "name": "Mina",
-   "want": "get the torn umbrella mended before the rain returns",
-   "need": "admit she cannot carry every repair alone",
-   "flaw": "pride from being left to cope alone; she hides need until it breaks",
-   "price": "a memory she wanted to keep, or the trust of the one who offered help"
+   "name": "Ivo",
+   "want": "find out who sends a signal in Ivo's own voice",
+   "need": "listen to the warning instead of trying to prove it wrong",
+   "flaw": "trusts logs and instruments over every instinct",
+   "price": "each relay loop erases one log of what happened"
   },
   "episode_sentence": {
-   "who": "Mina",
-   "wants": "the umbrella mended before night",
-   "blocked_by": "the spirit's price and her own pride",
-   "changes": "she chooses to pay openly instead of hiding the cost",
-   "open_question": "which memory did she actually give up?"
+   "who": "Ivo",
+   "wants": "to find the source of the dead station's signal",
+   "blocked_by": "a sealed bay nine and a warning sent backward",
+   "changes": "Ivo learns the signal is Ivo's own warning sent back in time",
+   "open_question": "will Ivo board the station that knows the future?"
   },
   "beats": [
    {
     "id": "B1",
-    "text": "Mina works alone in the rain because nobody else will mend what the street breaks",
+    "text": "A station dead for eleven years answers Ivo in Ivo's own voice",
     "cause_link": "opening",
     "cause_from": ""
    },
    {
     "id": "B2",
-    "text": "The spirit offers a mend but names a memory as the price",
+    "text": "But Renn finds bay nine sealed and the signal says not to open it",
     "cause_link": "but",
     "cause_from": "B1"
    },
    {
     "id": "B3",
-    "text": "Mina tries to bargain therefore the spirit shows what hiding costs",
+    "text": "Ivo asks why the warning exists, therefore Ivo sees bay nine was already opened",
     "cause_link": "therefore",
     "cause_from": "B2"
    },
    {
     "id": "B4",
-    "text": "Mina pays openly because the street matters more than pride",
+    "text": "The signal is Ivo's own warning because the relay loops it back eleven years",
     "cause_link": "because",
     "cause_from": "B3"
    }

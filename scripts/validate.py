@@ -99,10 +99,10 @@ AUDIT_STATUS_RE = re.compile(r"^(not audited|pass|fail)\b", re.IGNORECASE)
 PUBLISH_STATUS_RE = re.compile(r"^(unpublished|published|scheduled)\b",
                                re.IGNORECASE)
 DATE_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
-SKILL_VERSION = "1.5.0"
+SKILL_VERSION = "1.5.1"
 # Episodes pinned to these skill versions validate; anything else needs
 # the migration note in references/versioning-release.md first.
-SUPPORTED_SKILL_VERSIONS = {"1.1.0", "1.1.1", "1.2.0", "1.3.0", "1.4.0", "1.4.1", "1.5.0"}
+SUPPORTED_SKILL_VERSIONS = {"1.1.0", "1.1.1", "1.2.0", "1.3.0", "1.4.0", "1.4.1", "1.5.0", "1.5.1"}
 # Episode length classes (SKILL.md locks): name -> (floor, ceiling).
 LENGTH_CLASSES = {"short": (8, 20), "indie": (20, 40), "standard": (40, 60),
                   "full-story": (48, 64), "long-drama": (60, 76)}
@@ -2744,6 +2744,148 @@ def _check_panel_specs(panels, result, label="segment plan"):
                                               len(selection)))
 
 
+# v1.5.1 copied-block gates: a plan made by copying another plan kept
+# the source story's lead, a speaker or power user from the source
+# cast, and a panel repeating another panel's beat. Voices that are
+# not cast members by convention: offpanel:* bubbles (their `voice`,
+# when named, is still checked), device/system/vote registers, and a
+# named narrator/system voice.
+_NON_CAST_VOICES = {"narrator", "narration", "system", "device"}
+_NON_CAST_REGISTERS = ("device", "system", "vote")
+
+
+def _cast_key(name):
+    return re.sub(r"\s+", " ", str(name or "")).strip().lower()
+
+
+def _in_cast(name, cast):
+    """Case-insensitive; 'Mina Park' matches a cast row 'Mina'."""
+    key = _cast_key(name)
+    if not key:
+        return True
+    return key in cast or any(
+        tok in cast for tok in re.findall(r"[^\W\d_]+", key))
+
+
+def _beat_key(text):
+    return re.sub(r"[\s.!?,;:]+$", "",
+                  re.sub(r"\s+", " ", str(text or "")).strip().lower())
+
+
+def _check_copied_blocks(plan, panels, result, label="segment plan",
+                         character_by_name=None):
+    before = len(result.failures)
+    cast = set()
+    rows = _entries_from(plan, "characters", "character_registry")
+    for entry in rows if isinstance(rows, list) else []:
+        if isinstance(entry, dict) and entry.get("name"):
+            cast.add(_cast_key(entry["name"]))
+        elif isinstance(entry, str):
+            cast.add(_cast_key(entry))
+    for name in (character_by_name or {}):
+        cast.add(_cast_key(name))
+    for panel in panels:
+        for name in panel.get("characters") or []:
+            if isinstance(name, str):
+                cast.add(_cast_key(name))
+    cast.discard("")
+    story = plan.get("story") if isinstance(plan, dict) else None
+    if cast and isinstance(story, dict):
+        lead = story.get("lead")
+        sent = story.get("episode_sentence")
+        for where, name in (
+                ("story.lead.name", lead.get("name")
+                 if isinstance(lead, dict) else None),
+                ("story.episode_sentence.who", sent.get("who")
+                 if isinstance(sent, dict) else None)):
+            if name and not _in_cast(name, cast):
+                result.fail("%s STORY-LEAD-NOT-IN-CAST: %s %r is not in "
+                            "the plan's cast %s; the story block belongs "
+                            "to another story (copied plan?). Fix: "
+                            "rewrite the story block for this plan's "
+                            "own lead and panels" % (
+                                label, where, name, sorted(cast)))
+    if cast:
+        for panel in panels:
+            pid = panel.get("id")
+            for b in panel.get("bubbles") or []:
+                if not isinstance(b, dict) or not b.get("speaker"):
+                    continue
+                speaker = str(b["speaker"])
+                register = str(b.get("register") or "speech")
+                if register in _NON_CAST_REGISTERS or b.get("device") \
+                        or _cast_key(speaker) in _NON_CAST_VOICES:
+                    continue
+                if speaker.startswith("offpanel"):
+                    who = b.get("voice")
+                    if not who:
+                        continue
+                else:
+                    who = speaker
+                if not _in_cast(who, cast):
+                    result.fail("%s panel %s SPEAKER-NOT-IN-CAST: "
+                                "speaker %r is not in the plan's cast "
+                                "%s and is not an offpanel, device or "
+                                "system voice. Fix: give the line to a "
+                                "cast member, or add the character to "
+                                "the cast with a sheet" % (
+                                    label, pid, who, sorted(cast)))
+            power = panel.get("power")
+            if isinstance(power, dict) and power.get("user") and \
+                    not _in_cast(power["user"], cast):
+                result.fail("%s panel %s POWER-USER-NOT-IN-CAST: power "
+                            "user %r is not in the plan's cast %s. Fix: "
+                            "name the cast member (or registered "
+                            "character) who uses the power"
+                            % (label, pid, power["user"],
+                               sorted(cast)))
+    seen_beat, seen_spec, seen_line = {}, {}, {}
+    for panel in panels:
+        pid = panel.get("id")
+        key = _beat_key(panel.get("story_beat"))
+        if key:
+            if key in seen_beat and seen_beat[key] != pid:
+                result.fail("%s panel %s DUPLICATE-PANEL-BEAT: "
+                            "story_beat %r repeats panel %s word for "
+                            "word. Fix: give each panel its own beat "
+                            "(what changes here), or cut the repeat"
+                            % (label, pid, panel.get("story_beat"),
+                               seen_beat[key]))
+            seen_beat.setdefault(key, pid)
+        spec = panel.get("panel_spec")
+        if isinstance(spec, dict):
+            skey = (_beat_key(spec.get("scene")),
+                    _beat_key(spec.get("subject_motion")))
+            if all(skey) and not skey[1].startswith("n/a"):
+                if skey in seen_spec and seen_spec[skey] != pid:
+                    result.fail("%s panel %s DUPLICATE-PANEL-BEAT: "
+                                "panel_spec scene + subject_motion "
+                                "repeat panel %s word for word. Fix: "
+                                "write this panel's own scene and "
+                                "action" % (label, pid, seen_spec[skey]))
+                seen_spec.setdefault(skey, pid)
+        for b in panel.get("bubbles") or []:
+            if not isinstance(b, dict):
+                continue
+            line = _beat_key(_norm_line(b.get("text")))
+            if len(line.split()) < 3:
+                continue
+            if line in seen_line and seen_line[line] != pid \
+                    and not b.get("repeat_of"):
+                result.fail("%s panel %s DUPLICATE-PANEL-LINE: bubble "
+                            "%r repeats panel %s word for word. Fix: "
+                            "write this panel's own line, or mark a "
+                            "deliberate callback with repeat_of: %r"
+                            % (label, pid, b.get("text"),
+                               seen_line[line], seen_line[line]))
+            seen_line.setdefault(line, pid)
+    if len(result.failures) == before:
+        result.ok("%s cast and beats: story lead, speakers and power "
+                  "users in cast; no repeated panel beat or line"
+                  % label)
+    return len(result.failures) == before
+
+
 def _check_profile(plan, panels, result, label, waived=None):
     """Genre-profile + episode-job checks. Only when plan declares them;
     template and SKILL.md require them for new plans."""
@@ -3408,6 +3550,7 @@ def _check_form_plan(plan, result, label="segment plan",
                            folder_mode=folder_mode)
     _check_story(plan, result, label)
     _check_panel_specs(panels, result, label)
+    _check_copied_blocks(plan, panels, result, label, character_by_name)
     bubble_types = set(); seg_pause=[]
     for seg in segments:
         detail = seg.get("panels_detail") if isinstance(seg, dict) else []

@@ -1163,10 +1163,10 @@
      "border": "none",
      "reveal_lower_pct": 40,
      "power": {
-      "user": "Spirit",
-      "form": "rain canopy",
-      "cost": "one memory",
-      "state_change": "rain stops over market"
+      "user": "Yuna",
+      "form": "the fallen star's one wish",
+      "cost": "the wisher forgets one day",
+      "state_change": "the star's glow fills the whole pool"
      },
      "situation": "After School Star Club beat 4: Ren already knew and kept her secret (wide shot)",
      "background_elements": [
@@ -1283,7 +1283,7 @@
       {
        "speaker": "Ren",
        "type": "jagged",
-       "text": "Stars do not hum.",
+       "text": "Hide it or tell?",
        "words": 4,
        "lines": 1,
        "w": 239,
@@ -1413,10 +1413,10 @@
   "recap_panels": 0,
   "ending": "the episode ends on the declared emotional beat, paid honestly in the final panels",
   "causality": [
-   "Mina works alone in the rain because nobody else will mend what the street breaks",
-   "The spirit offers a mend but names a memory as the price",
-   "Mina tries to bargain therefore the spirit shows what hiding costs",
-   "Mina pays openly because the street matters more than pride"
+   "Yuna finds a fallen star humming at the bottom of the school pool",
+   "But the star says Ren's name and Ren calls Yuna to the club room",
+   "Ren says to hide it before sensei comes, therefore Yuna learns Ren knew all along",
+   "Yuna must choose between hiding and sharing because the secret now belongs to both"
   ]
  },
  "setting_profile": "contemporary",
@@ -1858,45 +1858,45 @@
   "reaudit_after_inserts": false
  },
  "story": {
-  "premise": "A young keeper wants the broken thing mended before night, but pride hides the real cost, so she must ask for help or lose the place she protects (anime dry plan: After School Star Club (anime plan)).",
-  "theme": "Asking for help is not losing; hiding the price is.",
-  "feeling": "Quiet relief after a hard, honest choice.",
+  "premise": "Yuna finds a humming fallen star in the school pool, but it says Ren's name and a teacher is coming, so Yuna must decide whether to hide the star or show the club (anime dry plan: After School Star Club (anime plan)).",
+  "theme": "A secret shared is lighter than a secret kept alone.",
+  "feeling": "Giddy after-school wonder with a flush of embarrassment.",
   "lead": {
-   "name": "Mina",
-   "want": "get the torn umbrella mended before the rain returns",
-   "need": "admit she cannot carry every repair alone",
-   "flaw": "pride from being left to cope alone; she hides need until it breaks",
-   "price": "a memory she wanted to keep, or the trust of the one who offered help"
+   "name": "Yuna",
+   "want": "keep the fallen star safe from the teachers",
+   "need": "let the club in instead of hiding special things alone",
+   "flaw": "hides anything special in case the others laugh at it",
+   "price": "the star's one wish makes the wisher forget one day"
   },
   "episode_sentence": {
-   "who": "Mina",
-   "wants": "the umbrella mended before night",
-   "blocked_by": "the spirit's price and her own pride",
-   "changes": "she chooses to pay openly instead of hiding the cost",
-   "open_question": "which memory did she actually give up?"
+   "who": "Yuna",
+   "wants": "to keep the humming star a secret",
+   "blocked_by": "the star saying Ren's name and sensei on the way",
+   "changes": "Yuna learns Ren already knew and kept the secret",
+   "open_question": "will Yuna hide the star or show the club?"
   },
   "beats": [
    {
     "id": "B1",
-    "text": "Mina works alone in the rain because nobody else will mend what the street breaks",
+    "text": "Yuna finds a fallen star humming at the bottom of the school pool",
     "cause_link": "opening",
     "cause_from": ""
    },
    {
     "id": "B2",
-    "text": "The spirit offers a mend but names a memory as the price",
+    "text": "But the star says Ren's name and Ren calls Yuna to the club room",
     "cause_link": "but",
     "cause_from": "B1"
    },
    {
     "id": "B3",
-    "text": "Mina tries to bargain therefore the spirit shows what hiding costs",
+    "text": "Ren says to hide it before sensei comes, therefore Yuna learns Ren knew all along",
     "cause_link": "therefore",
     "cause_from": "B2"
    },
    {
     "id": "B4",
-    "text": "Mina pays openly because the street matters more than pride",
+    "text": "Yuna must choose between hiding and sharing because the secret now belongs to both",
     "cause_link": "because",
     "cause_from": "B3"
    }

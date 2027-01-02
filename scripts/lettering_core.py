@@ -182,6 +182,7 @@ BN_MIN_SIZE = {"dialogue": 36, "caption": 36, "sfx": 44}
 OUTLINE_W = 3              # balloon outline at 800 (real: 2-8, median 3)
 PANEL_MARGIN = 14          # bubble/tail keep this far inside the border
 FACE_CLEAR = 6             # gap kept between lettering and any face box
+MAX_TILT = 8              # degrees; a type E panel leans 2-6
 MAX_BUBBLES_PER_PANEL = 3  # WEBTOON handbook: three or fewer is ideal
 BOX_CIRCUM = math.sqrt(2)  # ellipse semi-axes that circumscribe a box
 JOIN_MAX_GAP = 4           # joined balloons touch or overlap
@@ -653,6 +654,30 @@ def ray_rect_distance(o, d, r):
 
 # ---------------- layout model ----------------
 
+def tilt_scale(w, h, deg):
+    """The scale at which a w x h frame leaned by deg fits inside its
+    own w x h rectangle (the drawn frame of a type E panel)."""
+    a = math.radians(abs(deg))
+    c, sn = math.cos(a), math.sin(a)
+    return min(w / (w * c + h * sn), h / (w * sn + h * c))
+
+
+def tilt_pad(w, h, deg):
+    """How far letters keep in from the rectangle so they stay inside
+    the leaning frame (largest axis-aligned box inside it)."""
+    if not deg:
+        return 0
+    a = math.radians(abs(deg))
+    c, sn = math.cos(a), math.sin(a)
+    k = tilt_scale(w, h, deg)
+    W, H = w * k / 2.0, h * k / 2.0
+    # hx = w/2 - p, hy = h/2 - p must satisfy hx*c + hy*sn <= W and
+    # hx*sn + hy*c <= H
+    p1 = (w / 2.0 * c + h / 2.0 * sn - W) / (c + sn)
+    p2 = (w / 2.0 * sn + h / 2.0 * c - H) / (c + sn)
+    return int(math.ceil(max(0.0, p1, p2)))
+
+
 def load_layout(data):
     """Normalise a layout dict; returns (layout, [Fail])."""
     fails = []
@@ -676,6 +701,15 @@ def load_layout(data):
             continue
         panels[p["id"]] = dict(p, rect=rect((p["x"], p["y"], p["w"],
                                              p["h"])))
+        tilt = p.get("tilt_deg") or 0
+        if not isinstance(tilt, (int, float)) or abs(tilt) > MAX_TILT:
+            fails.append(Fail("PANEL-TILT", p["id"], "tilt_deg %r is not a "
+                              "number within +-%d" % (tilt, MAX_TILT),
+                              "a type E tilt is a small lean (2-6 degrees)"))
+            tilt = 0
+        # a tilted frame cuts the corners of its rectangle: letters keep
+        # inside the square that survives the lean (type E, v1.5.1)
+        panels[p["id"]]["tilt_pad"] = tilt_pad(p["w"], p["h"], tilt)
     if not panels:
         fails.append(Fail("LAYOUT", "panels", "no panels listed",
                           "list every panel rectangle; lettering is "
@@ -949,7 +983,7 @@ def _join_spot(layout, item, panel, placed):
         return None
     p = prev[-1]
     a, b = item["rx"], item["ry"]
-    pr = inflate(panel["rect"], -PANEL_MARGIN)
+    pr = inflate(panel["rect"], -PANEL_MARGIN - panel.get("tilt_pad", 0))
     face = _speaker_face(layout, item)
     side = 1.0
     if face:
@@ -1023,7 +1057,7 @@ def _place_sfx(layout, item, panel, placed):
         return False
     r = things[0]
     w, h = item["tw"], item["th"]
-    inner = inflate(panel["rect"], -PANEL_MARGIN)
+    inner = inflate(panel["rect"], -PANEL_MARGIN - panel.get("tilt_pad", 0))
     gap = 10
     spots = [(r[2] + gap, (r[1] + r[3]) / 2 - h / 2),
              (r[0] - gap - w, (r[1] + r[3]) / 2 - h / 2),
@@ -1056,7 +1090,7 @@ def _place_sfx(layout, item, panel, placed):
 
 
 def _best_bubble_spot(layout, item, panel, placed):
-    pr = inflate(panel["rect"], -PANEL_MARGIN)
+    pr = inflate(panel["rect"], -PANEL_MARGIN - panel.get("tilt_pad", 0))
     a, b = item["rx"], item["ry"]
     if pr[2] - pr[0] < 2 * a or pr[3] - pr[1] < 2 * b:
         return None
@@ -1442,7 +1476,7 @@ def check(layout):
                               "raise the size; if it no longer fits, "
                               "split the line - never shrink"))
         pr = panel["rect"]
-        inner = inflate(pr, -PANEL_MARGIN)
+        inner = inflate(pr, -PANEL_MARGIN - panel.get("tilt_pad", 0))
         blockers = [fc for fc in layout["faces"]
                     if fc.get("panel") == panel["id"]]
         if kind == "bubble":

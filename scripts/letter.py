@@ -239,6 +239,33 @@ def blocking_image(layout):
              panel["rect"][2] - 2, panel["rect"][3] - 2], fill=255)
         mask = ImageChops.multiply(layer.getchannel("A"), clip)
         im.paste(layer.convert("RGB"), (0, 0), mask)
+    # type E: a tilted panel leans its frame; the corners outside the
+    # leaning frame go back to gutter white (the letters already keep
+    # inside the square that survives, lettering_core tilt_pad)
+    for p in layout["panels"].values():
+        t = p.get("tilt_deg") or 0
+        if not t or abs(t) > core.MAX_TILT:
+            continue
+        r = p["rect"]
+        ir = [int(v) for v in r]
+        cx, cy = (r[0] + r[2]) / 2.0, (r[1] + r[3]) / 2.0
+        k = core.tilt_scale(r[2] - r[0], r[3] - r[1], t)
+        hw, hh = (r[2] - r[0]) / 2.0 * k, (r[3] - r[1]) / 2.0 * k
+        import math as _m
+        a = _m.radians(t)
+        quad = []
+        for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+            x, y = sx * hw, sy * hh
+            quad.append((cx + x * _m.cos(a) - y * _m.sin(a),
+                         cy + x * _m.sin(a) + y * _m.cos(a)))
+        keep = Image.new("L", im.size, 0)
+        ImageDraw.Draw(keep).polygon(quad, fill=255)
+        box = Image.new("L", im.size, 0)
+        ImageDraw.Draw(box).rectangle([r[0] - 3, r[1] - 3, r[2] + 3, r[3] + 3],
+                                      fill=255)
+        outside = ImageChops.subtract(box, keep)
+        im.paste((255, 255, 255), (0, 0), outside)
+        ImageDraw.Draw(im).polygon(quad, outline=core.INK, width=3)
     return im
 
 

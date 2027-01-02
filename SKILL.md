@@ -1,6 +1,6 @@
 ---
 name: webtoon
-version: 1.5.0
+version: 1.5.1
 description: Build, plan, letter, fix or audit a vertical-scroll webtoon or manhwa episode from any idea, any genre (romance, action, fantasy, sci-fi, horror, comedy, drama, slice of life, mystery, thriller, anime style), in English or Bangla. Use whenever someone wants a comic from a story, a webtoon episode, storyboards, character or place sheets, speech bubbles and lettering, image-model prompts for comic panels, a story hook or cliffhanger, or a review of why a webtoon reads badly on a phone, even if they never say webtoon. Five story options from five story methods (owner picks or mixes), story lock, character and place sheets, text-free art plus a geometry-checked lettering engine, phone-width first-read audit by a neutral reader, publish gate. Self-contained; free tools only; original work only.
 ---
 
@@ -316,7 +316,11 @@ check`. It never downloads.
 
 `templates/segment-plan.json` is the panel shape and
 `scripts/validate.py` checks it; `templates/lettering-layout.json`
-is the lettering shape and `scripts/letter.py` checks it.
+is the lettering shape and `scripts/letter.py` checks it. Every
+allowed value of every field, read from the code:
+references/field-values.md. A panel that deliberately repeats an
+earlier panel's line or beat sets `repeat_of: "P03"`; any other copy
+fails (DUPLICATE-PANEL-LINE, DUPLICATE-PANEL-BEAT).
 
 - Character row: `name`, `main`, `role`, `sheet`, `identity_block`,
   `palette`, `voice`, `status`, `version`; mains add

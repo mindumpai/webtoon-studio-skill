@@ -5,6 +5,75 @@ Semantic Versioning. A version is published only after review, fixes,
 re-test/compare, and merge; the GitHub tag/release is created from the
 merged commit, never from an unreviewed branch.
 
+## [1.5.1] - Unreleased (branch fix/v1.5.0-readability-story-proof, pull request #13, not merged)
+
+Lettering and typography rebuilt to the owner's reference screenshots
+and GitHub issue #14 (feedback on the check episode "The Last Bus
+Home"), the review of pull request #13, and the last v1.5.0 gaps.
+
+### Added
+- Font library: 32 bundled faces by role (dialogue, shout, whisper,
+  thought, caption, system, SFX, title, and Bangla roles), each with
+  its licence file (SIL OFL 1.1; Luckiest Guy Apache 2.0), listed in
+  references/font-library.md and shown on plate 27. Kits
+  `comic-caps` (default), `bold-caps`, `comic-mixed`, `hand`,
+  `classic`, `bn-comic`; a series may swap a role (`fonts`), a line
+  may set `font`. New fails: FONT-UNKNOWN, FONT-ROLE-UNKNOWN,
+  FONT-LICENCE-MISSING, FONT-FILE-MISSING, FONT-SCRIPT-MISMATCH.
+- Joined balloons (`join_prev`): lobes, neck and one tail drawn as one
+  filled union with one closed outline; JOIN-TAILS, JOIN-TOO-FAR,
+  JOIN-BROKEN, JOIN-NO-ROOM, JOIN-OUTLINE-OPEN.
+- Gutter balloons as a series lock (`gutter_balloons: true`,
+  `place: "gutter-above"`): wholly in the gap above the panel, tail at
+  most 110px crossing into the panel; GUTTER-NOT-LOCKED,
+  GUTTER-NO-ROOM, GUTTER-BALLOON-OUT, GUTTER-TAIL-SHORT,
+  GUTTER-TAIL-LONG, GUTTER-FAR-FROM-SPEAKER, GUTTER-JOIN,
+  PLACE-UNKNOWN. Plate 28.
+- SFX drawn big (72px default), white with a thick dark outline,
+  leaning (-10 degrees default, cap 35), placed beside or on its
+  source and never on a character: SFX-COVERS-BODY, SFX-ANGLE.
+- Verify before deliver: `letter.py proofs` writes image hashes and a
+  review template; `letter.py verify` PASSes only when every proof was
+  opened after the last render and each check has a PASS and a real
+  note; the validator applies it to `render_proof`
+  (PROOF-NOT-VIEWED, PROOF-REVIEW-STALE, PROOF-REVIEW-FAIL).
+- Nine study-only real-webtoon episode measurements
+  (references/real-webtoon-studies/, references/real-webtoon-typography.md):
+  numbers and notes with source links, no images or copied text.
+- Story logic: `story_check.py --pull` fact ledger (RESTS-ON-MISSING,
+  KEY-FACT-ONLY-SPOKEN, SETUP-MISSING); validator STALE-PANEL-SPEC,
+  STORY-LEAD-NOT-IN-CAST, SPEAKER-NOT-IN-CAST, POWER-USER-NOT-IN-CAST,
+  DUPLICATE-PANEL-BEAT, DUPLICATE-PANEL-LINE (`repeat_of` marks a
+  deliberate callback).
+- Prompt builder per-panel reference views (`views` / `refs`,
+  VIEW-UNKNOWN); tilted type E panels drawn leaning, with letters kept
+  inside the lean (`tilt_deg`, PANEL-TILT); references/field-values.md
+  generated from the code (`scripts/field_values.py --check`).
+- Plates 26 (professional lettering), 27 (font library), 28 (gutter
+  balloons and SFX).
+
+### Changed
+- Default lettering: Kalam Bold in capitals at 44px at 800 (cap 33px,
+  16px on a phone), the owner's A/B/C pick; captions in Noto Sans;
+  system windows dark with a light rim in Chakra Petch; 3px outlines;
+  line pitch 1.62x the cap; ovals fitted 1.3-2.1 wide per unit tall
+  with about one cap height of air.
+- Line breaks scored for every candidate: breaks at phrase ends, never
+  after a lead-in word, no widow; a balloon widens up to 20 % rather
+  than strand a word, and narrows into more lines before NO-ROOM.
+- The reference episode is re-staged and re-lettered in the new look;
+  its proofs were opened and reviewed (proofs/proof-review.json).
+- The genre dry-test plans no longer carry another story's blocks,
+  wrong speakers or a repeated panel.
+- image-prompting.md: real image generation for check episodes, native
+  vertical panels, letter space reserved in the art, clean flat manhwa
+  rendering, sheet attached every generation.
+
+### Fixed
+- Thirteen review findings on pull request #13
+  (tests/test_v151_review_fixes.py), each with a test that failed on
+  v1.5.0.
+
 ## [1.5.0] - Unreleased (branch fix/v1.5.0-readability-story-proof, not merged)
 
 Readability first, then reading satisfaction, story pull and skill

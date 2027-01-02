@@ -11,15 +11,15 @@
    1,
    3
   ],
-  "image": "torn umbrella drips upward",
-  "open_question": "why does the rain fall up?"
+  "image": "a hall light burns in a flat nobody lives in",
+  "open_question": "who turned on the light in the empty flat?"
  },
  "cliffhanger": {
   "panels": [
    10,
    11
   ],
-  "unresolved": "spirit offers to stop the rain for one memory",
+  "unresolved": "the figure in the lit hall has seen Mina",
   "resolution": false
  },
  "title": "Flat 404 (horror plan)",
@@ -27,8 +27,8 @@
   {
    "file": "webtoon/01.webp",
    "beat": "Flat 404 (horror plan) beat: The hall light is on.",
-   "cause": "storm bell rings",
-   "consequence": "Mina sees impossible drip",
+   "cause": "the hall light of the empty flat is on",
+   "consequence": "Mina sees light in a flat nobody lives in",
    "panels": 3,
    "panels_detail": [
     {
@@ -340,8 +340,8 @@
   {
    "file": "webtoon/02.webp",
    "beat": "Flat 404 (horror plan) beat: Nobody lives there.",
-   "cause": "voice from alley",
-   "consequence": "Mina follows sound",
+   "cause": "knocking starts behind the lit hall",
+   "consequence": "Mina freezes at the door",
    "panels": 3,
    "panels_detail": [
     {
@@ -556,7 +556,7 @@
      "place_id": "market-lane",
      "bubbles": [],
      "sfx": {
-      "text": "rip",
+      "text": "knock",
       "placement": "gutter-before",
       "source_next_panel": true,
       "size_band": "small",
@@ -642,8 +642,8 @@
   {
    "file": "webtoon/03.webp",
    "beat": "Flat 404 (horror plan) beat: Nobody lives there.",
-   "cause": "spirit shows torn canopy",
-   "consequence": "price named: one memory",
+   "cause": "the knocking comes from inside",
+   "consequence": "the knocker is already inside the hall",
    "panels": 3,
    "panels_detail": [
     {
@@ -1043,8 +1043,8 @@
   {
    "file": "webtoon/04.webp",
    "beat": "Flat 404 (horror plan) beat: Nobody lives there.",
-   "cause": "canopy opens over market",
-   "consequence": "Mina must choose, unresolved",
+   "cause": "the figure steps into the light",
+   "consequence": "Mina is alone with it, unresolved",
    "panels": 2,
    "panels_detail": [
     {
@@ -1072,9 +1072,9 @@
      "reveal_lower_pct": 40,
      "power": {
       "user": "Spirit",
-      "form": "rain canopy",
-      "cost": "one memory",
-      "state_change": "rain stops over market"
+      "form": "keeps the hall light burning",
+      "cost": "Mina can no longer leave unseen",
+      "state_change": "the figure stands in the lit hall"
      },
      "situation": "Flat 404 (horror plan) beat: Nobody lives there. (wide shot)",
      "background_elements": [
@@ -1281,16 +1281,16 @@
  "total_panels": 11,
  "genre_profile": "horror",
  "episode_job": {
-  "question": "what is standing in the alley now?",
-  "change": "the spirit is closer than before",
+  "question": "what is standing in the lit hall?",
+  "change": "the figure is already inside the hall",
   "ending_type": "danger",
   "recap_panels": 1,
   "ending": "the episode ends on the declared danger beat, paid honestly in the final panels",
   "causality": [
-   "Mina works alone in the rain because nobody else will mend what the street breaks",
-   "The spirit offers a mend but names a memory as the price",
-   "Mina tries to bargain therefore the spirit shows what hiding costs",
-   "Mina pays openly because the street matters more than pride"
+   "Mina sees the hall light burning in a flat where nobody lives",
+   "But knocking starts behind the lit hall as she comes closer",
+   "Mina tells herself not to answer, therefore she learns the knocker is already inside",
+   "The figure steps into the light because Mina kept watching instead of leaving"
   ]
  },
  "adaptation_notes": [
@@ -1682,45 +1682,45 @@
   "reaudit_after_inserts": false
  },
  "story": {
-  "premise": "A young keeper wants the broken thing mended before night, but pride hides the real cost, so she must ask for help or lose the place she protects (horror dry plan: Flat 404 (horror plan)).",
-  "theme": "Asking for help is not losing; hiding the price is.",
-  "feeling": "Quiet relief after a hard, honest choice.",
+  "premise": "Mina sees the hall light on in a flat where nobody lives, but fear keeps her watching instead of leaving, so the thing inside finds her first (horror dry plan: Flat 404 (horror plan)).",
+  "theme": "What you keep watching learns that you are there.",
+  "feeling": "Cold dread that tightens with every quiet panel.",
   "lead": {
    "name": "Mina",
-   "want": "get the torn umbrella mended before the rain returns",
-   "need": "admit she cannot carry every repair alone",
-   "flaw": "pride from being left to cope alone; she hides need until it breaks",
-   "price": "a memory she wanted to keep, or the trust of the one who offered help"
+   "want": "find out who turned on the light in the empty flat",
+   "need": "trust her fear and walk away before it is too late",
+   "flaw": "curiosity that opens doors she should leave shut",
+   "price": "the safety of never being noticed by what is in the hall"
   },
   "episode_sentence": {
    "who": "Mina",
-   "wants": "the umbrella mended before night",
-   "blocked_by": "the spirit's price and her own pride",
-   "changes": "she chooses to pay openly instead of hiding the cost",
-   "open_question": "which memory did she actually give up?"
+   "wants": "to know who is inside the empty flat",
+   "blocked_by": "knocking from a hall that should be empty",
+   "changes": "she learns it is already inside and it has seen her",
+   "open_question": "what is standing in the lit hall?"
   },
   "beats": [
    {
     "id": "B1",
-    "text": "Mina works alone in the rain because nobody else will mend what the street breaks",
+    "text": "Mina sees the hall light burning in a flat where nobody lives",
     "cause_link": "opening",
     "cause_from": ""
    },
    {
     "id": "B2",
-    "text": "The spirit offers a mend but names a memory as the price",
+    "text": "But knocking starts behind the lit hall as she comes closer",
     "cause_link": "but",
     "cause_from": "B1"
    },
    {
     "id": "B3",
-    "text": "Mina tries to bargain therefore the spirit shows what hiding costs",
+    "text": "Mina tells herself not to answer, therefore she learns the knocker is already inside",
     "cause_link": "therefore",
     "cause_from": "B2"
    },
    {
     "id": "B4",
-    "text": "Mina pays openly because the street matters more than pride",
+    "text": "The figure steps into the light because Mina kept watching instead of leaving",
     "cause_link": "because",
     "cause_from": "B3"
    }

@@ -945,7 +945,8 @@
        "speaker_distance_px": 80,
        "x": 40,
        "y": 30,
-       "tail_connected": true
+       "tail_connected": true,
+       "repeat_of": "P03"
       }
      ],
      "sfx": null,

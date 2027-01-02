@@ -300,3 +300,108 @@ class VerifyBeforeDeliver(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Gap9Views(unittest.TestCase):
+    def _plan(self, tmp, spec):
+        lay = {"canvas": {"w": 800, "h": 700},
+               "panels": [{"id": "P01", "x": 0, "y": 0, "w": 800,
+                           "h": 680}],
+               "faces": [{"panel": "P01", "who": "ava",
+                          "box": [320, 300, 160, 170],
+                          "expression": "calm"}],
+               "items": [{"kind": "bubble", "panel": "P01", "order": 1,
+                          "speaker": "ava", "text": "Hello there."}]}
+        (tmp / "lay.json").write_text(json.dumps(lay))
+        plan = {"style_lock": "clean flat manhwa line art with two tone "
+                              "cel shading and pale skies",
+                "characters": {"ava": {
+                    "identity": "Ava, seventeen, short black bob, round "
+                                "glasses, yellow raincoat, red boots",
+                    "sheet": "characters/ava-front.png",
+                    "views": {"back": "characters/ava-back.png"}}},
+                "places": {"dock": {"block": "a wooden dock at dusk with "
+                                             "a bell post",
+                                    "view": "places/dock.png"}},
+                "layout": str(tmp / "lay.json"), "segment": "01",
+                "panels": {"P01": dict({"place": "dock",
+                                        "shot": "medium shot",
+                                        "action": "Ava waves"}, **spec)}}
+        (tmp / "plan.json").write_text(json.dumps(plan))
+        return subprocess.run([sys.executable, str(REPO / "scripts" /
+                                                   "prompt_builder.py"),
+                               str(tmp / "plan.json"), "--out-dir",
+                               str(tmp / "out")], capture_output=True,
+                              text=True)
+
+    def test_panel_view_picks_the_named_reference(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            r = self._plan(tmp, {"views": {"ava": "back"}})
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            refs = "".join(p.read_text() for p in (tmp / "out").glob(
+                "*.refs.txt"))
+            self.assertIn("ava-back.png", refs)
+            self.assertNotIn("ava-front.png", refs)
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_unknown_view_fails(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            r = self._plan(tmp, {"views": {"ava": "left-profile"}})
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("VIEW-UNKNOWN", r.stdout + r.stderr)
+        finally:
+            shutil.rmtree(tmp)
+
+
+class Gap10FieldValues(unittest.TestCase):
+    def test_field_values_page_matches_the_code(self):
+        r = subprocess.run([sys.executable, str(REPO / "scripts" /
+                                                "field_values.py"),
+                            "--check"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout)
+
+
+class Gap11Tilt(unittest.TestCase):
+    def test_tilted_panel_keeps_letters_inside_the_lean(self):
+        b = copy.deepcopy(ONE)
+        b["panels"][0]["tilt_deg"] = 5
+        lay, codes = run(b)
+        self.assertEqual(codes, [])
+        p = lay["panels"]["P"]
+        self.assertGreater(p["tilt_pad"], 0)
+        it = lay["items"][0]
+        self.assertGreaterEqual(it["cx"] - it["rx"],
+                                p["rect"][0] + p["tilt_pad"])
+
+    def test_tilt_is_drawn(self):
+        sys.path.insert(0, str(REPO / "scripts"))
+        import letter as letter_cli
+        b = copy.deepcopy(ONE)
+        b["panels"][0]["tilt_deg"] = 5
+        lay, _ = core.load_layout(copy.deepcopy(b))
+        flat, _ = core.load_layout(copy.deepcopy(ONE))
+        a = letter_cli.blocking_image(lay).getpixel((3, 3))
+        z = letter_cli.blocking_image(flat).getpixel((3, 3))
+        self.assertEqual(a, (255, 255, 255))      # corner cut by the lean
+        self.assertNotEqual(z, (255, 255, 255))
+
+    def test_extreme_tilt_fails(self):
+        b = copy.deepcopy(ONE)
+        b["panels"][0]["tilt_deg"] = 20
+        _, fails = core.load_layout(copy.deepcopy(b))
+        self.assertIn("PANEL-TILT", [f.code for f in fails])
+
+
+class BundleComplete(unittest.TestCase):
+    """v1.5.1: v1.5.0 added ten references with no bundle entry and no
+    test noticed; every instruction file now maps to its tool, plate,
+    template, example and test, and this test keeps it so."""
+
+    def test_bundle_check_passes(self):
+        r = subprocess.run([sys.executable, str(REPO / "scripts" /
+                                                "bundle_check.py")],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)

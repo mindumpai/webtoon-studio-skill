@@ -597,7 +597,8 @@ class FreshProfile(_Plan):
                     else "switching by scroll reveal"
                 panel.update(
                     place_id=good_panels[panel["id"]]["place_id"],
-                    story_beat="something changes in this panel",
+                    story_beat="something changes in panel %s"
+                    % panel["id"],
                     composition="framing, bubble zone clear of face",
                     continuity_link="cause before, consequence next",
                     camera_purpose="shot size shows the emotion")
@@ -608,13 +609,16 @@ class FreshProfile(_Plan):
                     spec["spatial_framing"] = "%s shot, panel %sx%s at " \
                         "800 width" % (panel.get("shot"), panel.get("w"),
                                        panel.get("h"))
-                    spec["scene"] = "%s - something changes in this " \
-                        "panel" % panel["place_id"]
+                    spec["scene"] = "%s - something changes in panel " \
+                        "%s" % (panel["place_id"], panel["id"])
                 for bubble in panel["bubbles"]:
                     bubble["speaker"] = names.get(
                         bubble["speaker"], bubble["speaker"])
                     bubble["tail_target"] = bubble["speaker"]
-                    bubble.update(text="Exact line here.", words=3)
+                    # v1.5.1 DUPLICATE-PANEL-LINE: every panel's line is
+                    # its own (a copied line needs repeat_of)
+                    bubble.update(text="Exact line %s." % panel["id"],
+                                  words=3)
                 if panel.get("caption"):
                     panel["caption"].update(
                         text="Fix my umbrella.", words=3)
@@ -654,13 +658,13 @@ class FreshProfile(_Plan):
 
     def test_version_130_and_base_reconcile_note(self):
         self.assertEqual((REPO / "VERSION").read_text().strip(),
-                         "1.5.0")  # bumped in v1.5.0
+                         "1.5.1")  # bumped in v1.5.1
         changelog = (REPO / "CHANGELOG.md").read_text()
         self.assertIn("## [1.3.0]", changelog)
         self.assertNotIn("Version-collision flag", changelog)
         self.assertIn("reconciled/rebased onto that merged main",
                       changelog)
-        self.assertIn("version: 1.5.0",
+        self.assertIn("version: 1.5.1",
                       (REPO / "SKILL.md").read_text())
 
 

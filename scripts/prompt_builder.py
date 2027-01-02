@@ -13,7 +13,8 @@ Usage:
 prompts.json (template: templates/prompt-plan.json):
   {"style_lock": "verbatim style block from series-lock.md",
    "characters": {"ava": {"identity": "verbatim identity block",
-                          "sheet": "characters/ava-v2.png"}},
+                          "sheet": "characters/ava-v2.png",
+                          "views": {"back": "characters/ava-back.png"}}},
    "places": {"dock": {"block": "verbatim place block",
                        "view": "places/dock-dusk.png"}},
    "layout": "lettering/01.layout.json",
@@ -21,6 +22,7 @@ prompts.json (template: templates/prompt-plan.json):
    "panels": {"P1": {"place": "dock", "shot": "medium two-shot, eye level",
                      "action": "Jonah runs up the dock holding a bag",
                      "in_frame": [],      # characters seen with no face box
+                     "views": {"ava": "back"},  # or "refs": {"ava": path}
                      "extra_refs": []}}}  # (only hands, a back): still need
                                           # their identity block
 
@@ -92,7 +94,26 @@ def build(plan, base):
                              % (pid, w))
                 continue
             blocks.append("%s: %s" % (w, c["identity"]))
-            refs.append((c["sheet"], "identity reference for %s" % w))
+            # per-panel view (v1.5.1, iteration-2 finding): a panel may
+            # pick a named view from the character's "views" (the back,
+            # the side, a costume) or give an exact file in "refs"
+            view = (spec.get("views") or {}).get(w)
+            ref = (spec.get("refs") or {}).get(w)
+            if view is not None:
+                vpath = (c.get("views") or {}).get(view)
+                if not vpath:
+                    fails.append("VIEW-UNKNOWN [%s]: %s has no view %r "
+                                 "(views: %s)" % (pid, w, view, ", ".join(
+                                     sorted(c.get("views") or {})) or
+                                     "none"))
+                    continue
+                refs.append((vpath, "identity reference for %s (%s view)"
+                             % (w, view)))
+            elif ref:
+                refs.append((ref, "identity reference for %s (panel view)"
+                             % w))
+            else:
+                refs.append((c["sheet"], "identity reference for %s" % w))
         pl = places.get(spec.get("place")) or {}
         if len(str(pl.get("block", "")).split()) < 6 or not pl.get("view"):
             fails.append("PLACE [%s]: place %r needs a verbatim block and "
