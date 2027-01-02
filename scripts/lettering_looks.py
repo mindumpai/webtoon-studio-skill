@@ -226,6 +226,40 @@ def look_problems(layout):
                 "LOOK-UNKNOWN", "layout %s" % key, "%r is not a look" % v,
                 "use one of: %s (references/lettering-looks.md)"
                 % ", ".join(sorted(table))))
+    bs = layout.get("balloon_shape")
+    if bs and bs not in core.SHAPE_CHOICES:
+        out.append(core.Fail(
+            "SHAPE-UNKNOWN", "layout balloon_shape", "%r is not a shape" % bs,
+            "use one of: %s" % ", ".join(core.SHAPE_CHOICES)))
+    for i, it in enumerate(layout["items"]):
+        sh = it.get("shape")
+        if not sh or it.get("kind", "bubble") != "bubble":
+            continue
+        where = "bubble %s" % it.get("id", i)
+        if sh not in core.SHAPE_CHOICES:
+            out.append(core.Fail(
+                "SHAPE-UNKNOWN", where, "shape %r" % sh,
+                "use one of: %s" % ", ".join(core.SHAPE_CHOICES)))
+        elif it.get("register", "speech") not in core.SHAPE_OVERRIDABLE:
+            out.append(core.Fail(
+                "SHAPE-LOCKED", where, "a %s line keeps its own shape; "
+                "shape %r is ignored" % (it.get("register"), sh),
+                "drop shape, or make the line plain speech (%s)"
+                % ", ".join(core.SHAPE_OVERRIDABLE)))
+    prev = None
+    for i, it in enumerate(sorted(layout["items"], key=lambda x: (
+            str(x.get("panel")), x.get("order", 99)))):
+        if it.get("cont") and (prev is None or
+                               prev.get("kind", "bubble") !=
+                               it.get("kind", "bubble") or
+                               prev.get("speaker") != it.get("speaker")):
+            out.append(core.Fail(
+                "CHAIN-BROKEN", "%s %s" % (it.get("kind", "bubble"),
+                                           it.get("id", i)),
+                "a cont piece must follow a piece of the same line (same "
+                "kind and speaker, this panel or the one before)", "run letter.py chain on the "
+                "whole line instead of splitting it by hand"))
+        prev = it
     for sp, c in (layout.get("speaker_fills") or {}).items():
         if not core._valid_fill(c):
             out.append(core.Fail("LOOK-UNKNOWN", "speaker_fills %s" % sp,
@@ -308,7 +342,8 @@ def _shape_mask(md, it, s, ox, oy, fill=255):
     """Draw one balloon's body (+ tail, + dots) into mask draw md."""
     core = _core()
     reg = it.get("register", "speech")
-    shape = core.REGISTERS.get(reg, core.REGISTERS["speech"])[0]
+    shape = it.get("shape_drawn") or \
+        core.REGISTERS.get(reg, core.REGISTERS["speech"])[0]
     cx, cy = it["cx"] * s - ox, it["cy"] * s - oy
     a, b = it["rx"] * s, it["ry"] * s
     if shape in ("oval", "black-oval", "dashed-oval"):
@@ -378,6 +413,32 @@ def _shape_mask(md, it, s, ox, oy, fill=255):
         # the body; the fine radiating lines are drawn after the fill
         md.ellipse([cx - a * 0.8, cy - b * 0.78, cx + a * 0.8,
                     cy + b * 0.78], fill=fill)
+    elif shape in ("box", "rect", "pill", "cut", "cushion"):
+        ba, bb = a / core.BOX_CIRCUM, b / core.BOX_CIRCUM
+        box = [cx - ba, cy - bb, cx + ba, cy + bb]
+        if shape == "box":
+            md.rounded_rectangle(box, radius=int(min(ba, bb) * 0.32),
+                                 fill=fill)
+        elif shape == "rect":
+            md.rounded_rectangle(box, radius=int(3 * s), fill=fill)
+        elif shape == "pill":
+            md.rounded_rectangle(box, radius=int(min(ba, bb)), fill=fill)
+        elif shape == "cut":
+            c_ = min(ba, bb) * 0.34
+            md.polygon([(cx - ba + c_, cy - bb), (cx + ba - c_, cy - bb),
+                        (cx + ba, cy - bb + c_), (cx + ba, cy + bb - c_),
+                        (cx + ba - c_, cy + bb), (cx - ba + c_, cy + bb),
+                        (cx - ba, cy + bb - c_), (cx - ba, cy - bb + c_)],
+                       fill=fill)
+        else:
+            # cushion: a superellipse, a box with softly curved sides
+            n, pts = 4.0, []
+            for k in range(240):
+                t = 2 * math.pi * k / 240
+                ct, st = math.cos(t), math.sin(t)
+                pts.append((cx + ba * math.copysign(abs(ct) ** (2 / n), ct),
+                            cy + bb * math.copysign(abs(st) ** (2 / n), st)))
+            md.polygon(pts, fill=fill)
     elif shape in ("tinted-box", "angular"):
         ba, bb = a / core.BOX_CIRCUM, b / core.BOX_CIRCUM
         if shape == "tinted-box":
@@ -390,7 +451,7 @@ def _shape_mask(md, it, s, ox, oy, fill=255):
     t = it.get("tail")
     if t and t.get("kind") == "triangle" and t.get("poly"):
         poly = t["poly"]
-        if shape in ("tinted-box", "angular"):
+        if shape in core.BOX_SHAPES:
             poly = core._tail_to_box(poly, it)
         md.polygon([(x * s - ox, y * s - oy)
                     for x, y in core._curved_tail(poly)], fill=fill)
@@ -571,7 +632,8 @@ def draw_balloon(layer, it, layout, k):
     core = _core()
     name, lk = resolve(it, layout)
     reg = it.get("register", "speech")
-    shape = core.REGISTERS.get(reg, core.REGISTERS["speech"])[0]
+    shape = it.get("shape_drawn") or \
+        core.REGISTERS.get(reg, core.REGISTERS["speech"])[0]
     s = SS * k
     ox, oy, w, h = _tile_for([it], s, lk)
     mask = Image.new("L", (w, h), 0)

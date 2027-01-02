@@ -304,7 +304,8 @@
             "camera": "TODO angle, height, focus, movement"
           },
           "visual_cause": "TODO concrete choices that cause the feeling",
-          "transition_in": "TODO revealing, disappearing, switching, or complex-alternating, plus mechanism"
+          "transition_in": "TODO revealing, disappearing, switching, or complex-alternating, plus mechanism",
+          "pull_next": "the one question the reader now wants answered"
         }
       ]
     },
@@ -600,7 +601,8 @@
             "camera": "TODO angle, height, focus, movement"
           },
           "visual_cause": "TODO concrete choices that cause the feeling",
-          "transition_in": "TODO revealing, disappearing, switching, or complex-alternating, plus mechanism"
+          "transition_in": "TODO revealing, disappearing, switching, or complex-alternating, plus mechanism",
+          "pull_next": "the one question the reader now wants answered"
         }
       ]
     },

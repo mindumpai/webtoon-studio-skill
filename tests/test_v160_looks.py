@@ -267,3 +267,118 @@ class SeriesControls(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Containers(unittest.TestCase):
+    def test_every_container_places_checks_and_draws(self):
+        for sh in core.SHAPE_CHOICES:
+            lay, f = one(text="Fine.", **{})
+            lay2, f2 = None, None
+            d = {"canvas": {"w": 800, "h": 700}, "type_kit": "comic-caps",
+                 "panels": [{"id": "P", "x": 0, "y": 0, "w": 800, "h": 700,
+                             "beat": "b"}],
+                 "faces": [{"panel": "P", "who": "a",
+                            "box": [290, 420, 220, 240], "expression": "calm"}],
+                 "items": [{"kind": "bubble", "panel": "P", "order": 1,
+                            "speaker": "a", "text": "Fine, I will go.",
+                            "shape": sh}]}
+            lay, f = core.load_layout(copy.deepcopy(d))
+            f += core.place(lay) + core.check(lay)
+            self.assertEqual(f, [], "%s: %s" % (sh, f))
+            self.assertEqual(lay["items"][0]["shape_drawn"], sh)
+            img = core.draw(Image.new("RGB", (800, 700), BG), lay)
+            it = lay["items"][0]
+            # the drawn container stays inside the ellipse the checks used
+            alpha = core.lettering_layer(lay, (800, 700)).split()[-1]
+            px = alpha.load()
+            out = sum(1 for y in range(0, 700, 2) for x in range(0, 800, 2)
+                      if px[x, y] > 128 and ((x - it["cx"]) / (it["rx"] + 6)) ** 2
+                      + ((y - it["cy"]) / (it["ry"] + 6)) ** 2 > 1.0
+                      and not (it.get("tail") and min(
+                          abs(x - it["tail"]["tip"][0]),
+                          abs(y - it["tail"]["tip"][1])) < 80))
+            self.assertEqual(out, 0, sh)
+
+    def test_series_shape_and_locked_registers(self):
+        lay, f = one(balloon_shape="pill")
+        self.assertEqual(lay["items"][0]["shape_drawn"], "pill")
+        lay, f = one(register="shout", balloon_shape="pill")
+        self.assertEqual(lay["items"][0]["shape_drawn"], "burst")
+        d_bad = one(register="whisper")[0]
+        d_bad["items"][0]["shape"] = "box"
+        self.assertIn("SHAPE-LOCKED", codes(core.check(d_bad)))
+        lay, _ = one(balloon_shape="hexagonz")
+        self.assertIn("SHAPE-UNKNOWN", codes(core.check(lay)))
+
+
+class Chains(unittest.TestCase):
+    LONG_SPEECH = ("I know you think the rule is stupid, but my mother wrote "
+                   "it after the storm took my father.")
+    LONG_NARR = ("The city had been quiet for three winters. Nobody "
+                 "remembered why the bells stopped ringing at dusk, or who "
+                 "had taken the ropes down from the tower.")
+
+    def test_split_keeps_every_word_in_order(self):
+        for t, m in ((self.LONG_SPEECH, core.CHAIN_BUBBLE_WORDS),
+                     (self.LONG_NARR, core.CHAIN_CAPTION_WORDS)):
+            parts = core.split_text(t, m)
+            self.assertGreater(len(parts), 1)
+            self.assertEqual(" ".join(parts), t)
+            for p in parts:
+                self.assertLessEqual(len(p.split()), m)
+                self.assertNotIn(p.split()[-1].lower().strip(",."),
+                                 core.LEAD_IN - {"it", "that", "this"})
+
+    def test_chained_layout_places_and_rejoins_for_the_text_diff(self):
+        d = {"canvas": {"w": 800, "h": 2000}, "type_kit": "comic-caps",
+             "panels": [{"id": "P1", "x": 0, "y": 0, "w": 800, "h": 800,
+                         "beat": "a"},
+                        {"id": "P2", "x": 0, "y": 900, "w": 800, "h": 1100,
+                         "beat": "b"}],
+             "faces": [{"panel": "P1", "who": "k", "box": [300, 470, 200, 210],
+                        "expression": "calm"},
+                       {"panel": "P2", "who": "a", "box": [300, 1640, 220, 240],
+                        "expression": "calm"}],
+             "items": [{"kind": "caption", "panel": "P1", "order": 1,
+                        "beat": "a", "text": self.LONG_NARR},
+                       {"kind": "bubble", "panel": "P2", "order": 1,
+                        "speaker": "a", "text": self.LONG_SPEECH}]}
+        lay0, _ = core.load_layout(copy.deepcopy(d))
+        f0 = core.place(lay0) + core.check(lay0)
+        self.assertTrue(f0)                      # unchained: it fails
+        chained, changed = core.chain_layout(d)
+        self.assertEqual(len(changed), 2)
+        lay, f = core.load_layout(copy.deepcopy(chained))
+        f += core.place(lay) + core.check(lay)
+        self.assertEqual(f, [], f)
+        whole = [t for _, t in core.chain_texts(chained["items"])]
+        self.assertEqual(whole, [self.LONG_NARR, self.LONG_SPEECH])
+
+    def test_a_stray_cont_piece_fails(self):
+        lay, _ = one()
+        lay["items"][0]["cont"] = True
+        self.assertIn("CHAIN-BROKEN", codes(core.check(lay)))
+
+
+class SegmentPull(unittest.TestCase):
+    def plan(self, end):
+        seg1 = [{"id": "P01", "tension": "up", "hook": True},
+                {"id": "P02", "tension": "release", "payoff": "a laugh"},
+                dict({"id": "P03"}, **end)]
+        seg2 = [{"id": "P04", "tension": "up", "payoff": "reveal"},
+                {"id": "P05", "tension": "release"},
+                {"id": "P06", "tension": "up", "cliffhanger": True,
+                 "cliff_fact": "shown"}]
+        return {"segments": [{"panels_detail": seg1},
+                             {"panels_detail": seg2}]}
+
+    def test_a_flat_segment_end_fails_and_a_pull_passes(self):
+        import story_check
+        flat = story_check.pull_check(self.plan({"tension": "release"}))
+        self.assertTrue(any(x.startswith("SEGMENT-NO-PULL") for x in flat))
+        for end in ({"tension": "up"}, {"tension": "hold",
+                                         "pull_next": "Who sent it?"},
+                    {"tension": "release", "payoff": "the truth"}):
+            r = story_check.pull_check(self.plan(end))
+            self.assertFalse(any(x.startswith("SEGMENT-NO-PULL") for x in r),
+                             end)

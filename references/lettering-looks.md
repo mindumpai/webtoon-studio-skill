@@ -99,7 +99,7 @@ the look carries their meaning.
 | `royal` | cream to gold, gold double line | a king, a god, a grand voice | our addition (inferred) |
 
 Plate 29 shows the first ten looks, plate 30 the second twelve and the
-new shapes.
+new shapes, plate 31 the containers and chains.
 
 ## Shapes (registers)
 
@@ -144,6 +144,49 @@ Rules:
 - **Glow and shadow are decoration, not space.** They spill about
   10 px past the balloon. The engine's face and panel checks use the
   balloon itself, so stage faces with a little air round dark looks.
+
+## Containers (any shape that suits the scene)
+
+Speech does not have to be an oval (owner, 2027-01-02). Plain talk
+(`speech`, `vote`, `device`) may sit in any container. Set `shape` on
+a line, or `balloon_shape` for the whole series:
+
+| Shape | What it looks like | Good for |
+|---|---|---|
+| `oval` (default) | the classic balloon | any talk |
+| `box` | a rounded box | modern, calm talk; text messages |
+| `rect` | a sharp-cornered box | cold, formal or official voices |
+| `pill` | a capsule | short, light lines; chat bubbles |
+| `cushion` | a box with softly curved sides | friendly, cute series |
+| `cut` | a box with cut corners | sci-fi, tech, game voices |
+
+Registers whose shape carries the meaning (whisper, shout, thought,
+fuzzy-thought, tremble, flashback, electric, system, despair,
+urgent-thought) keep their own shape; a `shape` on them fails
+(SHAPE-LOCKED). An unknown shape fails (SHAPE-UNKNOWN). Honest limit:
+box shapes are checked by the ellipse round the box, so they need
+about 40% more room than an oval holding the same words; in a narrow
+panel use short lines or the oval. Plate 31 shows each container.
+
+## Long lines are chained, never cut
+
+The story decides the words; the lettering fits the words, never the
+other way round. A line too long for one balloon (over 15 words or 2
+sentences) or a narration over 18 words is split WORD FOR WORD:
+
+    python3 scripts/letter.py chain lettering/NN.layout.json --out lettering/NN.layout.json
+
+It splits at sentence ends, then at commas, then at balanced points
+that never end on "the", "a", "to" and the like. Speech becomes joined
+balloons from one speaker (the first two pieces are one shape; a third
+piece is its own balloon). Narration becomes caption boxes stacked top
+to bottom in the panel. Every later piece has `"cont": true`. If a
+panel has no room for the whole chain, move the later pieces to the
+next panel (change their `panel`); the story gets another panel,
+never fewer words. The script keeps each line whole: the text checks
+rejoin the pieces (`chain_texts`), and a piece that does not follow
+its line fails (CHAIN-BROKEN). Plate 31 shows a 3-box narration and a
+joined 2-piece speech.
 
 ## Caption looks
 

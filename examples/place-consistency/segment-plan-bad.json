@@ -328,7 +328,8 @@
       "spatial_framing": "close shot, panel 800x800 at 800 width",
       "camera": "show emotion at readable face size"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "pull_next": "Why is the rain falling upward?"
     }
    ]
   },
@@ -651,7 +652,8 @@
       "spatial_framing": "detail shot, panel 420x380 at 800 width",
       "camera": "detail and sound carry the turn"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "pull_next": "What did the spirit say about her?"
     }
    ]
   },
@@ -1080,7 +1082,8 @@
       "spatial_framing": "close shot, panel 700x700 at 800 width",
       "camera": "inner turn at emotional face size"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "pull_next": "What did the bargain cost her?"
     }
    ]
   },

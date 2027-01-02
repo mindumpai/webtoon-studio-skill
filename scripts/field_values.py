@@ -49,6 +49,11 @@ def build():
         "`gutter-above` needs layout `gutter_balloons: true` |")
     add("| item `join_prev` | `true` | second of two lines of one speaker "
         "in one panel |")
+    add("| bubble `shape` / layout `balloon_shape` | %s | plain talk only "
+        "(%s); other registers keep their shape (SHAPE-LOCKED) |"
+        % (_vals(core.SHAPE_CHOICES), _vals(core.SHAPE_OVERRIDABLE)))
+    add("| item `cont` | `true` | a later piece of one chained line "
+        "(`letter.py chain`); the script keeps the whole line |")
     add("| item `caption_style` | %s | alias `capsule` = `box-inside` |"
         % _vals(core.CAPTION_STYLES))
     add("| item `font` / layout `fonts` values | %s | "

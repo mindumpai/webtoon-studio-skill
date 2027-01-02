@@ -333,7 +333,8 @@
      "tension": "hold",
      "tells": [
       "stone-rings"
-     ]
+     ],
+     "pull_next": "Who rings a bell buried in solid rock?"
     }
    ]
   },
@@ -677,7 +678,8 @@
      "tension": "release",
      "shows": [
       "bram"
-     ]
+     ],
+     "pull_next": "What happens to a girl with no shadow?"
     }
    ]
   },

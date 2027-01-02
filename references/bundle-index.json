@@ -754,7 +754,8 @@
   ],
   "tests": [
    "tests/test_v151_review_fixes.py",
-   "tests/test_v151_copied_blocks.py"
+   "tests/test_v151_copied_blocks.py",
+   "tests/test_v160_looks.py"
   ]
  },
  "references/lettering-looks.md": {
@@ -764,7 +765,8 @@
   ],
   "images": [
    "references/images/29-balloon-looks.png",
-   "references/images/30-balloon-looks-more.png"
+   "references/images/30-balloon-looks-more.png",
+   "references/images/31-containers-and-chains.png"
   ],
   "templates": [
    "templates/lettering-layout.json",

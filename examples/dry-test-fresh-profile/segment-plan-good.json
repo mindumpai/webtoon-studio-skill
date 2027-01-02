@@ -334,7 +334,8 @@
      "tension": "hold",
      "tells": [
       "rain-falls-up"
-     ]
+     ],
+     "pull_next": "Why is the rain falling upward?"
     }
    ]
   },
@@ -1135,7 +1136,8 @@
      ],
      "tells": [
       "memory-last-rainy-day"
-     ]
+     ],
+     "pull_next": "What did the bargain cost her?"
     }
    ]
   },

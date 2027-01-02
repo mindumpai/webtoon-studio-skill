@@ -4,6 +4,10 @@
   python3 scripts/letter.py place  layout.json --out placed.json
       auto-fits every bubble from real font metrics and places it
       inside its panel next to its speaker, then runs every check.
+  python3 scripts/letter.py chain  layout.json --out layout.json
+      splits a line too long for one balloon (or a narration over 18
+      words) word for word into a chain: joined balloons, or caption
+      boxes stacked in one panel. The script keeps the whole line.
   python3 scripts/letter.py check  placed.json
       measures a placed layout (yours or the tool's) and FAILs by
       name: gutter/straddle/clipped bubbles, faces covered, tails
@@ -661,7 +665,35 @@ def cmd_first_read(args):
     return 0
 
 
-COMMANDS = {"place": cmd_place, "check": cmd_check, "render": cmd_render,
+def cmd_chain(args):
+    """Split over-long lines into chains, word for word (v1.6.0)."""
+    try:
+        src = args[0]
+        out = args[args.index("--out") + 1]
+    except (IndexError, ValueError):
+        print("usage: letter.py chain layout.json --out layout.json")
+        return 2
+    data, err = _load(src)
+    if err:
+        print(err)
+        return 1
+    new, changed = core.chain_layout(data)
+    Path(out).write_text(json.dumps(new, indent=1, ensure_ascii=False) + "\n",
+                         encoding="utf-8")
+    if not changed:
+        print("PASS: no line needed a chain; %s written unchanged" % out)
+        return 0
+    for where, old, pieces in changed:
+        print("CHAIN %s: %d pieces" % (where, len(pieces)))
+        for pc in pieces:
+            print("   | %s" % pc)
+    print("PASS: %d line(s) chained into %s. The script keeps each line "
+          "WHOLE; the pieces rejoin to it exactly. Next: letter.py place."
+          % (len(changed), out))
+    return 0
+
+
+COMMANDS = {"place": cmd_place, "chain": cmd_chain, "check": cmd_check, "render": cmd_render,
             "blocking": cmd_blocking, "proofs": cmd_proofs,
             "review-template": cmd_review_template, "verify": cmd_verify,
             "first-read": cmd_first_read}

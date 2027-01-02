@@ -65,6 +65,26 @@ def pull_check(plan):
             f.append("NO-RELEASE at %s: four rising panels in a row; give "
                      "the reader a release panel" % p.get("id"))
             break
+    # v1.6.0 (owner: "I want people hooked all the time, wanting to know
+    # what's next"): every segment but the last ends on a forward pull.
+    # A segment is one or two phone screens; its last panel must rise
+    # (tension up), raise or sharpen a question (hook or pull_next), or
+    # pay something off that opens the next step (payoff). A segment that
+    # ends flat and settled is where readers stop scrolling.
+    segs = [seg.get("panels_detail") or [] for seg in
+            plan.get("segments") or []]
+    for seg in segs[:-1]:
+        if not seg:
+            continue
+        end = seg[-1]
+        if not (end.get("tension") == "up" or end.get("hook") or
+                str(end.get("pull_next", "")).strip() or
+                str(end.get("payoff", "")).strip() or
+                end.get("cliffhanger")):
+            f.append("SEGMENT-NO-PULL [%s]: the segment ends flat; end it "
+                     "rising (tension up), on a question (pull_next: what "
+                     "the reader now wants to know), or on a payoff that "
+                     "opens the next step" % end.get("id"))
     f += fact_ledger(panels)
     last = panels[-1]
     if not last.get("cliffhanger") or not str(last.get("cliff_fact",

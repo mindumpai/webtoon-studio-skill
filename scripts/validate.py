@@ -276,9 +276,9 @@ LEGACY_BUBBLE_TYPES = {
              "shape = register in the nano-default preset",
     "cloud": "scalloped-cloud (quiet thought)",
     "dotted": "dashed (whisper)",
-    "rounded-rect": "oval (rounded-rect speech pills are banned)",
-    "rounded_rect": "oval (rounded-rect speech pills are banned)",
-    "pill": "oval (rounded-rect speech pills are banned)",
+    "rounded-rect": "oval as the plan type; v1.6.0: put the container in the lettering layout (shape: box, pill, rect, cushion, cut)",
+    "rounded_rect": "oval as the plan type; v1.6.0: put the container in the lettering layout (shape: box, pill, rect, cushion, cut)",
+    "pill": "oval as the plan type; v1.6.0: put the container in the lettering layout (shape: pill)",
     "rectangle": "a caption (box-inside), never a speech shape",
     "rect": "a caption (box-inside), never a speech shape",
 }
@@ -3357,10 +3357,9 @@ def _engine_lettering(plan, base_dir, result, label):
             fails = fails or core.place(layout) or core.check(layout)
         for f in fails:
             result.fail("%s LETTERING %s: %s" % (label, rel, f))
-        for it in data.get("items") or []:
+        for it, whole in core.chain_texts(data.get("items") or []):
             if it.get("kind") in ("bubble", "caption", None):
-                seen.setdefault(it.get("panel"), []).append(
-                    str(it.get("text") or "").strip())
+                seen.setdefault(it.get("panel"), []).append(whole)
     # v1.5.1 (fresh-agent run): the plan named Patrick Hand while the
     # layouts lettered in the default kit's Kalam. The plan's dialogue
     # font must be the face the engine actually draws.
@@ -4888,8 +4887,8 @@ def _check_lettering_evidence(series, meta, result):
         for seg in segs:
             data = _silent_json(series / "lettering" /
                                 ("%s.placed.json" % seg.stem)) or {}
-            for it in data.get("items") or []:
-                lettered[_norm_line(it.get("text"))] += 1
+            for it, whole in core.chain_texts(data.get("items") or []):
+                lettered[_norm_line(whole)] += 1
         want = Counter(script_texts)
         for text, n in sorted((want - lettered).items()):
             result.fail("LETTERING-TEXT-DIFF: script line %r is not in the "

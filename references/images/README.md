@@ -1,6 +1,6 @@
 # Image reference plates (open / attach these)
 
-Thirty plates (01-30), one per decision point. They teach
+Thirty-one plates (01-31), one per decision point. They teach
 **structure**, never a style to copy into a series. Plates 11, 12 and
 17-20 are the owner's own work as visual/structure only reference,
 never a storyline model. The written
@@ -374,4 +374,15 @@ preview.
 - **Attach when:** choosing a series look, or lettering a line that
   changes mode (step 7).
 - **Origin:** code-rendered with the engine on painted stand-in panels.
+
+## 31 - Containers and chains
+
+![Left, six painted panels with plain talk in an oval, a rounded box, a sharp box, a capsule, a cushion and a cut-corner box; right, a long narration split into three stacked caption boxes and a long speech split into two joined balloons above the speaker.](31-containers-and-chains.png)
+
+- **Caption:** Plain talk may sit in any container that suits the scene.
+  A long line is split word for word into a chain, never cut.
+- **Copy:** `shape`, `balloon_shape`, `letter.py chain`, `cont`.
+- **Attach when:** choosing a series container; lettering a long line or
+  narration (step 7).
+- **Origin:** code-rendered with the engine; both halves pass its gates.
 

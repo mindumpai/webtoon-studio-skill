@@ -333,7 +333,8 @@
      "tension": "hold",
      "tells": [
       "star-hums"
-     ]
+     ],
+     "pull_next": "Who else saw the star fall into the pool?"
     }
    ]
   },
@@ -677,7 +678,8 @@
      "tension": "release",
      "shows": [
       "ren"
-     ]
+     ],
+     "pull_next": "Why did Ren keep her secret?"
     }
    ]
   },
@@ -1128,7 +1130,8 @@
      "tension": "release",
      "tells": [
       "secret-kept"
-     ]
+     ],
+     "pull_next": "Will Ren tell the club, or hide it again?"
     }
    ]
   },

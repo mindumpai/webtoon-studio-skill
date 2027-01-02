@@ -238,6 +238,17 @@ READING_TIE = 40           # items whose tops differ less read left-first
 STAIR_TOL = 4              # a later item may not start higher than this
 
 REGISTER_ALIASES = {"quiet-thought": "thought", "weak": "whisper"}
+# v1.6.0 container shapes (owner, 2027-01-02: "it doesn't have to be a
+# bubble always; rectangular or any shape that suits the design and the
+# story"). A line (`shape`) or a series (`balloon_shape`) may put plain
+# talk in one of these instead of the oval. Registers whose shape carries
+# meaning (whisper, shout, thought, tremble, electric, system ...) keep
+# their own shape. Box shapes are measured and checked by the ellipse
+# that circumscribes the box, so no corner can hide on a face.
+SHAPE_CHOICES = ("oval", "box", "rect", "pill", "cushion", "cut")
+BOX_SHAPES = ("tinted-box", "angular", "box", "rect", "pill", "cushion",
+              "cut")
+SHAPE_OVERRIDABLE = ("speech", "vote", "device")
 
 REGISTERS = {
     # register: (shape, font role, tail kind, needs lock)
@@ -268,6 +279,128 @@ REGISTERS = {
 }
 
 SENTENCE_END = re.compile(r"[.!?\u0964]+(\s|$)")
+
+# v1.6.0 chains (owner, 2027-01-02: "I don't want to consider the
+# length of the narration"). A long line is never cut to fit: it is
+# split, word for word, into a chain of short pieces. A bubble chain is
+# one speaker's joined balloons (join_prev); a caption chain is boxes
+# stacked top to bottom in one panel. Every piece after the first has
+# "cont": true, and the script keeps the WHOLE line: chain_texts()
+# rejoins the pieces for every text diff.
+CHAIN_BUBBLE_WORDS = 12    # aim per balloon piece (cap 15)
+CHAIN_CAPTION_WORDS = 18   # a caption box over this is split
+LEAD_IN = {"the", "a", "an", "to", "of", "in", "on", "at", "is", "and",
+           "or", "but", "for", "with", "my", "your", "his", "her", "their",
+           "our", "its", "that", "this"}
+
+
+def split_text(text, max_words):
+    """Split text into pieces of at most max_words, at sentence ends
+    first, then at commas, then at balanced word counts never ending a
+    piece on a lead-in word. The pieces rejoined with one space are the
+    text exactly (same words, same order)."""
+    words = text.split()
+    if len(words) <= max_words and len(SENTENCE_END.findall(text + " ")) <= 2:
+        return [text.strip()]
+    # sentences
+    sents, cur = [], []
+    for w in words:
+        cur.append(w)
+        if re.search(r"[.!?\u0964]+[\"')\]]*$", w):
+            sents.append(cur)
+            cur = []
+    if cur:
+        sents.append(cur)
+    pieces = []
+    for snt in sents:
+        if len(snt) <= max_words:
+            pieces.append(snt)
+            continue
+        # commas
+        parts, cur = [], []
+        for w in snt:
+            cur.append(w)
+            if w.endswith((",", ";", ":", "\u2014")) and len(cur) >= 3:
+                parts.append(cur)
+                cur = []
+        if cur:
+            parts.append(cur)
+        for pt in parts:
+            while len(pt) > max_words:
+                n = -(-len(pt) // -(-len(pt) // max_words))   # balanced
+                cut = min(n, len(pt) - 1)
+                while cut > 2 and pt[cut - 1].lower().strip(",.") in LEAD_IN:
+                    cut -= 1
+                pieces.append(pt[:cut])
+                pt = pt[cut:]
+            pieces.append(pt)
+    # merge tiny neighbours back while they fit
+    out = []
+    for pc in pieces:
+        ends = bool(out) and bool(SENTENCE_END.search(" ".join(out[-1]) + " "))
+        room = max_words if not ends else max_words * 0.6
+        if out and len(out[-1]) + len(pc) <= room and \
+                len(SENTENCE_END.findall(" ".join(out[-1] + pc) + " ")) <= 2:
+            out[-1] = out[-1] + pc
+        else:
+            out.append(pc)
+    return [" ".join(p) for p in out]
+
+
+def chain_texts(items):
+    """[(first item, whole text)] with every "cont": true piece joined
+    to the item before it (same kind, panel and speaker)."""
+    out = []
+    for it in items:
+        if it.get("cont") and out:
+            first, txt = out[-1]
+            # a piece may move on to a later panel (the story gets more
+            # room); it stays the same kind and the same speaker
+            if first.get("kind", "bubble") == it.get("kind", "bubble") and \
+                    first.get("speaker") == it.get("speaker"):
+                out[-1] = (first, (txt + " " + str(it.get("text") or "")
+                                   .strip()).strip())
+                continue
+        out.append((it, str(it.get("text") or "").strip()))
+    return out
+
+
+def chain_layout(data):
+    """Split every over-long bubble or caption in a layout dict into a
+    chain. Returns (new data, [(where, old text, [pieces])])."""
+    items = list(data.get("items") or [])
+    new, changed = [], []
+    for it in items:
+        kind = it.get("kind", "bubble")
+        txt = str(it.get("text") or "")
+        cap = CHAIN_BUBBLE_WORDS if kind == "bubble" else CHAIN_CAPTION_WORDS
+        too_long = (kind == "bubble" and (
+            len(txt.split()) > MAX_WORDS_PER_BUBBLE or
+            len(SENTENCE_END.findall(txt + " ")) > MAX_SENTENCES_PER_BUBBLE)) \
+            or (kind == "caption" and len(txt.split()) > CHAIN_CAPTION_WORDS)
+        if kind not in ("bubble", "caption") or not too_long:
+            new.append(it)
+            continue
+        pieces = split_text(txt, cap)
+        changed.append(("%s %s panel %s" % (kind, it.get("id", ""),
+                                             it.get("panel")), txt, pieces))
+        base = it.get("order", 99)
+        for k, pc in enumerate(pieces):
+            n = dict(it, text=pc, order=base + k * 0.01)
+            for key in ("cx", "cy", "rx", "ry", "x", "y", "w", "h", "lines",
+                        "tail"):
+                n.pop(key, None)
+            if k:
+                n["cont"] = True
+                n.pop("id", None)
+                # the second piece joins the first (one shape); a third
+                # or later piece is its own balloon from the same speaker
+                if kind == "bubble" and k == 1:
+                    n["join_prev"] = True
+            new.append(n)
+    out = dict(data)
+    out["items"] = new
+    return out, changed
 
 
 class Fail(object):
@@ -747,6 +880,7 @@ def load_layout(data):
             "fonts": data.get("fonts") or {},
             "gutter_balloons": bool(data.get("gutter_balloons")),
             "balloon_look": data.get("balloon_look"),
+            "balloon_shape": data.get("balloon_shape"),
             "caption_look": data.get("caption_look"),
             "speaker_fills": data.get("speaker_fills") or {},
             "type_kit": data.get("type_kit")}, fails
@@ -762,13 +896,28 @@ def _size(layout, role, lang="en"):
     return layout["sizes"].get(key, base[key])
 
 
+def shape_of(item, layout=None):
+    """The container shape drawn for a bubble: the line's `shape`, else
+    the series `balloon_shape`, for plain-talk registers; otherwise the
+    register's own shape."""
+    reg = item.get("register", "speech")
+    base = REGISTERS.get(reg, REGISTERS["speech"])[0]
+    if reg in SHAPE_OVERRIDABLE:
+        want = item.get("shape") or (layout or {}).get("balloon_shape")
+        if want in SHAPE_CHOICES and want != "oval":
+            return want
+    return base
+
+
 def measure(layout, item):
     """Fill lines/rx/ry (bubbles) or w/h (captions, sfx)."""
     kind = item.get("kind", "bubble")
     lang = layout["lang"] if not has_bengali(item.get("text")) else "bn"
     if kind == "bubble":
         reg = item.get("register", "speech")
-        shape, role, _, _ = REGISTERS.get(reg, REGISTERS["speech"])
+        _, role, _, _ = REGISTERS.get(reg, REGISTERS["speech"])
+        shape = shape_of(item, layout)
+        item["shape_drawn"] = shape
         size = item.get("size") or _size(layout, "dialogue", lang)
         kit = kit_name(layout, lang)
         if reg == "shout":
@@ -813,7 +962,7 @@ def measure(layout, item):
             a, b = a * 1.18, b * 1.22
         elif shape in ("wobble", "zigzag"):
             a, b = a * 1.06, b * 1.08
-        if shape in ("tinted-box", "angular"):
+        if shape in BOX_SHAPES:
             # a box holds the text block directly; the geometry checks
             # use the ellipse that circumscribes the box, so no corner
             # can sit on a face, a panel edge or another balloon (v1.5.1:
@@ -1010,6 +1159,12 @@ def _join_spot(layout, item, panel, placed):
     blockers = [fc["rect"] for fc in layout["faces"]
                 if fc.get("panel") == panel["id"]] + \
         [k["rect"] for k in layout["keep"] if k.get("panel") == panel["id"]]
+    # v1.6.0: a lifted pair must not climb onto a caption or sound that
+    # is already placed (a narration chain above a speech chain)
+    texts = [(q["x"], q["y"], q["x"] + q.get("w", q.get("tw", 0)),
+              q["y"] + q.get("h", q.get("th", 0)))
+             for q in placed if q.get("panel") == panel["id"] and
+             q.get("kind") in ("caption", "sfx") and "x" in q]
     others = [q for q in prev[:-1]]
 
     head = face["rect"] if face else None
@@ -1024,6 +1179,9 @@ def _join_spot(layout, item, panel, placed):
             return False
         if any(ellipse_hits_rect(cx, cy, aa, bb, inflate(r, FACE_CLEAR))
                for r in blockers):
+            return False
+        if any(ellipse_hits_rect(cx, cy, aa, bb, inflate(r, 8))
+               for r in texts):
             return False
         return not any(ellipses_hit((cx, cy, aa, bb), (q["cx"], q["cy"],
                                                        q["rx"], q["ry"]))
@@ -1379,9 +1537,27 @@ def _place_caption(item, panel, layout=None):
                  if fc.get("panel") == panel["id"]] + \
             [k["rect"] for k in (layout or {}).get("keep", [])
              if k.get("panel") == panel["id"]]
+        # v1.6.0 narration chains: a later caption in the same panel
+        # stacks under the one before it (a long narration split into
+        # short boxes reads as one voice, top to bottom), and never sits
+        # on an earlier caption
+        prev = [i for i in (layout or {}).get("items", [])
+                if i is not item and i.get("kind") == "caption"
+                and i.get("panel") == panel["id"] and "x" in i
+                and "w" in i and i.get("order", 99) <= item.get("order", 99)]
+        blockers = faces + [(i["x"], i["y"], i["x"] + i["w"], i["y"] + i["h"])
+                            for i in prev]
+        if prev:
+            last = max(prev, key=lambda i: (i.get("order", 99), i["y"]))
+            lx = last["x"] if last["x"] + w <= pr[2] - m else pr[2] - m - w
+            corners = [(max(pr[0] + m, lx), last["y"] + last["h"] + 10),
+                       (pr[0] + m, last["y"] + last["h"] + 10)] + corners
         item["x"], item["y"] = corners[0]
         for cx, cy in corners:
-            if not any(rects_hit((cx, cy, cx + w, cy + h), r) for r in faces):
+            if cy + h > pr[3] - m:
+                continue
+            if not any(rects_hit((cx, cy, cx + w, cy + h), r)
+                       for r in blockers):
                 item["x"], item["y"] = cx, cy
                 break
     elif style == "bare-inside":
@@ -1844,13 +2020,15 @@ def _check_bubble(layout, item, panel, inner, blockers, locks, where, text):
     if words > MAX_WORDS_PER_BUBBLE:
         fails.append(Fail("TOO-MANY-WORDS", where, "%d words in one bubble "
                           "(cap %d)" % (words, MAX_WORDS_PER_BUBBLE),
-                          "split into two bubbles or two panels"))
+                          "run letter.py chain to split it word for word "
+                          "into joined balloons (the script keeps the whole "
+                          "line), or split it across two panels"))
     sentences = len(SENTENCE_END.findall(text + " "))
     if sentences > MAX_SENTENCES_PER_BUBBLE:
         fails.append(Fail("TOO-MANY-SENTENCES", where, "%d sentences in one "
                           "bubble (cap %d)" % (sentences,
                                                MAX_SENTENCES_PER_BUBBLE),
-                          "split the line"))
+                          "run letter.py chain, or split the line"))
     if "cx" not in item or "rx" not in item:
         fails.append(Fail("UNPLACED", where, "bubble %r has no position"
                           % text, "run scripts/letter.py place"))

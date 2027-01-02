@@ -253,6 +253,7 @@
    "speaker": "Mina",
    "register": "speech",
    "text": "The last bell rings at sundown.",
+   "shape_drawn": "oval",
    "kit": "comic-caps",
    "font_role": "dialogue",
    "font_id": "kalam-bold",

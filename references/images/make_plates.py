@@ -1064,7 +1064,9 @@ def _looks_plate(looks, pal, caps, cap_tops, fname, title, sub, note, zoom=True)
     H = 10 + rows * 442
     tops, panels, faces, items = {}, [], [], []
     who = ["ava", "bo", "kai"]
-    for n, (look, reg, txt) in enumerate(looks):
+    for n, spec in enumerate(looks):
+        look, reg, txt = spec[:3]
+        shape = spec[3] if len(spec) > 3 else None
         col, row = n % 2, n // 2
         pid = "L%d" % n
         x, y = col * 405, 10 + row * 442
@@ -1077,6 +1079,8 @@ def _looks_plate(looks, pal, caps, cap_tops, fname, title, sub, note, zoom=True)
               "register": reg, "text": txt, "look": look}
         if look == "tint":
             it["fill"] = [226, 240, 255]       # this speaker's colour
+        if shape:
+            it["shape"] = shape
         items.append(it)
     lay = {"canvas": {"w": 800, "h": H}, "type_kit": "comic-caps",
            "register_locks": ["despair"],
@@ -1188,8 +1192,64 @@ def p30():
                  zoom=False)
 
 
+def p31():
+    """Containers and chains (v1.6.0): plain talk in an oval, box,
+    rectangle, capsule, cushion or cut-corner box; and a long narration
+    and a long speech split word for word into a chain, never cut."""
+    looks = [("classic", "speech", "Oval.", "oval"),
+             ("classic", "speech", "Box.", "box"),
+             ("ink", "speech", "Sharp.", "rect"),
+             ("soft", "speech", "Capsule.", "pill"),
+             ("tint", "speech", "Cushion.", "cushion"),
+             ("neon", "speech", "Cut.", "cut")]
+    pal = [((206, 222, 240), (150, 176, 214)), ((246, 226, 214), (214, 170, 160)),
+           ((236, 236, 236), (196, 196, 200)), ((220, 236, 222), (150, 190, 160)),
+           ((236, 230, 246), (186, 170, 214)), ((36, 44, 66), (16, 20, 34))]
+    tmp = os.path.join(OUT, "_p31_shapes.png")
+    # build the shapes sheet with the shared looks plate, to a temp name
+    _looks_plate(looks, pal, ("paper", "dark", "clean", "float"),
+                 [((230, 220, 200), (170, 150, 130)), ((120, 150, 190), (60, 70, 96))] * 2,
+                 "_p31_shapes.png", "31", "", "", zoom=False)
+    shapes = Image.open(tmp).convert("RGB").crop((36, 120, 36 + 560, 120 + int((10 + 3 * 442) * 560 / 800)))
+    os.remove(tmp)
+    # the chain example: a 30-word narration and a 19-word speech
+    lay = {"canvas": {"w": 800, "h": 2000}, "type_kit": "comic-caps",
+           "panels": [{"id": "P1", "x": 0, "y": 0, "w": 800, "h": 800, "beat": "a",
+                       "bg": [236, 214, 180], "ground": 0.8},
+                      {"id": "P2", "x": 0, "y": 900, "w": 800, "h": 1100, "beat": "b",
+                       "bg": [236, 214, 180], "ground": 0.8}],
+           "faces": [F_("kai", "P1", [300, 470, 200, 210]),
+                     F_("ava", "P2", [300, 1640, 220, 240])],
+           "items": [{"kind": "caption", "panel": "P1", "order": 1, "beat": "a",
+                      "text": "The city had been quiet for three winters. Nobody remembered "
+                              "why the bells stopped ringing at dusk, or who had taken the "
+                              "ropes down from the tower."},
+                     {"kind": "bubble", "panel": "P2", "order": 1, "speaker": "ava",
+                      "text": "I know you think the rule is stupid, but my mother wrote it "
+                              "after the storm took my father."}]}
+    chained, changed = core.chain_layout(copy.deepcopy(lay))
+    if len(changed) != 2:
+        raise SystemExit("plate 31: chain_layout no longer splits both lines")
+    chain_img = must_pass(engine(chained), "plate 31 chain")
+    H = 120 + int(2000 * 360 / 800) + 200
+    im, d = canvas(max(H, 120 + int(shapes.height * 480 / shapes.width) + 340), "31  Containers and chains (v1.6.0)",
+                   "Any container that suits the scene; a long line is split word for word, never cut.")
+    im.paste(shapes.resize((480, int(shapes.height * 480 / shapes.width)), Image.LANCZOS), (36, 120))
+    paste_scaled(im, chain_img, 560, 120, 360)
+    y = 120 + int(shapes.height * 480 / shapes.width) + 14
+    tag(d, 36, y, "shape: oval, box, rect, pill, cushion, cut", GREEN)
+    tag(d, 560, 120 + int(2000 * 360 / 800) + 10, "letter.py chain", GREEN)
+    wrap(d, "Plain talk (speech, vote, device) may sit in any container: set shape on the line or "
+            "balloon_shape for the series. Whisper, shout, thought, tremble, electric and system keep "
+            "their own shape (SHAPE-LOCKED). A line too long for one balloon, or a narration over 18 "
+            "words, is never cut: letter.py chain splits it word for word into joined balloons or "
+            "caption boxes stacked top to bottom. A piece may move on to the next panel. The script "
+            "keeps the whole line; the text check rejoins the pieces.", 36, y + 50, 480, 19)
+    save(im, "31-containers-and-chains.png")
+
+
 ALL=[p01,p02,p03,p04,p05,p06,p07,p08,p09,p10,p11,p12,p13,p14,p15,p16,
-     p17,p18,p19,p20,p21,p22,p23,p24,p25,p26,p27,p28,p29,p30]
+     p17,p18,p19,p20,p21,p22,p23,p24,p25,p26,p27,p28,p29,p30,p31]
 
 if __name__=="__main__":
     args=sys.argv[1:]

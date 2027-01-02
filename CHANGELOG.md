@@ -36,7 +36,7 @@ modern webtoons. The cause was the drawing, not the layout.
   LOOK-CONTRAST (text under 7:1). controls.py suggests a series look
   and caption look per genre and fails a single-line look used for a
   whole series. references/lettering-looks.md owns the topic; plates
-  29 and 30 show every look.
+  29, 30 and 31 show every look, container and chain.
 - More options for more scenes (owner's request): series looks ink,
   grey, retro, pop; single-line looks warm, cool, sepia, ghost, fire,
   ice, toxic, royal; caption looks night, sepia, bar, float-dark; and
@@ -45,10 +45,28 @@ modern webtoons. The cause was the drawing, not the layout.
   fuzzy-thought (fine radiating edge, seen in True Beauty). The
   validator knows every engine register (test). Plate 30 shows them.
   22 balloon looks, 8 caption looks, 13 shapes in all.
+- Any container (owner: "it doesn't have to be a bubble always"):
+  plain talk may sit in an oval, box, sharp rect, pill, cushion or
+  cut-corner box, per line (`shape`) or per series (`balloon_shape`).
+  Registers whose shape carries meaning keep it (SHAPE-LOCKED);
+  unknown shapes fail (SHAPE-UNKNOWN). Plate 31.
+- Long lines are chained, never cut (owner: "I don't want to consider
+  the length of the narration"): `letter.py chain` splits a line over
+  15 words or 2 sentences, or a narration over 18 words, word for word
+  into joined balloons or caption boxes stacked in the panel; a piece
+  may move to the next panel. The text checks rejoin the pieces
+  (`chain_texts`), so the script keeps each line whole; CHAIN-BROKEN
+  fails a stray piece. Captions in one panel now stack instead of
+  overlapping, and a lifted joined pair no longer climbs onto a caption.
+- Story pull: every segment but the last must end pulling (rising, a
+  `pull_next` question, or a payoff); `story_check.py --pull` fails
+  SEGMENT-NO-PULL. references/story-pull.md adds the rule and "the story
+  decides the words; the lettering never cuts them". All 14 example and
+  dry-test plans now name the question each flat segment end leaves.
 - HD lettering: `letter.py render` takes art at exactly 2x or 3x the
   canvas and letters it at that size; `--master-out` also writes the
   800px master.
-- tests/test_v160_looks.py (17 tests): every look passes its gates and
+- tests/test_v160_looks.py (23 tests): every look passes its gates and
   draws, unknown and low-contrast looks fail, edges are sharp (at most
   3 in-between pixels) and smooth, the outline is closed round body and
   tail, each balloon is one piece, every shape stays in its checked

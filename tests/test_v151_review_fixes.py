@@ -226,7 +226,7 @@ class Finding7QuotesNormalisedOnBothSides(unittest.TestCase):
 
     def test_lettering_diff_uses_the_same_form(self):
         src = (REPO / "scripts" / "validate.py").read_text(encoding="utf-8")
-        self.assertIn("lettered[_norm_line(it.get(\"text\"))] += 1", src)
+        self.assertIn("lettered[_norm_line(whole)] += 1", src)  # v1.6.0: chains rejoined first
         self.assertNotIn("t.strip('\"') for t in script_texts", src)
 
 
