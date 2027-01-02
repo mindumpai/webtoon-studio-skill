@@ -143,7 +143,8 @@ class Result:
         """A step that is neither passed nor failed yet: a simulated or
         missing neutral judgement in a draft. Printed as PENDING, never
         counted as a pass; SIMULATED-AUDIT fails it at audited status."""
-        self.pending.append(message)
+        if message not in self.pending:   # one line per judgement
+            self.pending.append(message)
 
     def ok(self, message):
         self.passes.append(message)
@@ -2983,9 +2984,14 @@ GEOMETRY_MARKERS = (
     "bubble aspect", "padding_side_px", "padding_vertical_px",
     "tail_length_px", "tail_base_px", "tail_tip_gap_px", "BUBBLE OVERLAP",
     "every bubble needs x/y", "caption placement", "clearance_px",
-    "bubble placement", "tail_kind", "tail_to ", "tail_target",
-    "bubble type", "reading_order", "bubble_space.zone",
+    "bubble placement", "tail_kind", "tail_to ",
+    "bubble has no tail_target", "bubbles need reading_order",
     "bubble lines", "caption lines")
+# Deliberately NOT in the list (v1.5.1 review fix): banned/legacy
+# bubble types, register/shape mismatches, a tail_target that names
+# someone other than the speaker, and gutter bubble_space zones. Those
+# are story or lettering-grammar errors the engine does not re-measure,
+# so they still FAIL in engine-measured mode.
 
 
 class _EngineMeasured(object):
@@ -3058,7 +3064,9 @@ def _episode_staging(files, base_dir, result, label):
         upto = pids[1] if len(pids) > 1 else pids[-1]
         cut = order.index(upto) if upto in order else len(order) - 1
         allowed = set(order[:cut + 1])
-        if not any(name in t for pid, t in texts if pid in allowed):
+        pat = re.compile(r"(?<!\w)%s(?!\w)" % re.escape(str(name)),
+                         re.I)
+        if not any(pat.search(t) for pid, t in texts if pid in allowed):
             result.fail("%s NAME-NOT-ON-PAGE: %s speaks in %s but is never "
                         "named in a line or caption by panel %s; readers "
                         "called them by coat colour. Name them in a line, or "
@@ -3103,10 +3111,13 @@ def _engine_lettering(plan, base_dir, result, label):
             result.fail("%s lettering layout %s is missing or not JSON"
                         % (label, rel))
             continue
-        if any("cx" in it or "x" in it for it in data.get("items") or []):
+        if data.get("placed_by"):
+            # a file letter.py wrote: restore its measured geometry
             layout, fails = letter_cli._restore(data)
             fails = fails or core.check(layout)
         else:
+            # a raw layout, even one with some hand-placed items:
+            # place() leaves positioned items alone (as letter.py does)
             layout, fails = core.load_layout(data)
             fails = fails or core.place(layout) or core.check(layout)
         for f in fails:
@@ -3316,7 +3327,7 @@ def _check_form_plan(plan, result, label="segment plan",
     # scales them instead of forcing filler panels into it.
     n_pan = len(panels)
     short_plan = n_pan < 12
-    need_types = min(5, max(2, n_pan - 2)) if short_plan else 5
+    need_types = min(n_pan, 5, max(2, n_pan - 2)) if short_plan else 5
     need_d = (1 if n_pan >= 4 else 0) if short_plan else 2
     if len(set(types)) < need_types:
         result.fail("%s uses only %d panel types %s; use at least %d of "
@@ -4276,8 +4287,11 @@ def _check_asset_manifest(series, meta, result):
 
 
 NOT_A_PERSON = re.compile(r"\b(not approved|unapproved|pending|absent|"
-                          r"nobody|none|n/?a|tbd|todo|simulated|"
-                          r"self|same as (author|generator))\b", re.I)
+                          r"nobody|none|tbd|todo|simulated|"
+                          r"same as (author|generator))\b|n/a|"
+                          r"^\s*(na|self)\s*$", re.I)
+# v1.5.1 review fix: "n/?a" rejected real names such as "Na"; only a
+# literal "n/a", or a whole value of "na" or "self", means nobody.
 
 
 def _meaningful_person(value):
@@ -4587,8 +4601,8 @@ def _check_lettering_evidence(series, meta, result):
             data = _silent_json(series / "lettering" /
                                 ("%s.placed.json" % seg.stem)) or {}
             for it in data.get("items") or []:
-                lettered[str(it.get("text") or "").strip()] += 1
-        want = Counter(t.strip('"') for t in script_texts)
+                lettered[_norm_line(it.get("text"))] += 1
+        want = Counter(script_texts)
         for text, n in sorted((want - lettered).items()):
             result.fail("LETTERING-TEXT-DIFF: script line %r is not in the "
                         "measured lettering" % text)
@@ -5024,7 +5038,8 @@ def _check_division(series, meta, result):
         plan, result, "episode plan", place_entries=place_entries,
         character_entries=character_entries, base_dirs=roots,
         planned_places=planned_places,
-        library_complete=library_complete)
+        library_complete=library_complete,
+        base_dir=series)
     seg_plan = None
     seg_path = series / "segment-plan.json"
     if seg_path.is_file():
@@ -5035,7 +5050,8 @@ def _check_division(series, meta, result):
                 place_entries=place_entries,
                 character_entries=character_entries, base_dirs=roots,
                 planned_places=planned_places,
-                library_complete=library_complete) or has_detail
+                library_complete=library_complete,
+                base_dir=series) or has_detail
     # Video gate: JSON video_shots with place/selection (in either
     # plan, or a JSON block in clip-plan.md). Prose clip-plan.md
     # alone does not prove place/selection for any clip.
@@ -5885,6 +5901,21 @@ def _check_story_files(series, meta, result):
                   "with real content (story-first enforced)")
 
 
+_QUOTE_PAIRS = (('"', '"'), ("\u201c", "\u201d"), ("'", "'"),
+                ("\u2018", "\u2019"))
+
+
+def _norm_line(text):
+    """One text form for every script/plan/lettering diff: trimmed, and
+    one pair of wrapping quotes removed (a script may quote its lines;
+    the balloon never shows the quote marks). v1.5.1 review fix."""
+    t = str(text or "").strip()
+    for a, b in _QUOTE_PAIRS:
+        if len(t) >= 2 and t.startswith(a) and t.endswith(b):
+            return t[len(a):-len(b)].strip()
+    return t
+
+
 def _script_exact_texts(series):
     """Exact-text lines from the dialogue script: **Name:** line,
     Caption: text, SFX: text. Returns list or None."""
@@ -5897,12 +5928,12 @@ def _script_exact_texts(series):
         match = re.search(r"\*\*[^*:\n]+:\*\*\s*(.+?)\s*$",
                           line)
         if match:
-            texts.append(match.group(1).strip())
+            texts.append(_norm_line(match.group(1)))
             continue
         match = re.search(r"\b(?:Caption|SFX):\s*(.+?)\s*$",
                           line)
         if match:
-            texts.append(match.group(1).strip())
+            texts.append(_norm_line(match.group(1)))
     return texts
 
 
@@ -5923,17 +5954,14 @@ def _check_script_plan_diff(series, meta, result):
     for panel in panels:
         for bubble in panel.get("bubbles") or []:
             if isinstance(bubble, dict):
-                plan_texts.append(str(bubble.get("text")
-                                      or "").strip())
+                plan_texts.append(_norm_line(bubble.get("text")))
         caption = panel.get("caption")
         if isinstance(caption, dict):
-            plan_texts.append(str(caption.get("text")
-                                  or "").strip())
+            plan_texts.append(_norm_line(caption.get("text")))
         sfx = panel.get("sfx")
         for item in (sfx if isinstance(sfx, list) else [sfx]):
             if isinstance(item, dict):
-                plan_texts.append(str(item.get("text")
-                                      or "").strip())
+                plan_texts.append(_norm_line(item.get("text")))
     from collections import Counter
     missing = Counter(script_texts) - Counter(plan_texts)
     extra = Counter(plan_texts) - Counter(script_texts)
@@ -5962,7 +5990,7 @@ def _check_script_plan_diff(series, meta, result):
                     # an off-panel voice is still its character's line
                     who = str(bubble["voice"]).strip()
                 plan_lines[(panel.get("id"), who,
-                            str(bubble.get("text") or "").strip())] += 1
+                            _norm_line(bubble.get("text")))] += 1
     want = Counter(script_lines)
     for key, count in sorted((want - plan_lines).items()):
         result.fail("SPEAKER-DIFF: script gives %s line %r to %s but the "
@@ -5988,7 +6016,7 @@ def _script_speaker_lines(series):
                       line)
         if m:
             out.append((m.group(1), m.group(2).strip(),
-                        m.group(3).strip()))
+                        _norm_line(m.group(3))))
     return out
 
 

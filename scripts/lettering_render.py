@@ -137,12 +137,19 @@ def load_plan(path):
     panels_by_id = {p.get("id"): p for p in data.get("panels") or []
                     if isinstance(p, dict)}
     locks = set(data.get("register_locks") or [])
-    shape_lock = {"black-fuzzy": "despair", "jagged": "shout",
+    # v1.5.0 made shout a normal register: only despair and
+    # urgent-thought need a series lock (matches validate.py)
+    shape_lock = {"black-fuzzy": "despair",
                   "spike-rim": "urgent-thought"}
     for item in data["items"]:
         if item["kind"] == "caption" and item["shape"] == "bare":
             continue
         panel = panels_by_id.get(item.get("panel")) or data.get("panel")
+        if not isinstance(panel, dict):
+            return None, ("STOP: item %r names no panel (panel: %r); every "
+                          "bubble, boxed caption and SFX needs the id of "
+                          "the panel it sits in" % (item["text"],
+                                                    item.get("panel")))
         ix = max(0, min(item["x"] + item["w"],
                         panel["x"] + panel["w"])
                - max(item["x"], panel["x"]))

@@ -75,8 +75,23 @@ def _mask_lettering(data, layout, size):
         lay, fails = letter_cli._restore(data)
         alpha = core.lettering_layer(lay, size).split()[-1]
         m = alpha.point(lambda v: 255 if v > 0 else 0)
-    except Exception:          # unreadable layout: fall back to boxes
+    except Exception as exc:   # unreadable layout: fall back to boxes
+        # v1.5.1 review fix: the fallback really draws the boxes, and
+        # says why the engine layer failed instead of hiding it
+        print("NOTE: lettering layer could not be drawn (%s: %s); "
+              "masking item boxes instead" % (type(exc).__name__, exc))
         m = Image.new("L", size, 0)
+        fb = ImageDraw.Draw(m)
+        for it in data.get("items") or []:
+            if all(isinstance(it.get(k), (int, float))
+                   for k in ("x", "y", "w", "h")):
+                fb.rectangle([it["x"], it["y"], it["x"] + it["w"],
+                              it["y"] + it["h"]], fill=255)
+            elif all(isinstance(it.get(k), (int, float))
+                     for k in ("cx", "cy", "rx", "ry")):
+                fb.ellipse([it["cx"] - it["rx"], it["cy"] - it["ry"],
+                            it["cx"] + it["rx"], it["cy"] + it["ry"]],
+                           fill=255)
     d = ImageDraw.Draw(m)
     for it in data.get("items") or []:     # tails/dots, belt and braces
         t = it.get("tail") or {}

@@ -63,6 +63,16 @@ CAPTION_MAX_GAP = 70       # bare caption -> its own panel edge
 # as "floating between panels"; the default is now a box inside a corner
 # of its own panel. Bare styles stay available when chosen on purpose.
 CAPTION_DEFAULT = "box-inside"
+CAPTION_STYLES = ("box-inside", "bare-inside", "bare-above", "bare-below")
+# the validator's LOCK mode "capsule" is a rounded box inside the panel:
+# it is placed and checked exactly like box-inside (v1.5.1 review fix)
+CAPTION_STYLE_ALIASES = {"capsule": "box-inside"}
+
+
+def caption_style(item):
+    """The caption style the engine places and checks by."""
+    raw = item.get("style", CAPTION_DEFAULT)
+    return CAPTION_STYLE_ALIASES.get(raw, raw)
 # Staging gates added after the v1.5.0 neutral first-read audits
 # (audit/v1.5.0/FIRST-READ-AUDITS.md). Numbers are 800px-canvas pixels.
 OFFPANEL_TAIL_MIN = 48     # 23px on a phone; a shorter off-panel tail read as a notch
@@ -81,12 +91,14 @@ GAP_INTENT_BANDS = {"breath": (207, 326), "contemplation": (327, 599),
 READING_TIE = 40           # items whose tops differ less read left-first
 STAIR_TOL = 4              # a later item may not start higher than this
 
-REGISTER_ALIASES = {"quiet-thought": "thought", "weak": "whisper",
-                    "vote": "speech"}
+REGISTER_ALIASES = {"quiet-thought": "thought", "weak": "whisper"}
 
 REGISTERS = {
     # register: (shape, font role, tail kind, needs lock)
     "speech": ("oval", "dialogue", "triangle", False),
+    # a vote pair is two equal ovals with no tail (validate.py
+    # NO_TAIL_REGISTERS); v1.5.0 drew a tail on it (review fix)
+    "vote": ("oval", "dialogue", "none", False),
     "whisper": ("dashed-oval", "dialogue-italic", "triangle", False),
     "shout": ("burst", "dialogue", "triangle", False),
     # thought: upright bold; the cloud carries the register. The thin
@@ -433,8 +445,8 @@ def measure(layout, item):
     size = item.get("size") or _size(layout, role)
     f = font(role, size, lang)
     panel = layout["panels"].get(item.get("panel"))
-    if kind == "caption" and str(item.get("style", CAPTION_DEFAULT)).startswith(
-            "bare-") and item.get("style") != "bare-inside":
+    if kind == "caption" and str(caption_style(item)).startswith(
+            "bare-") and caption_style(item) != "bare-inside":
         max_w = layout["canvas"].get("w", 800) * 0.88
     else:
         max_w = (panel["w"] if panel else 800) * 0.86
@@ -703,7 +715,9 @@ def _gap_to_face(cx, cy, a, b, r):
 
 
 def _place_caption(item, panel, layout=None):
-    style = item.get("style", CAPTION_DEFAULT)
+    style = caption_style(item)
+    if style not in CAPTION_STYLES:
+        style = "box-inside"      # check() names the unknown style
     pr = panel["rect"]
     pad = 18 if style == "box-inside" else 6
     w = item["tw"] + 2 * pad
@@ -1272,7 +1286,13 @@ def _check_caption(layout, item, panel, blockers, where):
         return fails
     r = rect((item["x"], item["y"], item["w"], item["h"]))
     pr = panel["rect"]
-    style = item.get("style", CAPTION_DEFAULT)
+    style = caption_style(item)
+    if style not in CAPTION_STYLES:
+        fails.append(Fail("CAPTION-STYLE-UNKNOWN", where, "caption style %r "
+                          "is not one of %s (or capsule)"
+                          % (item.get("style"), ", ".join(CAPTION_STYLES)),
+                          "use box-inside, the default"))
+        return fails
     for kc in layout.get("keep", []):
         if kc.get("panel") == panel["id"] and rects_hit(r, kc["rect"]):
             fails.append(Fail("TEXT-ON-PROP", where, "narration sits on %s"
@@ -1478,7 +1498,7 @@ def _draw_bubble(d, item, layout, s):
 def _draw_caption(d, item, s):
     f = font("caption", item["size"] * s, item.get("lang", "en"))
     x, y, w, h = [v * s for v in (item["x"], item["y"], item["w"], item["h"])]
-    if item.get("style", CAPTION_DEFAULT) == "box-inside":
+    if caption_style(item) == "box-inside":
         d.rectangle([x, y, x + w, y + h], fill=(255, 248, 230),
                     outline=INK, width=2 * s)
     lh = line_height(f) * 1.12
