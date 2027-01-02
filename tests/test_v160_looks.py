@@ -50,13 +50,35 @@ def codes(fails):
 class Looks(unittest.TestCase):
     def test_every_look_places_checks_and_draws(self):
         regs = {"neon": "device", "dark": "despair", "veil": "thought",
-                "impact": "shout"}
+                "impact": "shout", "ghost": "fuzzy-thought",
+                "sepia": "flashback", "fire": "shout", "ice": "tremble",
+                "toxic": "electric"}
         for name in looks.LOOKS:
             lay, f = one(look=name, register=regs.get(name, "speech"))
             f += core.check(lay)
             self.assertEqual(f, [], "%s: %s" % (name, f))
             img = core.draw(Image.new("RGB", (800, 700), BG), lay)
             self.assertEqual(img.size, (800, 700))
+
+    def test_every_register_places_checks_and_draws(self):
+        """v1.6.0 added tremble, electric, flashback and fuzzy-thought;
+        every register (old and new) must place, pass and draw."""
+        for reg in core.REGISTERS:
+            if reg in ("vote",):
+                continue
+            lay, f = one(register=reg, text="Wait, listen to me.")
+            f += core.check(lay)
+            self.assertEqual(f, [], "%s: %s" % (reg, f))
+            core.draw(Image.new("RGB", (800, 700), BG), lay)
+
+    def test_flashback_lines_are_sepia(self):
+        lay, _ = one(register="flashback", layout_look="soft")
+        self.assertEqual(looks.look_name(lay["items"][0], lay), "sepia")
+
+    def test_validator_knows_every_engine_register(self):
+        import validate
+        self.assertTrue(set(core.REGISTERS) <= set(validate.REGISTER_SHAPES),
+                        set(core.REGISTERS) - set(validate.REGISTER_SHAPES))
 
     def test_unknown_look_fails(self):
         lay, f = one(look="sparkly")

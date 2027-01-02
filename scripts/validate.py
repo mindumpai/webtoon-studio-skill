@@ -266,7 +266,10 @@ REGISTER_SHAPES = {
     "vote": "vote-oval", "whisper": "dashed", "weak": "wavy",
     "device": "angular",
     # v1.5.0: the lettering engine's name for a thought balloon
-    "thought": "scalloped-cloud"}
+    "thought": "scalloped-cloud",
+    # v1.6.0 registers (scripts/lettering_core.py REGISTERS)
+    "tremble": "wavy", "flashback": "wavy", "electric": "zigzag",
+    "fuzzy-thought": "fuzzy-cloud"}
 BUBBLE_TYPES = set(REGISTER_SHAPES.values())
 LEGACY_BUBBLE_TYPES = {
     "spiky": "jagged (shout) or spike-rim (urgent thought); "

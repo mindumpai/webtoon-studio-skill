@@ -763,7 +763,8 @@
    "scripts/letter.py"
   ],
   "images": [
-   "references/images/29-balloon-looks.png"
+   "references/images/29-balloon-looks.png",
+   "references/images/30-balloon-looks-more.png"
   ],
   "templates": [
    "templates/lettering-layout.json",

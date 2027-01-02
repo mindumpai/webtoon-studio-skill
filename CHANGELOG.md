@@ -35,12 +35,20 @@ modern webtoons. The cause was the drawing, not the layout.
   always neon and `despair` lines dark. New fails: LOOK-UNKNOWN,
   LOOK-CONTRAST (text under 7:1). controls.py suggests a series look
   and caption look per genre and fails a single-line look used for a
-  whole series. references/lettering-looks.md owns the topic; plate 29
-  shows every look.
+  whole series. references/lettering-looks.md owns the topic; plates
+  29 and 30 show every look.
+- More options for more scenes (owner's request): series looks ink,
+  grey, retro, pop; single-line looks warm, cool, sepia, ghost, fire,
+  ice, toxic, royal; caption looks night, sepia, bar, float-dark; and
+  four new registers: tremble (wavy, shaking voice), electric (toothed
+  edge: phone, radio, TV), flashback (wavy, always sepia) and
+  fuzzy-thought (fine radiating edge, seen in True Beauty). The
+  validator knows every engine register (test). Plate 30 shows them.
+  22 balloon looks, 8 caption looks, 13 shapes in all.
 - HD lettering: `letter.py render` takes art at exactly 2x or 3x the
   canvas and letters it at that size; `--master-out` also writes the
   800px master.
-- tests/test_v160_looks.py (14 tests): every look passes its gates and
+- tests/test_v160_looks.py (17 tests): every look passes its gates and
   draws, unknown and low-contrast looks fail, edges are sharp (at most
   3 in-between pixels) and smooth, the outline is closed round body and
   tail, each balloon is one piece, every shape stays in its checked
@@ -49,7 +57,8 @@ modern webtoons. The cause was the drawing, not the layout.
 ### Changed
 - The reference episode and the demo episode were re-lettered with the
   new drawing; every proof was opened and the proof reviews rewritten.
-  All plates were regenerated.
+  All plates were regenerated. Dead v1.5.1 drawing code was removed from
+  lettering_core.py.
 - Version 1.6.0 (validate.py accepts skill_version 1.6.0).
 
 ### Not proven

@@ -1056,27 +1056,13 @@ def _paint(img, layout, tops):
     return out
 
 
-def p29():
-    """Balloon and caption looks (v1.6.0): every look, drawn by the
-    engine at 4x and scaled down, on painted panels, plus a 4x zoom of a
-    tail joint. Every balloon here passes the engine's gates."""
-    looks = [("classic", "speech", "Classic line."),
-             ("soft", "speech", "Soft edge."),
-             ("borderless", "speech", "No line."),
-             ("tint", "speech", "My colour."),
-             ("gradient", "speech", "Warm glow."),
-             ("glow", "speech", "A memory."),
-             ("neon", "device", "Phone voice."),
-             ("dark", "despair", "It's over."),
-             ("veil", "thought", "Inner voice."),
-             ("impact", "shout", "RUN!")]
-    tops = {}
-    panels, faces, items = [], [], []
-    pal = [((206, 222, 240), (150, 176, 214)), ((246, 226, 214), (214, 170, 160)),
-           ((220, 236, 222), (150, 190, 160)), ((236, 230, 246), (186, 170, 214)),
-           ((252, 232, 236), (226, 170, 188)), ((44, 52, 90), (20, 24, 48)),
-           ((36, 44, 66), (16, 20, 34)), ((70, 60, 64), (30, 24, 28)),
-           ((214, 226, 236), (160, 180, 200)), ((255, 232, 190), (240, 170, 110))]
+def _looks_plate(looks, pal, caps, cap_tops, fname, title, sub, note, zoom=True):
+    """A sheet of balloon looks on painted panels (2 columns) plus a row
+    of caption looks. Every balloon is placed and checked by the engine
+    first, so the plate fails if a look breaks a gate."""
+    rows = (len(looks) + 1) // 2
+    H = 10 + rows * 442
+    tops, panels, faces, items = {}, [], [], []
     who = ["ava", "bo", "kai"]
     for n, (look, reg, txt) in enumerate(looks):
         col, row = n % 2, n // 2
@@ -1092,59 +1078,118 @@ def p29():
         if look == "tint":
             it["fill"] = [226, 240, 255]       # this speaker's colour
         items.append(it)
-    lay = {"canvas": {"w": 800, "h": 2230}, "type_kit": "comic-caps",
+    lay = {"canvas": {"w": 800, "h": H}, "type_kit": "comic-caps",
            "register_locks": ["despair"],
            "panels": panels, "faces": faces, "items": items}
-    data = copy.deepcopy(lay)
-    layout, f0 = core.load_layout(data)
+    layout, f0 = core.load_layout(copy.deepcopy(lay))
     fails = f0 + core.place(layout) + core.check(layout)
     if fails:
-        raise SystemExit("plate 29 looks fail their gates: %s" %
-                         "; ".join(str(f) for f in fails))
-    art = _paint(letter_cli.blocking_image(layout), layout, tops)
-    good = core.draw(art, layout)
-    # captions: the four caption looks
-    cp, cf, ci, ctops = [], [], [], {}
-    for n, look in enumerate(("paper", "dark", "clean", "float")):
+        raise SystemExit("%s looks fail their gates: %s" %
+                         (fname, "; ".join(str(f) for f in fails)))
+    good = core.draw(_paint(letter_cli.blocking_image(layout), layout, tops), layout)
+    cp, ci, ctops = [], [], {}
+    for n, look in enumerate(caps):
         pid = "C%d" % n
         x = n * 200
         cp.append({"id": pid, "x": x, "y": 10, "w": 192, "h": 300,
                    "beat": look, "bg": [190, 200, 214], "ground": 0.86})
-        ctops[pid] = ((120, 150, 190), (60, 70, 96)) if n % 2 else ((230, 220, 200), (170, 150, 130))
+        ctops[pid] = cap_tops[n]
         ci.append({"kind": "caption", "panel": pid, "order": 1, "beat": look,
-                   "text": look.upper(), "look": look, "size": 36})
-    clay = {"canvas": {"w": 800, "h": 320}, "type_kit": "comic-caps",
-            "panels": cp, "faces": [], "items": ci}
-    cdata = copy.deepcopy(clay)
-    cl, cf0 = core.load_layout(cdata)
+                   "text": look.upper().replace("-", " "), "look": look, "size": 36})
+    cl, cf0 = core.load_layout(copy.deepcopy({"canvas": {"w": 800, "h": 320},
+                                             "type_kit": "comic-caps",
+                                             "panels": cp, "faces": [],
+                                             "items": ci}))
     cfails = cf0 + core.place(cl) + core.check(cl)
     if cfails:
-        raise SystemExit("plate 29 captions fail: %s" % "; ".join(str(f) for f in cfails))
+        raise SystemExit("%s captions fail: %s" % (fname, "; ".join(str(f) for f in cfails)))
     cimg = core.draw(_paint(letter_cli.blocking_image(cl), cl, ctops), cl)
-    # a 4x zoom of the first tail joint
-    t = layout["items"][0]["tail"]["poly"]
-    zx = int(min(q[0] for q in t)) - 40; zy = int(min(q[1] for q in t)) - 46
-    zoom = good.crop((zx, zy, zx + 110, zy + 110)).resize((330, 330), Image.NEAREST)
-    im, d = canvas(2160, "29  Balloon and caption looks (v1.6.0)",
-                   "Drawn at 4x and scaled down: smooth, sharp edges; one outline per shape; a rounded tail joint.")
-    h = paste_scaled(im, good, 36, 120, 560)
+    hh = int(H * 560 / 800)
+    im, d = canvas(120 + hh + 16 + int(320 * 928 / 800) + 110, title, sub)
+    paste_scaled(im, good, 36, 120, 560)
     x2 = 36 + 560 + 24
-    im.paste(zoom, (x2, 120)); d.rectangle([x2, 120, x2 + 330, 450], outline=INK, width=2)
-    tag(d, x2, 460, "4x zoom: tail joint", GREEN)
-    wrap(d, "Set a series look with balloon_look in the lettering layout, or one line with look. "
-            "system lines are always neon and despair lines always dark. "
-            "Tint reads each speaker's colour from speaker_fills. Every look keeps its words at "
-            "7:1 contrast or better (LOOK-CONTRAST); an unknown name fails (LOOK-UNKNOWN). "
-            "Pick one look for ordinary speech per series, and use glow, neon, dark and impact "
-            "only where the story changes mode.", x2, 512, 330, 19)
-    yc = 120 + h + 16
+    ytxt = 120
+    if zoom:
+        t = layout["items"][0]["tail"]["poly"]
+        zx = int(min(q[0] for q in t)) - 40; zy = int(min(q[1] for q in t)) - 46
+        z = good.crop((zx, zy, zx + 110, zy + 110)).resize((330, 330), Image.NEAREST)
+        im.paste(z, (x2, 120)); d.rectangle([x2, 120, x2 + 330, 450], outline=INK, width=2)
+        tag(d, x2, 460, "4x zoom: tail joint", GREEN)
+        ytxt = 512
+    wrap(d, note, x2, ytxt, 330, 19)
+    yc = 120 + hh + 16
     paste_scaled(im, cimg, 36, yc, 928)
-    tag(d, 36, yc + int(320 * 928 / 800) + 10, "Caption looks: paper (default), dark, clean, float", GREEN)
-    save(im, "29-balloon-looks.png")
+    tag(d, 36, yc + int(320 * 928 / 800) + 10, "Caption looks: " + ", ".join(caps), GREEN)
+    save(im, fname)
+
+
+def p29():
+    """Balloon and caption looks, first set (v1.6.0)."""
+    looks = [("classic", "speech", "Classic line."),
+             ("soft", "speech", "Soft edge."),
+             ("borderless", "speech", "No line."),
+             ("tint", "speech", "My colour."),
+             ("gradient", "speech", "Warm glow."),
+             ("glow", "speech", "A memory."),
+             ("neon", "device", "Phone voice."),
+             ("dark", "despair", "It's over."),
+             ("veil", "thought", "Inner voice."),
+             ("impact", "shout", "RUN!")]
+    pal = [((206, 222, 240), (150, 176, 214)), ((246, 226, 214), (214, 170, 160)),
+           ((220, 236, 222), (150, 190, 160)), ((236, 230, 246), (186, 170, 214)),
+           ((252, 232, 236), (226, 170, 188)), ((44, 52, 90), (20, 24, 48)),
+           ((36, 44, 66), (16, 20, 34)), ((70, 60, 64), (30, 24, 28)),
+           ((214, 226, 236), (160, 180, 200)), ((255, 232, 190), (240, 170, 110))]
+    _looks_plate(looks, pal, ("paper", "dark", "clean", "float"),
+                 [((230, 220, 200), (170, 150, 130)), ((120, 150, 190), (60, 70, 96))] * 2,
+                 "29-balloon-looks.png", "29  Balloon and caption looks (v1.6.0)",
+                 "Drawn at 4x and scaled down: smooth, sharp edges; one outline per shape; a rounded tail joint.",
+                 "Set a series look with balloon_look in the lettering layout, or one line with look. "
+                 "system lines are always neon, despair lines dark and flashback lines sepia. "
+                 "Tint reads each speaker's colour from speaker_fills. Every look keeps its words at "
+                 "7:1 contrast or better (LOOK-CONTRAST); an unknown name fails (LOOK-UNKNOWN). "
+                 "Pick one look for ordinary speech per series, and use glow, neon, dark and impact "
+                 "only where the story changes mode. More looks and shapes: plate 30.")
+
+
+def p30():
+    """Balloon looks and shapes, second set (v1.6.0): series looks ink,
+    grey, retro, pop; single-line looks warm, cool, sepia, ghost, fire,
+    ice, toxic, royal; new shapes tremble, electric, flashback and
+    fuzzy thought; caption looks night, sepia, bar, float-dark."""
+    looks = [("ink", "speech", "Heavy ink."),
+             ("grey", "speech", "Quiet talk."),
+             ("retro", "speech", "Retro card."),
+             ("pop", "speech", "Pop! Comedy!"),
+             ("warm", "speech", "Good morning."),
+             ("cool", "speech", "I'm fine."),
+             ("sepia", "flashback", "Years ago..."),
+             ("ghost", "fuzzy-thought", "Is it real?"),
+             ("fire", "shout", "STOP!"),
+             ("ice", "tremble", "S-so cold..."),
+             ("toxic", "electric", "Signal lost."),
+             ("royal", "speech", "Kneel."),]
+    pal = [((236, 236, 236), (196, 196, 200)), ((30, 30, 34), (12, 12, 14)),
+           ((246, 230, 196), (214, 180, 130)), ((255, 214, 64), (250, 150, 60)),
+           ((255, 236, 200), (250, 190, 140)), ((200, 214, 232), (130, 150, 180)),
+           ((214, 196, 160), (160, 130, 96)), ((40, 48, 80), (18, 22, 40)),
+           ((60, 20, 14), (20, 8, 6)), ((220, 240, 252), (150, 196, 226)),
+           ((20, 28, 20), (8, 14, 8)), ((90, 30, 60), (40, 12, 30))]
+    _looks_plate(looks, pal, ("night", "sepia", "bar", "float-dark"),
+                 [((60, 80, 130), (20, 30, 60)), ((214, 196, 160), (160, 130, 96)),
+                  ((150, 170, 196), (90, 110, 140)), ((236, 240, 246), (200, 210, 224))],
+                 "30-balloon-looks-more.png", "30  More looks and shapes (v1.6.0)",
+                 "Four more series looks, eight single-line looks, four new balloon shapes.",
+                 "Series looks (balloon_look): ink (heavy line), grey (background talk, dark pages), "
+                 "retro and pop (hard offset shadow, comedy). Single lines (look): warm, cool, sepia, "
+                 "ghost, fire, ice, toxic, royal. New registers: tremble (a shaking voice), electric "
+                 "(phone, radio, TV), flashback (wavy edge, always sepia) and fuzzy-thought (fine "
+                 "radiating edge, dots to the thinker). Caption looks: night, sepia, bar, float-dark.",
+                 zoom=False)
 
 
 ALL=[p01,p02,p03,p04,p05,p06,p07,p08,p09,p10,p11,p12,p13,p14,p15,p16,
-     p17,p18,p19,p20,p21,p22,p23,p24,p25,p26,p27,p28,p29]
+     p17,p18,p19,p20,p21,p22,p23,p24,p25,p26,p27,p28,p29,p30]
 
 if __name__=="__main__":
     args=sys.argv[1:]

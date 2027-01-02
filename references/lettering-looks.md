@@ -68,8 +68,9 @@ job in code.
 
 A series sets one look for ordinary speech in its lettering layout:
 `"balloon_look": "soft"`. One line may set its own: `"look": "glow"`.
-`system` lines are always `neon` and `despair` lines always `dark`,
-whatever the series look, because the look carries their meaning.
+`system` lines are always `neon`, `despair` lines always `dark` and
+`flashback` lines always `sepia`, whatever the series look, because
+the look carries their meaning.
 `controls.py` picks a series look per genre; the owner may change it.
 
 | Look | What it looks like | Use it for | Evidence |
@@ -84,13 +85,54 @@ whatever the series look, because the look carries their meaning.
 | `dark` | black, warm white letters | dread, a villain, despair | the dark balloon register (v1.3) |
 | `veil` | see-through white, no hard line | inner voice over the art | light filled thoughts with no outline in Down To Earth (seen) |
 | `impact` | thick line and a yellow outer ring | a shout that must land | heavier outlines for loud lines, Lore Olympus 7-8 px (seen); the ring is ours |
+| `ink` (series) | white, heavy black line | bold, graphic series | Lore Olympus letters with a 7-8 px outline (seen) |
+| `grey` (series) | pale grey, no line | dark-page series; background talk | grey fills with no outline on black gutters, Tower of God; witnesses in Eleceed (seen) |
+| `retro` (series) | cream, brown line, hard offset shadow | cosy, retro or period comedy | our addition (inferred) |
+| `pop` (series) | white, thick line, hard black offset shadow | loud comedy, action comedy | our addition (inferred) |
+| `warm` | cream to peach gradient, amber line | a kind or happy line, morning | our addition (inferred) |
+| `cool` | white to pale blue gradient | a sad, tired or distant line | our addition (inferred) |
+| `sepia` | aged paper gradient, brown line | a flashback or a memory (always on `flashback` lines) | flashback balloons differ in Sweet Home (seen); the sepia is ours |
+| `ghost` | see-through pale blue, soft glow | a spirit, a dream, a voice in the head | our addition (inferred) |
+| `fire` | dark red, orange rim and glow | anger, power, fire magic | our addition (inferred) |
+| `ice` | white to ice blue, cyan rim, cold glow | cold calm, ice magic | our addition (inferred) |
+| `toxic` | dark green, acid rim and glow | poison, a curse, a sick feeling | our addition (inferred) |
+| `royal` | cream to gold, gold double line | a king, a god, a grand voice | our addition (inferred) |
+
+Plate 29 shows the first ten looks, plate 30 the second twelve and the
+new shapes.
+
+## Shapes (registers)
+
+The shape comes from the line's `register` and says HOW it is said;
+the look says the mood. Any look can go on any shape.
+
+| Register | Shape | Use it for |
+|---|---|---|
+| `speech` | oval | ordinary talk |
+| `whisper` | dashed oval | a whisper |
+| `shout` | burst | a shout |
+| `thought` | cloud, dots to the thinker | a thought |
+| `fuzzy-thought` (v1.6.0) | oval edged with fine radiating lines, dots | a restless or anxious thought (seen in True Beauty) |
+| `tremble` (v1.6.0) | wavy, shaking edge | fear, cold, sobbing, a weak voice |
+| `flashback` (v1.6.0) | wavy edge, always the `sepia` look | a line from the past (Sweet Home letters flashbacks with a rougher edge, seen) |
+| `electric` (v1.6.0) | small even teeth all round | a phone, radio, TV or intercom voice |
+| `device` | angular box | a machine or screen that talks |
+| `system` | dark window, no tail, always `neon` | a game or system message |
+| `despair` | black oval (series lock) | despair |
+| `urgent-thought` | spiky rim, dots (series lock) | a panicked thought |
+| `vote` | oval, no tail | a crowd or a vote |
+
+Every shape stays inside the ellipse the engine measured and checked
+(test), so a new shape can never cover a face the checks cleared.
 
 Rules:
 
 - **One series look.** Pick one of `classic`, `soft`, `borderless`,
-  `tint`, `gradient` for ordinary speech (controls.py fails a series
-  look outside these). Use `glow`, `neon`, `dark`, `veil` and `impact`
-  only on the lines where the story changes mode, so the change means
+  `tint`, `gradient`, `ink`, `grey`, `retro`, `pop` for ordinary
+  speech (controls.py fails a series look outside these). Use the
+  single-line looks (`glow`, `neon`, `dark`, `veil`, `impact`, `warm`,
+  `cool`, `sepia`, `ghost`, `fire`, `ice`, `toxic`, `royal`) only on
+  the lines where the story changes mode, so the change means
   something.
 - **Speaker colours.** `speaker_fills` in the layout gives each speaker
   a pale fill: `{"mina": [255, 236, 224]}`. It applies to `classic`,
@@ -113,6 +155,10 @@ A series sets `"caption_look"`; one caption may set `"look"`.
 | `dark` | dark see-through card, white words | narration in horror, thriller, action, sci-fi, mystery |
 | `clean` | white card, no line, soft shadow | modern, light narration |
 | `float` | words only, with a white halo | a short beat on open art; bare caption styles use it |
+| `night` | deep blue see-through card, light line | night, space, quiet sadness |
+| `sepia` | aged paper card | a flashback or a diary |
+| `bar` | black bar, white words | cinematic time stamps and places |
+| `float-dark` | light words with a dark halo | a short beat on light art |
 
 ## Checks and where they live
 
@@ -129,8 +175,8 @@ A series sets `"caption_look"`; one caption may set `"look"`.
 - The looks were judged by eye on code-drawn stand-in art (plate 29,
   the demo and reference episodes). They have not been tried on art
   from a real image model, or read by a person.
-- Glow, gradient, neon's glow and impact's ring are our additions. No
-  studied title was measured using them; they follow common modern
-  webtoon practice as far as we can tell, and are marked inferred.
+- Every look marked "our addition" in the table is ours. No studied
+  title was measured using it; each follows common modern webtoon
+  practice as far as we can tell, and is marked inferred.
 - Hand-drawn wobble, brush texture and the fuzzy radiating thought
   edge seen in True Beauty are not drawn. Every line is smooth.

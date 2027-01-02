@@ -75,11 +75,50 @@ LOOKS = {
     # a loud shout: thick line and a second outer ring
     "impact": dict(fill=(255, 255, 255), edge=(20, 24, 31), lw=4.2,
                    ink=(20, 24, 31), double=(255, 214, 64)),
+    # ---- v1.6.0 second set: more scenes ----
+    # series looks
+    # heavy black line, the way Lore Olympus letters (7-8 px at 800)
+    "ink": dict(fill=(255, 255, 255), edge=(12, 12, 14), lw=5.2,
+                ink=(12, 12, 14)),
+    # pale grey, no line: Tower of God and Eleceed background talk
+    "grey": dict(fill=(236, 237, 240), edge=None, lw=0, ink=(22, 24, 30)),
+    # cream paper, brown line, a hard offset shadow: retro, cosy, comedy
+    "retro": dict(fill=(255, 248, 228), edge=(92, 60, 36), lw=3.0,
+                  ink=(58, 36, 20), shadow=((92, 60, 36, 255), 0, 5, 6)),
+    # white, thick line, hard black offset shadow: pop comedy, action
+    "pop": dict(fill=(255, 255, 255), edge=(14, 14, 18), lw=4.0,
+                ink=(14, 14, 18), shadow=((14, 14, 18, 255), 0, 6, 7)),
+    # single-line looks
+    "warm": dict(fill=(255, 250, 236), fill2=(255, 222, 184),
+                 edge=(196, 120, 52), lw=2.2, ink=(70, 34, 10),
+                 shadow=((140, 70, 20, 50), 6, 0, 3)),
+    "cool": dict(fill=(246, 250, 255), fill2=(206, 222, 244),
+                 edge=(84, 112, 160), lw=2.2, ink=(20, 32, 58)),
+    # a flashback: sepia paper, soft brown line
+    "sepia": dict(fill=(246, 234, 212), fill2=(226, 206, 170),
+                  edge=(120, 88, 52), lw=2.0, ink=(58, 38, 18)),
+    # a spirit or a dream voice: pale see-through blue, soft glow
+    "ghost": dict(fill=(236, 244, 255), edge=(170, 196, 236), lw=1.2,
+                  ink=(26, 34, 60), alpha=206, glow=((170, 205, 255), 12)),
+    # anger, power, fire magic
+    "fire": dict(fill=(60, 14, 6), fill2=(120, 30, 8), edge=(255, 150, 40),
+                 lw=2.2, ink=(255, 240, 214), glow=((255, 110, 20), 14)),
+    # cold calm, ice magic
+    "ice": dict(fill=(240, 250, 255), fill2=(206, 238, 252),
+                edge=(96, 176, 220), lw=2.0, ink=(12, 44, 70),
+                glow=((170, 230, 255), 10)),
+    # poison, a curse, a sick feeling
+    "toxic": dict(fill=(20, 30, 18), fill2=(30, 52, 24), edge=(150, 240, 90),
+                  lw=2.0, ink=(226, 255, 206), glow=((120, 230, 60), 12)),
+    # a royal, divine or grand voice: cream and gold
+    "royal": dict(fill=(255, 252, 240), fill2=(250, 236, 196),
+                  edge=(176, 136, 40), lw=3.0, ink=(56, 38, 6),
+                  double=(232, 196, 96)),
 }
 LOOK_DEFAULT = "classic"
 # registers whose meaning is carried by the look; a series look does not
 # override these unless the line names a look
-REGISTER_LOOK = {"system": "neon", "despair": "dark"}
+REGISTER_LOOK = {"system": "neon", "despair": "dark", "flashback": "sepia"}
 
 CAPTION_LOOKS = {
     # a cream card with a thin line and rounded corners
@@ -95,6 +134,20 @@ CAPTION_LOOKS = {
     # words only, with a light halo so they read on any art
     "float": dict(fill=None, edge=None, lw=0, ink=(22, 24, 30), radius=0,
                   halo=(255, 255, 255), halo_w=0.16),
+    # v1.6.0 second set
+    # deep blue see-through card: night, space, sad quiet
+    "night": dict(fill=(16, 26, 56), edge=(120, 150, 220), lw=1.2,
+                  ink=(236, 242, 255), radius=12, alpha=220),
+    # sepia card for a flashback or a diary
+    "sepia": dict(fill=(244, 230, 204), edge=(120, 88, 52), lw=1.4,
+                  ink=(56, 36, 16), radius=6,
+                  shadow=((80, 50, 20, 45), 5, 0, 3)),
+    # black bar, white words: cinematic, a time stamp, a location
+    "bar": dict(fill=(10, 10, 12), edge=None, lw=0, ink=(250, 250, 250),
+                radius=0),
+    # words with a dark halo, for light art
+    "float-dark": dict(fill=None, edge=None, lw=0, ink=(250, 250, 252),
+                       radius=0, halo=(16, 18, 24), halo_w=0.16),
 }
 CAPTION_LOOK_DEFAULT = "paper"
 
@@ -301,6 +354,30 @@ def _shape_mask(md, it, s, ox, oy, fill=255):
         ImageDraw.Draw(clip).ellipse([cx - a, cy - b, cx + a, cy + b],
                                      fill=255)
         base.paste(ImageChops.lighter(base, ImageChops.multiply(tmp, clip)))
+    elif shape == "wobble":
+        # a shaking edge: the radius ripples inward only, so the shape
+        # stays inside the ellipse the engine checked
+        n = 180
+        pts = []
+        for k in range(n):
+            t = 2 * math.pi * k / n
+            r = 1.0 - 0.035 * (1 + math.sin(t * 13)) - 0.012 * (
+                1 + math.sin(t * 29 + 1.3))
+            pts.append((cx + a * r * math.cos(t), cy + b * r * math.sin(t)))
+        md.polygon(pts, fill=fill)
+    elif shape == "zigzag":
+        # a voice through a speaker: small even teeth all round
+        n = 44
+        pts = []
+        for k in range(n * 2):
+            t = math.pi * k / n
+            r = 1.0 if k % 2 == 0 else 0.93
+            pts.append((cx + a * r * math.cos(t), cy + b * r * math.sin(t)))
+        md.polygon(pts, fill=fill)
+    elif shape == "fuzzy":
+        # the body; the fine radiating lines are drawn after the fill
+        md.ellipse([cx - a * 0.8, cy - b * 0.78, cx + a * 0.8,
+                    cy + b * 0.78], fill=fill)
     elif shape in ("tinted-box", "angular"):
         ba, bb = a / core.BOX_CIRCUM, b / core.BOX_CIRCUM
         if shape == "tinted-box":
@@ -321,6 +398,22 @@ def _shape_mask(md, it, s, ox, oy, fill=255):
         for x, y, r in t.get("dots") or []:
             md.ellipse([(x - r) * s - ox, (y - r) * s - oy,
                         (x + r) * s - ox, (y + r) * s - oy], fill=fill)
+
+
+def _hairlines(td, it, s, ox, oy, col):
+    """Fine radiating lines round a restless thought (True Beauty's
+    fuzzy thought edge), from the body out to the checked ellipse."""
+    cx, cy = it["cx"] * s - ox, it["cy"] * s - oy
+    a, b = it["rx"] * s, it["ry"] * s
+    n = 120
+    w = max(1, int(1.2 * s))
+    for k in range(n):
+        t = 2 * math.pi * k / n
+        r0 = 0.82
+        r1 = 0.97 if k % 3 else 1.0
+        td.line([(cx + a * r0 * math.cos(t), cy + b * r0 * math.sin(t)),
+                 (cx + a * r1 * math.cos(t), cy + b * r1 * math.sin(t))],
+                fill=tuple(col[:3]) + (255,), width=w)
 
 
 def _bounds(items, s, pad):
@@ -488,6 +581,9 @@ def draw_balloon(layer, it, layout, k):
     _compose(tile, mask, lk, s, centre=(it["cx"] * s - ox, it["cy"] * s - oy),
              dashed=(shape == "dashed-oval"),
              top=(it["cy"] - it["ry"]) * s - oy, height=2 * it["ry"] * s)
+    if shape == "fuzzy":
+        _hairlines(ImageDraw.Draw(tile), it, s, ox, oy,
+                   lk.get("edge") or lk["ink"])
     _words(ImageDraw.Draw(tile), it, s, ox, oy, lk["ink"])
     _place(layer, tile, ox, oy, 1.0)
 

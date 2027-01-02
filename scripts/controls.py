@@ -70,7 +70,8 @@ except ImportError:                    # pragma: no cover
 # a series default per genre (references/lettering-looks.md); the owner
 # may choose any look. glow, neon, dark, veil and impact are for single
 # lines where the story changes mode, never a whole series.
-SERIES_LOOKS = ("classic", "soft", "borderless", "tint", "gradient")
+SERIES_LOOKS = ("classic", "soft", "borderless", "tint", "gradient",
+                "ink", "grey", "retro", "pop")
 LOOK_FOR_GENRE = {"romance": "soft", "drama": "soft", "slice": "classic",
                   "comedy": "classic", "mystery": "soft",
                   "action": "classic", "fantasy": "soft",

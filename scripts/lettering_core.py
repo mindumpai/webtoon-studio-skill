@@ -257,6 +257,14 @@ REGISTERS = {
     # the thinker (v1.4.1 taught "no tail, alone in the gutter": readers
     # could not tell whose thought it was)
     "urgent-thought": ("spike-rim", "shout", "dots", True),
+    # v1.6.0 more scenes: a shaking voice (fear, cold, sobbing), a voice
+    # through a speaker (phone, radio, TV, intercom), a flashback line,
+    # and a restless thought edged with fine radiating lines (seen in
+    # True Beauty, references/real-webtoon-studies)
+    "tremble": ("wobble", "dialogue", "triangle", False),
+    "electric": ("zigzag", "dialogue", "triangle", False),
+    "flashback": ("wobble", "dialogue", "triangle", False),
+    "fuzzy-thought": ("fuzzy", "dialogue", "dots", False),
 }
 
 SENTENCE_END = re.compile(r"[.!?\u0964]+(\s|$)")
@@ -801,8 +809,10 @@ def measure(layout, item):
         # roomy padding: the text block floats in the oval with about one
         # cap height of air at the sides (real: 20-70 px)
         a, b = fit_ellipse(lines, f, *((30, 20) if lang == "bn" else (26, 18)))
-        if shape in ("burst", "cloud", "spike-rim"):
+        if shape in ("burst", "cloud", "spike-rim", "fuzzy"):
             a, b = a * 1.18, b * 1.22
+        elif shape in ("wobble", "zigzag"):
+            a, b = a * 1.06, b * 1.08
         if shape in ("tinted-box", "angular"):
             # a box holds the text block directly; the geometry checks
             # use the ellipse that circumscribes the box, so no corner
@@ -2194,33 +2204,6 @@ def lettering_layer(layout, size):
     return lettering_looks.lettering_layer(layout, size)
 
 
-def _draw_sfx(layer, item, s):
-    """A sound effect: big display letters, white fill, thick black
-    outline, leaning (issue #14). A series may tint the fill with
-    "color"; the outline stays dark so it reads on any art."""
-    Image, ImageDraw, _, _ = pil()
-    size = item.get("size", 64)
-    f = font("sfx", size * s, item.get("lang", "en"), item.get("kit"),
-             item.get("font_id"))
-    w0 = int((item.get("tw0") or item.get("tw", size * 3)) * s) + 4
-    h0 = int((item.get("th0") or size * 1.3) * s) + 4
-    tile = Image.new("RGBA", (w0, h0), (0, 0, 0, 0))
-    td = ImageDraw.Draw(tile)
-    fill = tuple(item["color"]) if isinstance(item.get("color"), (list,
-                                                                   tuple)) \
-        and len(item["color"]) == 3 else WHITE
-    td.text((w0 / 2, h0 / 2), item["text"], font=f, anchor="mm",
-            fill=fill + (255,), stroke_width=max(2, int(SFX_STROKE * size * s)),
-            stroke_fill=INK + (255,))
-    tile = tile.rotate(sfx_angle(item), resample=Image.BICUBIC, expand=True)
-    cx = (item["x"] + item["tw"] / 2) * s
-    cy = (item["y"] + item["th"] / 2) * s
-    over = Image.new("RGBA", layer.size, (0, 0, 0, 0))
-    over.paste(tile, (int(cx - tile.width / 2), int(cy - tile.height / 2)),
-               tile)
-    layer.alpha_composite(over)
-
-
 def draw(image, layout, proof=False):
     """Letter the layout onto a PIL image (the text-free art).
     Lettering is drawn on a transparent 2x layer, downsampled, and
@@ -2384,150 +2367,6 @@ def mask_components(mask):
                         seen[ny * w + nx] = 1
                         stack.append((nx, ny))
     return count
-
-
-def _draw_join_group(d, group, layout, s):
-    """Joined balloons read as one shape with ONE closed outline: the
-    union of the lobes, necks and tail is filled, and the outline is that
-    union grown by the outline width, so no seam and no gap can exist."""
-    Image, _, _, _ = pil()
-    from PIL import ImageFilter
-    lw = max(1, int(round(OUTLINE_W * s)))
-    mask, (ox, oy) = union_mask(group, s)
-    grown = mask.filter(ImageFilter.MaxFilter(2 * lw + 1))
-    img = d._image
-    fill = WHITE
-    for it in group:
-        if _valid_fill(it.get("fill")):
-            fill = tuple(int(v) for v in it["fill"])
-    img.paste(Image.new("RGB", mask.size, INK), (ox, oy), grown)
-    img.paste(Image.new("RGB", mask.size, fill), (ox, oy), mask)
-    for it in group:
-        _draw_words(d, it, s)
-
-
-def _draw_words(d, item, s, ink=None):
-    reg = item.get("register", "speech")
-    role = REGISTERS.get(reg, REGISTERS["speech"])[1]
-    if ink is None:
-        ink = (236, 242, 255) if REGISTERS.get(reg, REGISTERS["speech"])[0] \
-            == "tinted-box" else ((245, 240, 230) if REGISTERS.get(
-                reg, REGISTERS["speech"])[0] == "black-oval" else INK)
-    f = font(item.get("font_role") or role, item["size"] * s,
-             item.get("lang", "en"), item.get("kit"), item.get("font_id"))
-    lh = line_height(f) * 1.12
-    cx, cy = item["cx"] * s, item["cy"] * s
-    top = cy - lh * len(item["lines"]) / 2
-    for k, line in enumerate(item["lines"]):
-        d.text((cx, top + k * lh + lh / 2), line, font=f, fill=ink,
-               anchor="mm")
-
-
-def _draw_bubble(d, item, layout, s, text=True):
-    reg = item.get("register", "speech")
-    shape, role, _, _ = REGISTERS.get(reg, REGISTERS["speech"])
-    cx, cy, a, b = item["cx"] * s, item["cy"] * s, item["rx"] * s, item["ry"] * s
-    fill, ink = WHITE, INK
-    if shape == "black-oval":
-        fill, ink = (20, 18, 16), (245, 240, 230)
-    edge = INK
-    if _valid_fill(item.get("fill")) and shape != "black-oval":
-        fill = tuple(int(v) for v in item["fill"])   # speaker/bystander tint
-    if shape == "tinted-box":
-        # system window: dark panel, light frame, light letters (the
-        # measured game-system windows are dark boxes with a light rim)
-        fill, ink, edge = (24, 30, 46), (236, 242, 255), (188, 206, 238)
-    lw = OUTLINE_W * s
-    tail = item.get("tail")
-    if tail and tail["kind"] == "triangle":
-        poly = tail["poly"]
-        if shape in ("tinted-box", "angular"):
-            poly = _tail_to_box(poly, item)
-        d.polygon([(x * s, y * s) for x, y in _curved_tail(poly)],
-                  fill=fill, outline=edge, width=lw)
-    if shape in ("oval", "black-oval", "dashed-oval"):
-        d.ellipse([cx - a, cy - b, cx + a, cy + b], fill=fill, outline=INK,
-                  width=lw)
-        if shape == "dashed-oval":
-            d.ellipse([cx - a, cy - b, cx + a, cy + b], fill=fill,
-                      outline=fill, width=lw)
-            for k in range(0, 72, 2):
-                t0, t1 = 2 * math.pi * k / 72, 2 * math.pi * (k + 1) / 72
-                d.line([(cx + a * math.cos(t0), cy + b * math.sin(t0)),
-                        (cx + a * math.cos(t1), cy + b * math.sin(t1))],
-                       fill=INK, width=lw)
-    elif shape == "burst":
-        pts = []
-        n = 22
-        for k in range(n * 2):
-            t = math.pi * k / n
-            r = 1.0 if k % 2 == 0 else 0.84
-            pts.append((cx + a * r * math.cos(t), cy + b * r * math.sin(t)))
-        d.polygon(pts, fill=fill, outline=INK, width=lw)
-    elif shape == "spike-rim":
-        d.ellipse([cx - a * 0.9, cy - b * 0.86, cx + a * 0.9, cy + b * 0.86],
-                  fill=fill, outline=INK, width=lw)
-        n = 28
-        for k in range(n):
-            t0 = 2 * math.pi * k / n
-            t1 = 2 * math.pi * (k + 0.5) / n
-            t2 = 2 * math.pi * (k + 1) / n
-            d.polygon([(cx + a * 0.9 * math.cos(t0), cy + b * 0.86 * math.sin(t0)),
-                       (cx + a * math.cos(t1), cy + b * math.sin(t1)),
-                       (cx + a * 0.9 * math.cos(t2), cy + b * 0.86 * math.sin(t2))],
-                      fill=fill, outline=INK)
-        d.ellipse([cx - a * 0.88, cy - b * 0.84, cx + a * 0.88, cy + b * 0.84],
-                  fill=fill)
-    elif shape == "cloud":
-        for k in range(12):
-            t = 2 * math.pi * k / 12
-            bx, by = cx + a * 0.86 * math.cos(t), cy + b * 0.82 * math.sin(t)
-            rr = min(a, b) * 0.36
-            d.ellipse([bx - rr, by - rr, bx + rr, by + rr], fill=fill,
-                      outline=INK, width=lw)
-        d.ellipse([cx - a * 0.9, cy - b * 0.86, cx + a * 0.9, cy + b * 0.86],
-                  fill=fill)
-    elif shape in ("tinted-box", "angular"):
-        ba, bb = a / BOX_CIRCUM, b / BOX_CIRCUM
-        if shape == "tinted-box":
-            d.rounded_rectangle([cx - ba, cy - bb, cx + ba, cy + bb],
-                                radius=int(min(ba, bb) * 0.18), fill=fill,
-                                outline=edge, width=lw)
-        else:
-            d.polygon([(cx - ba + 14 * s, cy - bb), (cx + ba, cy - bb + 8 * s),
-                       (cx + ba - 14 * s, cy + bb), (cx - ba, cy + bb - 8 * s)],
-                      fill=fill, outline=INK, width=lw)
-    if tail and tail["kind"] == "triangle":
-        # erase the outline where the tail joins the bubble
-        p = tail["poly"] if shape not in ("tinted-box", "angular") else \
-            _tail_to_box(tail["poly"], item)
-        mid = ((p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2)
-        inset = [(mid[0] + (q[0] - mid[0]) * 0.8 - (p[2][0] - mid[0]) * 0.08,
-                  mid[1] + (q[1] - mid[1]) * 0.8 - (p[2][1] - mid[1]) * 0.08)
-                 for q in p[:2]]
-        tipin = (mid[0] + (p[2][0] - mid[0]) * 0.35,
-                 mid[1] + (p[2][1] - mid[1]) * 0.35)
-        d.polygon([(x * s, y * s) for x, y in inset + [tipin]], fill=fill)
-    if tail and tail["kind"] == "dots":
-        for x, y, r in tail["dots"]:
-            d.ellipse([(x - r) * s, (y - r) * s, (x + r) * s, (y + r) * s],
-                      fill=fill, outline=INK, width=lw)
-    if text:
-        _draw_words(d, item, s, ink)
-
-
-def _draw_caption(d, item, s):
-    f = font("caption", item["size"] * s, item.get("lang", "en"),
-             item.get("kit"), item.get("font_id"))
-    x, y, w, h = [v * s for v in (item["x"], item["y"], item["w"], item["h"])]
-    if caption_style(item) == "box-inside":
-        d.rectangle([x, y, x + w, y + h], fill=(255, 248, 230),
-                    outline=INK, width=2 * s)
-    lh = line_height(f) * 1.12
-    top = y + h / 2 - lh * len(item["lines"]) / 2
-    for k, line in enumerate(item["lines"]):
-        d.text((x + w / 2, top + k * lh + lh / 2), line, font=f, fill=INK,
-               anchor="mm")
 
 
 # ---------------- verify before deliver (GitHub issue #14) ----------------

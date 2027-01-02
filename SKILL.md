@@ -37,8 +37,8 @@ the folder that holds this SKILL.md. Run scripts from that folder.
 | The order of work | the Fast path table below; do its rows in order |
 | **Real published webtoons to learn from** | `python3 scripts/refs.py pick --genre <genre>`: it names up to 3 real episodes (exact genre first, then the nearest genres), with the link to read each one, what to watch for, measured numbers and rules to adapt. With a browser, open each link and read the whole episode at phone width before you plan. Without one, `refs.py show <id>` prints the study in full; work from that and say you did not see the pages. All nine studies: `references/real-webtoon-studies/` (index.json), summary: `references/real-webtoon-typography.md` |
 | A real episode the owner names | open its link and read it. If the owner saved its pages, pass only the episode's panel pages (no cover or thumbnail; files named cover* or thumb* are skipped): `python3 scripts/re_extract.py extract <folder> --rights study-only --out <your-series>/refs/<name>/` measures panels, gaps and balloons; then fill the rest by eye (`references/reverse-engineering.md`). Keep study output in the series folder, never inside this skill folder |
-| Default lettering | Kalam Bold capitals, 44px dialogue, 38px captions, 72px SFX at the 800px master (kit `comic-caps`); all kits and fonts in `references/font-library.md`, rules in `references/lettering-law.md`; balloon and caption looks (soft, gradient, glow, neon...) in `references/lettering-looks.md` |
-| Pictures of every rule (DO and DON'T) | plates 01-29 in `references/images/`, index in `references/images/README.md` (each entry says which step to attach it at). By step: 1 plates 15, 16; 2-3 plates 01, 02, 23; 4 plates 09, 10, 14; 6 plates 03, 04, 11, 12, 23; 7 plates 05, 06, 07, 22, 26, 27, 28, 29 (Bangla 21); 8 plates 13, 16, 17-20, 24; 9 plates 08, 25. Attach only the 1-3 plates for your step |
+| Default lettering | Kalam Bold capitals, 44px dialogue, 38px captions, 72px SFX at the 800px master (kit `comic-caps`); all kits and fonts in `references/font-library.md`, rules in `references/lettering-law.md`; 22 balloon looks, 8 caption looks and 13 balloon shapes in `references/lettering-looks.md` |
+| Pictures of every rule (DO and DON'T) | plates 01-30 in `references/images/`, index in `references/images/README.md` (each entry says which step to attach it at). By step: 1 plates 15, 16; 2-3 plates 01, 02, 23; 4 plates 09, 10, 14; 6 plates 03, 04, 11, 12, 23; 7 plates 05, 06, 07, 22, 26, 27, 28, 29, 30 (Bangla 21); 8 plates 13, 16, 17-20, 24; 9 plates 08, 25. Attach only the 1-3 plates for your step |
 | A finished episode made with this skill, start to end | `examples/reference-episode/` (plan, script, layouts, lettered segments, proofs, proof review) and `examples/demo-comedy-ep01/` (built by a fresh agent from this skill alone) |
 | Blank files to fill | `templates/` (README lists each one and its step) |
 | Fonts | `assets/fonts/` (all free for commercial use, licences beside them); table and kits: `references/font-library.md` |
@@ -71,7 +71,7 @@ browser is fine; downloading or scraping WEBTOON with a tool is not
 
 Read only the reference for the step you are on. Attach only the 1-3
 plates for that step (plate 16). All plates: references/images,
-plates 01-29.
+plates 01-30.
 
 ## STOP gates
 
@@ -235,16 +235,20 @@ not.
   last word) and fits an oval 1.3-2.1 times as wide as tall with
   about one cap height of air; 3px outline. Shape follows emotion:
   speech oval, whisper dashed, shout burst, thought cloud + dots,
-  system dark window (no tail), device angular; despair and urgent
+  fuzzy-thought radiating edge + dots, tremble and flashback wavy,
+  electric (phone, radio, TV) toothed, system dark window (no tail),
+  device angular; despair and urgent
   thought only when the series LOCK lists them in `register_locks`.
-- Looks (plate 29, references/lettering-looks.md): every balloon is
+- Looks (plates 29, 30, references/lettering-looks.md): every balloon is
   drawn at 4x and scaled down, one shape with one smooth outline and a
   rounded tail joint, never pixelated. The series picks one look for
   ordinary speech in the layout (`balloon_look`: classic, soft,
-  borderless, tint, gradient; `controls.py` suggests one per genre);
-  one line may set `look` (glow, neon, dark, veil, impact) where the
-  story changes mode; `speaker_fills` gives each speaker a pale
-  colour; captions take `caption_look` (paper, dark, clean, float).
+  borderless, tint, gradient, ink, grey, retro, pop; `controls.py`
+  suggests one per genre); one line may set `look` (glow, neon, dark,
+  veil, impact, warm, cool, sepia, ghost, fire, ice, toxic, royal)
+  where the story changes mode; `speaker_fills` gives each speaker a
+  pale colour; captions take `caption_look` (paper, dark, clean,
+  float, night, sepia, bar, float-dark).
   Text under 7:1 contrast fails (LOOK-CONTRAST). If the image model
   gives art at exactly 2x or 3x the canvas, `letter.py render`
   letters it at that size (`--master-out` writes the 800px master).

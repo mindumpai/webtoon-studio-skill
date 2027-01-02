@@ -1,6 +1,6 @@
 # Image reference plates (open / attach these)
 
-Twenty-nine plates (01-29), one per decision point. They teach
+Thirty plates (01-30), one per decision point. They teach
 **structure**, never a style to copy into a series. Plates 11, 12 and
 17-20 are the owner's own work as visual/structure only reference,
 never a storyline model. The written
@@ -362,4 +362,16 @@ preview.
 - **Attach when:** series lock (choosing the look) and lettering (step 7).
 - **Origin:** code-rendered with the engine on painted stand-in panels;
   every balloon passes the engine's gates.
+
+## 30 - More looks and shapes
+
+![Twelve painted panels: heavy-ink, grey, retro and pop series balloons; warm and cool gradient balloons; a sepia flashback balloon with a wavy edge; a ghostly fuzzy thought; a fiery shout burst; an icy trembling balloon; a toxic green electric balloon; a gold royal balloon; caption cards night, sepia, bar and float-dark.](30-balloon-looks-more.png)
+
+- **Caption:** Four more series looks, eight single-line looks and four
+  new shapes (tremble, electric, flashback, fuzzy-thought), each drawn
+  by the engine and passing its gates.
+- **Copy:** the look and register names and what each is for.
+- **Attach when:** choosing a series look, or lettering a line that
+  changes mode (step 7).
+- **Origin:** code-rendered with the engine on painted stand-in panels.
 
