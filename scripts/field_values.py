@@ -66,6 +66,15 @@ def build():
     add("| panel `tilt_deg` | -%d to %d | type E lean; letters keep inside "
         "the leaning frame |" % (core.MAX_TILT, core.MAX_TILT))
     add("| fill tint `fill` | `[r, g, b]`, luminance 0.72+ | pale only |")
+    import lettering_looks as looks
+    add("| layout `balloon_look` / bubble `look` | %s | system lines are "
+        "always `neon`, despair lines `dark`; references/lettering-looks.md "
+        "|" % _vals(sorted(looks.LOOKS)))
+    add("| layout `caption_look` / caption `look` | %s | default `%s` |"
+        % (_vals(sorted(looks.CAPTION_LOOKS)), looks.CAPTION_LOOK_DEFAULT))
+    add("| layout `speaker_fills` | `{speaker: [r, g, b]}` | pale tint per "
+        "speaker, used by the classic, soft, borderless, tint and veil "
+        "looks |")
     add("")
     add("## Segment plan (`segment-plan.json`, `scripts/validate.py`)\n")
     add("| Field | Allowed values |")
@@ -121,6 +130,9 @@ def build():
     add("| `type_kit` | %s |" % _vals(controls.TYPE_KITS))
     add("| `fonts` | `{role: font id}` (roles and ids above) |")
     add("| `gutter_balloons` | `true`, `false` |")
+    add("| `balloon_look` | %s (series looks; the others are for single "
+        "lines) |" % _vals(controls.SERIES_LOOKS))
+    add("| `caption_look` | %s |" % _vals(controls.CAPTION_LOOKS))
     for k in controls.FREE_TEXT:
         add("| `%s` | a short description in words |" % k)
     return "\n".join(rows) + "\n"

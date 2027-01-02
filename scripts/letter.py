@@ -143,7 +143,7 @@ def cmd_render(args):
         out = args[args.index("--out") + 1]
     except (IndexError, ValueError):
         print("usage: letter.py render placed.json --art textfree.png "
-              "--out lettered.png [--proof]")
+              "--out lettered.png [--proof] [--master-out master.png]")
         return 2
     data, err = _load(src)
     if err:
@@ -163,13 +163,24 @@ def cmd_render(args):
     image = Image.open(art)
     cw = layout["canvas"].get("w", 800)
     ch = layout["canvas"].get("h")
-    if image.width != cw or (ch and image.height != ch):
-        print("STOP: art is %dx%d but the layout canvas is %sx%s; "
-              "letter the art at the layout size." % (image.width,
-                                                       image.height, cw, ch))
+    # v1.6.0: art may be the layout size, or exactly 2x or 3x it (an HD
+    # master from a high-resolution image model); lettering is then drawn
+    # at that resolution, never scaled up
+    m = image.width / float(cw)
+    if m not in (1.0, 2.0, 3.0) or (ch and abs(image.height - ch * m) > 0.5):
+        print("STOP: art is %dx%d but the layout canvas is %sx%s; give art "
+              "at the layout size or exactly 2x or 3x it." % (
+                  image.width, image.height, cw, ch))
         return 1
-    core.draw(image, layout, proof="--proof" in args).save(out)
-    print("PASS: lettered %s -> %s" % (art, out))
+    lettered = core.draw(image, layout, proof="--proof" in args)
+    lettered.save(out)
+    print("PASS: lettered %s -> %s (%dx%d)" % (art, out, lettered.width,
+                                               lettered.height))
+    if m != 1.0 and "--master-out" in args:
+        mo = args[args.index("--master-out") + 1]
+        lettered.resize((int(cw), int(round(lettered.height / m))),
+                        Image.LANCZOS).save(mo)
+        print("PASS: %dpx master -> %s" % (cw, mo))
     return 0
 
 

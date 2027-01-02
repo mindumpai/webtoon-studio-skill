@@ -5,6 +5,59 @@ Semantic Versioning. A version is published only after review, fixes,
 re-test/compare, and merge; the GitHub tag/release is created from the
 merged commit, never from an unreviewed branch.
 
+## [1.6.0] - 2027-01-02 (branch feat/v1.6.0-clean-lettering-looks, not merged)
+
+The owner's review: balloons looked pixelated and unclear, letters did
+not look natural, and every balloon was the same flat white, unlike
+modern webtoons. The cause was the drawing, not the layout.
+
+### Fixed
+- Pixelated, uneven balloons. Every balloon, joined group, caption and
+  sound is now drawn alone at 4x and scaled down with Lanczos in
+  premultiplied alpha (scripts/lettering_looks.py). Outlines come from
+  one mask per shape grown by the line width, so they are even all
+  round and close by construction.
+- The notch at every tail joint: the tail was pasted over the oval and
+  the outline under it painted out, leaving two stubs. Body and tail
+  are now one mask, and the two inside corners of the joint are
+  rounded.
+- Thought clouds and bursts drew one outline per bump, crossing inside
+  the shape; now one outline round the whole shape.
+- Thought-cloud bumps reached up to 20% past the ellipse the engine
+  checked, so a thought could spill past its panel or the canvas
+  (reference episode P09). The bumps now stay inside it (test).
+
+### Added
+- Balloon looks: classic (default), soft, borderless, tint, gradient,
+  glow, neon, dark, veil, impact; caption looks: paper (default), dark,
+  clean, float. A series sets `balloon_look` and `caption_look`, a line
+  sets `look`, `speaker_fills` tints each speaker. `system` lines are
+  always neon and `despair` lines dark. New fails: LOOK-UNKNOWN,
+  LOOK-CONTRAST (text under 7:1). controls.py suggests a series look
+  and caption look per genre and fails a single-line look used for a
+  whole series. references/lettering-looks.md owns the topic; plate 29
+  shows every look.
+- HD lettering: `letter.py render` takes art at exactly 2x or 3x the
+  canvas and letters it at that size; `--master-out` also writes the
+  800px master.
+- tests/test_v160_looks.py (14 tests): every look passes its gates and
+  draws, unknown and low-contrast looks fail, edges are sharp (at most
+  3 in-between pixels) and smooth, the outline is closed round body and
+  tail, each balloon is one piece, every shape stays in its checked
+  space, HD art is lettered at its own size, and the series controls.
+
+### Changed
+- The reference episode and the demo episode were re-lettered with the
+  new drawing; every proof was opened and the proof reviews rewritten.
+  All plates were regenerated.
+- Version 1.6.0 (validate.py accepts skill_version 1.6.0).
+
+### Not proven
+- Looks and drawing were judged by eye on code-drawn stand-in art, not
+  on art from a real image model, and not by a person. Glow, gradient,
+  the neon glow and the impact ring are our additions (no studied title
+  was measured using them).
+
 ## [1.5.1] - 2027-01-02 (pull request #13, merged on the owner's request after review; no release tag yet)
 
 Lettering and typography rebuilt to the owner's reference screenshots

@@ -105,10 +105,10 @@ AUDIT_STATUS_RE = re.compile(r"^(not audited|pass|fail)\b", re.IGNORECASE)
 PUBLISH_STATUS_RE = re.compile(r"^(unpublished|published|scheduled)\b",
                                re.IGNORECASE)
 DATE_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
-SKILL_VERSION = "1.5.1"
+SKILL_VERSION = "1.6.0"
 # Episodes pinned to these skill versions validate; anything else needs
 # the migration note in references/versioning-release.md first.
-SUPPORTED_SKILL_VERSIONS = {"1.1.0", "1.1.1", "1.2.0", "1.3.0", "1.4.0", "1.4.1", "1.5.0", "1.5.1"}
+SUPPORTED_SKILL_VERSIONS = {"1.1.0", "1.1.1", "1.2.0", "1.3.0", "1.4.0", "1.4.1", "1.5.0", "1.5.1", "1.6.0"}
 # Episode length classes (SKILL.md locks): name -> (floor, ceiling).
 LENGTH_CLASSES = {"short": (8, 20), "indie": (20, 40), "standard": (40, 60),
                   "full-story": (48, 64), "long-drama": (60, 76)}

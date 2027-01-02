@@ -2,9 +2,9 @@
  "viewer": "TODO: who opened the images (the builder's name/role)",
  "viewed_at": "TODO: ISO date-time after the last render",
  "images_sha256": {
-  "phone": "b1f0ce39e3cf9792bf6a1654a3ce411dbb5e58a2936e94585db3df5e32971f88",
-  "tablet": "b8a22a25242fe6902e4ea37252863ac10c5e8aa605d7c914b23dedd210d90b99",
-  "desktop": "d28d2b359488da242b82e9ef73b6b1f738c6176808e42d3d72c0132275801eaf"
+  "phone": "f7dcfd5222768ad4477cdc754c8eb2a64cf1b5ad213edcadd1b830ddf9eb6e24",
+  "tablet": "5ba39b9c7bb5bac912828301edc5ad5abac49ccce10481874fe2f45158ceff32",
+  "desktop": "931b9e66b25e02d4ee13d19863a41289cc4699da9ce50a31eee4ef26fddec831"
  },
  "checks": {
   "outline_closed": {

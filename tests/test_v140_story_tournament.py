@@ -43,11 +43,11 @@ class StoryTournament(unittest.TestCase):
         self.assertLess(skill.index("FIVE-OPTION STORY TOURNAMENT"),
                         skill.index("STORY LOCK BEFORE FORM"))
         self.assertIn("references/story-skill-tournament.md", skill)
-        self.assertIn("version: 1.5.1", skill)
+        self.assertIn("version: 1.6.0", skill)
 
     def test_version_and_bundle(self):
         self.assertEqual((REPO / "VERSION").read_text().strip(),
-                         "1.5.1")  # bumped in v1.5.1
+                         "1.6.0")  # bumped in v1.6.0
         self.assertIn("## [1.4.0]",
                       (REPO / "CHANGELOG.md").read_text())
         bundle = json.loads(

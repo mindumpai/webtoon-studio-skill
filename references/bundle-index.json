@@ -679,7 +679,8 @@
   "tests": [
    "tests/test_v150_engine_tools.py",
    "tests/test_v151_issue14.py",
-   "tests/test_v151_typography.py"
+   "tests/test_v151_typography.py",
+   "tests/test_v160_looks.py"
   ]
  },
  "references/real-webtoon-typography.md": {
@@ -754,6 +755,26 @@
   "tests": [
    "tests/test_v151_review_fixes.py",
    "tests/test_v151_copied_blocks.py"
+  ]
+ },
+ "references/lettering-looks.md": {
+  "tools": [
+   "scripts/lettering_looks.py",
+   "scripts/letter.py"
+  ],
+  "images": [
+   "references/images/29-balloon-looks.png"
+  ],
+  "templates": [
+   "templates/lettering-layout.json",
+   "templates/controls.json"
+  ],
+  "examples": [
+   "examples/reference-episode/proofs/proof-review.json",
+   "examples/demo-comedy-ep01/proofs/proof-review.json"
+  ],
+  "tests": [
+   "tests/test_v160_looks.py"
   ]
  }
 }

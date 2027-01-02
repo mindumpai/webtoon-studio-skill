@@ -738,6 +738,9 @@ def load_layout(data):
             "sizes": data.get("sizes") or {},
             "fonts": data.get("fonts") or {},
             "gutter_balloons": bool(data.get("gutter_balloons")),
+            "balloon_look": data.get("balloon_look"),
+            "caption_look": data.get("caption_look"),
+            "speaker_fills": data.get("speaker_fills") or {},
             "type_kit": data.get("type_kit")}, fails
 
 
@@ -1485,6 +1488,8 @@ def check(layout):
                               "join_prev, but the balloon before it is not "
                               "the same speaker in the same panel",
                               "join only consecutive lines of one speaker"))
+    import lettering_looks
+    fails.extend(lettering_looks.look_problems(layout))
     for role, fid in (layout.get("fonts") or {}).items():
         if ROLE_ALIASES.get(role, role) not in FONT_ROLES:
             fails.append(Fail("FONT-ROLE-UNKNOWN", "layout fonts", "%r is "
@@ -2180,31 +2185,13 @@ WHITE = (255, 255, 255)
 
 
 def lettering_layer(layout, size):
-    """The lettering alone, as an RGBA layer at the art size (drawn at
-    2x and downsampled). Used by draw() and by art_check.py diff, whose
-    mask is this layer's own alpha, so every balloon shape (angular,
-    tinted box, burst) is masked exactly."""
-    Image, ImageDraw, _, _ = pil()
-    scale = 2
-    W, H = size
-    layer = Image.new("RGBA", (W * scale, H * scale), (0, 0, 0, 0))
-    d = ImageDraw.Draw(layer)
-    s = scale
-    groups = _join_groups(layout["items"])
-    grouped = {id(it) for g in groups for it in g}
-    for g in groups:
-        _draw_join_group(d, g, layout, s)
-    for item in sorted(layout["items"], key=lambda i: i.get("order", 99)):
-        kind = item.get("kind", "bubble")
-        if kind == "bubble" and "cx" in item:
-            if id(item) in grouped:
-                continue
-            _draw_bubble(d, item, layout, s)
-        elif kind == "caption" and "x" in item:
-            _draw_caption(d, item, s)
-        elif kind == "sfx" and "x" in item:
-            _draw_sfx(layer, item, s)
-    return layer.resize((W, H), Image.LANCZOS)
+    """The lettering alone, as an RGBA layer at the art size. Since
+    v1.6.0 every balloon, caption and sound is drawn alone at 4x and
+    scaled down (scripts/lettering_looks.py): smooth edges, one seamless
+    outline per shape, looks (soft, gradient, glow, neon...). Used by
+    draw() and by art_check.py diff, whose mask is this layer's alpha."""
+    import lettering_looks
+    return lettering_looks.lettering_layer(layout, size)
 
 
 def _draw_sfx(layer, item, s):
@@ -2246,9 +2233,11 @@ def draw(image, layout, proof=False):
     out = base.copy()
     out.paste(small, (0, 0), small)
     if proof:
+        k = W / float((layout.get("canvas") or {}).get("w", W) or W)
         dd = ImageDraw.Draw(out)
         for fc in layout["faces"]:
-            dd.rectangle(fc["rect"], outline=(0, 160, 255), width=1)
+            dd.rectangle([v * k for v in fc["rect"]], outline=(0, 160, 255),
+                         width=max(1, int(k)))
     return out
 
 

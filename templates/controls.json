@@ -19,6 +19,9 @@
   "background": "detailed",
   "character_design": "realistic",
   "palette": "natural light, muted",
+  "type_kit": "comic-caps",
+  "balloon_look": "soft",
+  "caption_look": "paper",
   "preset": "drama",
   "overrides": {}
 }

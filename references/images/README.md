@@ -1,6 +1,6 @@
 # Image reference plates (open / attach these)
 
-Twenty-eight plates (01-28), one per decision point. They teach
+Twenty-nine plates (01-29), one per decision point. They teach
 **structure**, never a style to copy into a series. Plates 11, 12 and
 17-20 are the owner's own work as visual/structure only reference,
 never a storyline model. The written
@@ -348,3 +348,18 @@ preview.
 - **Attach when:** a series locks gutter balloons; any segment with SFX.
 - **Origin:** code-rendered with the engine; the right side is the DO
   layout moved by hand and fails the gates it teaches.
+
+## 29 - Balloon and caption looks
+
+![Ten painted panels, each with one balloon look: classic, soft, borderless, tint, gradient, glow, neon phone box, dark, a see-through thought cloud and a yellow-ringed shout burst; a 4x zoom of a smooth rounded tail joint; four caption cards: paper, dark, clean and float.](29-balloon-looks.png)
+
+- **Caption:** Every balloon is drawn at 4x and scaled down, as one
+  shape with one outline and a rounded tail joint. A series picks one
+  look for ordinary speech; glow, neon, dark, veil and impact are for
+  single lines where the story changes mode.
+- **Copy:** layout `balloon_look` (series), line `look`, `speaker_fills`,
+  `caption_look`; the look names and what each is for.
+- **Attach when:** series lock (choosing the look) and lettering (step 7).
+- **Origin:** code-rendered with the engine on painted stand-in panels;
+  every balloon passes the engine's gates.
+

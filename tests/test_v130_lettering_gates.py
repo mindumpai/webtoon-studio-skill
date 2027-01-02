@@ -658,13 +658,13 @@ class FreshProfile(_Plan):
 
     def test_version_130_and_base_reconcile_note(self):
         self.assertEqual((REPO / "VERSION").read_text().strip(),
-                         "1.5.1")  # bumped in v1.5.1
+                         "1.6.0")  # bumped in v1.6.0
         changelog = (REPO / "CHANGELOG.md").read_text()
         self.assertIn("## [1.3.0]", changelog)
         self.assertNotIn("Version-collision flag", changelog)
         self.assertIn("reconciled/rebased onto that merged main",
                       changelog)
-        self.assertIn("version: 1.5.1",
+        self.assertIn("version: 1.6.0",
                       (REPO / "SKILL.md").read_text())
 
 

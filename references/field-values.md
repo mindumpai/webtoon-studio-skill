@@ -19,6 +19,9 @@ Every allowed value below is read from the code that checks it (`scripts/field_v
 | panel `gap_intent` | `breath (207-326)`, `contemplation (327-599)`, `pause (550-700)`, `reveal (600-1100)`, `scene (600-1000)` | bands in px at 800 |
 | panel `tilt_deg` | -8 to 8 | type E lean; letters keep inside the leaning frame |
 | fill tint `fill` | `[r, g, b]`, luminance 0.72+ | pale only |
+| layout `balloon_look` / bubble `look` | `borderless`, `classic`, `dark`, `glow`, `gradient`, `impact`, `neon`, `soft`, `tint`, `veil` | system lines are always `neon`, despair lines `dark`; references/lettering-looks.md |
+| layout `caption_look` / caption `look` | `clean`, `dark`, `float`, `paper` | default `paper` |
+| layout `speaker_fills` | `{speaker: [r, g, b]}` | pale tint per speaker, used by the classic, soft, borderless, tint and veil looks |
 
 ## Segment plan (`segment-plan.json`, `scripts/validate.py`)
 
@@ -53,7 +56,7 @@ Every allowed value below is read from the code that checks it (`scripts/field_v
 | `audit_status` | starts with `not audited`, `pass` or `fail` |
 | `publish_status` | starts with `unpublished`, `published` or `scheduled` |
 | `render_proof` | `{phone, tablet, desktop, review}` image paths (390 / 768 / 1280 px wide) and `proof-review.json` beside them |
-| `skill_version` | `1.1.0`, `1.1.1`, `1.2.0`, `1.3.0`, `1.4.0`, `1.4.1`, `1.5.0`, `1.5.1` |
+| `skill_version` | `1.1.0`, `1.1.1`, `1.2.0`, `1.3.0`, `1.4.0`, `1.4.1`, `1.5.0`, `1.5.1`, `1.6.0` |
 
 ## Series controls (`controls.json`, `scripts/controls.py`)
 
@@ -79,5 +82,7 @@ Every allowed value below is read from the code that checks it (`scripts/field_v
 | `type_kit` | `comic-caps`, `bold-caps`, `comic-mixed`, `hand`, `classic`, `bn-comic` |
 | `fonts` | `{role: font id}` (roles and ids above) |
 | `gutter_balloons` | `true`, `false` |
+| `balloon_look` | `classic`, `soft`, `borderless`, `tint`, `gradient` (series looks; the others are for single lines) |
+| `caption_look` | `clean`, `dark`, `float`, `paper` |
 | `palette` | a short description in words |
 | `content` | a short description in words |

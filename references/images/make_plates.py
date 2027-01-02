@@ -1021,8 +1021,130 @@ def p28():
     save(im,"28-gutter-balloons-sfx.png")
 
 
+def _paint(img, layout, tops):
+    """Replace each panel's flat blocking colour with a soft vertical
+    gradient and a few out-of-focus lights, so the plate shows looks on
+    something like painted art (the figures stay)."""
+    from PIL import ImageFilter
+    out = img.copy()
+    for p in layout["panels"].values():
+        x0, y0, x1, y1 = [int(v) for v in p["rect"]]
+        flat = tuple(p.get("bg") or (220, 220, 220))
+        top, bot = tops.get(p["id"], (flat, flat))
+        w, h = x1 - x0, y1 - y0
+        g = Image.new("RGB", (1, h))
+        for yy in range(h):
+            t = yy / max(1, h - 1)
+            g.putpixel((0, yy), tuple(int(top[c] + (bot[c] - top[c]) * t) for c in range(3)))
+        g = g.resize((w, h))
+        lights = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        ld = ImageDraw.Draw(lights)
+        for k in range(6):
+            cx = (k * 97 + 31) % max(1, w); cy = (k * 53 + 17) % max(1, int(h * 0.6))
+            r = 18 + (k * 11) % 26
+            ld.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(255, 255, 255, 46))
+        lights = lights.filter(ImageFilter.GaussianBlur(6))
+        g = g.convert("RGBA"); g.alpha_composite(lights); g = g.convert("RGB")
+        crop = out.crop((x0, y0, x1, y1))
+        px, gp = crop.load(), g.load()
+        for yy in range(h):
+            for xx in range(w):
+                c = px[xx, yy]
+                if abs(c[0] - flat[0]) + abs(c[1] - flat[1]) + abs(c[2] - flat[2]) < 10:
+                    px[xx, yy] = gp[xx, yy]
+        out.paste(crop, (x0, y0))
+    return out
+
+
+def p29():
+    """Balloon and caption looks (v1.6.0): every look, drawn by the
+    engine at 4x and scaled down, on painted panels, plus a 4x zoom of a
+    tail joint. Every balloon here passes the engine's gates."""
+    looks = [("classic", "speech", "Classic line."),
+             ("soft", "speech", "Soft edge."),
+             ("borderless", "speech", "No line."),
+             ("tint", "speech", "My colour."),
+             ("gradient", "speech", "Warm glow."),
+             ("glow", "speech", "A memory."),
+             ("neon", "device", "Phone voice."),
+             ("dark", "despair", "It's over."),
+             ("veil", "thought", "Inner voice."),
+             ("impact", "shout", "RUN!")]
+    tops = {}
+    panels, faces, items = [], [], []
+    pal = [((206, 222, 240), (150, 176, 214)), ((246, 226, 214), (214, 170, 160)),
+           ((220, 236, 222), (150, 190, 160)), ((236, 230, 246), (186, 170, 214)),
+           ((252, 232, 236), (226, 170, 188)), ((44, 52, 90), (20, 24, 48)),
+           ((36, 44, 66), (16, 20, 34)), ((70, 60, 64), (30, 24, 28)),
+           ((214, 226, 236), (160, 180, 200)), ((255, 232, 190), (240, 170, 110))]
+    who = ["ava", "bo", "kai"]
+    for n, (look, reg, txt) in enumerate(looks):
+        col, row = n % 2, n // 2
+        pid = "L%d" % n
+        x, y = col * 405, 10 + row * 442
+        panels.append({"id": pid, "x": x, "y": y, "w": 395, "h": 430,
+                       "beat": look, "bg": list(pal[n][0]), "ground": 0.86})
+        tops[pid] = pal[n]
+        faces.append(F_(who[n % 3], pid, [x + 150, y + 300, 100, 104],
+                        expression="shout" if reg == "shout" else "calm"))
+        it = {"kind": "bubble", "panel": pid, "order": 1, "speaker": who[n % 3],
+              "register": reg, "text": txt, "look": look}
+        if look == "tint":
+            it["fill"] = [226, 240, 255]       # this speaker's colour
+        items.append(it)
+    lay = {"canvas": {"w": 800, "h": 2230}, "type_kit": "comic-caps",
+           "register_locks": ["despair"],
+           "panels": panels, "faces": faces, "items": items}
+    data = copy.deepcopy(lay)
+    layout, f0 = core.load_layout(data)
+    fails = f0 + core.place(layout) + core.check(layout)
+    if fails:
+        raise SystemExit("plate 29 looks fail their gates: %s" %
+                         "; ".join(str(f) for f in fails))
+    art = _paint(letter_cli.blocking_image(layout), layout, tops)
+    good = core.draw(art, layout)
+    # captions: the four caption looks
+    cp, cf, ci, ctops = [], [], [], {}
+    for n, look in enumerate(("paper", "dark", "clean", "float")):
+        pid = "C%d" % n
+        x = n * 200
+        cp.append({"id": pid, "x": x, "y": 10, "w": 192, "h": 300,
+                   "beat": look, "bg": [190, 200, 214], "ground": 0.86})
+        ctops[pid] = ((120, 150, 190), (60, 70, 96)) if n % 2 else ((230, 220, 200), (170, 150, 130))
+        ci.append({"kind": "caption", "panel": pid, "order": 1, "beat": look,
+                   "text": look.upper(), "look": look, "size": 36})
+    clay = {"canvas": {"w": 800, "h": 320}, "type_kit": "comic-caps",
+            "panels": cp, "faces": [], "items": ci}
+    cdata = copy.deepcopy(clay)
+    cl, cf0 = core.load_layout(cdata)
+    cfails = cf0 + core.place(cl) + core.check(cl)
+    if cfails:
+        raise SystemExit("plate 29 captions fail: %s" % "; ".join(str(f) for f in cfails))
+    cimg = core.draw(_paint(letter_cli.blocking_image(cl), cl, ctops), cl)
+    # a 4x zoom of the first tail joint
+    t = layout["items"][0]["tail"]["poly"]
+    zx = int(min(q[0] for q in t)) - 40; zy = int(min(q[1] for q in t)) - 46
+    zoom = good.crop((zx, zy, zx + 110, zy + 110)).resize((330, 330), Image.NEAREST)
+    im, d = canvas(2160, "29  Balloon and caption looks (v1.6.0)",
+                   "Drawn at 4x and scaled down: smooth, sharp edges; one outline per shape; a rounded tail joint.")
+    h = paste_scaled(im, good, 36, 120, 560)
+    x2 = 36 + 560 + 24
+    im.paste(zoom, (x2, 120)); d.rectangle([x2, 120, x2 + 330, 450], outline=INK, width=2)
+    tag(d, x2, 460, "4x zoom: tail joint", GREEN)
+    wrap(d, "Set a series look with balloon_look in the lettering layout, or one line with look. "
+            "system lines are always neon and despair lines always dark. "
+            "Tint reads each speaker's colour from speaker_fills. Every look keeps its words at "
+            "7:1 contrast or better (LOOK-CONTRAST); an unknown name fails (LOOK-UNKNOWN). "
+            "Pick one look for ordinary speech per series, and use glow, neon, dark and impact "
+            "only where the story changes mode.", x2, 512, 330, 19)
+    yc = 120 + h + 16
+    paste_scaled(im, cimg, 36, yc, 928)
+    tag(d, 36, yc + int(320 * 928 / 800) + 10, "Caption looks: paper (default), dark, clean, float", GREEN)
+    save(im, "29-balloon-looks.png")
+
+
 ALL=[p01,p02,p03,p04,p05,p06,p07,p08,p09,p10,p11,p12,p13,p14,p15,p16,
-     p17,p18,p19,p20,p21,p22,p23,p24,p25,p26,p27,p28]
+     p17,p18,p19,p20,p21,p22,p23,p24,p25,p26,p27,p28,p29]
 
 if __name__=="__main__":
     args=sys.argv[1:]

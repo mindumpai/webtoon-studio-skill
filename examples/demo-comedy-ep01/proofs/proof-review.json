@@ -1,35 +1,35 @@
 {
- "viewer": "Claude (lead session; re-staged the demo after the second neutral read)",
- "viewed_at": "2027-01-02T18:50:00+06:00",
+ "viewer": "Claude (lead session; re-lettered with the v1.6.0 4x drawing)",
+ "viewed_at": "2027-01-02T17:35:00+06:00",
  "images_sha256": {
-  "phone": "b1f0ce39e3cf9792bf6a1654a3ce411dbb5e58a2936e94585db3df5e32971f88",
-  "tablet": "b8a22a25242fe6902e4ea37252863ac10c5e8aa605d7c914b23dedd210d90b99",
-  "desktop": "d28d2b359488da242b82e9ef73b6b1f738c6176808e42d3d72c0132275801eaf"
+  "phone": "f7dcfd5222768ad4477cdc754c8eb2a64cf1b5ad213edcadd1b830ddf9eb6e24",
+  "tablet": "5ba39b9c7bb5bac912828301edc5ad5abac49ccce10481874fe2f45158ceff32",
+  "desktop": "931b9e66b25e02d4ee13d19863a41289cc4699da9ce50a31eee4ef26fddec831"
  },
  "checks": {
   "outline_closed": {
    "result": "PASS",
-   "note": "opened phone.png in five crops plus tablet and desktop after the last render: ovals, the P08 burst, the dashed P10 whisper and the device boxes are all closed"
+   "note": "opened phone.png in five crops plus tablet and desktop halves after the v1.6.0 render: ovals, the P08 burst, the dashed P10 whisper and the device boxes are each one closed shape with one even outline"
   },
   "tails_short": {
    "result": "PASS",
-   "note": "every tail is a short wedge; the P08 shout now sits over Dilnoza and its tail drops to her, Bartek's reply tail drops to him at the right"
+   "note": "every tail is a short wedge with a rounded joint and no notch; P08 burst tail drops to Dilnoza, Bartek's reply tail drops to him at the right, device tails point down at Yessa"
   },
   "text_fits": {
    "result": "PASS",
-   "note": "opened phone top and bottom crops, tablet and desktop: P03 now reads MEET YESSA. / IT'S UPDATING. as Dilnoza's human line; every line sits inside its shape with air"
+   "note": "every line in P01 to P11 sits inside its shape with air on all sides; the glyph edges are smooth at phone width, no jagged letters"
   },
   "sfx_clear": {
    "result": "PASS",
-   "note": "THUNK in P02 keeps the full margin off the right border now; BLIP in P10 sits above the speaker on the side away from Dilnoza, on no face or body"
+   "note": "THUNK in P02 sits beside the radio clear of the fist; BLIP in P10 sits above the radio away from Dilnoza, on no face or body"
   },
   "reading_order": {
    "result": "PASS",
-   "note": "P01, P04 and P08 read left balloon first, then the lower reply at the right; P10 whisper then BLIP"
+   "note": "P01, P04 and P08 read the left balloon first, then the lower reply at the right; P10 whisper then BLIP"
   },
   "phone_first_read": {
    "result": "PASS",
-   "note": "P10 now shows Dilnoza herself whispering, so the last line lands on her; the white gaps between segments are now short beats, not holes"
+   "note": "at 390px who speaks is clear in every panel; the ending P11 box UPDATE COMPLETE. YOU ARE WRONG. points down at Yessa below both shocked faces"
   }
  }
 }

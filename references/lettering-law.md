@@ -137,6 +137,19 @@ the script, not read back from pixels.
 - **Pale tints**: a balloon may carry `fill: [r,g,b]` for a speaker
   tint; it must stay pale (luminance 0.72+) so dark ink reads.
 
+## Looks and clean drawing (v1.6.0)
+
+How a balloon looks (its fill, line, shadow or glow) and how it is
+drawn belong to references/lettering-looks.md, with plate 29. In
+short: every balloon, caption and sound is drawn alone at 4x and
+scaled down, as one mask with one outline and a rounded tail joint;
+a series picks one look for ordinary speech (`balloon_look`:
+classic, soft, borderless, tint, gradient); glow, neon, dark, veil and
+impact are for single lines (`look`); `system` is always neon and
+`despair` always dark; captions take `caption_look` (paper, dark,
+clean, float). LOOK-UNKNOWN and LOOK-CONTRAST (text under 7:1) fail.
+Art at exactly 2x or 3x the canvas is lettered at that size.
+
 ## Verify before deliver (issue #14, part 5)
 
 The owner was once sent a sample nobody had opened: disconnected lobes,
