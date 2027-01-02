@@ -291,3 +291,103 @@ class Extra3ShortRealNamesAccepted(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+import story_check  # noqa: E402
+
+
+class Gap8FactLedger(unittest.TestCase):
+    """GAPS.md 8: a payoff that rests on an unshown or only-spoken fact."""
+
+    def panels(self):
+        return [{"id": "P01", "tension": "hold", "hook": True,
+                 "shows": ["bell"], "tells": ["rule"]},
+                {"id": "P02", "tension": "up", "payoff": "reveal",
+                 "rests_on": ["bell"]},
+                {"id": "P03", "tension": "release", "cliffhanger": True,
+                 "cliff_fact": "bell shown in P01", "rests_on": ["bell"]}]
+
+    def test_shown_fact_passes(self):
+        self.assertEqual(story_check.fact_ledger(self.panels()), [])
+
+    def test_only_spoken_fails(self):
+        ps = self.panels()
+        ps[1]["rests_on"] = ["rule"]
+        self.assertIn("KEY-FACT-ONLY-SPOKEN",
+                      " ".join(story_check.fact_ledger(ps)))
+
+    def test_said_twice_passes(self):
+        ps = self.panels()
+        ps[1]["tells"] = ["rule"]
+        ps[2]["rests_on"] = ["rule"]
+        self.assertEqual(story_check.fact_ledger(ps), [])
+
+    def test_missing_setup_and_missing_rests_on(self):
+        ps = self.panels()
+        ps[1]["rests_on"] = ["map"]
+        del ps[2]["rests_on"]
+        out = " ".join(story_check.fact_ledger(ps))
+        self.assertIn("SETUP-MISSING", out)
+        self.assertIn("RESTS-ON-MISSING", out)
+
+    def test_same_panel_setup_is_not_earlier(self):
+        ps = self.panels()
+        ps[1]["shows"] = ["map"]
+        ps[1]["rests_on"] = ["map"]
+        self.assertIn("SETUP-MISSING", " ".join(story_check.fact_ledger(ps)))
+
+
+class StalePanelSpec(unittest.TestCase):
+    """Found in review: the reference episode's panel_spec described
+    another story, a 0x0 panel and the wrong subject."""
+
+    def panel(self, **spec):
+        base = {"subject": "Mina", "subject_motion": "she rings the bell",
+                "scene": "ferry-dock - Mina rings the bell at sundown",
+                "spatial_framing": "close shot, panel 800x700 at 800 width",
+                "camera": "face readable"}
+        base.update(spec)
+        return {"id": "P01", "shot": "close", "w": 800, "h": 700,
+                "characters": ["Mina"], "panel_spec": base,
+                "story_beat": "Mina rings the last bell at sundown"}
+
+    def fails(self, panel):
+        sink = Sink()
+        validate._check_panel_specs([panel], sink, "t")
+        return " ".join(f for f in sink.failures if "STALE" in f)
+
+    def test_true_spec_passes(self):
+        self.assertEqual(self.fails(self.panel()), "")
+
+    def test_other_story_scene_fails(self):
+        self.assertIn("shares no word", self.fails(self.panel(
+            scene="ferry-dock - hook: rain falls upward over night market")))
+
+    def test_wrong_size_and_shot_fail(self):
+        out = self.fails(self.panel(
+            spatial_framing="none shot, panel 0x0 at 800 width"))
+        self.assertIn("does not name the panel's shot", out)
+        self.assertIn("does not give the panel size", out)
+
+    def test_wrong_subject_fails(self):
+        self.assertIn("names nobody", self.fails(self.panel(subject="Jonah")))
+
+    def test_reference_episode_is_clean(self):
+        plan = json.loads((REPO / "examples/reference-episode/"
+                           "segment-plan.json").read_text(encoding="utf-8"))
+        ps = [p for s in plan["segments"] for p in s["panels_detail"]]
+        sink = Sink()
+        validate._check_panel_specs(ps, sink, "ref")
+        self.assertFalse([f for f in sink.failures if "STALE" in f],
+                         sink.failures)
+        self.assertEqual(story_check.pull_check(plan), [])
+
+
+class Gap7ExamplePlansPassPull(unittest.TestCase):
+    def test_every_example_plan_passes_pull(self):
+        d = REPO / "examples" / "dry-test-fresh-profile"
+        for f in sorted(d.glob("segment-plan-*.json")):
+            if f.name == "segment-plan-stiff-bad.json":
+                continue
+            plan = json.loads(f.read_text(encoding="utf-8"))
+            self.assertEqual(story_check.pull_check(plan), [], f.name)

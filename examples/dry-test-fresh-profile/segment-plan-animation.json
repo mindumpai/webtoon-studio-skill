@@ -107,7 +107,12 @@
       "spatial_framing": "wide shot, panel 480x140 at 800 width",
       "camera": "establish place and mood"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "hook": true,
+     "shows": [
+      "boat-climbs-waterfall"
+     ]
     },
     {
      "id": "P02",
@@ -199,7 +204,11 @@
       "spatial_framing": "detail shot, panel 460x420 at 800 width",
       "camera": "make the cost/object readable"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "shows": [
+      "paper-boat"
+     ]
     },
     {
      "id": "P03",
@@ -320,7 +329,11 @@
       "spatial_framing": "close shot, panel 800x800 at 800 width",
       "camera": "show emotion at readable face size"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "hold",
+     "tells": [
+      "paper-cannot-climb"
+     ]
     }
    ]
   },
@@ -426,7 +439,11 @@
       "spatial_framing": "none shot, panel 0x0 at 800 width",
       "camera": "delay the speaker reveal"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "tells": [
+      "someone-shouted-for-sail"
+     ]
     },
     {
      "id": "P05",
@@ -549,7 +566,11 @@
       "spatial_framing": "close shot, panel 640x650 at 800 width",
       "camera": "shock and choice in one face"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "hold",
+     "tells": [
+      "paper-cannot-climb"
+     ]
     },
     {
      "id": "P06",
@@ -648,7 +669,16 @@
       "spatial_framing": "detail shot, panel 420x380 at 800 width",
       "camera": "detail and sound carry the turn"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "release",
+     "payoff": "reveal: the one who shouted for the sail is Nia",
+     "shows": [
+      "nia"
+     ],
+     "rests_on": [
+      "boat-climbs-waterfall",
+      "paper-boat"
+     ]
     }
    ]
   },
@@ -799,7 +829,11 @@
       "spatial_framing": "medium shot, panel 620x520 at 800 width",
       "camera": "stage both speakers readable"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "tells": [
+      "wind-turning"
+     ]
     },
     {
      "id": "P08",
@@ -955,7 +989,12 @@
       "spatial_framing": "medium shot, panel 800x900 at 800 width",
       "camera": "exchange with clear reading order"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "tells": [
+      "rain-coming",
+      "let-go"
+     ]
     },
     {
      "id": "P09",
@@ -1081,7 +1120,11 @@
       "spatial_framing": "close shot, panel 700x700 at 800 width",
       "camera": "inner turn at emotional face size"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "release",
+     "tells": [
+      "made-the-dock"
+     ]
     }
    ]
   },
@@ -1210,7 +1253,16 @@
       "spatial_framing": "wide shot, panel 800x1400 at 800 width",
       "camera": "scale and threat in one image"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "payoff": "reveal: Nia lets go and becomes the wind",
+     "shows": [
+      "nia-becomes-wind"
+     ],
+     "rests_on": [
+      "nia",
+      "boat-climbs-waterfall"
+     ]
     },
     {
      "id": "P11",
@@ -1344,7 +1396,14 @@
       "spatial_framing": "ecu shot, panel 800x700 at 800 width",
       "camera": "end on face and question"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "cliffhanger": true,
+     "cliff_fact": "P01 showed the paper boat climbing the waterfall and P10 showed Nia let go to become the wind, so whether the paper boat still holds once she is gone follows from what the reader saw",
+     "rests_on": [
+      "boat-climbs-waterfall",
+      "nia-becomes-wind"
+     ]
     }
    ]
   }

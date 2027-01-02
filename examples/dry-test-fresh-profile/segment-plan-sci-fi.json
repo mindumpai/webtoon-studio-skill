@@ -107,7 +107,12 @@
       "spatial_framing": "wide shot, panel 480x140 at 800 width",
       "camera": "establish place and mood"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "hook": true,
+     "shows": [
+      "dead-station"
+     ]
     },
     {
      "id": "P02",
@@ -199,7 +204,11 @@
       "spatial_framing": "detail shot, panel 460x420 at 800 width",
       "camera": "make the cost/object readable"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "shows": [
+      "incoming-signal"
+     ]
     },
     {
      "id": "P03",
@@ -320,7 +329,11 @@
       "spatial_framing": "close shot, panel 800x800 at 800 width",
       "camera": "show emotion at readable face size"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "hold",
+     "tells": [
+      "signal-in-ivos-voice"
+     ]
     }
    ]
   },
@@ -426,7 +439,16 @@
       "spatial_framing": "none shot, panel 0x0 at 800 width",
       "camera": "delay the speaker reveal"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "payoff": "reveal: the station went dark eleven years ago",
+     "tells": [
+      "dark-eleven-years"
+     ],
+     "rests_on": [
+      "dead-station",
+      "incoming-signal"
+     ]
     },
     {
      "id": "P05",
@@ -549,7 +571,11 @@
       "spatial_framing": "close shot, panel 640x650 at 800 width",
       "camera": "shock and choice in one face"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "hold",
+     "tells": [
+      "warning-is-ivos"
+     ]
     },
     {
      "id": "P06",
@@ -648,7 +674,11 @@
       "spatial_framing": "detail shot, panel 420x380 at 800 width",
       "camera": "detail and sound carry the turn"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "release",
+     "shows": [
+      "renn"
+     ]
     }
    ]
   },
@@ -799,7 +829,11 @@
       "spatial_framing": "medium shot, panel 620x520 at 800 width",
       "camera": "stage both speakers readable"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "tells": [
+      "bay-nine-sealed"
+     ]
     },
     {
      "id": "P08",
@@ -955,7 +989,11 @@
       "spatial_framing": "medium shot, panel 800x900 at 800 width",
       "camera": "exchange with clear reading order"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "tells": [
+      "bay-nine-sealed"
+     ]
     },
     {
      "id": "P09",
@@ -1081,7 +1119,16 @@
       "spatial_framing": "close shot, panel 700x700 at 800 width",
       "camera": "inner turn at emotional face size"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "hold",
+     "payoff": "reversal: the warning exists because bay nine was already opened",
+     "tells": [
+      "already-opened"
+     ],
+     "rests_on": [
+      "bay-nine-sealed",
+      "incoming-signal"
+     ]
     }
    ]
   },
@@ -1210,7 +1257,16 @@
       "spatial_framing": "wide shot, panel 800x1400 at 800 width",
       "camera": "scale and threat in one image"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "payoff": "reveal: the signal is Ivo's own warning, sent backward",
+     "shows": [
+      "own-warning-sent-back"
+     ],
+     "rests_on": [
+      "incoming-signal",
+      "dead-station"
+     ]
     },
     {
      "id": "P11",
@@ -1344,7 +1400,14 @@
       "spatial_framing": "ecu shot, panel 800x700 at 800 width",
       "camera": "end on face and question"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "cliffhanger": true,
+     "cliff_fact": "P01 showed the dead station and P10 showed its signal is Ivo's own warning sent backward, so whether he boards a station that knows his future follows from what the reader saw",
+     "rests_on": [
+      "dead-station",
+      "own-warning-sent-back"
+     ]
     }
    ]
   }

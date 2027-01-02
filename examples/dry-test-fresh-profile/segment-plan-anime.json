@@ -107,7 +107,12 @@
       "spatial_framing": "wide shot, panel 480x140 at 800 width",
       "camera": "establish place and mood"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "hook": true,
+     "shows": [
+      "star-in-pool"
+     ]
     },
     {
      "id": "P02",
@@ -199,7 +204,11 @@
       "spatial_framing": "detail shot, panel 460x420 at 800 width",
       "camera": "make the cost/object readable"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "shows": [
+      "glowing-star"
+     ]
     },
     {
      "id": "P03",
@@ -320,7 +329,11 @@
       "spatial_framing": "close shot, panel 800x800 at 800 width",
       "camera": "show emotion at readable face size"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "hold",
+     "tells": [
+      "star-hums"
+     ]
     }
    ]
   },
@@ -426,7 +439,15 @@
       "spatial_framing": "none shot, panel 0x0 at 800 width",
       "camera": "delay the speaker reveal"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "payoff": "reveal: the star says Ren's name",
+     "tells": [
+      "star-says-ren"
+     ],
+     "rests_on": [
+      "star-in-pool"
+     ]
     },
     {
      "id": "P05",
@@ -549,7 +570,11 @@
       "spatial_framing": "close shot, panel 640x650 at 800 width",
       "camera": "shock and choice in one face"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "hold",
+     "tells": [
+      "star-says-a-name"
+     ]
     },
     {
      "id": "P06",
@@ -648,7 +673,11 @@
       "spatial_framing": "detail shot, panel 420x380 at 800 width",
       "camera": "detail and sound carry the turn"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "release",
+     "shows": [
+      "ren"
+     ]
     }
    ]
   },
@@ -799,7 +828,11 @@
       "spatial_framing": "medium shot, panel 620x520 at 800 width",
       "camera": "stage both speakers readable"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "tells": [
+      "go-to-club-room"
+     ]
     },
     {
      "id": "P08",
@@ -955,7 +988,17 @@
       "spatial_framing": "medium shot, panel 800x900 at 800 width",
       "camera": "exchange with clear reading order"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "payoff": "reveal: Ren already knew about the star",
+     "tells": [
+      "ren-knew",
+      "hide-before-sensei"
+     ],
+     "rests_on": [
+      "star-in-pool",
+      "ren"
+     ]
     },
     {
      "id": "P09",
@@ -1081,7 +1124,11 @@
       "spatial_framing": "close shot, panel 700x700 at 800 width",
       "camera": "inner turn at emotional face size"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "release",
+     "tells": [
+      "secret-kept"
+     ]
     }
    ]
   },
@@ -1210,7 +1257,8 @@
       "spatial_framing": "wide shot, panel 800x1400 at 800 width",
       "camera": "scale and threat in one image"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up"
     },
     {
      "id": "P11",
@@ -1344,7 +1392,14 @@
       "spatial_framing": "ecu shot, panel 800x700 at 800 width",
       "camera": "end on face and question"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "cliffhanger": true,
+     "cliff_fact": "P01 showed the star land in the pool and P06 drew Ren, who in P08 says to hide it before sensei comes, so Yuna's choice to hide the star or show the club follows from what the reader saw",
+     "rests_on": [
+      "star-in-pool",
+      "ren"
+     ]
     }
    ]
   }

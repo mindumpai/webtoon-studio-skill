@@ -107,7 +107,12 @@
       "spatial_framing": "wide shot, panel 480x140 at 800 width",
       "camera": "establish place and mood"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "hook": true,
+     "shows": [
+      "hall-light-on"
+     ]
     },
     {
      "id": "P02",
@@ -199,7 +204,11 @@
       "spatial_framing": "detail shot, panel 460x420 at 800 width",
       "camera": "make the cost/object readable"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "shows": [
+      "hall-light-on"
+     ]
     },
     {
      "id": "P03",
@@ -320,7 +329,11 @@
       "spatial_framing": "close shot, panel 800x800 at 800 width",
       "camera": "show emotion at readable face size"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "hold",
+     "tells": [
+      "hall-light-on"
+     ]
     }
    ]
   },
@@ -416,7 +429,15 @@
       "spatial_framing": "none shot, panel 0x0 at 800 width",
       "camera": "delay the speaker reveal"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "payoff": "reveal: knocking starts behind the lit hall where nobody lives",
+     "tells": [
+      "knocking"
+     ],
+     "rests_on": [
+      "hall-light-on"
+     ]
     },
     {
      "id": "P05",
@@ -510,7 +531,11 @@
       "spatial_framing": "close shot, panel 640x650 at 800 width",
       "camera": "shock and choice in one face"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "hold",
+     "shows": [
+      "mina-frozen"
+     ]
     },
     {
      "id": "P06",
@@ -609,7 +634,8 @@
       "spatial_framing": "detail shot, panel 420x380 at 800 width",
       "camera": "detail and sound carry the turn"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "release"
     }
    ]
   },
@@ -760,7 +786,11 @@
       "spatial_framing": "medium shot, panel 620x520 at 800 width",
       "camera": "stage both speakers readable"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "tells": [
+      "do-not-answer"
+     ]
     },
     {
      "id": "P08",
@@ -891,7 +921,15 @@
       "spatial_framing": "medium shot, panel 800x900 at 800 width",
       "camera": "exchange with clear reading order"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "payoff": "reversal: the knocker is already inside the hall",
+     "tells": [
+      "it-is-inside"
+     ],
+     "rests_on": [
+      "hall-light-on"
+     ]
     },
     {
      "id": "P09",
@@ -994,7 +1032,11 @@
       "spatial_framing": "close shot, panel 700x700 at 800 width",
       "camera": "inner turn at emotional face size"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "release",
+     "shows": [
+      "mina-frozen"
+     ]
     }
    ]
   },
@@ -1123,7 +1165,15 @@
       "spatial_framing": "wide shot, panel 800x1400 at 800 width",
       "camera": "scale and threat in one image"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "payoff": "reveal: the figure standing in the lit hall",
+     "shows": [
+      "figure-in-hall"
+     ],
+     "rests_on": [
+      "hall-light-on"
+     ]
     },
     {
      "id": "P11",
@@ -1216,7 +1266,14 @@
       "spatial_framing": "ecu shot, panel 800x700 at 800 width",
       "camera": "end on face and question"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "cliffhanger": true,
+     "cliff_fact": "P01 showed the hall light on in a flat nobody lives in and P10 showed the figure standing in that hall, so Mina alone with it in the last close-up follows from what the reader saw",
+     "rests_on": [
+      "hall-light-on",
+      "figure-in-hall"
+     ]
     }
    ]
   }

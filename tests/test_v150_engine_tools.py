@@ -329,6 +329,10 @@ class StoryPull(unittest.TestCase):
                            "tension": ["up", "up", "release"][i % 3],
                            "payoff": "reveal" if i % 4 == 3 else ""})
         panels[0]["hook"] = True
+        panels[1]["shows"] = ["bell"]
+        for x in panels[2:]:
+            if x["payoff"]:
+                x["rests_on"] = ["bell"]
         panels[-1].update(cliffhanger=True, cliff_fact="bell shown in P02")
         return {"segments": [{"panels_detail": panels}]}
 

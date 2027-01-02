@@ -2636,6 +2636,62 @@ def _check_story(plan, result, label="segment plan"):
     return len(result.failures) == before
 
 
+_SPEC_STOP = {"with", "that", "this", "from", "into", "shot", "panel",
+              "scene", "over", "their", "they", "them", "then", "when",
+              "what", "where", "here", "there", "about", "have", "says",
+              "said", "still", "just", "only", "back", "wide", "close",
+              "medium", "detail"}
+
+
+def _content_words(text):
+    return {w for w in re.findall(r"[^\W\d_]{4,}", str(text or "").lower())
+            if w not in _SPEC_STOP}
+
+
+def _panel_spec_agrees(panel, spec, result, label):
+    """v1.5.1 (found in review): the reference episode's panel_spec
+    still described another story ("rain falls upward over night
+    market"), a "none shot, panel 0x0", and a subject who was not in
+    the panel. prompt_builder feeds panel_spec to the image model, so a
+    stale spec draws the wrong picture. STALE-PANEL-SPEC fails it."""
+    pid = panel.get("id")
+    frame = str(spec.get("spatial_framing") or "")
+    shot, w, h = panel.get("shot"), panel.get("w"), panel.get("h")
+    if shot and not frame.lower().startswith("n/a") and \
+            not frame.lower().startswith(str(shot).lower()):
+        result.fail("%s panel %s STALE-PANEL-SPEC: spatial_framing %r "
+                    "does not name the panel's shot %r" % (label, pid,
+                                                          frame, shot))
+    if _is_int(w) and _is_int(h) and not frame.lower().startswith("n/a") \
+            and "%dx%d" % (w, h) not in frame.replace(" ", ""):
+        result.fail("%s panel %s STALE-PANEL-SPEC: spatial_framing %r "
+                    "does not give the panel size %dx%d" % (label, pid,
+                                                           frame, w, h))
+    scene = str(spec.get("scene") or "")
+    beat_words = set()
+    for key in ("story_beat", "situation", "beat"):
+        beat_words |= _content_words(panel.get(key))
+    for b in panel.get("bubbles") or []:
+        if isinstance(b, dict):
+            beat_words |= _content_words(b.get("text"))
+    if isinstance(panel.get("caption"), dict):
+        beat_words |= _content_words(panel["caption"].get("text"))
+    desc = scene.split(" - ", 1)[1] if " - " in scene else scene
+    if beat_words and not scene.lower().startswith("n/a") and \
+            not (_content_words(desc) & beat_words):
+        result.fail("%s panel %s STALE-PANEL-SPEC: scene %r shares no "
+                    "word with the panel's story_beat; the image model "
+                    "would draw another scene" % (label, pid, scene))
+    chars = [str(c).strip().lower() for c in panel.get("characters") or []]
+    subj = str(spec.get("subject") or "").lower()
+    if chars and subj and not subj.startswith(("no character", "n/a")) \
+            and not any(c and c in subj for c in chars):
+        result.fail("%s panel %s STALE-PANEL-SPEC: subject %r names "
+                    "nobody in the panel's characters %s"
+                    % (label, pid, spec.get("subject"),
+                       panel.get("characters")))
+
+
 def _check_panel_specs(panels, result, label="segment plan"):
     """5-aspect panel spec + visual-cause lint + reference role
     numbering. Method ideas restated in plain words; see CREDITS
@@ -2663,6 +2719,7 @@ def _check_panel_specs(panels, result, label="segment plan"):
                     result.fail("%s panel %s panel_spec.%s n/a "
                                 "needs a reason" % (label, pid,
                                                     aspect))
+            _panel_spec_agrees(panel, spec, result, label)
         prose = " ".join(str(panel.get(k) or "") for k in
                          ("story_beat", "composition",
                           "camera_purpose")).lower()

@@ -126,13 +126,20 @@
      "panel_spec": {
       "subject": "no character in frame",
       "subject_motion": "place strip establishes where and when",
-      "scene": "ferry-dock - hook: rain falls upward over night market (wide shot)",
-      "spatial_framing": "wide shot, panel 480x140 at 800 width",
+      "scene": "ferry-dock - empty dock, bell post and moored ferry at sundown, last ferry of the season (wide shot)",
+      "spatial_framing": "wide shot, panel 640x360 at 800 width",
       "camera": "establish place and mood"
      },
      "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
      "tension": "hold",
-     "hook": true
+     "hook": true,
+     "shows": [
+      "dock-at-sundown",
+      "ferry-moored"
+     ],
+     "tells": [
+      "last-ferry-of-season"
+     ]
     },
     {
      "id": "P02",
@@ -219,13 +226,16 @@
      },
      "panel_spec": {
       "subject": "Mina",
-      "subject_motion": "detail insert shows the small wrong thing",
-      "scene": "ferry-dock - hook: rain falls upward over night market (detail shot)",
+      "subject_motion": "detail insert: her hand closes on the bell rope",
+      "scene": "ferry-dock - Mina's hand on the bell rope at sundown, about to end the season (detail shot)",
       "spatial_framing": "detail shot, panel 460x420 at 800 width",
       "camera": "make the cost/object readable"
      },
      "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
-     "tension": "up"
+     "tension": "up",
+     "shows": [
+      "bell-rope"
+     ]
     },
     {
      "id": "P03",
@@ -341,14 +351,20 @@
      },
      "panel_spec": {
       "subject": "Mina",
-      "subject_motion": "lead reacts to the impossible detail",
-      "scene": "ferry-dock - hook: rain falls upward over night market (close shot)",
+      "subject_motion": "she states the rule, calm and firm",
+      "scene": "ferry-dock - Mina at the bell post says the last bell rings at sundown (close shot)",
       "spatial_framing": "close shot, panel 800x800 at 800 width",
       "camera": "show emotion at readable face size"
      },
      "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
      "tension": "hold",
-     "payoff": "the rule is stated"
+     "payoff": "the rule is stated",
+     "tells": [
+      "rule-last-bell"
+     ],
+     "rests_on": [
+      "bell-rope"
+     ]
     }
    ]
   },
@@ -460,11 +476,14 @@
       "subject": "no character in frame",
       "subject_motion": "off-camera voice arrives before its speaker",
       "scene": "ferry-dock - wide strip, Jonah running down the dock boards, far away",
-      "spatial_framing": "none shot, panel 0x0 at 800 width",
+      "spatial_framing": "wide shot, panel 560x180 at 800 width",
       "camera": "delay the speaker reveal"
      },
      "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
-     "tension": "up"
+     "tension": "up",
+     "shows": [
+      "someone-running-late"
+     ]
     },
     {
      "id": "P05",
@@ -621,12 +640,22 @@
       "subject": "Jonah and Mina",
       "subject_motion": "tilted reaction, decision starts",
       "scene": "ferry-dock - Jonah runs in from the left and begs; Mina refuses (close shot)",
-      "spatial_framing": "close shot, panel 640x650 at 800 width",
+      "spatial_framing": "close shot, panel 800x700 at 800 width",
       "camera": "shock and choice in one face"
      },
      "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
      "tension": "up",
-     "payoff": "refusal (reversal of hope)"
+     "payoff": "refusal (reversal of hope)",
+     "tells": [
+      "rule-last-bell"
+     ],
+     "shows": [
+      "mina-refuses"
+     ],
+     "rests_on": [
+      "someone-running-late",
+      "bell-rope"
+     ]
     },
     {
      "id": "P06",
@@ -743,14 +772,18 @@
       "clear_of_faces": true
      },
      "panel_spec": {
-      "subject": "Jonah",
+      "subject": "Mina",
       "subject_motion": "detail insert, sound before source",
       "scene": "ferry-dock - Mina's hand on the bell rope, the rope creaks as she hesitates (detail shot)",
-      "spatial_framing": "detail shot, panel 420x380 at 800 width",
+      "spatial_framing": "detail shot, panel 560x380 at 800 width",
       "camera": "detail and sound carry the turn"
      },
      "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
-     "tension": "release"
+     "tension": "release",
+     "shows": [
+      "sundown-passed",
+      "bell-unrung"
+     ]
     }
    ]
   },
@@ -898,14 +931,23 @@
      },
      "panel_spec": {
       "subject": "Mina, Jonah",
-      "subject_motion": "two-shot, terms are named",
-      "scene": "ferry dock - inset ferry dock, bargain dialogue, memory fade (medium shot)",
+      "subject_motion": "two-shot, Jonah holds out the medicine",
+      "scene": "ferry-dock - Jonah holds up the medicine bottle for the far bank, Mina looks at it (medium shot)",
       "spatial_framing": "medium shot, panel 620x520 at 800 width",
       "camera": "stage both speakers readable"
      },
      "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
      "tension": "up",
-     "payoff": "reveal: why he must cross"
+     "payoff": "reveal: why he must cross",
+     "shows": [
+      "medicine"
+     ],
+     "tells": [
+      "medicine-for-far-bank"
+     ],
+     "rests_on": [
+      "someone-running-late"
+     ]
     },
     {
      "id": "P08",
@@ -1033,14 +1075,18 @@
      },
      "panel_spec": {
       "subject": "Mina, Jonah",
-      "subject_motion": "dialogue exchange, price stated",
-      "scene": "ferry dock - inset ferry dock, bargain dialogue, memory fade (medium shot)",
+      "subject_motion": "Mina decides, the price is accepted",
+      "scene": "ferry-dock - Mina unties the ferry rope and says the medicine crosses tonight (medium shot)",
       "spatial_framing": "medium shot, panel 800x900 at 800 width",
       "camera": "exchange with clear reading order"
      },
      "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
      "tension": "up",
-     "payoff": "choice"
+     "payoff": "choice",
+     "rests_on": [
+      "medicine",
+      "bell-unrung"
+     ]
     },
     {
      "id": "P09",
@@ -1210,11 +1256,15 @@
       "subject": "Mina",
       "subject_motion": "thought panel, cost understood",
       "scene": "ferry-dock - Jonah asks about the harbour rule; Mina remembers last winter (medium shot)",
-      "spatial_framing": "close shot, panel 700x700 at 800 width",
+      "spatial_framing": "close shot, panel 800x800 at 800 width",
       "camera": "inner turn at emotional face size"
      },
      "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
-     "tension": "release"
+     "tension": "release",
+     "tells": [
+      "rule-last-bell",
+      "last-winter"
+     ]
     }
    ]
   },
@@ -1342,12 +1392,18 @@
       "subject": "Mina, Jonah",
       "subject_motion": "tall peak reveal, power shown",
       "scene": "river at dark - the extra crossing: ferry with two lamps mid-river, Mina at the pole, Jonah with his satchel (wide shot)",
-      "spatial_framing": "wide shot, panel 800x1400 at 800 width",
+      "spatial_framing": "wide shot, panel 800x1150 at 800 width",
       "camera": "scale and threat in one image"
      },
      "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
      "tension": "up",
-     "payoff": "the crossing itself"
+     "payoff": "the crossing itself",
+     "shows": [
+      "extra-crossing"
+     ],
+     "rests_on": [
+      "medicine"
+     ]
     },
     {
      "id": "P11",
@@ -1500,7 +1556,11 @@
      "tension": "hold",
      "payoff": "she owns the choice",
      "cliffhanger": true,
-     "cliff_fact": "P03 stated the rule and P08 showed her choose to break it, so her answering for it follows from what the reader saw"
+     "cliff_fact": "P03 stated the rule and P08 showed her choose to break it, so her answering for it follows from what the reader saw",
+     "rests_on": [
+      "rule-last-bell",
+      "extra-crossing"
+     ]
     }
    ]
   }

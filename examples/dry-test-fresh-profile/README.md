@@ -21,6 +21,11 @@ then batch. One episode PASS before scaling.
   bubbles only, 60px uniform gutters. Must FAIL with plain-word
   reasons, even though its locks/lettering fields are valid: the
   failure is stiffness, not schema.
+- Story pull (v1.5.1): every plan above except stiff-bad marks
+  tension, hook, payoff, cliffhanger + cliff_fact and the fact ledger
+  (shows / tells / rests_on) per panel, and passes:
+  python3 scripts/story_check.py --pull examples/dry-test-fresh-profile/segment-plan-good.json
+  (same command for each segment-plan-<genre>.json)
 Plan only; no art generated for this test. Production stage is
 "plan" with sample/episode gates pending: a PLAN PASS is not a
 batch or scaling pass.

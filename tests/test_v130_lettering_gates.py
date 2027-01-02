@@ -601,6 +601,15 @@ class FreshProfile(_Plan):
                     composition="framing, bubble zone clear of face",
                     continuity_link="cause before, consequence next",
                     camera_purpose="shot size shows the emotion")
+                # v1.5.1 STALE-PANEL-SPEC: a copied spec must describe
+                # THIS panel (its shot, size and beat)
+                spec = panel.get("panel_spec")
+                if isinstance(spec, dict):
+                    spec["spatial_framing"] = "%s shot, panel %sx%s at " \
+                        "800 width" % (panel.get("shot"), panel.get("w"),
+                                       panel.get("h"))
+                    spec["scene"] = "%s - something changes in this " \
+                        "panel" % panel["place_id"]
                 for bubble in panel["bubbles"]:
                     bubble["speaker"] = names.get(
                         bubble["speaker"], bubble["speaker"])

@@ -12,6 +12,15 @@ text: reveal, laugh, choice, reversal) in every run of 6 panels; never 4
 `up` panels in a row without a release; the last panel carries
 `cliffhanger` plus `cliff_fact` (the established fact that makes it fair).
 
+v1.5.1 fact ledger (closes GAPS.md item 8): a panel lists the story
+facts its ART draws in `shows` and the facts only its TEXT states in
+`tells` (short keys, e.g. "rule-no-crossing"). Every payoff panel and the
+cliffhanger panel list the facts they rest on in `rests_on`. Each key
+must be shown in an EARLIER panel's art: only spoken earlier is
+KEY-FACT-ONLY-SPOKEN (a reader who skims a balloon misses it) unless
+two earlier panels say it, never
+set up earlier is SETUP-MISSING (the payoff comes from nowhere).
+
 Checks premise, theme/feeling, lead want/need/flaw/price, episode
 sentence, but/therefore cause chain, setup-payoff + subplot ledger
 (B + max 2), blind retell ages 10/15/20 with auditor != author,
@@ -56,12 +65,53 @@ def pull_check(plan):
             f.append("NO-RELEASE at %s: four rising panels in a row; give "
                      "the reader a release panel" % p.get("id"))
             break
+    f += fact_ledger(panels)
     last = panels[-1]
     if not last.get("cliffhanger") or not str(last.get("cliff_fact",
                                                        "")).strip():
         f.append("CLIFF-UNEARNED [%s]: the last panel needs cliffhanger "
                  "and cliff_fact (the shown fact that makes it fair)"
                  % last.get("id"))
+    return f
+
+
+def _keys(value):
+    if isinstance(value, str):
+        value = [value]
+    return [str(k).strip() for k in value or [] if str(k).strip()]
+
+
+def fact_ledger(panels):
+    """Payoffs and the cliffhanger rest on facts the art showed earlier."""
+    f = []
+    shown, told = {}, {}
+    for p in panels:
+        pid = p.get("id")
+        needs = _keys(p.get("rests_on"))
+        is_payoff = bool(str(p.get("payoff", "")).strip())
+        if (is_payoff or p.get("cliffhanger")) and not needs:
+            f.append("RESTS-ON-MISSING [%s]: a %s panel lists the earlier "
+                     "shown facts it rests on in rests_on"
+                     % (pid, "cliffhanger" if p.get("cliffhanger")
+                        else "payoff"))
+        for k in needs:
+            if k in shown:
+                continue
+            if len(told.get(k, [])) >= 2:
+                continue          # said twice before: a skimmer still has it
+            if k in told:
+                f.append("KEY-FACT-ONLY-SPOKEN [%s]: %r is only said in %s; "
+                         "draw it in the art of an earlier panel (shows) so "
+                         "a reader who skims the balloon still has it, or "
+                         "say it in two earlier panels"
+                         % (pid, k, told[k][0]))
+            else:
+                f.append("SETUP-MISSING [%s]: %r is not shown in any earlier "
+                         "panel; set it up before it pays off" % (pid, k))
+        for k in _keys(p.get("shows")):
+            shown.setdefault(k, pid)
+        for k in _keys(p.get("tells")):
+            told.setdefault(k, []).append(pid)
     return f
 
 
