@@ -27,6 +27,31 @@ a plate that shows it, or a named audit step with PASS and FAIL.
 A clean but boring episode fails. A gripping story with broken
 lettering fails. Both must pass.
 
+## Start here: what is where (read this first)
+
+You need nothing outside this folder. Every path below is relative to
+the folder that holds this SKILL.md. Run scripts from that folder.
+
+| You want | Go to |
+|---|---|
+| The order of work | the Fast path table below; do its rows in order |
+| **Real published webtoons to learn from** | `python3 scripts/refs.py pick --genre <genre>`: it names up to 3 real episodes (exact genre first, then the nearest genres), with the link to read each one, what to watch for, measured numbers and rules to adapt. With a browser, open each link and read the whole episode at phone width before you plan. Without one, `refs.py show <id>` prints the study in full; work from that and say you did not see the pages. All nine studies: `references/real-webtoon-studies/` (index.json), summary: `references/real-webtoon-typography.md` |
+| A real episode the owner names | open its link and read it. If the owner saved its pages, pass only the episode's panel pages (no cover or thumbnail; files named cover* or thumb* are skipped): `python3 scripts/re_extract.py extract <folder> --rights study-only --out <your-series>/refs/<name>/` measures panels, gaps and balloons; then fill the rest by eye (`references/reverse-engineering.md`). Keep study output in the series folder, never inside this skill folder |
+| Default lettering | Kalam Bold capitals, 44px dialogue, 38px captions, 72px SFX at the 800px master (kit `comic-caps`); all kits and fonts in `references/font-library.md`, rules in `references/lettering-law.md` |
+| Pictures of every rule (DO and DON'T) | plates 01-28 in `references/images/`, index in `references/images/README.md` (each entry says which step to attach it at). By step: 1 plates 15, 16; 2-3 plates 01, 02, 23; 4 plates 09, 10, 14; 6 plates 03, 04, 11, 12, 23; 7 plates 05, 06, 07, 22, 26, 27, 28 (Bangla 21); 8 plates 13, 16, 17-20, 24; 9 plates 08, 25. Attach only the 1-3 plates for your step |
+| A finished episode made with this skill, start to end | `examples/reference-episode/` (plan, script, layouts, lettered segments, proofs, proof review) and `examples/demo-comedy-ep01/` (built by a fresh agent from this skill alone) |
+| Blank files to fill | `templates/` (README lists each one and its step) |
+| Fonts | `assets/fonts/` (all free for commercial use, licences beside them); table and kits: `references/font-library.md` |
+| The checks | `scripts/` (table at the end of this file); `python3 -m pytest -q tests` runs them all |
+| Why a rule exists | `references/failure-gate-map.md` maps each past failure to the gate that now stops it |
+| What is not proven | `audit/v1.5.1/GAPS.md` |
+
+Real references are read, never copied. The skill stores only numbers
+and its own notes about published episodes, because their art,
+characters and words belong to their creators. Reading an episode in a
+browser is fine; downloading or scraping WEBTOON with a tool is not
+(WEBTOON Terms of Use 6(b)(iii)). Your own image model makes the art.
+
 ## Fast path (do these in order; each row's check must PASS)
 
 | Step | Do | Check (command or audit) |
@@ -36,7 +61,7 @@ lettering fails. Both must pass.
 | 3 Story lock (before form/sheets/art) | premise, want/price, five stages, but/therefore chain, threads, retell ([story-first](references/story-first.md)) | `story_check.py plan.json` PASS |
 | 4 Characters + places (whole cast, whole world) | a sheet per character, a sheet + map per place ([characters](references/characters-consistency.md), [places](references/backgrounds-world.md); plates 09, 10) | validator registry checks PASS |
 | 5 Episode division | `python3 scripts/divide_episodes.py --length-class <class>` ([episodes](references/episodes-division.md)) | division math PASS |
-| 6 Form, genre, pull | segment plan with panel types, gaps, tension/payoff marks ([form](references/form-grammar-anti-stiff.md), [story-pull](references/story-pull.md); plates 03, 04, 23) | `validate.py plan.json` + `story_check.py --pull plan.json` PASS |
+| 6 Form, genre, pull | read the real episodes from `refs.py pick --genre <genre>` first; then the segment plan with panel types, gaps, tension/payoff marks ([form](references/form-grammar-anti-stiff.md), [story-pull](references/story-pull.md); plates 03, 04, 23) | `validate.py plan.json` + `story_check.py --pull plan.json` PASS |
 | 7 Dialogue + lettering layout | exact script, then `lettering/NN.layout.json` ([lettering-law](references/lettering-law.md); template `templates/lettering-layout.json`) | `letter.py place` PASS (NO-ROOM = re-stage now) |
 | 8 Prompts, sample first, generation | `python3 scripts/prompt_builder.py prompt-plan.json --out-dir prompts/` ([image-prompting](references/image-prompting.md); plate 24) | sample panel: `art_check.py baked` PASS + look beside sheets |
 | 9 Letter + continuity + blind audit | `letter.py render`, `art_check.py gutter/diff`, `letter.py proofs`, `letter.py verify` ([first-read audit](references/audit-first-read.md); plate 25) | `letter.py verify` PASS (you opened every proof), then neutral first-read table PASS for every segment |
@@ -282,11 +307,16 @@ reference.
 
 `python3 scripts/re_extract.py extract SOURCE --rights BASIS --out refs/name/`
 measures panels, gaps and palette from an image, a folder of segments
-or a video. The rights basis is required; `study-only` (anyone else's
-published work) stores numbers and notes only. Fill the manual
-fields (positions, transitions, reactions, narration, balloon
-grammar, beats), `adapt` and `do_not_copy`, then `re_extract.py
-check`. It never downloads.
+or a video, and finds white speech balloons inside panels with their
+size, shape, line count and glyph height at the 800 master (it misses
+dark, tinted, cut or gutter balloons; check by eye). The rights basis
+is required; `study-only` (anyone else's published work) stores
+numbers and notes only. Fill the manual fields (positions,
+transitions, reactions, narration, balloon grammar, beats), `adapt`
+and `do_not_copy`, then `re_extract.py check`. It never downloads: a
+web link is refused, so read a linked episode in a browser, and
+measure only pages the owner saved where the site's terms allow.
+The nine real studies already made this way: `scripts/refs.py`.
 
 ## Parameters and locks (set at intake, one lock per series)
 
@@ -395,7 +425,8 @@ when it did not.
 | `lettering_core.py` | the engine behind letter.py (font metrics, geometry, codes) |
 | `art_check.py` | gutter clean, baked/erased balloons, repaint diff |
 | `prompt_builder.py` | per-panel image prompts, guide images, sample-first note |
-| `re_extract.py` | rights-gated measurement of a reference image, episode or video |
+| `re_extract.py` | rights-gated measurement of a reference image, episode or video: panel bands, gaps, and (v1.5.1) balloon size, line count and glyph height |
+| `refs.py` | real published webtoons to read for a genre (`pick`), one study in full (`show`), index check (`check`) |
 | `lettering_render.py` | older plan-JSON renderer (now refuses missing panels and small text) |
 | `reader_build.py`, `scaffold_series.py` | reader page and library |
 | `image_index_check.py`, `bundle_check.py` | plate index and bundle integrity |

@@ -19,6 +19,10 @@ longer than six words. Each study is one file that passes
 | [sweet-home-ep01](real-webtoon-studies/sweet-home-ep01/extraction.json) | horror, thriller | https://www.webtoons.com/en/thriller/sweethome/ep-1/viewer?title_no=1285&episode_no=2 |
 | [my-giant-nerd-boyfriend-ep01](real-webtoon-studies/my-giant-nerd-boyfriend-ep01/extraction.json) | slice-of-life gag | https://www.webtoons.com/en/slice-of-life/my-giant-nerd-boyfriend/001-introduction/viewer?title_no=958&episode_no=1 |
 
+The list, with genres and what to watch for, is
+[real-webtoon-studies/index.json](real-webtoon-studies/index.json);
+`python3 scripts/refs.py pick --genre <genre>` picks the ones to read.
+
 Open a link to see the real page. Never copy a panel, a character, a
 line, a logo or an exact layout from one of these (each study's
 `do_not_copy`).
@@ -27,13 +31,13 @@ line, a logo or an exact layout from one of these (each study's
 
 | Measure | Range across the nine | What the skill does |
 |---|---|---|
-| Dialogue cap height | 17-34 px (phone 8-17); median about 24 | floor 34 px font size, which is a 26-28 px cap in the bundled faces: the upper half of real practice, on purpose (goal 1 wins) |
+| Dialogue cap height | 17-34 px (phone 8-17); median about 24 | default 44 px Kalam Bold capitals (about a 33 px cap); validator band 34-48 px: the top of real practice, on purpose (goal 1 wins, and the owner's issue #14 asked for bigger type) |
 | Line pitch / cap height | 1.4-1.9, median about 1.6 | `LATIN_PITCH = 1.62`; Bangla keeps full ascent+descent |
 | Letter case | 5 of 8 balloon titles all caps, 3 mixed case | kit `comic-caps` or `comic-mixed`, chosen per series |
 | Words per balloon | median 3-6, max 10-15 (about 120 balloons read) | hard cap 15 (TOO-MANY-WORDS); aim for 3-8 |
 | Words per line | 1-4 | phrase-aware lozenge breaks (see below) |
-| Balloon width | 15-61 % of the canvas | bubbles wrap at 62 % of the panel, 560 px at most |
-| Balloon outline | 2-8 px, median 3-4 | `OUTLINE_W = 4` |
+| Balloon width | 15-61 % of the canvas | one voice wraps at 60 % of the panel (480 px at most), two voices at 50 % (400 px); the engine may widen 1.2x to avoid a stranded word |
+| Balloon outline | 2-8 px, median 3-4 | `OUTLINE_W = 3` |
 | Inner padding | 20-70 px per side | engine fits the oval from real glyph boxes |
 | Tail length | 25-90 px; off-panel up to about 250 | 28-60 px (off-panel 48-60), tip 12 px short of the face |
 | Gap between panels | median 100-490 px; action 16-80, horror 270-545 | gaps over 240 px name a `gap_intent` |
@@ -44,16 +48,18 @@ line, a logo or an exact layout from one of these (each study's
 
 1. **Two faces by role, never one face for everything.** True Beauty
    letters speech in a bouncy hand face and captions and thoughts in a
-   clean sans, so the mode reads without a tail. The kits pair Shantell
-   Sans (comic hand, OFL) for speech with Noto Sans SemiBold (clean
-   sans) for captions.
+   clean sans, so the mode reads without a tail. The default kit
+   `comic-caps` pairs Kalam Bold capitals (comic hand, OFL) for speech
+   with Noto Sans SemiBold (clean sans) for captions; `comic-mixed`
+   uses Shantell Sans in mixed case (references/font-library.md).
 2. **System windows get their own face and colour.** Omniscient Reader
    letters system messages in bold sans on a dark box with a light rim,
    never in the dialogue face. The `system` register draws a dark window
    with a light frame in Chakra Petch Bold.
 3. **Shouts change weight and size, not just the outline.** Measured
-   shouts run 1.2-2.5x the dialogue cap. The `shout` role is Shantell at
-   weight 800, 1.25x the dialogue size (46-60 px).
+   shouts run 1.2-2.5x the dialogue cap. The `shout` role is 1.25x the
+   dialogue size in the kit's heaviest face (Kalam Bold in comic-caps,
+   Shantell at weight 800 in comic-mixed).
 4. **Line breaks follow the sentence.** Real balloons break at commas
    and full stops and never end a line on "the", "a", "to" or "is". The
    engine scores every break: after punctuation is preferred, a lead-in
@@ -73,9 +79,13 @@ line, a logo or an exact layout from one of these (each study's
   do this sometimes (Lore Olympus, Tower of God and Sweet Home often).
   The owner's brief for this skill requires every dialogue balloon
   fully inside its panel next to its speaker, because gutter balloons
-  were the main failure in the owner's own episodes (plate 22). The rule
-  stays. A series that deliberately wants gutter balloons is outside
-  this skill's house style.
+  were the main failure in the owner's own episodes (plate 22). Inside
+  the panel stays the default. Since v1.5.1 a series can opt in with
+  `gutter_balloons: true` in its lettering layout: the engine then allows
+  `place: "gutter-above"` balloons in the white gap above a panel, with a short
+  tail that reaches into the panel to the speaker, and fails any gutter
+  balloon that is far from its speaker, stranded or tailless (plate 28,
+  lettering-law.md).
 - **Smaller text.** Six titles letter below the skill's floor. Phone
   readers in the owner's tests squinted below 16.6 px; readability wins.
 - **Tailless balloons.** True Beauty and Sweet Home drop tails in the

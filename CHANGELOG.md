@@ -5,13 +5,40 @@ Semantic Versioning. A version is published only after review, fixes,
 re-test/compare, and merge; the GitHub tag/release is created from the
 merged commit, never from an unreviewed branch.
 
-## [1.5.1] - Unreleased (branch fix/v1.5.0-readability-story-proof, pull request #13, not merged)
+## [1.5.1] - 2027-01-02 (pull request #13, merged on the owner's request after review; no release tag yet)
 
 Lettering and typography rebuilt to the owner's reference screenshots
 and GitHub issue #14 (feedback on the check episode "The Last Bus
 Home"), the review of pull request #13, and the last v1.5.0 gaps.
 
 ### Added
+- Start-here map at the top of SKILL.md: where every reference,
+  example, plate, template, font, check and gap list lives, so a fresh
+  agent with no other context knows where to look at each step.
+- Real published webtoons as references, by genre:
+  `scripts/refs.py pick --genre <genre>` names 2-3 of the nine studied
+  WEBTOON Originals with the link to read each one, what to watch for,
+  the measured numbers and the rules to adapt; `show` prints one study
+  in full; `check` fails on an index/folder mismatch, an unknown genre,
+  a non-viewer link, a study that fails `re_extract.py check`, or a
+  genre with no study. Index: references/real-webtoon-studies/index.json.
+  Fast-path step 6 now starts by reading those episodes. Studies stay
+  study-only (numbers and our notes, no images or dialogue), because
+  the art belongs to its creators and WEBTOON's Terms of Use 6(b)(iii)
+  bar automated downloading.
+- `re_extract.py` now measures speech balloons too: position, size,
+  aspect, fill, line count and glyph height at the 800 master, with a
+  per-image median. Found 14 of 14 balloons with the right line counts
+  on the demo episode and 7 of 8 on the reference episode (it misses
+  tinted balloons); untested on published pages (tests/test_v151_refs.py).
+  A folder's cover* and thumb* files are skipped as not episode pages.
+- A fresh-agent orientation test (a new agent given only the skill
+  folder) answered where the references, example episodes, plates,
+  fonts and gaps are from the start-here map alone; its six findings
+  were fixed: nearest-genre fill-up in `refs.py pick`, a no-browser
+  fallback (`refs.py show`), study output kept in the series folder,
+  a default-lettering row, cover pages skipped, and a step-to-plate
+  list.
 - Font library: 32 bundled faces by role (dialogue, shout, whisper,
   thought, caption, system, SFX, title, and Bangla roles), each with
   its licence file (SIL OFL 1.1; Luckiest Guy Apache 2.0), listed in

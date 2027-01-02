@@ -19,7 +19,8 @@
   "tools": [
    "scripts/validate.py",
    "scripts/quickstart.py",
-   "scripts/bundle_check.py"
+   "scripts/bundle_check.py",
+   "scripts/refs.py"
   ]
  },
  "references/adaptive-genre-profiles.md": {
@@ -488,10 +489,12 @@
    "templates/re-extraction.json"
   ],
   "tests": [
-   "tests/test_v130_lettering_hard_gates.py"
+   "tests/test_v130_lettering_hard_gates.py",
+   "tests/test_v151_refs.py"
   ],
   "tools": [
-   "scripts/re_extract.py"
+   "scripts/re_extract.py",
+   "scripts/refs.py"
   ]
  },
  "references/story-first.md": {
@@ -681,7 +684,8 @@
  },
  "references/real-webtoon-typography.md": {
   "tools": [
-   "scripts/re_extract.py"
+   "scripts/re_extract.py",
+   "scripts/refs.py"
   ],
   "images": [
    "references/images/26-professional-lettering.png"
@@ -690,10 +694,12 @@
    "templates/re-extraction.json"
   ],
   "examples": [
-   "references/real-webtoon-studies/lore-olympus-ep01/extraction.json"
+   "references/real-webtoon-studies/lore-olympus-ep01/extraction.json",
+   "references/real-webtoon-studies/index.json"
   ],
   "tests": [
-   "tests/test_v151_typography.py"
+   "tests/test_v151_typography.py",
+   "tests/test_v151_refs.py"
   ]
  },
  "references/research-sources-2027.md": {

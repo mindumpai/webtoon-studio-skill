@@ -92,7 +92,10 @@ def measure(path):
     text_bands = [b for b in merged if b[1] - b[0] < 60]
     gaps = [b[0] - a[1] for a, b in zip(panels, panels[1:])]
     heights = [b - a for a, b in panels]
+    balloons = find_balloons(im, panels)
     return {"file": Path(path).name, "width": W, "height": H,
+            "balloons": balloons,
+            "balloon_summary": balloon_summary(balloons, W),
             "gutter_colour": "#%02x%02x%02x" % gc,
             "palette_sampled_hex": palette,
             "panel_bands_y": panels, "panel_heights_px": heights,
@@ -101,6 +104,128 @@ def measure(path):
             "panels_per_1000px": round(1000 * len(panels) / max(1, H), 2),
             "distinct_heights": len({h // 40 for h in heights}),
             "distinct_gaps": len({g // 40 for g in gaps})}
+
+
+def find_balloons(im, panels):
+    """v1.5.1: find speech balloons and read their type size, so a
+    saved episode teaches balloon size, placement and lettering by
+    numbers. A balloon here is a near-white blob inside a panel that
+    does not touch the panel's sides and holds dark text rows. Honest
+    limits: a balloon in a white gutter, a dark or tinted balloon, or
+    a balloon cut by the panel edge is not found; a white shirt or sky
+    can be mistaken for one (fill and text tests cut most of those).
+    Returns one dict per balloon in 800px-master units."""
+    W, H = im.size
+    k = 800.0 / W                       # report at the 800 master
+    step = max(1, W // 200)             # label on a ~200px wide grid
+    gw, gh = W // step, H // step
+    small = im.resize((gw, gh))
+    sp = small.load()
+    white = [[False] * gw for _ in range(gh)]
+    for y in range(gh):
+        row = white[y]
+        for x in range(gw):
+            r, g, b = sp[x, y]
+            row[x] = min(r, g, b) > 232 and max(r, g, b) - min(r, g, b) < 18
+    seen = [[False] * gw for _ in range(gh)]
+    px = im.load()
+    out = []
+    for top, bot in panels:
+        y0, y1 = top // step, min(gh, bot // step)
+        for sy in range(y0, y1):
+            for sx in range(gw):
+                if not white[sy][sx] or seen[sy][sx]:
+                    continue
+                stack, pts = [(sx, sy)], []
+                seen[sy][sx] = True
+                while stack:
+                    x, y = stack.pop()
+                    pts.append((x, y))
+                    for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1),
+                                   (x, y - 1)):
+                        if 0 <= nx < gw and y0 <= ny < y1 and \
+                                white[ny][nx] and not seen[ny][nx]:
+                            seen[ny][nx] = True
+                            stack.append((nx, ny))
+                xs = [p[0] for p in pts]
+                ys = [p[1] for p in pts]
+                bx0, bx1 = min(xs), max(xs) + 1
+                by0, by1 = min(ys), max(ys) + 1
+                bw, bh = bx1 - bx0, by1 - by0
+                if bx0 <= 1 or bx1 >= gw - 1 or by0 <= y0 + 0 or \
+                        by1 >= y1 - 0:
+                    continue                # touches the panel: not a balloon
+                area = len(pts)
+                if bw * step * k < 60 or bh * step * k < 30 or \
+                        bw > gw * 0.95:
+                    continue
+                fill = area / float(bw * bh)
+                if fill < 0.45:
+                    continue
+                # text rows inside, at full resolution (words are the
+                # text's holes in the white blob)
+                X0, X1 = bx0 * step, bx1 * step
+                Y0, Y1 = by0 * step, by1 * step
+                # rows where the blob is at least 55% as wide as its box
+                # are the balloon's body; a tail's narrow rows are not
+                rw = {}
+                for x, y in pts:
+                    rw[y] = rw.get(y, 0) + 1
+                body = [y for y, c in rw.items() if c >= 0.55 * bw]
+                if not body:
+                    continue
+                bY0, bY1 = min(body) * step, (max(body) + 1) * step
+                rows = []
+                inset = max(3, (bY1 - bY0) // 9)   # skip the outline arcs
+                for y in range(bY0 + inset, bY1 - inset):
+                    dark = 0
+                    for x in range(X0 + (X1 - X0) // 6,
+                                   X1 - (X1 - X0) // 6, 2):
+                        r, g, b = px[x, y]
+                        if r + g + b < 300:
+                            dark += 1
+                    rows.append(dark)
+                lines, run = [], 0
+                for d in rows + [0]:
+                    if d >= 2:
+                        run += 1
+                    elif run:
+                        if 4 <= run <= (bY1 - bY0) * 0.45:
+                            lines.append(run)
+                        run = 0
+                if not lines:
+                    continue
+                # commas, dots and descenders make short extra runs
+                lines = sorted(r for r in lines if r >= 0.55 * max(lines))
+                out.append({
+                    "x": round(X0 * k), "y": round(Y0 * k),
+                    "w": round((X1 - X0) * k), "h": round((Y1 - Y0) * k),
+                    "aspect": round((X1 - X0) / float(Y1 - Y0), 2),
+                    "fill": round(fill, 2),
+                    "text_lines": len(lines),
+                    "glyph_height_px": round(lines[len(lines) // 2] * k),
+                    "panel_y": [round(top * k), round(bot * k)],
+                    "centre_x_share": round(((X0 + X1) / 2.0) / W, 2)})
+    return out
+
+
+def balloon_summary(balloons, W):
+    if not balloons:
+        return {"count": 0}
+    def med(v):
+        v = sorted(v)
+        return v[len(v) // 2]
+    return {"count": len(balloons),
+            "median_w_at_800": med([b["w"] for b in balloons]),
+            "median_h_at_800": med([b["h"] for b in balloons]),
+            "median_aspect": med([b["aspect"] for b in balloons]),
+            "median_text_lines": med([b["text_lines"] for b in balloons]),
+            "median_glyph_height_at_800": med([b["glyph_height_px"]
+                                               for b in balloons]),
+            "note": "glyph height is the ink height of one text line: "
+                    "capitals plus any comma or apostrophe that sticks "
+                    "out, so about 1.0-1.3x the cap height; the skill's "
+                    "44px Kalam Bold has a 33px cap and reads 33-42 here"}
 
 
 def video_frames(path, tmp):
@@ -127,8 +252,10 @@ def extract(source, rights, licence, out):
     tmp = tempfile.mkdtemp()
     try:
         if src.is_dir():
+            # a cover or thumbnail is not a page of the episode
             files = sorted(p for p in src.iterdir()
-                           if p.suffix.lower() in IMG_EXT)
+                           if p.suffix.lower() in IMG_EXT and not
+                           p.stem.lower().startswith(("cover", "thumb")))
             kind = "episode-folder"
         elif src.suffix.lower() in VID_EXT:
             files, kind = video_frames(src, tmp), "video"
