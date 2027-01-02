@@ -9,11 +9,11 @@ titles, or page numbers.
 Speakers are written in bold followed by a colon, and every speaker
 must be in characters/registry.json (sheet first, then panels).
 Lettering law (shapes, sizes, placement, tails, caption budget) is
-owned by references/design-structure-lettering-writing.md section 2
+owned by references/lettering-law.md (enforced by scripts/letter.py)
 and locked on the LOCK sheet (nano-default preset): oval speech,
 spike-rim urgent thought, scalloped-cloud quiet thought, jagged
 shout, black-fuzzy despair, system-oval, vote-oval, dashed
-whisper, wavy weak, angular device; caption is bare gutter text,
+whisper, wavy weak, angular device; caption is a box inside its own panel (bare gutter text only if the series locks it),
 no rounded-rect pills; every bubble inside the panel art adjacent to its speaker, gutter bubble = FAIL.
 Exact-text lines the validator diffs against the plan:
 `**Name:** line`, `Caption: text`, `SFX: text`. Keep them exact.
@@ -31,7 +31,7 @@ Continuity out: TODO state the next segment must open on.
 - Action: TODO visual cause, not a mood adjective
 - Story beat / composition / continuity link / camera purpose: TODO
 - Bubble space reserved: TODO zone, width, height, clear of faces
-- Caption: TODO exact text (bare gutter text, max 12 words, kind
+- Caption: TODO exact text (box inside its panel, max 12 words, kind
   time/place/law/narration/off-camera/clock; clock only on time
   change; delete this line when the panel has no caption)
 - **TODO Name:** TODO exact line (target max 14 words, flag over 20,

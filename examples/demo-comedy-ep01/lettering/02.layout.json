@@ -1,0 +1,307 @@
+{
+ "canvas": {
+  "w": 800,
+  "h": 3620
+ },
+ "panels": [
+  {
+   "id": "P05",
+   "x": 0,
+   "y": 60,
+   "w": 800,
+   "h": 700,
+   "beat": "P05",
+   "beat_text": "Dilnoza asks the judge; it agrees with her",
+   "bg": [
+    206,
+    224,
+    238
+   ],
+   "ground": 0.8,
+   "ground_color": [
+    176,
+    146,
+    112
+   ]
+  },
+  {
+   "id": "P06",
+   "x": 40,
+   "y": 980,
+   "w": 720,
+   "h": 820,
+   "beat": "P06",
+   "beat_text": "Bartek asks the opposite; it agrees with him too",
+   "bg": [
+    206,
+    224,
+    238
+   ],
+   "ground": 0.8,
+   "ground_color": [
+    176,
+    146,
+    112
+   ],
+   "tilt_deg": 4
+  },
+  {
+   "id": "P07",
+   "x": 140,
+   "y": 1960,
+   "w": 520,
+   "h": 400,
+   "beat": "P07",
+   "beat_text": "silent beat: the speaker sits there, light glowing, nobody speaks",
+   "bg": [
+    206,
+    224,
+    238
+   ],
+   "ground": 0.8,
+   "ground_color": [
+    176,
+    146,
+    112
+   ]
+  },
+  {
+   "id": "P08",
+   "x": 0,
+   "y": 2520,
+   "w": 800,
+   "h": 940,
+   "beat": "P08",
+   "beat_text": "both realise the judge agrees with everybody",
+   "bg": [
+    206,
+    224,
+    238
+   ],
+   "ground": 0.8,
+   "ground_color": [
+    176,
+    146,
+    112
+   ]
+  }
+ ],
+ "faces": [
+  {
+   "panel": "P05",
+   "who": "Dilnoza",
+   "box": [
+    90,
+    330,
+    160,
+    170
+   ],
+   "expression": "joy",
+   "body_color": [
+    222,
+    168,
+    52
+   ],
+   "skin": [
+    214,
+    160,
+    120
+   ],
+   "hair": [
+    34,
+    28,
+    26
+   ],
+   "hair_style": "long"
+  },
+  {
+   "panel": "P05",
+   "who": "Yessa",
+   "box": [
+    520,
+    600,
+    160,
+    130
+   ],
+   "expression": "neutral",
+   "kind": "device",
+   "body_color": [
+    150,
+    96,
+    176
+   ]
+  },
+  {
+   "panel": "P06",
+   "who": "Bartek",
+   "box": [
+    130,
+    1280,
+    160,
+    170
+   ],
+   "expression": "anger",
+   "body_color": [
+    46,
+    128,
+    104
+   ],
+   "skin": [
+    246,
+    206,
+    170
+   ],
+   "hair": [
+    156,
+    68,
+    40
+   ],
+   "hair_style": "short"
+  },
+  {
+   "panel": "P06",
+   "who": "Yessa",
+   "box": [
+    500,
+    1620,
+    160,
+    130
+   ],
+   "expression": "neutral",
+   "kind": "device",
+   "body_color": [
+    150,
+    96,
+    176
+   ]
+  },
+  {
+   "panel": "P07",
+   "who": "Yessa",
+   "box": [
+    300,
+    2140,
+    200,
+    150
+   ],
+   "expression": "neutral",
+   "kind": "device",
+   "body_color": [
+    150,
+    96,
+    176
+   ]
+  },
+  {
+   "panel": "P08",
+   "who": "Dilnoza",
+   "box": [
+    40,
+    2980,
+    200,
+    210
+   ],
+   "expression": "shock",
+   "body_color": [
+    222,
+    168,
+    52
+   ],
+   "skin": [
+    214,
+    160,
+    120
+   ],
+   "hair": [
+    34,
+    28,
+    26
+   ],
+   "hair_style": "long",
+   "floor_y": null
+  },
+  {
+   "panel": "P08",
+   "who": "Bartek",
+   "box": [
+    560,
+    3200,
+    200,
+    210
+   ],
+   "expression": "shock",
+   "body_color": [
+    46,
+    128,
+    104
+   ],
+   "skin": [
+    246,
+    206,
+    170
+   ],
+   "hair": [
+    156,
+    68,
+    40
+   ],
+   "hair_style": "short"
+  }
+ ],
+ "keep_clear": [],
+ "items": [
+  {
+   "kind": "bubble",
+   "panel": "P05",
+   "order": 1,
+   "speaker": "Dilnoza",
+   "register": "speech",
+   "text": "Yessa, is it Bartek's turn?"
+  },
+  {
+   "kind": "bubble",
+   "panel": "P05",
+   "order": 2,
+   "speaker": "Yessa",
+   "register": "device",
+   "text": "Yes. You are right."
+  },
+  {
+   "kind": "bubble",
+   "panel": "P06",
+   "order": 1,
+   "speaker": "Bartek",
+   "register": "speech",
+   "text": "Yessa, is it Dilnoza's turn?"
+  },
+  {
+   "kind": "bubble",
+   "panel": "P06",
+   "order": 2,
+   "speaker": "Yessa",
+   "register": "device",
+   "text": "Yes. You are right."
+  },
+  {
+   "kind": "bubble",
+   "panel": "P08",
+   "order": 1,
+   "speaker": "Dilnoza",
+   "register": "shout",
+   "text": "It agrees with everybody!"
+  },
+  {
+   "kind": "bubble",
+   "panel": "P08",
+   "order": 2,
+   "speaker": "Bartek",
+   "register": "speech",
+   "text": "So... we both wash?"
+  }
+ ],
+ "lang": "en",
+ "type_kit": "comic-caps",
+ "register_locks": [
+  "shout"
+ ]
+}

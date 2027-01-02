@@ -1,35 +1,28 @@
 # Webtoon Skill
 
-Version: 1.4.1, unreleased (see `VERSION` + `CHANGELOG.md`;
-tag/release only after review, fixes, test/compare, and merge.
-Rebased onto main v1.2.0 (626f141, place/character merged);
-story/lettering v1.3.0 merged as PR #9; v1.4.0 five-skill
-story tournament merged as PR #10; v1.4.1 fixes the two
-full-suite failures found on merged main.)
+Version: 1.5.0, unreleased (see `VERSION` + `CHANGELOG.md`; tag or
+release only after review and merge). v1.5.0 is a full audit and
+rebuild of readability, lettering, story pull and proof; the audit
+record is in `audit/v1.5.0/` (start with `SUMMARY.md`).
 
-Build a vertical-scroll webtoon end to end from any story: intake,
-five-skill story tournament for every new story idea (install the
-five story skills, same prompt, five blind options, rank, owner
-chooses; references/story-skill-tournament.md), story lock first (premise, want/need/flaw/price, cause chain,
-ledgers, blind retell at ages 10/15/20), episode division,
-characters and their reference packs, the
-whole-story place/background library, director breakdown, dialogue
-and communication (exact words, bubbles, tails, and who hands what to
-whom), continuity, reader criteria, blind audit, scroll reader and
-library, metadata, and video clip handoff.
+Build a vertical-scroll webtoon end to end from any idea, in any
+genre, in English or Bangla: series controls with genre presets,
+five story options from five story methods (owner picks or mixes;
+the older five-skill story tournament in
+references/story-skill-tournament.md is now optional), story lock,
+character and place sheets, episode division, a story-pull plan
+(hook, payoffs, release, earned cliffhanger), dialogue and
+communication (exact words, who speaks, who hands what to whom), a
+lettering layout placed and checked by a geometry engine before any
+art exists, per-panel image prompts with reserved balloon space and
+no generated text, sample-first generation, post-lettering on
+text-free art, pixel checks for baked balloons and repaint repairs,
+phone/tablet/desktop proofs of the whole episode, a first-read audit
+by a neutral reader at 390px, reader and library pages, metadata and
+a publish gate.
 
-It works for any series because the workflow is fixed and the look is
-one series LOCK sheet: form preset, one rendering lock, one
-lettering system (nano-default preset for all webtoons: register
-shapes, bare gutter captions, stubby tails; dialogue locked before
-layout, reserved bubble space, text-free art + post lettering by
-default, named dialogue + caption fonts with licences checked, SFX
-at most 4 words), length class and ceiling,
-chosen at intake (visual locks provisional until the owner picks the story in the tournament) and then held. Changing a lock means a
-new LOCK version, regenerate, and a fresh sample PASS; patching old
-panels into a new look is banned. Sample segment neutral PASS
-before batch; one episode neutral PASS before scaling. Free tools
-only, no copied art or text.
+The workflow is fixed and the look is one series LOCK sheet, so the
+same skill serves any series. Free tools only, no copied art or text.
 
 ## Install
 
@@ -44,9 +37,9 @@ references in order. The templates are fill-in files; the scripts do
 the counting and checking.
 
 Requirements: Python 3 for the scripts. Standard library only
-(PNG lettering composite optionally uses Pillow and says so
-plainly), no accounts, no paid tools. Self-contained except the five story-tournament skills for a new
-story idea; other companion skills are optional enhancements.
+(Pillow is needed for lettering, plates and proofs, with raqm
+for Bangla; the scripts say so plainly when it is missing), no accounts, no paid tools. Self-contained; companion
+skills, including the five external story skills, are optional.
 
 ## Quickstart
 
@@ -54,9 +47,10 @@ First run intake (references/intake-questions.md): answer or delegate
 the questions, confirm what each reference is for, write the series
 LOCK sheet (templates/series-lock.md; form preset a-h-scroll is the
 genre-neutral default; visual locks provisional until the story is
-chosen). For a new story idea, run the five-skill story tournament
-(references/story-skill-tournament.md) and let the owner choose one
-of five options. Then lock the story before form
+chosen). For a new story idea, write five options with
+`scripts/story_options.py` (five built-in methods; the external
+skills in references/story-skill-tournament.md are optional) and let
+the owner choose one or mix. Then lock the story before form
 (references/story-first.md), lock dialogue before layout, then plan
 panels with reserved bubble space and check the plan before
 generating:
@@ -66,11 +60,14 @@ generating:
     python3 scripts/reader_build.py examples/mini-example
 
     python3 scripts/validate.py examples/reference-episode
-    # publishable end-to-end reference (non-demo): RESULT PASS
+    # worked reference, honestly story-locked: no person has audited or
+    # approved the v1.5.0 rebuild yet; RESULT PASS at that status
     python3 scripts/validate.py --checklist examples/reference-episode
     python3 scripts/validate.py examples/dry-test-fresh-profile/segment-plan-good.json
     python3 scripts/validate.py examples/dry-test-fresh-profile/segment-plan-stiff-bad.json
-    # good plan PLAN PASSes (sample/episode gates still pending);
+    # good plan PLAN PASSes with its simulated retells listed as PENDING
+    # (sample/episode gates still open); these example plans predate
+    # story_check --pull and are form examples, not story-pull examples;
     # uniform-grid stiff plan FAILs with reasons
 
 Create an episode folder from the templates:
@@ -176,7 +173,7 @@ annotated superseded: its gutter bubbles and legacy shapes fail
 fantasy, sci-fi, anime, comedy, horror, slice, and animation,
 each with story fields; stiff-bad must fail.
 
-A real run goes: scaffold, fill intake, five-skill story tournament (owner chooses one of five), finalise the LOCK sheet, lock the story (retell
+A real run goes: scaffold, fill intake, five story options from five methods (story_options.py; owner chooses one or mixes), finalise the LOCK sheet, lock the story (retell
 gates pass), lock form/style/length,
 create detailed character sheets plus a many-angle reference pack
 for every main character, and build the whole-story place/background

@@ -83,8 +83,11 @@ class StoryGates(_Plan):
         def mutate(plan):
             plan["story"]["retell"]["auditors"] = \
                 plan["story"]["retell"]["auditors"][:2]
+            # v1.5.1: "pending" is an honest PENDING line (see
+            # test_v151_issue14 PendingStoryGates); any other non-pass
+            # status still fails
             plan["story"]["retell"]["mute_test"]["status"] = \
-                "pending"
+                "skipped"
         fails = self.fails(mutate)
         self.assertIn("age-20", fails)
         self.assertIn("mute_test", fails)
@@ -125,7 +128,7 @@ class IntegrationFields(_Plan):
             plan["lettering"]["sizes_px_at_800"].update(
                 dialogue=24, whisper=18)
         fails = self.fails(old_standard)
-        self.assertIn("outside 34-38", fails)
+        self.assertIn("outside 34-48", fails)  # v1.5.1 band
         self.assertIn("whisper", fails)
 
 
@@ -172,6 +175,7 @@ class Tools(unittest.TestCase):
 
     def test_lettering_render_svg_and_proof(self):
         plan = {"canvas": {"w": 800, "h": 600},
+                "panel": {"x": 0, "y": 0, "w": 800, "h": 600},  # v1.5.0: panel required (B01)
                 "font": {"family": "sans-serif", "size": 36},
                 "items": [
                     {"kind": "bubble", "shape": "oval",
@@ -212,6 +216,7 @@ class Tools(unittest.TestCase):
         panel = tmp / "panel.png"
         Image.new("RGB", (800, 600), "white").save(panel)
         plan = {"canvas": {"w": 800, "h": 600},
+                "panel": {"x": 0, "y": 0, "w": 800, "h": 600},  # v1.5.0: panel required (B01)
                 "items": [{"kind": "bubble", "shape": "oval",
                            "text": "Hello there.", "x": 80,
                            "y": 60, "w": 360, "h": 120,

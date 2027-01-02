@@ -42,7 +42,9 @@ class HardGates(unittest.TestCase):
         self.check(m, "no series LOCK")
     def test_spiky_no_lock(self):
         def m(p):
-            b = first_bubble(p)[1]; b.update(register="shout", type="jagged")
+            # v1.5.0: shout needs no lock (engine + SKILL.md agree); the
+            # spiky register that still needs one is urgent thought
+            b = first_bubble(p)[1]; b.update(register="urgent-thought", type="spike-rim")
             p["lettering"]["register_locks"] = []
         self.check(m, "no series LOCK")
     def test_detached_tail(self):

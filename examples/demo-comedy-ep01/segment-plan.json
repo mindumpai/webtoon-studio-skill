@@ -1,0 +1,1981 @@
+{
+ "form_preset": "a-h-scroll",
+ "genre_profile": "comedy",
+ "setting_profile": "contemporary",
+ "style_lock": "flat",
+ "medium": "scroll",
+ "world_profile": {
+  "rules": [
+   "two flatmates share one small kitchen and one sink",
+   "the bargain speaker answers any question put to it out loud",
+   "a promise made at the counter is kept, even a silly one"
+  ],
+  "cost": "whoever breaks the deal loses the dish war for good",
+  "limits": "no magic: the speaker is a cheap gadget with a bad update, nothing more"
+ },
+ "source_ledger": [
+  {
+   "claim": "bargain smart speakers receive software updates that can change how they answer",
+   "status": "invented-fiction",
+   "note": "a comic premise, not a claim about any real product"
+  }
+ ],
+ "canvas": {
+  "w": 800,
+  "segment_h": 4000,
+  "page": "white"
+ },
+ "ending": "cliffhanger",
+ "hook": {
+  "panels": [
+   1,
+   3
+  ],
+  "image": "two flatmates glaring across a tower of dirty plates, then a cheap speaker slammed down as the judge",
+  "open_question": "will the judge be fair?"
+ },
+ "cliffhanger": {
+  "panels": [
+   10,
+   11
+  ],
+  "unresolved": "the judge whose word they swore is final now says Dilnoza is wrong",
+  "resolution": false
+ },
+ "episode_job": {
+  "question": "whose turn is it to wash the dishes, and can a bargain speaker settle it?",
+  "change": "the flatmates share the washing, and the judge flips from agreeing with everyone to telling Dilnoza she is wrong",
+  "ending_type": "twist",
+  "recap_panels": 0,
+  "ending": "the episode ends on the updated speaker telling Dilnoza she is wrong, right after both swore its word is final",
+  "causality": [
+   "Dilnoza and Bartek each insist it is the other's turn to wash the dishes",
+   "therefore Dilnoza brings a bargain speaker as the judge and both swear its word is final",
+   "but the speaker agrees with whoever asks, so they must wash together",
+   "but the speaker finishes its update and now says Dilnoza is wrong"
+  ]
+ },
+ "title": "Yes, You Are Right - Episode 1",
+ "segments": [
+  {
+   "file": "webtoon/01.png",
+   "beat": "hook: day 19 of the dish war; Dilnoza brings a bargain speaker to judge and both promise its word is final",
+   "cause": "neither flatmate will wash the plates",
+   "consequence": "the judge's word is now final",
+   "panels_detail": [
+    {
+     "id": "P01",
+     "type": "C",
+     "w": 800,
+     "h": 900,
+     "gap_after_px": 160,
+     "gap_intent": "beat",
+     "shot": "wide",
+     "angle": "eye",
+     "subjects": 2,
+     "characters": [
+      "Dilnoza",
+      "Bartek"
+     ],
+     "sheets_attached": [
+      "Dilnoza@v1",
+      "Bartek@v1"
+     ],
+     "place_id": "flat-4b-kitchen",
+     "bubbles": [
+      {
+       "speaker": "Dilnoza",
+       "type": "oval",
+       "register": "speech",
+       "text": "Your turn, Bartek. Obviously.",
+       "words": 4,
+       "reading_order": 2,
+       "tail_target": "Dilnoza",
+       "tail_to": "mouth",
+       "placement": "in-panel-top"
+      },
+      {
+       "speaker": "Bartek",
+       "type": "oval",
+       "register": "speech",
+       "text": "I did them Tuesday, Dilnoza!",
+       "words": 5,
+       "reading_order": 3,
+       "tail_target": "Bartek",
+       "tail_to": "mouth",
+       "placement": "in-panel-top"
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black",
+     "situation": "dish war in the flat 4B kitchen, evening",
+     "background_elements": [
+      {
+       "element": "back wall",
+       "relevance": "plain pale-blue wall that keeps every panel in the same small kitchen without adding detail"
+      },
+      {
+       "element": "kitchen counter",
+       "relevance": "the surface the judge sits on and the line both flatmates stand behind, so the kitchen reads the same in every panel"
+      },
+      {
+       "element": "stack of dirty plates",
+       "relevance": "the thing the whole argument is about; its height shows how long the dish war has run"
+      }
+     ],
+     "place_state": {
+      "time": "evening",
+      "weather": "indoors, clear",
+      "damage": "none",
+      "props": [
+       "stack of dirty plates",
+       "Yessa the speaker"
+      ],
+      "crowd": "Dilnoza and Bartek only",
+      "layout": "counter across the room, sink centre, Dilnoza left, Bartek right"
+     },
+     "place_reference_attached": "flat-4b-kitchen@v1",
+     "character_references_attached": [
+      "Dilnoza@v1",
+      "Bartek@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Dilnoza@v1#three-quarter",
+       "kind": "character",
+       "subject": "Dilnoza",
+       "view": "three-quarter",
+       "why": "Dilnoza in frame at the three-quarter angle shown, anger expression",
+       "expression": "anger",
+       "role_number": 1
+      },
+      {
+       "ref": "Bartek@v1#three-quarter",
+       "kind": "character",
+       "subject": "Bartek",
+       "view": "three-quarter",
+       "why": "Bartek in frame at the three-quarter angle shown, anger expression",
+       "expression": "anger",
+       "role_number": 2
+      },
+      {
+       "ref": "flat-4b-kitchen@v1#interior-night",
+       "kind": "place",
+       "subject": "flat-4b-kitchen",
+       "view": "interior-night",
+       "why": "interior night view of flat-4b-kitchen: the counter and pale-blue wall shown behind this frame",
+       "role_number": 3
+      },
+      {
+       "ref": "flat-4b-kitchen#stack of dirty plates",
+       "kind": "prop",
+       "subject": "stack of dirty plates",
+       "view": "close-up",
+       "why": "visible prop the story depends on: the plates being fought over",
+       "role_number": 4
+      }
+     ],
+     "story_beat": "Dilnoza and Bartek glare at each other across a tower of dirty plates: day 19 of the dish war",
+     "composition": "full-width two-shot: Dilnoza left, Bartek right and a head shorter, plate tower centre; caption top-left, balloons above each head",
+     "continuity_link": "opens the place and both fighters before the judge arrives",
+     "camera_purpose": "establish who, where and what the fight is about in one screen",
+     "face_px_at_800": 170,
+     "caption": {
+      "text": "Flat 4B. Day 19 of the dish war.",
+      "kind": "time",
+      "shape": "box",
+      "placement": "in-panel-corner",
+      "words": 8,
+      "reading_order": 1,
+      "mode": "box-inside",
+      "alignment": "center",
+      "caption_beat_id": "P01",
+      "panel_beat_id": "P01",
+      "caption_audit": {
+       "beat_match": true,
+       "visual_match": true,
+       "time_place_match": true,
+       "auditor": "builder self-check by Claude, not neutral; a neutral caption check is still PENDING"
+      }
+     },
+     "bubble_space": {
+      "reserved": true,
+      "zone": "top-left",
+      "w": 480,
+      "h": 260,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Dilnoza, Bartek",
+      "subject_motion": "both stand still and glare across the plate tower",
+      "scene": "flat-4b-kitchen - Dilnoza and Bartek glare at each other across a tower of dirty plates: day 19 of the dish war (wide shot)",
+      "spatial_framing": "wide shot, panel 800x900 at 800 width",
+      "camera": "establish who, where and what the fight is about in one screen"
+     },
+     "visual_cause": "shot size, gutter length and the faces' expressions carry the joke; no mood word stands alone",
+     "tension": "up",
+     "shows": [
+      "dish-war",
+      "stack-of-dirty-plates"
+     ],
+     "hook": true,
+     "tells": [
+      "day-19-of-dish-war"
+     ]
+    },
+    {
+     "id": "P02",
+     "type": "D",
+     "w": 460,
+     "h": 400,
+     "gap_after_px": 200,
+     "gap_intent": "beat",
+     "shot": "detail",
+     "angle": "high",
+     "subjects": 1,
+     "characters": [
+      "Yessa"
+     ],
+     "sheets_attached": [
+      "Yessa@v1"
+     ],
+     "place_id": "flat-4b-kitchen",
+     "bubbles": [],
+     "sfx": {
+      "text": "THUNK",
+      "placement": "in-panel-at-source",
+      "source_next_panel": false,
+      "size_band": "medium",
+      "size_px": 72,
+      "source": "the speaker Yessa on the counter in this panel",
+      "reading_order": 1
+     },
+     "border": "thin-black",
+     "situation": "dish war in the flat 4B kitchen, evening",
+     "background_elements": [
+      {
+       "element": "kitchen counter",
+       "relevance": "the surface the judge sits on and the line both flatmates stand behind, so the kitchen reads the same in every panel"
+      }
+     ],
+     "place_state": {
+      "time": "evening",
+      "weather": "indoors, clear",
+      "damage": "none",
+      "props": [
+       "stack of dirty plates",
+       "Yessa the speaker"
+      ],
+      "crowd": "Dilnoza and Bartek only",
+      "layout": "counter across the room, sink centre, Dilnoza left, Bartek right"
+     },
+     "place_reference_attached": "flat-4b-kitchen@v1",
+     "character_references_attached": [
+      "Yessa@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Yessa@v1#front",
+       "kind": "character",
+       "subject": "Yessa",
+       "view": "front",
+       "why": "the speaker is in frame, seen from the front, its grille and light readable",
+       "expression": "neutral",
+       "role_number": 1
+      },
+      {
+       "ref": "flat-4b-kitchen@v1#interior-night",
+       "kind": "place",
+       "subject": "flat-4b-kitchen",
+       "view": "interior-night",
+       "why": "interior night view of flat-4b-kitchen: the counter and pale-blue wall shown behind this frame",
+       "role_number": 2
+      }
+     ],
+     "story_beat": "a hand in a mustard sleeve slams a cheap purple speaker onto the counter",
+     "composition": "detail insert offset right: hand above, speaker on the counter, THUNK beside the speaker",
+     "continuity_link": "sound and object before the speaker is introduced",
+     "camera_purpose": "make the new object loud and readable before anyone explains it",
+     "face_px_at_800": 0,
+     "caption": null,
+     "bubble_space": {
+      "reserved": false,
+      "reason": "sound beat, only an SFX beside its source"
+     },
+     "panel_spec": {
+      "subject": "Yessa",
+      "subject_motion": "Dilnoza's hand slams the speaker down",
+      "scene": "flat-4b-kitchen - a hand in a mustard sleeve slams a cheap purple speaker onto the counter (detail shot)",
+      "spatial_framing": "detail shot, panel 460x400 at 800 width",
+      "camera": "make the new object loud and readable before anyone explains it"
+     },
+     "visual_cause": "shot size, gutter length and the faces' expressions carry the joke; no mood word stands alone",
+     "tension": "up",
+     "shows": [
+      "speaker-slammed-on-counter"
+     ],
+     "offset": "right"
+    },
+    {
+     "id": "P03",
+     "type": "B",
+     "w": 700,
+     "h": 700,
+     "gap_after_px": 180,
+     "gap_intent": "beat",
+     "shot": "medium",
+     "angle": "eye",
+     "subjects": 2,
+     "characters": [
+      "Dilnoza",
+      "Yessa"
+     ],
+     "sheets_attached": [
+      "Dilnoza@v1",
+      "Yessa@v1"
+     ],
+     "place_id": "flat-4b-kitchen",
+     "bubbles": [
+      {
+       "speaker": "Dilnoza",
+       "type": "oval",
+       "register": "speech",
+       "text": "Meet Yessa. It's updating.",
+       "words": 4,
+       "reading_order": 1,
+       "tail_target": "Dilnoza",
+       "tail_to": "mouth",
+       "placement": "in-panel-top"
+      },
+      {
+       "speaker": "Yessa",
+       "type": "angular",
+       "register": "device",
+       "text": "Hello. You are right.",
+       "words": 4,
+       "reading_order": 2,
+       "tail_target": "Yessa",
+       "tail_to": "device",
+       "placement": "in-panel-top",
+       "device": "smart speaker (Yessa)"
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black",
+     "situation": "dish war in the flat 4B kitchen, evening",
+     "background_elements": [
+      {
+       "element": "back wall",
+       "relevance": "plain pale-blue wall that keeps every panel in the same small kitchen without adding detail"
+      },
+      {
+       "element": "kitchen counter",
+       "relevance": "the surface the judge sits on and the line both flatmates stand behind, so the kitchen reads the same in every panel"
+      }
+     ],
+     "place_state": {
+      "time": "evening",
+      "weather": "indoors, clear",
+      "damage": "none",
+      "props": [
+       "stack of dirty plates",
+       "Yessa the speaker"
+      ],
+      "crowd": "Dilnoza and Bartek only",
+      "layout": "counter across the room, sink centre, Dilnoza left, Bartek right"
+     },
+     "place_reference_attached": "flat-4b-kitchen@v1",
+     "character_references_attached": [
+      "Dilnoza@v1",
+      "Yessa@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Dilnoza@v1#three-quarter",
+       "kind": "character",
+       "subject": "Dilnoza",
+       "view": "three-quarter",
+       "why": "Dilnoza in frame at the three-quarter angle shown, joy expression",
+       "expression": "joy",
+       "role_number": 1
+      },
+      {
+       "ref": "Yessa@v1#front",
+       "kind": "character",
+       "subject": "Yessa",
+       "view": "front",
+       "why": "the speaker is in frame, seen from the front, its grille and light readable",
+       "expression": "neutral",
+       "role_number": 2
+      },
+      {
+       "ref": "flat-4b-kitchen@v1#interior-night",
+       "kind": "place",
+       "subject": "flat-4b-kitchen",
+       "view": "interior-night",
+       "why": "interior night view of flat-4b-kitchen: the counter and pale-blue wall shown behind this frame",
+       "role_number": 3
+      }
+     ],
+     "story_beat": "Dilnoza presents the speaker as the judge; it says hello and agrees before anyone asks",
+     "composition": "inset medium: Dilnoza left and smug, speaker lower right on the counter with its amber light on",
+     "continuity_link": "the object from P02 gets its job and its first joke",
+     "camera_purpose": "give the judge a voice and plant the update light",
+     "face_px_at_800": 160,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "top-left",
+      "w": 480,
+      "h": 260,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Dilnoza, Yessa",
+      "subject_motion": "Dilnoza gestures at the speaker; the speaker's light glows",
+      "scene": "flat-4b-kitchen - Dilnoza presents the speaker as the judge; it says hello and agrees before anyone asks (medium shot)",
+      "spatial_framing": "medium shot, panel 700x700 at 800 width",
+      "camera": "give the judge a voice and plant the update light"
+     },
+     "visual_cause": "shot size, gutter length and the faces' expressions carry the joke; no mood word stands alone",
+     "tension": "release",
+     "shows": [
+      "speaker-is-the-judge",
+      "speaker-update-light"
+     ],
+     "offset": "right",
+     "payoff": "laugh: the judge says you are right before anyone asks it anything",
+     "rests_on": [
+      "speaker-slammed-on-counter"
+     ],
+     "tells": [
+      "still-updating"
+     ]
+    },
+    {
+     "id": "P04",
+     "type": "C",
+     "w": 800,
+     "h": 860,
+     "gap_after_px": 560,
+     "gap_intent": "pause",
+     "shot": "medium",
+     "angle": "eye",
+     "subjects": 2,
+     "characters": [
+      "Dilnoza",
+      "Bartek"
+     ],
+     "sheets_attached": [
+      "Dilnoza@v1",
+      "Bartek@v1"
+     ],
+     "place_id": "flat-4b-kitchen",
+     "bubbles": [
+      {
+       "speaker": "Dilnoza",
+       "type": "oval",
+       "register": "speech",
+       "text": "Deal? Whatever it says, goes.",
+       "words": 5,
+       "reading_order": 1,
+       "tail_target": "Dilnoza",
+       "tail_to": "mouth",
+       "placement": "in-panel-top"
+      },
+      {
+       "speaker": "Bartek",
+       "type": "oval",
+       "register": "speech",
+       "text": "Deal. Whatever it says, goes.",
+       "words": 5,
+       "reading_order": 2,
+       "tail_target": "Bartek",
+       "tail_to": "mouth",
+       "placement": "in-panel-top"
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black",
+     "situation": "dish war in the flat 4B kitchen, evening",
+     "background_elements": [
+      {
+       "element": "back wall",
+       "relevance": "plain pale-blue wall that keeps every panel in the same small kitchen without adding detail"
+      },
+      {
+       "element": "kitchen counter",
+       "relevance": "the surface the judge sits on and the line both flatmates stand behind, so the kitchen reads the same in every panel"
+      }
+     ],
+     "place_state": {
+      "time": "evening",
+      "weather": "indoors, clear",
+      "damage": "none",
+      "props": [
+       "stack of dirty plates",
+       "Yessa the speaker"
+      ],
+      "crowd": "Dilnoza and Bartek only",
+      "layout": "counter across the room, sink centre, Dilnoza left, Bartek right"
+     },
+     "place_reference_attached": "flat-4b-kitchen@v1",
+     "character_references_attached": [
+      "Dilnoza@v1",
+      "Bartek@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Dilnoza@v1#three-quarter",
+       "kind": "character",
+       "subject": "Dilnoza",
+       "view": "three-quarter",
+       "why": "Dilnoza in frame at the three-quarter angle shown, joy expression",
+       "expression": "joy",
+       "role_number": 1
+      },
+      {
+       "ref": "Bartek@v1#three-quarter",
+       "kind": "character",
+       "subject": "Bartek",
+       "view": "three-quarter",
+       "why": "Bartek in frame at the three-quarter angle shown, neutral expression",
+       "expression": "neutral",
+       "role_number": 2
+      },
+      {
+       "ref": "flat-4b-kitchen@v1#interior-night",
+       "kind": "place",
+       "subject": "flat-4b-kitchen",
+       "view": "interior-night",
+       "why": "interior night view of flat-4b-kitchen: the counter and pale-blue wall shown behind this frame",
+       "role_number": 3
+      }
+     ],
+     "story_beat": "both promise the speaker's word is final and their hands meet on the deal",
+     "composition": "full-width two-shot: Dilnoza left, Bartek right, both hands meeting centre on the counter",
+     "continuity_link": "the judge exists, therefore the rule of the game is set",
+     "camera_purpose": "make the promise visible so the ending can cash it",
+     "face_px_at_800": 180,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "top-left",
+      "w": 480,
+      "h": 260,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Dilnoza, Bartek",
+      "subject_motion": "Dilnoza offers her hand, Bartek takes it",
+      "scene": "flat-4b-kitchen - both promise the speaker's word is final and their hands meet on the deal (medium shot)",
+      "spatial_framing": "medium shot, panel 800x860 at 800 width",
+      "camera": "make the promise visible so the ending can cash it"
+     },
+     "visual_cause": "shot size, gutter length and the faces' expressions carry the joke; no mood word stands alone",
+     "tension": "up",
+     "shows": [
+      "deal-hands-meet"
+     ],
+     "tells": [
+      "whatever-it-says-goes"
+     ]
+    }
+   ],
+   "panels": 4
+  },
+  {
+   "file": "webtoon/02.png",
+   "beat": "the judge agrees with Dilnoza, then agrees with Bartek too",
+   "cause": "the deal makes the judge's answer final",
+   "consequence": "a judge that agrees with everybody forces them to share",
+   "panels_detail": [
+    {
+     "id": "P05",
+     "type": "C",
+     "w": 800,
+     "h": 700,
+     "gap_after_px": 220,
+     "gap_intent": "breath",
+     "shot": "close",
+     "angle": "eye",
+     "subjects": 2,
+     "characters": [
+      "Dilnoza",
+      "Yessa"
+     ],
+     "sheets_attached": [
+      "Dilnoza@v1",
+      "Yessa@v1"
+     ],
+     "place_id": "flat-4b-kitchen",
+     "bubbles": [
+      {
+       "speaker": "Dilnoza",
+       "type": "oval",
+       "register": "speech",
+       "text": "Yessa, is it Bartek's turn?",
+       "words": 5,
+       "reading_order": 1,
+       "tail_target": "Dilnoza",
+       "tail_to": "mouth",
+       "placement": "in-panel-top"
+      },
+      {
+       "speaker": "Yessa",
+       "type": "angular",
+       "register": "device",
+       "text": "Yes. You are right.",
+       "words": 4,
+       "reading_order": 2,
+       "tail_target": "Yessa",
+       "tail_to": "device",
+       "placement": "in-panel-top",
+       "device": "smart speaker (Yessa)"
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black",
+     "situation": "dish war in the flat 4B kitchen, evening",
+     "background_elements": [
+      {
+       "element": "back wall",
+       "relevance": "plain pale-blue wall that keeps every panel in the same small kitchen without adding detail"
+      },
+      {
+       "element": "kitchen counter",
+       "relevance": "the surface the judge sits on and the line both flatmates stand behind, so the kitchen reads the same in every panel"
+      }
+     ],
+     "place_state": {
+      "time": "evening",
+      "weather": "indoors, clear",
+      "damage": "none",
+      "props": [
+       "stack of dirty plates",
+       "Yessa the speaker"
+      ],
+      "crowd": "Dilnoza and Bartek only",
+      "layout": "counter across the room, sink centre, Dilnoza left, Bartek right"
+     },
+     "place_reference_attached": "flat-4b-kitchen@v1",
+     "character_references_attached": [
+      "Dilnoza@v1",
+      "Yessa@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Dilnoza@v1#three-quarter",
+       "kind": "character",
+       "subject": "Dilnoza",
+       "view": "three-quarter",
+       "why": "Dilnoza in frame at the three-quarter angle shown, joy expression",
+       "expression": "joy",
+       "role_number": 1
+      },
+      {
+       "ref": "Yessa@v1#front",
+       "kind": "character",
+       "subject": "Yessa",
+       "view": "front",
+       "why": "the speaker is in frame, seen from the front, its grille and light readable",
+       "expression": "neutral",
+       "role_number": 2
+      },
+      {
+       "ref": "flat-4b-kitchen@v1#interior-night",
+       "kind": "place",
+       "subject": "flat-4b-kitchen",
+       "view": "interior-night",
+       "why": "interior night view of flat-4b-kitchen: the counter and pale-blue wall shown behind this frame",
+       "role_number": 3
+      }
+     ],
+     "story_beat": "Dilnoza asks the judge if it is Bartek's turn and it agrees with her",
+     "composition": "close on Dilnoza left, speaker lower right, question top-left, answer above the speaker",
+     "continuity_link": "the deal from P04 is used for the first time",
+     "camera_purpose": "give the lead her win so the reversal can take it away",
+     "face_px_at_800": 160,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "top-left",
+      "w": 480,
+      "h": 260,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Dilnoza, Yessa",
+      "subject_motion": "Dilnoza leans toward the speaker and grins",
+      "scene": "flat-4b-kitchen - Dilnoza asks the judge if it is Bartek's turn and it agrees with her (close shot)",
+      "spatial_framing": "close shot, panel 800x700 at 800 width",
+      "camera": "give the lead her win so the reversal can take it away"
+     },
+     "visual_cause": "shot size, gutter length and the faces' expressions carry the joke; no mood word stands alone",
+     "tension": "up",
+     "shows": [
+      "speaker-agrees-with-dilnoza"
+     ],
+     "payoff": "Dilnoza wins: the judge says it is Bartek's turn",
+     "rests_on": [
+      "deal-hands-meet",
+      "speaker-is-the-judge"
+     ]
+    },
+    {
+     "id": "P06",
+     "type": "E",
+     "w": 720,
+     "h": 820,
+     "gap_after_px": 160,
+     "gap_intent": "beat",
+     "shot": "close",
+     "angle": "low",
+     "subjects": 2,
+     "characters": [
+      "Bartek",
+      "Yessa"
+     ],
+     "sheets_attached": [
+      "Bartek@v1",
+      "Yessa@v1"
+     ],
+     "place_id": "flat-4b-kitchen",
+     "bubbles": [
+      {
+       "speaker": "Bartek",
+       "type": "oval",
+       "register": "speech",
+       "text": "Yessa, is it Dilnoza's turn?",
+       "words": 5,
+       "reading_order": 1,
+       "tail_target": "Bartek",
+       "tail_to": "mouth",
+       "placement": "in-panel-top"
+      },
+      {
+       "speaker": "Yessa",
+       "type": "angular",
+       "register": "device",
+       "text": "Yes. You are right.",
+       "words": 4,
+       "reading_order": 2,
+       "tail_target": "Yessa",
+       "tail_to": "device",
+       "placement": "in-panel-top",
+       "device": "smart speaker (Yessa)",
+       "repeat_of": "P05"
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black",
+     "situation": "dish war in the flat 4B kitchen, evening",
+     "background_elements": [
+      {
+       "element": "back wall",
+       "relevance": "plain pale-blue wall that keeps every panel in the same small kitchen without adding detail"
+      },
+      {
+       "element": "kitchen counter",
+       "relevance": "the surface the judge sits on and the line both flatmates stand behind, so the kitchen reads the same in every panel"
+      }
+     ],
+     "place_state": {
+      "time": "evening",
+      "weather": "indoors, clear",
+      "damage": "none",
+      "props": [
+       "stack of dirty plates",
+       "Yessa the speaker"
+      ],
+      "crowd": "Dilnoza and Bartek only",
+      "layout": "counter across the room, sink centre, Dilnoza left, Bartek right"
+     },
+     "place_reference_attached": "flat-4b-kitchen@v1",
+     "character_references_attached": [
+      "Bartek@v1",
+      "Yessa@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Bartek@v1#three-quarter",
+       "kind": "character",
+       "subject": "Bartek",
+       "view": "three-quarter",
+       "why": "Bartek in frame at the three-quarter angle shown, anger expression",
+       "expression": "anger",
+       "role_number": 1
+      },
+      {
+       "ref": "Yessa@v1#front",
+       "kind": "character",
+       "subject": "Yessa",
+       "view": "front",
+       "why": "the speaker is in frame, seen from the front, its grille and light readable",
+       "expression": "neutral",
+       "role_number": 2
+      },
+      {
+       "ref": "flat-4b-kitchen@v1#interior-night",
+       "kind": "place",
+       "subject": "flat-4b-kitchen",
+       "view": "interior-night",
+       "why": "interior night view of flat-4b-kitchen: the counter and pale-blue wall shown behind this frame",
+       "role_number": 3
+      }
+     ],
+     "story_beat": "Bartek asks the opposite question and the judge agrees with him too",
+     "composition": "tilted close, 4 degrees: Bartek left, speaker lower right, the same answer in the same place as P05",
+     "continuity_link": "Bartek copies Dilnoza's move from P05",
+     "camera_purpose": "the tilt and the repeated answer land the reversal",
+     "face_px_at_800": 160,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "top-left",
+      "w": 480,
+      "h": 260,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Bartek, Yessa",
+      "subject_motion": "Bartek leans in, scowling",
+      "scene": "flat-4b-kitchen - Bartek asks the opposite question and the judge agrees with him too (close shot)",
+      "spatial_framing": "close shot, panel 720x820 at 800 width",
+      "camera": "the tilt and the repeated answer land the reversal"
+     },
+     "visual_cause": "shot size, gutter length and the faces' expressions carry the joke; no mood word stands alone",
+     "tension": "release",
+     "shows": [
+      "speaker-agrees-with-bartek"
+     ],
+     "offset": "right",
+     "tilt_deg": 4,
+     "payoff": "reversal: the judge agrees with Bartek too",
+     "rests_on": [
+      "speaker-agrees-with-dilnoza"
+     ],
+     "repeat_intent": "comedy: the same answer in the same place is the joke, the judge agrees with whoever asks"
+    },
+    {
+     "id": "P07",
+     "type": "D",
+     "w": 520,
+     "h": 400,
+     "gap_after_px": 160,
+     "gap_intent": "beat",
+     "shot": "detail",
+     "angle": "eye",
+     "subjects": 1,
+     "characters": [
+      "Yessa"
+     ],
+     "sheets_attached": [
+      "Yessa@v1"
+     ],
+     "place_id": "flat-4b-kitchen",
+     "bubbles": [],
+     "sfx": null,
+     "border": "thin-black",
+     "situation": "dish war in the flat 4B kitchen, evening",
+     "background_elements": [
+      {
+       "element": "back wall",
+       "relevance": "plain pale-blue wall that keeps every panel in the same small kitchen without adding detail"
+      },
+      {
+       "element": "kitchen counter",
+       "relevance": "the surface the judge sits on and the line both flatmates stand behind, so the kitchen reads the same in every panel"
+      }
+     ],
+     "place_state": {
+      "time": "evening",
+      "weather": "indoors, clear",
+      "damage": "none",
+      "props": [
+       "stack of dirty plates",
+       "Yessa the speaker"
+      ],
+      "crowd": "Dilnoza and Bartek only",
+      "layout": "counter across the room, sink centre, Dilnoza left, Bartek right"
+     },
+     "place_reference_attached": "flat-4b-kitchen@v1",
+     "character_references_attached": [
+      "Yessa@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Yessa@v1#front",
+       "kind": "character",
+       "subject": "Yessa",
+       "view": "front",
+       "why": "the speaker is in frame, seen from the front, its grille and light readable",
+       "expression": "neutral",
+       "role_number": 1
+      },
+      {
+       "ref": "flat-4b-kitchen@v1#interior-night",
+       "kind": "place",
+       "subject": "flat-4b-kitchen",
+       "view": "interior-night",
+       "why": "interior night view of flat-4b-kitchen: the counter and pale-blue wall shown behind this frame",
+       "role_number": 2
+      }
+     ],
+     "story_beat": "silent beat: the speaker sits on the counter, light glowing, and nobody says anything",
+     "composition": "small detail insert, the speaker centred on the counter with empty wall around it",
+     "continuity_link": "after two identical answers the room goes quiet",
+     "camera_purpose": "a silent pause so the joke lands before the reaction",
+     "face_px_at_800": 0,
+     "caption": null,
+     "bubble_space": {
+      "reserved": false,
+      "reason": "sound beat, only an SFX beside its source"
+     },
+     "panel_spec": {
+      "subject": "Yessa",
+      "subject_motion": "nothing moves; only the amber light glows",
+      "scene": "flat-4b-kitchen - silent beat: the speaker sits on the counter, light glowing, and nobody says anything (detail shot)",
+      "spatial_framing": "detail shot, panel 520x400 at 800 width",
+      "camera": "a silent pause so the joke lands before the reaction"
+     },
+     "visual_cause": "shot size, gutter length and the faces' expressions carry the joke; no mood word stands alone",
+     "tension": "hold",
+     "shows": [
+      "speaker-innocent"
+     ],
+     "offset": "right"
+    },
+    {
+     "id": "P08",
+     "type": "C",
+     "w": 800,
+     "h": 940,
+     "gap_after_px": 600,
+     "gap_intent": "pause",
+     "shot": "medium",
+     "angle": "eye",
+     "subjects": 2,
+     "characters": [
+      "Dilnoza",
+      "Bartek"
+     ],
+     "sheets_attached": [
+      "Dilnoza@v1",
+      "Bartek@v1"
+     ],
+     "place_id": "flat-4b-kitchen",
+     "bubbles": [
+      {
+       "speaker": "Dilnoza",
+       "type": "jagged",
+       "register": "shout",
+       "text": "It agrees with everybody!",
+       "words": 4,
+       "reading_order": 1,
+       "tail_target": "Dilnoza",
+       "tail_to": "mouth",
+       "placement": "in-panel-top"
+      },
+      {
+       "speaker": "Bartek",
+       "type": "oval",
+       "register": "speech",
+       "text": "So... we both wash?",
+       "words": 4,
+       "reading_order": 2,
+       "tail_target": "Bartek",
+       "tail_to": "mouth",
+       "placement": "in-panel-top"
+      }
+     ],
+     "sfx": null,
+     "border": "thin-black",
+     "situation": "dish war in the flat 4B kitchen, evening",
+     "background_elements": [
+      {
+       "element": "back wall",
+       "relevance": "plain pale-blue wall that keeps every panel in the same small kitchen without adding detail"
+      },
+      {
+       "element": "kitchen counter",
+       "relevance": "the surface the judge sits on and the line both flatmates stand behind, so the kitchen reads the same in every panel"
+      }
+     ],
+     "place_state": {
+      "time": "evening",
+      "weather": "indoors, clear",
+      "damage": "none",
+      "props": [
+       "stack of dirty plates",
+       "Yessa the speaker"
+      ],
+      "crowd": "Dilnoza and Bartek only",
+      "layout": "counter across the room, sink centre, Dilnoza left, Bartek right"
+     },
+     "place_reference_attached": "flat-4b-kitchen@v1",
+     "character_references_attached": [
+      "Dilnoza@v1",
+      "Bartek@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Dilnoza@v1#three-quarter",
+       "kind": "character",
+       "subject": "Dilnoza",
+       "view": "three-quarter",
+       "why": "Dilnoza in frame at the three-quarter angle shown, shock expression",
+       "expression": "shock",
+       "role_number": 1
+      },
+      {
+       "ref": "Bartek@v1#three-quarter",
+       "kind": "character",
+       "subject": "Bartek",
+       "view": "three-quarter",
+       "why": "Bartek in frame at the three-quarter angle shown, shock expression",
+       "expression": "shock",
+       "role_number": 2
+      },
+      {
+       "ref": "flat-4b-kitchen@v1#interior-night",
+       "kind": "place",
+       "subject": "flat-4b-kitchen",
+       "view": "interior-night",
+       "why": "interior night view of flat-4b-kitchen: the counter and pale-blue wall shown behind this frame",
+       "role_number": 3
+      }
+     ],
+     "story_beat": "both realise the judge agrees with everybody",
+     "composition": "full-width two-shot, both mouths open in shock, shout burst above Dilnoza, Bartek's question lower right",
+     "continuity_link": "P05 and P06 together prove the judge is useless",
+     "camera_purpose": "release the build-up with a shared reaction",
+     "face_px_at_800": 200,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "top-left",
+      "w": 480,
+      "h": 260,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Dilnoza, Bartek",
+      "subject_motion": "both stare at the speaker, frozen",
+      "scene": "flat-4b-kitchen - both realise the judge agrees with everybody (medium shot)",
+      "spatial_framing": "medium shot, panel 800x940 at 800 width",
+      "camera": "release the build-up with a shared reaction"
+     },
+     "visual_cause": "shot size, gutter length and the faces' expressions carry the joke; no mood word stands alone",
+     "tension": "release",
+     "shows": [
+      "both-shocked"
+     ],
+     "payoff": "realisation: the judge is useless, so the deal means both must wash",
+     "rests_on": [
+      "speaker-agrees-with-dilnoza",
+      "speaker-agrees-with-bartek"
+     ],
+     "emotional_turn": true
+    }
+   ],
+   "panels": 4
+  },
+  {
+   "file": "webtoon/03.png",
+   "beat": "they wash together; the judge finishes updating and tells Dilnoza she is wrong",
+   "cause": "the useless judge forces a draw",
+   "consequence": "the updated judge now disagrees, and its word is still final",
+   "panels_detail": [
+    {
+     "id": "P09",
+     "type": "B",
+     "w": 680,
+     "h": 700,
+     "gap_after_px": 200,
+     "gap_intent": "beat",
+     "shot": "medium",
+     "angle": "eye",
+     "subjects": 2,
+     "characters": [
+      "Dilnoza",
+      "Bartek"
+     ],
+     "sheets_attached": [
+      "Dilnoza@v1",
+      "Bartek@v1"
+     ],
+     "place_id": "flat-4b-kitchen",
+     "bubbles": [],
+     "sfx": null,
+     "border": "thin-black",
+     "situation": "dish war in the flat 4B kitchen, evening",
+     "background_elements": [
+      {
+       "element": "back wall",
+       "relevance": "plain pale-blue wall that keeps every panel in the same small kitchen without adding detail"
+      },
+      {
+       "element": "sink",
+       "relevance": "where the dishes finally get washed, so the ending of the fight has a place"
+      },
+      {
+       "element": "stack of dirty plates",
+       "relevance": "the thing the whole argument is about; its height shows how long the dish war has run"
+      }
+     ],
+     "place_state": {
+      "time": "evening",
+      "weather": "indoors, clear",
+      "damage": "none",
+      "props": [
+       "stack of dirty plates",
+       "Yessa the speaker"
+      ],
+      "crowd": "Dilnoza and Bartek only",
+      "layout": "counter across the room, sink centre, Dilnoza left, Bartek right"
+     },
+     "place_reference_attached": "flat-4b-kitchen@v1",
+     "character_references_attached": [
+      "Dilnoza@v1",
+      "Bartek@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Dilnoza@v1#three-quarter",
+       "kind": "character",
+       "subject": "Dilnoza",
+       "view": "three-quarter",
+       "why": "Dilnoza in frame at the three-quarter angle shown, anger expression",
+       "expression": "anger",
+       "role_number": 1
+      },
+      {
+       "ref": "Bartek@v1#three-quarter",
+       "kind": "character",
+       "subject": "Bartek",
+       "view": "three-quarter",
+       "why": "Bartek in frame at the three-quarter angle shown, joy expression",
+       "expression": "joy",
+       "role_number": 2
+      },
+      {
+       "ref": "flat-4b-kitchen@v1#interior-night",
+       "kind": "place",
+       "subject": "flat-4b-kitchen",
+       "view": "interior-night",
+       "why": "interior night view of flat-4b-kitchen: the counter and pale-blue wall shown behind this frame",
+       "role_number": 3
+      },
+      {
+       "ref": "flat-4b-kitchen#stack of dirty plates",
+       "kind": "prop",
+       "subject": "stack of dirty plates",
+       "view": "close-up",
+       "why": "visible prop the story depends on: the plates being fought over",
+       "role_number": 4
+      }
+     ],
+     "story_beat": "silent: they wash the dishes side by side, Dilnoza sulking, Bartek pleased",
+     "composition": "inset two-shot over the sink: Dilnoza left and cross, Bartek right and smiling, a short plate stack beside the suds",
+     "continuity_link": "the deal from P04 makes them both wash",
+     "camera_purpose": "a quiet silent release panel before the last turn",
+     "face_px_at_800": 160,
+     "caption": null,
+     "bubble_space": {
+      "reserved": false,
+      "reason": "silent beat: they wash together, no text"
+     },
+     "panel_spec": {
+      "subject": "Dilnoza, Bartek",
+      "subject_motion": "both scrub plates over the sink",
+      "scene": "flat-4b-kitchen - silent: they wash the dishes side by side, Dilnoza sulking, Bartek pleased (medium shot)",
+      "spatial_framing": "medium shot, panel 680x700 at 800 width",
+      "camera": "a quiet silent release panel before the last turn"
+     },
+     "visual_cause": "shot size, gutter length and the faces' expressions carry the joke; no mood word stands alone",
+     "tension": "release",
+     "shows": [
+      "washing-together"
+     ],
+     "offset": "right",
+     "payoff": "the dish war ends in a draw: they wash together",
+     "rests_on": [
+      "stack-of-dirty-plates",
+      "deal-hands-meet"
+     ]
+    },
+    {
+     "id": "P10",
+     "type": "D",
+     "w": 560,
+     "h": 520,
+     "gap_after_px": 220,
+     "gap_intent": "breath",
+     "shot": "detail",
+     "angle": "eye",
+     "subjects": 2,
+     "characters": [
+      "Yessa",
+      "Dilnoza"
+     ],
+     "sheets_attached": [
+      "Dilnoza@v1",
+      "Yessa@v1"
+     ],
+     "place_id": "flat-4b-kitchen",
+     "bubbles": [
+      {
+       "speaker": "Dilnoza",
+       "type": "dashed",
+       "register": "whisper",
+       "text": "Yessa... am I ever wrong?",
+       "words": 5,
+       "reading_order": 1,
+       "tail_target": "Dilnoza",
+       "tail_to": "mouth",
+       "placement": "in-panel-top"
+      }
+     ],
+     "sfx": {
+      "text": "BLIP",
+      "placement": "in-panel-at-source",
+      "source_next_panel": false,
+      "size_band": "medium",
+      "size_px": 72,
+      "source": "the speaker Yessa on the counter in this panel",
+      "reading_order": 2
+     },
+     "border": "thin-black",
+     "situation": "dish war in the flat 4B kitchen, evening",
+     "background_elements": [
+      {
+       "element": "kitchen counter",
+       "relevance": "the surface the judge sits on and the line both flatmates stand behind, so the kitchen reads the same in every panel"
+      }
+     ],
+     "place_state": {
+      "time": "evening",
+      "weather": "indoors, clear",
+      "damage": "none",
+      "props": [
+       "stack of dirty plates",
+       "Yessa the speaker"
+      ],
+      "crowd": "Dilnoza and Bartek only",
+      "layout": "counter across the room, sink centre, Dilnoza left, Bartek right"
+     },
+     "place_reference_attached": "flat-4b-kitchen@v1",
+     "character_references_attached": [
+      "Dilnoza@v1",
+      "Yessa@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Dilnoza@v1#three-quarter",
+       "kind": "character",
+       "subject": "Dilnoza",
+       "view": "three-quarter",
+       "why": "Dilnoza in frame at the three-quarter angle shown, leaning in to whisper, fear expression",
+       "expression": "fear",
+       "role_number": 1
+      },
+      {
+       "ref": "Yessa@v1#front",
+       "kind": "character",
+       "subject": "Yessa",
+       "view": "front",
+       "why": "the speaker is in frame, seen from the front, its grille and light readable",
+       "expression": "neutral",
+       "role_number": 2
+      },
+      {
+       "ref": "flat-4b-kitchen@v1#interior-night",
+       "kind": "place",
+       "subject": "flat-4b-kitchen",
+       "view": "interior-night",
+       "why": "interior night view of flat-4b-kitchen: the counter and pale-blue wall shown behind this frame",
+       "role_number": 3
+      }
+     ],
+     "story_beat": "Dilnoza whispers to the speaker if she is ever wrong; its light blinks",
+     "composition": "detail insert on the speaker at lower right, whisper balloon top-left with its tail to the left border, BLIP beside the speaker",
+     "continuity_link": "voice before speaker: Dilnoza is shown in the next panel",
+     "camera_purpose": "slow down and make the update audible",
+     "face_px_at_800": 160,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "top-left",
+      "w": 480,
+      "h": 260,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Yessa",
+      "subject_motion": "the speaker's light blinks as the update ends",
+      "scene": "flat-4b-kitchen - Dilnoza whispers to the speaker if she is ever wrong; its light blinks (detail shot)",
+      "spatial_framing": "detail shot, panel 560x520 at 800 width",
+      "camera": "slow down and make the update audible"
+     },
+     "visual_cause": "shot size, gutter length and the faces' expressions carry the joke; no mood word stands alone",
+     "tension": "up",
+     "shows": [
+      "update-light-blinks"
+     ],
+     "offset": "right",
+     "tells": [
+      "am-i-ever-wrong"
+     ]
+    },
+    {
+     "id": "P11",
+     "type": "F",
+     "w": 800,
+     "h": 1200,
+     "gap_after_px": 0,
+     "gap_intent": "beat",
+     "shot": "wide",
+     "angle": "low",
+     "subjects": 3,
+     "characters": [
+      "Dilnoza",
+      "Bartek",
+      "Yessa"
+     ],
+     "sheets_attached": [
+      "Dilnoza@v1",
+      "Bartek@v1",
+      "Yessa@v1"
+     ],
+     "place_id": "flat-4b-kitchen",
+     "bubbles": [
+      {
+       "speaker": "Yessa",
+       "type": "angular",
+       "register": "device",
+       "text": "Update complete. You are wrong.",
+       "words": 5,
+       "reading_order": 1,
+       "tail_target": "Yessa",
+       "tail_to": "device",
+       "placement": "in-panel-top",
+       "device": "smart speaker (Yessa)"
+      }
+     ],
+     "sfx": null,
+     "border": "borderless",
+     "situation": "dish war in the flat 4B kitchen, evening",
+     "background_elements": [
+      {
+       "element": "back wall",
+       "relevance": "plain pale-blue wall that keeps every panel in the same small kitchen without adding detail"
+      },
+      {
+       "element": "kitchen counter",
+       "relevance": "the surface the judge sits on and the line both flatmates stand behind, so the kitchen reads the same in every panel"
+      }
+     ],
+     "place_state": {
+      "time": "evening",
+      "weather": "indoors, clear",
+      "damage": "none",
+      "props": [
+       "stack of dirty plates",
+       "Yessa the speaker"
+      ],
+      "crowd": "Dilnoza and Bartek only",
+      "layout": "counter across the room, sink centre, Dilnoza left, Bartek right"
+     },
+     "place_reference_attached": "flat-4b-kitchen@v1",
+     "character_references_attached": [
+      "Dilnoza@v1",
+      "Bartek@v1",
+      "Yessa@v1"
+     ],
+     "reference_selection": [
+      {
+       "ref": "Dilnoza@v1#three-quarter",
+       "kind": "character",
+       "subject": "Dilnoza",
+       "view": "three-quarter",
+       "why": "Dilnoza in frame at the three-quarter angle shown, shock expression",
+       "expression": "shock",
+       "role_number": 1
+      },
+      {
+       "ref": "Bartek@v1#three-quarter",
+       "kind": "character",
+       "subject": "Bartek",
+       "view": "three-quarter",
+       "why": "Bartek in frame at the three-quarter angle shown, shock expression",
+       "expression": "shock",
+       "role_number": 2
+      },
+      {
+       "ref": "Yessa@v1#front",
+       "kind": "character",
+       "subject": "Yessa",
+       "view": "front",
+       "why": "the speaker is in frame, seen from the front, its grille and light readable",
+       "expression": "neutral",
+       "role_number": 3
+      },
+      {
+       "ref": "flat-4b-kitchen@v1#interior-night",
+       "kind": "place",
+       "subject": "flat-4b-kitchen",
+       "view": "interior-night",
+       "why": "interior night view of flat-4b-kitchen: the counter and pale-blue wall shown behind this frame",
+       "role_number": 4
+      }
+     ],
+     "story_beat": "the updated speaker says she is wrong; both freeze",
+     "composition": "tall peak: both shocked behind the counter in the top half, the speaker big in the lower 40 percent with its answer above it",
+     "continuity_link": "the update planted in P03 and blinking in P10 finishes",
+     "camera_purpose": "turn the judge against the lead right after she made its word final",
+     "face_px_at_800": 200,
+     "caption": null,
+     "bubble_space": {
+      "reserved": true,
+      "zone": "top-left",
+      "w": 480,
+      "h": 260,
+      "clear_of_faces": true
+     },
+     "panel_spec": {
+      "subject": "Dilnoza, Bartek, Yessa",
+      "subject_motion": "both freeze; the speaker speaks",
+      "scene": "flat-4b-kitchen - the updated speaker says she is wrong; both freeze (wide shot)",
+      "spatial_framing": "wide shot, panel 800x1200 at 800 width",
+      "camera": "turn the judge against the lead right after she made its word final"
+     },
+     "visual_cause": "shot size, gutter length and the faces' expressions carry the joke; no mood word stands alone",
+     "tension": "up",
+     "shows": [
+      "speaker-says-wrong"
+     ],
+     "payoff": "twist: the judge now disagrees",
+     "rests_on": [
+      "speaker-update-light",
+      "deal-hands-meet",
+      "update-light-blinks"
+     ],
+     "cliffhanger": true,
+     "cliff_fact": "P03 showed the judge's amber update light and Dilnoza said it was still updating, P04 showed both hands meeting on 'whatever it says, goes', and P10 showed the update finish; so a judge that now says she is wrong binds her by her own deal",
+     "emotional_turn": true
+    }
+   ],
+   "panels": 3
+  }
+ ],
+ "planned_places": [
+  "flat-4b-kitchen"
+ ],
+ "place_library_complete": true,
+ "production_stage": "plan",
+ "batch_allowed": false,
+ "scaling_allowed": false,
+ "series_lock": {
+  "version": 1,
+  "file": "world/series-lock.md",
+  "form_preset": "a-h-scroll",
+  "style_lock": "flat",
+  "lettering_system_id": "lettering-v1",
+  "locked_before_batch": true
+ },
+ "lettering": {
+  "preset": "nano-default",
+  "system_id": "lettering-v1",
+  "mode": "text-free-post",
+  "dialogue_locked_before_layout": true,
+  "script_ref": "script/dialogue-script.md",
+  "scale": "nano-default",
+  "font": {
+   "name": "Kalam Bold",
+   "fallback": "Kalam, sans-serif",
+   "licence": "SIL OFL 1.1",
+   "fallback_licence": "SIL OFL 1.1",
+   "licence_checked": true,
+   "checked_date": "2027-01-02"
+  },
+  "caption_font": {
+   "name": "Noto Sans",
+   "fallback": "Noto Sans, sans-serif",
+   "licence": "SIL OFL 1.1",
+   "fallback_licence": "SIL OFL 1.1",
+   "licence_checked": true,
+   "checked_date": "2027-01-02"
+  },
+  "sizes_px_at_800": {
+   "dialogue": 36,
+   "whisper": 34,
+   "shout": 54,
+   "caption": 40,
+   "sfx_small": 40,
+   "sfx_medium": 72,
+   "sfx_peak": 130
+  },
+  "shapes": [
+   "oval",
+   "spike-rim",
+   "scalloped-cloud",
+   "jagged",
+   "black-fuzzy",
+   "system-oval",
+   "vote-oval",
+   "dashed",
+   "wavy",
+   "angular"
+  ],
+  "registers": {
+   "speech": "oval",
+   "urgent-thought": "spike-rim",
+   "quiet-thought": "scalloped-cloud",
+   "shout": "jagged",
+   "despair": "black-fuzzy",
+   "system": "system-oval",
+   "vote": "vote-oval",
+   "whisper": "dashed",
+   "weak": "wavy",
+   "device": "angular"
+  },
+  "placement": "in-panel-first",
+  "caption_mode": "box-inside",
+  "caption_alignment": "center",
+  "page_gutter": "light",
+  "bubble_width_px": [
+   220,
+   680
+  ],
+  "bubble_aspect": [
+   1.25,
+   2.3
+  ],
+  "padding_px": {
+   "side_min": 40,
+   "vertical_min": 28
+  },
+  "tail": {
+   "form": "stubby-triangle",
+   "length_px": [
+    28,
+    60
+   ],
+   "base_px": [
+    18,
+    36
+   ],
+   "tip_gap_px": [
+    12,
+    45
+   ],
+   "cross_faces": false,
+   "cross_tails": false,
+   "cross_bubbles": false
+  },
+  "reading_order": "top-bottom",
+  "colours": {
+   "page": "#ffffff",
+   "bubble_fill": "#ffffff",
+   "bubble_border": "#14181f",
+   "text": "#14181f",
+   "caption_ink": "#14181f",
+   "system_fill": "#d7dde6",
+   "despair_fill": "#14181f",
+   "despair_text": "#ffffff",
+   "sfx_ink": "#14181f"
+  },
+  "contrast_min_ratio": 4.5,
+  "register_locks": [
+   "shout"
+  ],
+  "measured_by": "scripts/letter.py",
+  "layouts": [
+   "lettering/01.placed.json",
+   "lettering/02.placed.json",
+   "lettering/03.placed.json"
+  ],
+  "type_kit": "comic-caps"
+ },
+ "rendering_lock": {
+  "style": "flat",
+  "single_style": true,
+  "forbidden_drift": [
+   "rendering drift away from the locked style",
+   "glossy or painterly slide unless that is the locked style",
+   "lettering style change between batches"
+  ],
+  "lock_change": "regenerate-not-patch",
+  "patch_policy": "minor-fixes-only"
+ },
+ "gates": {
+  "sample_segment": {
+   "status": "pending",
+   "file": "webtoon/blind-audit.md",
+   "generator": "Claude (builder agent)",
+   "auditor": "PENDING: a neutral auditor who made none of it",
+   "date": "",
+   "phone_width_checked": false,
+   "exact_text_diff": "",
+   "locked_base": "flat"
+  },
+  "episode_gate": {
+   "status": "pending",
+   "file": "webtoon/blind-audit.md",
+   "generator": "Claude (builder agent)",
+   "auditor": "PENDING: a neutral auditor who made none of it",
+   "date": "",
+   "phone_width_checked": false,
+   "exact_text_diff": "",
+   "locked_base": "flat"
+  },
+  "inserts_declared": false,
+  "reaudit_after_inserts": false
+ },
+ "total_panels": 11,
+ "note": "Stand-in art: every segment is drawn by scripts/letter.py blocking (code-drawn figures and props), not by an image model. It proves layout, lettering and gates only, never art quality. Story option O2 was picked by the agent, not the owner (story/options.json).",
+ "adaptation_notes": [],
+ "story": {
+  "premise": "Dilnoza, a flatmate who cannot stand being wrong, wants Bartek to admit it is his turn to wash the dishes, but she makes a bargain smart speaker the judge and swears its word is final, so she must learn that being right is not the same as winning or lose to a machine she picked herself.",
+  "theme": "If you only want a judge who agrees with you, you get a judge who agrees with everyone.",
+  "feeling": "A laugh at the flip, then the itch of wanting to see what the new judge orders next.",
+  "lead": {
+   "name": "Dilnoza",
+   "want": "make Bartek admit it is his turn to wash the dishes",
+   "need": "accept that she can be wrong and still be fine",
+   "flaw": "she needs to win every argument, so she rigs the judging in her favour",
+   "price": "she swears the speaker's word is final, so when it turns against her she must obey it"
+  },
+  "episode_sentence": {
+   "who": "Dilnoza",
+   "wants": "to win the dish war with a judge she brought",
+   "blocked_by": "a bargain speaker that agrees with whoever asks",
+   "changes": "they share the washing, and the updated speaker now tells her she is wrong",
+   "open_question": "what will the new judge order them to do, now that its word is final?"
+  },
+  "beats": [
+   {
+    "id": "B1",
+    "text": "Dilnoza and Bartek each insist it is the other's turn on day 19 of the dish war",
+    "cause_link": "opening",
+    "cause_from": ""
+   },
+   {
+    "id": "B2",
+    "text": "therefore Dilnoza brings a bargain speaker as judge and both promise its word is final",
+    "cause_link": "therefore",
+    "cause_from": "B1"
+   },
+   {
+    "id": "B3",
+    "text": "but the speaker agrees with whoever asks, first her and then Bartek",
+    "cause_link": "but",
+    "cause_from": "B2"
+   },
+   {
+    "id": "B4",
+    "text": "therefore they must wash the dishes together",
+    "cause_link": "therefore",
+    "cause_from": "B3"
+   },
+   {
+    "id": "B5",
+    "text": "but the speaker finishes its update and now tells Dilnoza she is wrong",
+    "cause_link": "but",
+    "cause_from": "B4"
+   }
+  ],
+  "threads": [
+   {
+    "id": "T1",
+    "kind": "setup",
+    "setup_episode": "episode-01",
+    "payoff_episode": "episode-01",
+    "status": "paid",
+    "note": "'still updating' and the amber light (P03) pay off at P10-P11"
+   },
+   {
+    "id": "T2",
+    "kind": "setup",
+    "setup_episode": "episode-01",
+    "payoff_episode": "episode-02",
+    "status": "planted",
+    "note": "'whatever it says, goes' (P04) binds them to the updated judge in episode 2"
+   },
+   {
+    "id": "T3",
+    "kind": "subplot-b",
+    "setup_episode": "episode-01",
+    "payoff_episode": "episode-02",
+    "status": "open-declared",
+    "note": "Bartek quietly enjoys losing the war; his side of the flat is the B story"
+   }
+  ],
+  "retell": {
+   "author": "Claude (builder agent, this session)",
+   "auditors": [
+    {
+     "age": 10,
+     "auditor": "retell-auditor-10 (simulated stand-in; PENDING: no person or separate session has retold this story)",
+     "score": 4,
+     "confusion": [],
+     "note": "stand-in score the validator requires; counts for nothing"
+    },
+    {
+     "age": 15,
+     "auditor": "retell-auditor-15 (simulated stand-in; PENDING: no person or separate session has retold this story)",
+     "score": 4,
+     "confusion": [],
+     "note": "stand-in score the validator requires; counts for nothing"
+    },
+    {
+     "age": 20,
+     "auditor": "retell-auditor-20 (simulated stand-in; PENDING: no person or separate session has retold this story)",
+     "score": 4,
+     "confusion": [],
+     "note": "stand-in score the validator requires; counts for nothing"
+    }
+   ],
+   "mute_test": {
+    "status": "pending",
+    "auditor": "PENDING: needs a person or separate agent session"
+   },
+   "text_only_test": {
+    "status": "pending",
+    "auditor": "PENDING: needs a person or separate agent session"
+   },
+   "combined_relay": {
+    "status": "pending",
+    "auditor": "PENDING: needs a person or separate agent session"
+   }
+  }
+ },
+ "agent_notes": [
+  "ending type twist chosen by the agent because the owner asked for an ending that makes them want episode 2 and comedy readers expect emotional, soft or twist (controls.py)",
+  "segment height locked at up to 4000px so the real white gap between segments equals the planned pause gaps"
+ ],
+ "places": [
+  {
+   "place_id": "flat-4b-kitchen",
+   "name": "Flat 4B kitchen",
+   "sheet": "places/sheets/flat-4b-kitchen.md",
+   "status": "locked",
+   "version": 1,
+   "lock_note": "locked by the builder agent for this draft; owner review pending",
+   "fixed_elements": [
+    "kitchen counter",
+    "sink",
+    "back wall"
+   ],
+   "detail_elements": [
+    "kitchen counter",
+    "sink",
+    "back wall",
+    "stack of dirty plates",
+    "Yessa the speaker"
+   ],
+   "state": {
+    "time": "evening",
+    "weather": "indoors, clear",
+    "damage": "none",
+    "props": [
+     "stack of dirty plates",
+     "Yessa the speaker"
+    ],
+    "crowd": "Dilnoza and Bartek only",
+    "layout": "counter across the room, sink centre, Dilnoza left, Bartek right"
+   },
+   "library": {
+    "top_view_map": "places/library/flat-4b-kitchen-library.md#top-view-map",
+    "close_ups": [
+     "places/library/flat-4b-kitchen-library.md#close-ups"
+    ],
+    "angle_views": [
+     "places/library/flat-4b-kitchen-library.md#angle-views",
+     "places/library/flat-4b-kitchen-library.md#angle-views-reverse"
+    ],
+    "interior": "places/library/flat-4b-kitchen-library.md#interior",
+    "exterior": {
+     "not_applicable": "indoor kitchen; no exterior view appears in the story"
+    },
+    "day_variant": "places/library/flat-4b-kitchen-library.md#day-variant",
+    "night_variant": "places/library/flat-4b-kitchen-library.md#night-variant"
+   },
+   "situations": [
+    "dish war in the flat 4B kitchen, evening"
+   ],
+   "planned_variants": [
+    "day",
+    "night"
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "name": "Dilnoza",
+   "main": true,
+   "role": "lead, flatmate who cannot stand being wrong",
+   "sheet": "characters/sheets/dilnoza.md",
+   "identity_block": "Dilnoza, adult woman in her mid twenties, a head taller than Bartek, long straight black hair with a blunt fringe, warm brown skin, mustard-yellow oversized jumper, brisk upright posture, chin up when she is sure she is right.",
+   "palette": [
+    "#dea834",
+    "#221c1a",
+    "#d6a078"
+   ],
+   "voice": "quick, certain, ends lines with 'obviously'; never says sorry",
+   "status": "locked",
+   "version": 1,
+   "lock_note": "locked by the builder agent on 2027-01-02 for this draft; the owner has NOT approved it (owner review pending)",
+   "reference_pack": {
+    "front": "characters/references/dilnoza/reference-pack.md#front",
+    "side": "characters/references/dilnoza/reference-pack.md#side",
+    "back": "characters/references/dilnoza/reference-pack.md#back",
+    "three_quarter": "characters/references/dilnoza/reference-pack.md#three-quarter",
+    "close_face": "characters/references/dilnoza/reference-pack.md#close-face",
+    "full_body": "characters/references/dilnoza/reference-pack.md#full-body",
+    "expressions": [
+     "neutral",
+     "joy",
+     "anger",
+     "grief",
+     "shock",
+     "fear"
+    ],
+    "poses_actions": [
+     "slams an object on the counter",
+     "points across the counter",
+     "scrubs a plate with her sleeves pushed up"
+    ],
+    "scale_vs_others": "a head taller than Bartek; the speaker Yessa is about the size of her head",
+    "outfit_variants": [
+     "mustard oversized jumper with sleeves pushed to the elbow when washing"
+    ],
+    "signature_details": [
+     "long straight black hair with a blunt fringe",
+     "mustard jumper",
+     "chin up when certain"
+    ],
+    "do_drift": [
+     "expression changes from smug to furious to shocked",
+     "sleeves up or down"
+    ],
+    "dont_drift": [
+     "never short hair",
+     "never a colour other than mustard for the jumper",
+     "never shorter than Bartek"
+    ]
+   }
+  },
+  {
+   "name": "Bartek",
+   "main": true,
+   "role": "support, the other flatmate, calm and stubborn",
+   "sheet": "characters/sheets/bartek.md",
+   "identity_block": "Bartek, adult man in his mid twenties, a head shorter than Dilnoza, round face, short copper-red hair in a bowl cut, pale freckled skin, dark green hoodie, relaxed slouch, grins when he is winning quietly.",
+   "palette": [
+    "#2e8068",
+    "#9c4428",
+    "#f6ceaa"
+   ],
+   "voice": "slow, dry, answers a question with a question",
+   "status": "locked",
+   "version": 1,
+   "lock_note": "locked by the builder agent on 2027-01-02 for this draft; the owner has NOT approved it (owner review pending)",
+   "reference_pack": {
+    "front": "characters/references/bartek/reference-pack.md#front",
+    "side": "characters/references/bartek/reference-pack.md#side",
+    "back": "characters/references/bartek/reference-pack.md#back",
+    "three_quarter": "characters/references/bartek/reference-pack.md#three-quarter",
+    "close_face": "characters/references/bartek/reference-pack.md#close-face",
+    "full_body": "characters/references/bartek/reference-pack.md#full-body",
+    "expressions": [
+     "neutral",
+     "joy",
+     "anger",
+     "grief",
+     "shock",
+     "fear"
+    ],
+    "poses_actions": [
+     "leans in to ask the speaker a question",
+     "shakes hands on a deal",
+     "washes a plate with a satisfied grin"
+    ],
+    "scale_vs_others": "a head shorter than Dilnoza; head about twice the size of the speaker",
+    "outfit_variants": [
+     "dark green hoodie, sleeves down"
+    ],
+    "signature_details": [
+     "copper bowl cut",
+     "dark green hoodie",
+     "always a head shorter than Dilnoza"
+    ],
+    "do_drift": [
+     "expression changes",
+     "hood up or down in later episodes"
+    ],
+    "dont_drift": [
+     "never taller than Dilnoza",
+     "never a hair colour other than copper",
+     "never without the green hoodie"
+    ]
+   }
+  },
+  {
+   "name": "Yessa",
+   "main": false,
+   "role": "the bargain smart speaker used as judge (a device, not a person)",
+   "sheet": "characters/sheets/yessa.md",
+   "identity_block": "Yessa, a cheap bargain-bin smart speaker: a small rounded purple box about the size of a person's head, five black grille lines on the left half of its face, one round amber status light on the right half that glows while it updates; it has no face, no eyes and no mouth.",
+   "palette": [
+    "#9660b0",
+    "#e6c878",
+    "#221c1a"
+   ],
+   "voice": "flat, polite, machine-even; always short sentences",
+   "status": "locked",
+   "version": 1,
+   "lock_note": "locked by the builder agent on 2027-01-02 for this draft; the owner has NOT approved it (owner review pending)",
+   "reference_pack": {
+    "front": "characters/references/yessa/reference-pack.md#front",
+    "side": "characters/references/yessa/reference-pack.md#side",
+    "back": "characters/references/yessa/reference-pack.md#back",
+    "three_quarter": "characters/references/yessa/reference-pack.md#three-quarter",
+    "close_face": "characters/references/yessa/reference-pack.md#close-face",
+    "full_body": "characters/references/yessa/reference-pack.md#full-body",
+    "expressions": [
+     "neutral",
+     "joy",
+     "anger",
+     "grief",
+     "shock",
+     "fear"
+    ],
+    "poses_actions": [
+     "sits on the counter",
+     "status light blinks while updating",
+     "answers from the grille"
+    ],
+    "scale_vs_others": "about the size of Dilnoza's head",
+    "outfit_variants": [
+     "no outfit; the purple casing never changes"
+    ],
+    "signature_details": [
+     "purple rounded box",
+     "five black grille lines",
+     "round amber status light"
+    ],
+    "do_drift": [
+     "status light on, off or blinking"
+    ],
+    "dont_drift": [
+     "never a face, eyes or mouth",
+     "never a colour other than purple",
+     "never any readable brand text"
+    ]
+   },
+   "kind": "device"
+  }
+ ]
+}

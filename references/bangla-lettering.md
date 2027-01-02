@@ -8,11 +8,12 @@ script inside Bangla dialogue; where the series LOCK sets
 `zero_latin_headline: true`, headlines/captions carry zero Latin
 letters (numbers in Bangla digits ০১২৩৪৫৬৭৮৯).
 
-## Fonts (licence-checked 2026-12-31, not bundled)
+## Fonts (licence-checked 2026-12-31, bundled since v1.4)
 
-All SIL OFL 1.1 via Google Fonts; name + source + fallback in the
-LOCK, font files are not bundled in this skill (OFL allows
-bundling with licence kept alongside; we choose not to).
+All SIL OFL 1.1, bundled in `assets/fonts/` with each licence file
+beside the font (hindsiliguri, notosansbengali, balooda2).
+`scripts/letter.py` loads them itself when a line holds Bangla
+text; name them in the LOCK with their licence.
 
 | Use | Font | Source | Fallback |
 |---|---|---|---|
@@ -36,21 +37,26 @@ not a licence.
 
 ## Sizes at 800px master (390px phone)
 
-Bangla reads smaller than Latin at the same px, so dialogue sits
-one step up: dialogue 36-42, whisper 34, shout 48+, caption
-34-38, SFX 40-72 by band. Line-height 1.45-1.6 (matra + below-base
-signs need the air). Bubble padding wider than Latin preset:
-side >= 56px, vertical >= 36px; bubbles run wider, lines shorter
-(about 14-18 Bangla characters per line). No text below 34px.
+Bangla reads smaller than Latin at the same px, so every Bangla
+line sits one step up. The engine enforces the floors: dialogue
+and captions at least 36px, SFX at least 44px (TEXT-TOO-SMALL).
+Line height is the Bangla font's own ascent + descent (about 1.8x
+the size for Hind Siliguri, above the 1.45-1.6 minimum that matras
+and below-base signs need). Balloons are fitted wider than Latin:
+every line's corners keep 30px side / 20px vertical clearance
+inside the oval (Latin 22/16), which measures 50px+ at the sides.
+Keep lines short (about 14-18 Bangla characters).
 
 ## Dialogue, caption, SFX
 
 - Native spoken Bangla, short lines, one idea per bubble; register
   (তুমি/আপনি/তুই) consistent per relationship, locked in voice cards.
-- Captions bare in gutter like the preset; time/place in Bangla
-  (রাত ৩টা, ঢাকা) when zero-Latin is locked.
-- SFX in Bangla script on the art at the source: ধুম, টক টক,
-  ঝমঝম, খটখট, হুশ. Latin SFX only if the LOCK says so.
+- Captions hug the panel they narrate like every caption
+  (references/lettering-law.md); time/place in Bangla (রাত ৩টা,
+  ঢাকা) when zero-Latin is locked.
+- SFX in Bangla script inside the panel beside its source: ধুম,
+  টক টক, ঝমঝম, খটখট, হুশ. Latin SFX only if the LOCK says so.
+  Lowercase/uppercase rules for SFX apply to Latin SFX only.
 - Validator: `lettering.script: "bengali"` requires a known
   Bangla-capable named font for dialogue and caption faces, each
   with licence + checked_date like every font lock.

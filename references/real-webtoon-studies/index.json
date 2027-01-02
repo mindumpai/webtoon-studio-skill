@@ -1,0 +1,33 @@
+{
+ "_note": "Reading list of real, published WEBTOON Originals studied on 2027-01-02 (study-only: numbers and our own notes; no images, no dialogue). scripts/refs.py reads this file. Each id is a folder here holding extraction.json. genres use the controls.py genre names. Open the url in a browser to read the real episode; never copy its art, characters, words, logo or exact layout.",
+ "studies": [
+  {"id": "lore-olympus-ep01", "title": "Lore Olympus", "genres": ["romance", "fantasy", "drama"],
+   "url": "https://www.webtoons.com/en/romance/lore-olympus/episode-1/viewer?title_no=1320&episode_no=1",
+   "watch_for": "colour as scene identity, a long silent cold open, floating balloons on open white page"},
+  {"id": "true-beauty-ep01", "title": "True Beauty", "genres": ["romance", "comedy", "slice", "drama"],
+   "url": "https://www.webtoons.com/en/romance/truebeauty/episode-1/viewer?title_no=1436&episode_no=2",
+   "watch_for": "two faces by role (speech hand vs caption sans), decorative mood backgrounds for outbursts, scrapbook caption placement"},
+  {"id": "down-to-earth-ep01", "title": "Down To Earth", "genres": ["romance", "sci-fi", "slice", "comedy"],
+   "url": "https://www.webtoons.com/en/romance/down-to-earth/episode-1/viewer?title_no=1817&episode_no=1",
+   "watch_for": "tinted thought balloons with circle trails, ordinary-day setup before the genre turn"},
+  {"id": "tower-of-god-ep01", "title": "Tower of God", "genres": ["fantasy", "action", "mystery"],
+   "url": "https://www.webtoons.com/en/fantasy/tower-of-god/season-1-ep-1-1fheadons-floor/viewer?title_no=95&episode_no=2",
+   "watch_for": "black page so balloons are the brightest shapes, question-caption teaser, mystery hook"},
+  {"id": "omniscient-reader-ep01", "title": "Omniscient Reader", "genres": ["fantasy", "action", "sci-fi", "thriller"],
+   "url": "https://www.webtoons.com/en/action/omniscient-reader/episode-1/viewer?title_no=2154&episode_no=2",
+   "watch_for": "system windows in their own face and frame, ordinary commute turning into a game, gap colour switching to danger"},
+  {"id": "eleceed-ep01", "title": "Eleceed", "genres": ["action", "comedy", "fantasy"],
+   "url": "https://www.webtoons.com/en/action/eleceed/episode-1/viewer?title_no=1571&episode_no=1",
+   "watch_for": "opening on a sound, grey balloons for bystanders, dots-only reaction balloons, a comic reversal ending"},
+  {"id": "unordinary-ep01", "title": "unOrdinary", "genres": ["action", "drama", "fantasy"],
+   "url": "https://www.webtoons.com/en/super-hero/unordinary/episode-1/viewer?title_no=679&episode_no=2",
+   "watch_for": "pale fill per recurring speaker, red power glow as a genre switch, school-drama staging"},
+  {"id": "sweet-home-ep01", "title": "Sweet Home", "genres": ["horror", "thriller", "drama"],
+   "url": "https://www.webtoons.com/en/thriller/sweethome/ep-1/viewer?title_no=1285&episode_no=2",
+   "watch_for": "dark textured page as constant mood, long horror gaps, tailless gutter attribution (the skill keeps tails)",
+   "content_note": "grief and a teenager's suicidal ideation"},
+  {"id": "my-giant-nerd-boyfriend-ep01", "title": "My Giant Nerd Boyfriend", "genres": ["comedy", "slice", "romance"],
+   "url": "https://www.webtoons.com/en/slice-of-life/my-giant-nerd-boyfriend/001-introduction/viewer?title_no=958&episode_no=1",
+   "watch_for": "two-screen gag strip: setup, turn, punchline; borderless drawings floating on paper"}
+ ]
+}

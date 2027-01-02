@@ -1,0 +1,288 @@
+{
+ "canvas": {
+  "w": 800,
+  "h": 2610
+ },
+ "panels": [
+  {
+   "id": "P10",
+   "x": 0,
+   "y": 60,
+   "w": 800,
+   "h": 1150,
+   "beat": "P10",
+   "bg": [
+    70,
+    70,
+    110
+   ],
+   "ground": 0.55,
+   "ground_color": [
+    40,
+    60,
+    90
+   ]
+  },
+  {
+   "id": "P11",
+   "x": 0,
+   "y": 1570,
+   "w": 800,
+   "h": 900,
+   "beat": "P11",
+   "gap_intent": "contemplation",
+   "bg": [
+    90,
+    80,
+    110
+   ],
+   "ground": 0.78,
+   "ground_color": [
+    164,
+    128,
+    96
+   ]
+  }
+ ],
+ "faces": [
+  {
+   "panel": "P10",
+   "who": "Mina",
+   "box": [
+    460,
+    520,
+    110,
+    124
+   ],
+   "body_color": [
+    24,
+    92,
+    96
+   ],
+   "skin": [
+    246,
+    206,
+    170
+   ],
+   "hair": [
+    40,
+    30,
+    28
+   ],
+   "expression": "neutral",
+   "floor_y": 760
+  },
+  {
+   "panel": "P10",
+   "who": "Jonah",
+   "box": [
+    230,
+    530,
+    110,
+    124
+   ],
+   "body_color": [
+    170,
+    66,
+    48
+   ],
+   "skin": [
+    214,
+    160,
+    120
+   ],
+   "hair": [
+    70,
+    50,
+    36
+   ],
+   "expression": "fear",
+   "floor_y": 760
+  },
+  {
+   "panel": "P11",
+   "who": "Mina",
+   "box": [
+    380,
+    2210,
+    180,
+    200
+   ],
+   "body_color": [
+    24,
+    92,
+    96
+   ],
+   "skin": [
+    246,
+    206,
+    170
+   ],
+   "hair": [
+    40,
+    30,
+    28
+   ],
+   "expression": "joy"
+  }
+ ],
+ "keep_clear": [
+  {
+   "panel": "P10",
+   "box": [
+    100,
+    700,
+    600,
+    180
+   ],
+   "what": "ferry",
+   "color": [
+    90,
+    60,
+    40
+   ]
+  },
+  {
+   "panel": "P11",
+   "box": [
+    110,
+    1630,
+    40,
+    800
+   ],
+   "what": "bell post",
+   "color": [
+    60,
+    50,
+    40
+   ]
+  },
+  {
+   "panel": "P11",
+   "box": [
+    85,
+    1600,
+    90,
+    70
+   ],
+   "what": "bell",
+   "color": [
+    214,
+    170,
+    60
+   ]
+  },
+  {
+   "panel": "P11",
+   "box": [
+    124,
+    1670,
+    12,
+    220
+   ],
+   "what": "bell rope",
+   "color": [
+    190,
+    160,
+    110
+   ]
+  }
+ ],
+ "items": [
+  {
+   "kind": "caption",
+   "panel": "P11",
+   "order": 1,
+   "beat": "P11",
+   "text": "Back alone, an hour late.",
+   "kit": "comic-caps",
+   "font_id": "noto-sans",
+   "lines": [
+    "BACK ALONE, AN HOUR LATE."
+   ],
+   "size": 38,
+   "lang": "en",
+   "tw": 544.0,
+   "th": 43.7,
+   "x": 206.0,
+   "y": 1584,
+   "w": 580.0,
+   "h": 79.7
+  },
+  {
+   "kind": "sfx",
+   "panel": "P11",
+   "order": 2,
+   "x": 180,
+   "y": 1680,
+   "size": 72,
+   "text": "DONG",
+   "source": "bell",
+   "kit": "comic-caps",
+   "font_id": "bangers",
+   "tw0": 150.18125,
+   "th0": 93.60000000000001,
+   "lines": [
+    "DONG"
+   ],
+   "lang": "en",
+   "tw": 164.2,
+   "th": 118.3
+  },
+  {
+   "kind": "bubble",
+   "panel": "P11",
+   "order": 3,
+   "speaker": "Mina",
+   "register": "speech",
+   "text": "I rang it late. The harbour master will hear it from me.",
+   "kit": "comic-caps",
+   "font_role": "dialogue",
+   "font_id": "kalam-bold",
+   "lines": [
+    "I RANG IT LATE.",
+    "THE HARBOUR",
+    "MASTER WILL HEAR",
+    "IT FROM ME."
+   ],
+   "rx": 260.9,
+   "ry": 165.5,
+   "size": 44,
+   "lang": "en",
+   "cx": 466.9,
+   "cy": 1997.5,
+   "tail": {
+    "kind": "triangle",
+    "poly": [
+     [
+      455.3,
+      2157.1
+     ],
+     [
+      481.3,
+      2156.9
+     ],
+     [
+      468.6,
+      2198.0
+     ]
+    ],
+    "tip": [
+     468.6,
+     2198.0
+    ],
+    "base": [
+     468.3,
+     2163.0
+    ],
+    "target": [
+     470.0,
+     2354.0
+    ],
+    "length": 34.96580611309171
+   }
+  }
+ ],
+ "lang": "en",
+ "placed_by": "scripts/letter.py place"
+}

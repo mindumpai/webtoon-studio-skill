@@ -18,8 +18,8 @@ cast, world, ending or style lock.
 5b. Lettering lock (one system per series): text-free art + post
    lettering [default], or integrated in-art only if the sample
    proves exact text? Named font + fallback + both licences checked?
-   Standard dialogue size 26-32 at 800 (ledger bands), or declared large-form
-   34-38 with bubble space to fit?
+   Dialogue size 34-38 at 800 (v1.5.0 floor 34, Bangla 36; the
+   engine fails smaller text; split lines, never shrink)?
 6. Cast: existing character sheets, or design new? Names, ages/kinds,
    silhouettes, outfits, props, power/ability and its limit/cost?
 7. World: places, map, rooms, routes, time/light per place? Existing

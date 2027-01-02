@@ -1,0 +1,453 @@
+{
+ "canvas": {
+  "w": 800,
+  "h": 2930
+ },
+ "panels": [
+  {
+   "id": "P07",
+   "x": 90,
+   "y": 60,
+   "w": 620,
+   "h": 660,
+   "beat": "P07",
+   "bg": [
+    250,
+    206,
+    160
+   ],
+   "ground": 0.8,
+   "ground_color": [
+    164,
+    128,
+    96
+   ]
+  },
+  {
+   "id": "P08",
+   "x": 0,
+   "y": 920,
+   "w": 800,
+   "h": 860,
+   "beat": "P08",
+   "bg": [
+    250,
+    206,
+    160
+   ],
+   "ground": 0.78,
+   "ground_color": [
+    164,
+    128,
+    96
+   ]
+  },
+  {
+   "id": "P09",
+   "x": 0,
+   "y": 1940,
+   "w": 800,
+   "h": 950,
+   "beat": "P09",
+   "bg": [
+    250,
+    206,
+    160
+   ],
+   "ground": 0.8,
+   "ground_color": [
+    164,
+    128,
+    96
+   ]
+  }
+ ],
+ "faces": [
+  {
+   "panel": "P07",
+   "who": "Mina",
+   "box": [
+    476,
+    426,
+    128,
+    144
+   ],
+   "body_color": [
+    24,
+    92,
+    96
+   ],
+   "skin": [
+    246,
+    206,
+    170
+   ],
+   "hair": [
+    40,
+    30,
+    28
+   ],
+   "expression": "fear"
+  },
+  {
+   "panel": "P07",
+   "who": "Jonah",
+   "box": [
+    146,
+    416,
+    128,
+    144
+   ],
+   "body_color": [
+    170,
+    66,
+    48
+   ],
+   "skin": [
+    214,
+    160,
+    120
+   ],
+   "hair": [
+    70,
+    50,
+    36
+   ],
+   "expression": "fear"
+  },
+  {
+   "panel": "P08",
+   "who": "Mina",
+   "box": [
+    480,
+    1360,
+    190,
+    210
+   ],
+   "body_color": [
+    24,
+    92,
+    96
+   ],
+   "skin": [
+    246,
+    206,
+    170
+   ],
+   "hair": [
+    40,
+    30,
+    28
+   ],
+   "expression": "neutral"
+  },
+  {
+   "panel": "P08",
+   "who": "Jonah",
+   "box": [
+    130,
+    1340,
+    190,
+    210
+   ],
+   "body_color": [
+    170,
+    66,
+    48
+   ],
+   "skin": [
+    214,
+    160,
+    120
+   ],
+   "hair": [
+    70,
+    50,
+    36
+   ],
+   "expression": "shock"
+  },
+  {
+   "panel": "P09",
+   "who": "Jonah",
+   "box": [
+    40,
+    2260,
+    130,
+    150
+   ],
+   "body_color": [
+    170,
+    66,
+    48
+   ],
+   "skin": [
+    214,
+    160,
+    120
+   ],
+   "hair": [
+    70,
+    50,
+    36
+   ],
+   "expression": "shock"
+  },
+  {
+   "panel": "P09",
+   "who": "Mina",
+   "box": [
+    560,
+    2680,
+    170,
+    190
+   ],
+   "body_color": [
+    24,
+    92,
+    96
+   ],
+   "skin": [
+    246,
+    206,
+    170
+   ],
+   "hair": [
+    40,
+    30,
+    28
+   ],
+   "expression": "grief"
+  }
+ ],
+ "keep_clear": [
+  {
+   "panel": "P07",
+   "box": [
+    300,
+    600,
+    110,
+    90
+   ],
+   "what": "medicine bottles",
+   "color": [
+    120,
+    170,
+    120
+   ]
+  }
+ ],
+ "items": [
+  {
+   "kind": "bubble",
+   "panel": "P07",
+   "order": 1,
+   "speaker": "Jonah",
+   "register": "speech",
+   "text": "Medicine. For the far bank.",
+   "kit": "comic-caps",
+   "font_role": "dialogue",
+   "font_id": "kalam-bold",
+   "lines": [
+    "MEDICINE.",
+    "FOR THE FAR",
+    "BANK."
+   ],
+   "rx": 182.1,
+   "ry": 125.2,
+   "size": 44,
+   "lang": "en",
+   "cx": 302.1,
+   "cy": 255.2,
+   "tail": {
+    "kind": "triangle",
+    "poly": [
+     [
+      249.4,
+      367.0
+     ],
+     [
+      274.0,
+      375.6
+     ],
+     [
+      250.3,
+      404.0
+     ]
+    ],
+    "tip": [
+     250.3,
+     404.0
+    ],
+    "base": [
+     259.7,
+     376.9
+    ],
+    "target": [
+     210.0,
+     519.7
+    ],
+    "length": 28.649292180128608
+   }
+  },
+  {
+   "kind": "bubble",
+   "panel": "P08",
+   "order": 1,
+   "speaker": "Mina",
+   "register": "speech",
+   "text": "Then the medicine crosses tonight.",
+   "kit": "comic-caps",
+   "font_role": "dialogue",
+   "font_id": "kalam-bold",
+   "lines": [
+    "THEN THE MEDICINE",
+    "CROSSES TONIGHT."
+   ],
+   "rx": 264.5,
+   "ry": 126.8,
+   "size": 44,
+   "lang": "en",
+   "cx": 518.5,
+   "cy": 1188.8,
+   "tail": {
+    "kind": "triangle",
+    "poly": [
+     [
+      526.8,
+      1311.6
+     ],
+     [
+      552.4,
+      1307.1
+     ],
+     [
+      546.4,
+      1348.0
+     ]
+    ],
+    "tip": [
+     546.4,
+     1348.0
+    ],
+    "base": [
+     540.7,
+     1315.2
+    ],
+    "target": [
+     575.0,
+     1511.2
+    ],
+    "length": 33.26135656835676
+   }
+  },
+  {
+   "kind": "bubble",
+   "panel": "P09",
+   "order": 1,
+   "speaker": "Jonah",
+   "register": "speech",
+   "text": "You'd break the harbour rule?",
+   "kit": "comic-caps",
+   "font_role": "dialogue",
+   "font_id": "kalam-bold",
+   "lines": [
+    "YOU’D BREAK",
+    "THE HARBOUR RULE?"
+   ],
+   "rx": 273.7,
+   "ry": 130.4,
+   "size": 44,
+   "lang": "en",
+   "cx": 287.7,
+   "cy": 2084.4,
+   "tail": {
+    "kind": "triangle",
+    "poly": [
+     [
+      199.7,
+      2197.0
+     ],
+     [
+      221.5,
+      2211.1
+     ],
+     [
+      182.0,
+      2248.5
+     ]
+    ],
+    "tip": [
+     182.0,
+     2248.5
+    ],
+    "base": [
+     207.4,
+     2209.1
+    ],
+    "target": [
+     105.0,
+     2368.0
+    ],
+    "length": 46.828567189165554
+   }
+  },
+  {
+   "kind": "bubble",
+   "panel": "P09",
+   "order": 2,
+   "speaker": "Mina",
+   "register": "thought",
+   "text": "Not for pride. Not like last winter.",
+   "kit": "comic-caps",
+   "font_role": "dialogue",
+   "font_id": "kalam-bold",
+   "lines": [
+    "NOT FOR",
+    "PRIDE.",
+    "NOT LIKE",
+    "LAST WINTER."
+   ],
+   "rx": 272.6,
+   "ry": 201.9,
+   "size": 44,
+   "lang": "en",
+   "cx": 510.6,
+   "cy": 2443.9,
+   "tail": {
+    "kind": "dots",
+    "dots": [
+     [
+      584.5,
+      2649.0,
+      11
+     ],
+     [
+      588.1,
+      2658.9,
+      8
+     ],
+     [
+      591.7,
+      2668.8,
+      5
+     ]
+    ],
+    "tip": [
+     591.7,
+     2668.8
+    ],
+    "base": [
+     580.9,
+     2639.0
+    ],
+    "target": [
+     645.0,
+     2816.8
+    ]
+   }
+  }
+ ],
+ "lang": "en",
+ "placed_by": "scripts/letter.py place"
+}

@@ -1,0 +1,35 @@
+{
+ "viewer": "Claude (builder, v1.5.1 rebuild); stand-in blocking art",
+ "viewed_at": "2027-01-02T18:40:00+06:00",
+ "images_sha256": {
+  "phone": "3fece36674a6634d3f1a119c520a596671f3ee3fee294a5f24423e14df41b80b",
+  "tablet": "4bfe20d5d714371e2462cd28f2947e6a85d977ff43342113cc399ee28d572471",
+  "desktop": "bd237e5699d1bb41d5f240c518f79510cbdf65e106ab0f04c585db47c64726a9"
+ },
+ "checks": {
+  "outline_closed": {
+   "result": "PASS",
+   "note": "phone.png opened in five crops: every oval, the P09 thought cloud and both caption boxes have one closed outline; no joined balloons in this episode"
+  },
+  "tails_short": {
+   "result": "PASS",
+   "note": "P03, P05, P07, P08, P09 and P11 tails are short wedges that stop above the speaker's head; the P09 thought dots trail down to Mina"
+  },
+  "text_fits": {
+   "result": "PASS",
+   "note": "re-opened phone (segment 03 crop), tablet and desktop after the centre rule re-render: P07 now sits over Jonah as MEDICINE. / FOR THE FAR / BANK., a short last line but inside its oval with air; P09 cloud unchanged"
+  },
+  "sfx_clear": {
+   "result": "PASS",
+   "note": "CREAK sits beside the rope under the hand in P06 and DONG beside the bell in P11; neither touches a face or a body"
+  },
+  "reading_order": {
+   "result": "PASS",
+   "note": "in P05 Jonah's balloon is higher and left, Mina's lower and right; P11 reads caption, DONG, then Mina's balloon top to bottom"
+  },
+  "phone_first_read": {
+   "result": "PASS",
+   "note": "at 390px every line reads without zoom; P07's balloon now sits over Jonah, its speaker; weak spots: P04 strip is cramped and Mina's face touches the bottom border in P05 and P09"
+  }
+ }
+}

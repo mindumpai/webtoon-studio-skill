@@ -1,0 +1,707 @@
+{
+ "source": {
+  "title": "Down To Earth",
+  "creator": "Pookie Senpai (inferred, not checked on the list page)",
+  "platform": "WEBTOON (webtoons.com, English)",
+  "episode_url": "https://www.webtoons.com/en/romance/down-to-earth/episode-1/viewer?title_no=1817&episode_no=1",
+  "date_viewed": "2027-01-02",
+  "rating_shown": "Young Adult (16+)",
+  "access": "free, no sign-in, no age gate; title_no 1817 correct"
+ },
+ "source_kind": "episode-folder",
+ "rights_basis": "study-only",
+ "licence_or_source": "study-only: numbers and own notes; no images stored; art, characters and words belong to their creators",
+ "stored_images": [],
+ "measured": [
+  {
+   "kind": "manual",
+   "item": "dialogue cap height",
+   "value_px_at_800": "28-32 (images 25 and 51, 6 lines)",
+   "method": "dark-ink row runs inside white balloons"
+  },
+  {
+   "kind": "manual",
+   "item": "dialogue line pitch",
+   "value_px_at_800": "52-53 (image 25: 348,401,453; image 51: 886,939,992)",
+   "method": "difference of line tops"
+  },
+  {
+   "kind": "manual",
+   "item": "balloon widths",
+   "value_px_at_800": "image 10: 208 (26%, x 62-270); image 51: about 265 (33%); image 25: 419 (52%, x 202-621)",
+   "method": "outline scan on a mid row"
+  },
+  {
+   "kind": "manual",
+   "item": "balloon inner side padding",
+   "value_px_at_800": "image 10: 30 / 27; image 25: 38 / 32",
+   "method": "outline x minus text x"
+  },
+  {
+   "kind": "manual",
+   "item": "balloon outline weight",
+   "value_px_at_800": "2-3 (image 25 runs 202-204, 620-621)",
+   "method": "dark run length"
+  },
+  {
+   "kind": "manual",
+   "item": "thought balloon",
+   "value": "light-blue fill rgb(122,188,214) and rgb(154,224,250), no outline, trail of 2-3 small circles (images 20, 51, 55)",
+   "method": "pixel samples + seen"
+  },
+  {
+   "kind": "manual",
+   "item": "narration (bare)",
+   "value_px_at_800": "cap 31-32, pitch 58-59 (images 3, 43, 70)",
+   "method": "row runs"
+  },
+  {
+   "kind": "manual",
+   "item": "panel borders and margins",
+   "value_px_at_800": "black border 5 px (image 10 top y 77-81; image 15 x 53-57 and 640-644); full-bleed panels (image 10) and inset panels with 45-55 px margins (images 15, 43)",
+   "method": "border scans"
+  },
+  {
+   "kind": "manual",
+   "item": "SFX sizes",
+   "value_px_at_800": "CREAK! white brush letters spanning about 600 px wide, about 190 tall, crossing the panel's bottom edge (image 63); BZT about 180 x 170 each, rough black brush with white edge, one inside and one outside the panel (image 15, approximate); small FOLD/PET about 45 px tall beside the hands (images 10, 51)",
+   "method": "light/dark bounding runs; BZT read from screenshot coordinates"
+  },
+  {
+   "kind": "manual",
+   "item": "episode length",
+   "value": "70 viewer images; 17 sampled, 15 of them 1280 px tall (one 123, last 1174) => about 88,000 px at 800 (inferred)",
+   "method": "img count in page snapshot + sampled heights"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 3,
+   "width": 815,
+   "height": 1280,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#aad7ff",
+    "#ffffff",
+    "#f8fcff",
+    "#fdfeff",
+    "#f6fbff",
+    "#f2f9ff",
+    "#fcfdff",
+    "#f7fbff"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     1064
+    ],
+    [
+     1173,
+     1280
+    ]
+   ],
+   "panel_heights_px": [
+    1064,
+    107
+   ],
+   "gaps_px": [
+    109
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.56,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 6,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#341c24",
+   "palette_sampled_hex": [
+    "#311c25",
+    "#ffffff",
+    "#662f46",
+    "#672f47",
+    "#3a2e2e",
+    "#1d1d1d",
+    "#673047",
+    "#20151b"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     823
+    ],
+    [
+     1036,
+     1280
+    ]
+   ],
+   "panel_heights_px": [
+    823,
+    244
+   ],
+   "gaps_px": [
+    213
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.56,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 10,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#fefefe",
+    "#fffdff",
+    "#403c55",
+    "#632d45",
+    "#fefcff",
+    "#b0b1b0",
+    "#3a2e2e"
+   ],
+   "panel_bands_y": [
+    [
+     77,
+     582
+    ],
+    [
+     827,
+     1280
+    ]
+   ],
+   "panel_heights_px": [
+    505,
+    453
+   ],
+   "gaps_px": [
+    245
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.56,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 15,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#43405b",
+    "#3f2f32",
+    "#44415c",
+    "#f5ded0",
+    "#402f32",
+    "#43405d",
+    "#2e2426"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     71
+    ],
+    [
+     547,
+     1196
+    ]
+   ],
+   "panel_heights_px": [
+    71,
+    649
+   ],
+   "gaps_px": [
+    476
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.56,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 20,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#0e1036",
+    "#252b75",
+    "#2d2429",
+    "#484a57",
+    "#3f2f32",
+    "#45334b",
+    "#51525a"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     294
+    ],
+    [
+     413,
+     1280
+    ]
+   ],
+   "panel_heights_px": [
+    294,
+    867
+   ],
+   "gaps_px": [
+    119
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.56,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 25,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#2a131b",
+    "#9b617a",
+    "#29131a",
+    "#9e627c",
+    "#2f161e",
+    "#9d617b",
+    "#ff7abc"
+   ],
+   "panel_bands_y": [
+    [
+     50,
+     227
+    ],
+    [
+     253,
+     388
+    ],
+    [
+     450,
+     1280
+    ]
+   ],
+   "panel_heights_px": [
+    177,
+    135,
+    830
+   ],
+   "gaps_px": [
+    26,
+    62
+   ],
+   "gutter_text_bands_y": [
+    [
+     0,
+     33
+    ],
+    [
+     400,
+     441
+    ]
+   ],
+   "panels_per_1000px": 2.34,
+   "distinct_heights": 3,
+   "distinct_gaps": 2
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 31,
+   "width": 800,
+   "height": 123,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff"
+   ],
+   "panel_bands_y": [],
+   "panel_heights_px": [],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 0.0,
+   "distinct_heights": 0,
+   "distinct_gaps": 0
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 35,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff"
+   ],
+   "panel_bands_y": [],
+   "panel_heights_px": [],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 0.0,
+   "distinct_heights": 0,
+   "distinct_gaps": 0
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 39,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff"
+   ],
+   "panel_bands_y": [],
+   "panel_heights_px": [],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 0.0,
+   "distinct_heights": 0,
+   "distinct_gaps": 0
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 43,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#2d2429",
+    "#374933",
+    "#e0d9c7",
+    "#f5ded0",
+    "#2c2328",
+    "#2e242a",
+    "#585657"
+   ],
+   "panel_bands_y": [
+    [
+     103,
+     834
+    ]
+   ],
+   "panel_heights_px": [
+    731
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [
+    [
+     1159,
+     1192
+    ],
+    [
+     1218,
+     1251
+    ]
+   ],
+   "panels_per_1000px": 0.78,
+   "distinct_heights": 1,
+   "distinct_gaps": 0
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 47,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff"
+   ],
+   "panel_bands_y": [],
+   "panel_heights_px": [],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 0.0,
+   "distinct_heights": 0,
+   "distinct_gaps": 0
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 51,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#44141c",
+   "palette_sampled_hex": [
+    "#45131f",
+    "#000000",
+    "#3a4a49",
+    "#2d314c",
+    "#1a1927",
+    "#ffffff",
+    "#7abcd6",
+    "#46131f"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     330
+    ],
+    [
+     351,
+     1280
+    ]
+   ],
+   "panel_heights_px": [
+    330,
+    929
+   ],
+   "gaps_px": [
+    21
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.56,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 55,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#040404",
+   "palette_sampled_hex": [
+    "#000000",
+    "#334144",
+    "#19131d",
+    "#3c101d",
+    "#7abcd6",
+    "#18151c",
+    "#3d101d",
+    "#1a191e"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     485
+    ],
+    [
+     741,
+     1280
+    ]
+   ],
+   "panel_heights_px": [
+    485,
+    539
+   ],
+   "gaps_px": [
+    256
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.56,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 63,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#040404",
+   "palette_sampled_hex": [
+    "#000000",
+    "#020003",
+    "#1f161b",
+    "#060105",
+    "#271c22",
+    "#020001",
+    "#0b0207",
+    "#070105"
+   ],
+   "panel_bands_y": [
+    [
+     377,
+     1251
+    ]
+   ],
+   "panel_heights_px": [
+    874
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 0.78,
+   "distinct_heights": 1,
+   "distinct_gaps": 0
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 67,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#040404",
+   "palette_sampled_hex": [
+    "#000000",
+    "#359e5c",
+    "#9bf7c8",
+    "#372a33",
+    "#349d5b",
+    "#359f5d",
+    "#1c1619",
+    "#362b33"
+   ],
+   "panel_bands_y": [
+    [
+     15,
+     915
+    ]
+   ],
+   "panel_heights_px": [
+    900
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 0.78,
+   "distinct_heights": 1,
+   "distinct_gaps": 0
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 69,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#fefefe",
+    "#fffdff",
+    "#fefcff",
+    "#99eecd",
+    "#fffbff",
+    "#98edcc",
+    "#fff8ff"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     922
+    ]
+   ],
+   "panel_heights_px": [
+    922
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 0.78,
+   "distinct_heights": 1,
+   "distinct_gaps": 0
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 70,
+   "width": 800,
+   "height": 1174,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#fbfbfb",
+    "#fdfdfd",
+    "#fefefe",
+    "#f7f7f7",
+    "#fcfcfc",
+    "#f6f6f6",
+    "#909090"
+   ],
+   "panel_bands_y": [],
+   "panel_heights_px": [],
+   "gaps_px": [],
+   "gutter_text_bands_y": [
+    [
+     331,
+     364
+    ],
+    [
+     390,
+     423
+    ],
+    [
+     449,
+     482
+    ],
+    [
+     508,
+     540
+    ]
+   ],
+   "panels_per_1000px": 0.0,
+   "distinct_heights": 0,
+   "distinct_gaps": 0
+  }
+ ],
+ "measured_method": "Viewed in a 900x992 cloud-browser window on webtoons.com; each episode image element screenshotted at its native display size; pixels measured with Pillow (row/column ink scans) from temporary copies, deleted afterwards. 'segment-auto' entries are scripts/re_extract.py extract output per sampled viewer image (gaps/panels found inside one image only, never across image joins; bands under 60px are text strips). 'manual' entries are targeted scans. Cap height = tallest ink run of an all-caps line; pitch = baseline-to-baseline distance. Images 35, 39 and 47 came back blank white in the capture (likely empty spacer art or not yet loaded); their auto entries show no panels and no notes rely on them.",
+ "summary": {
+  "auto": {
+   "images": 17,
+   "panels": 21,
+   "median_panel_h": 539,
+   "median_gap": 119,
+   "distinct_heights": 17,
+   "distinct_gaps": 6
+  },
+  "gaps_panels": {
+   "gap_min": 21,
+   "gap_median": 119,
+   "gap_max": 476,
+   "gaps_n": 9,
+   "panel_h_min": 71,
+   "panel_h_median": 539,
+   "panel_h_max": 1064,
+   "panels_n": 21,
+   "sampled_px": 20497,
+   "panels_per_1000px_sampled": 1.02
+  },
+  "note": "17 of 70 images sampled; gaps inside-image only."
+ },
+ "manual": {
+  "design_theme": "seen: slice-of-life romance with a sci-fi turn: a bored retail clerk's day, his lonely night at home with his cat, then a glowing discovery in a forest. seen: the opening is a reflective narration over space and sky. inferred: the theme line up front tells the reader what the romance is about before any character appears.",
+  "rendering_palette_line": "seen: flat bright digital colour with bold black outlines on characters (about 3-5 px) and 5 px black panel borders; hot pink/magenta for the shop, navy for a comic cutaway, deep red and black at night, neon green/purple for the forest glow. seen: simple chibi-leaning faces with blush and sweat drops.",
+  "character_positions": "seen: clerk and manager split left/right across a counter with balloons above their own heads (image 25); clerk in the lower left foreground with a comic cutaway figure behind him (image 20); cat centred in a night close-up with the lead's hand entering frame (image 51).",
+  "camera_shots": "seen: medium shots for shop talk; insert close-up of the pocket when the phone buzzes (image 15); face close-ups for sulky reactions (images 43, 67); wide forest shot with the lead small at left and the glow at right (image 63); slow tilt-up reveal of a glowing figure over several images (image 69).",
+  "transitions": "seen: white gaps between shop beats (measured 109-256 px inside images); black gutters once night falls (images 51-69); an empty white image and a large white space before a reveal (image 31 is a 123 px white strip; image 70 is text alone on white).",
+  "reactions": "seen: sweat drops, blush, a vein-pop anger mark next to a shout balloon (image 20); a cutaway gag panel in a flat navy with a faceless figure labelled as not him (image 20) to show a remembered jab; sulky half-lidded close-ups.",
+  "situation_means": "seen: the job situation through the manager's dialogue; loneliness through blue thought balloons and petting the cat; the phone buzz as SFX in an insert; the mystery through light, colour and SFX (CREAK) with no words; the episode's idea through narration at start and end.",
+  "narration_system": "seen: bare narration, no boxes: black letters with a white outline on art at the opening (space, sky: images 1, 3); italic bare lines under a panel on white (image 43); a final page of plain centred black text on white (image 70). all ALL CAPS, cap 31-32 px, pitch 58-59 px (1.85x).",
+  "bubble_grammar": "seen: white round/oval balloons with 2-3 px black outline; tails are thin curved wedges, about 40-90 px, and one long swooping tail of about 250 px that runs off the panel edge toward an off-screen speaker (image 20, approximate). seen: balloons sit above the speaker's head and cross panel top and bottom borders (image 25: balloon y 255-565 across a border at y about 460). seen: thought = light-blue filled balloon, no outline, italic letters, trail of 2-3 circles. seen: words per balloon 2-10, lines 1-5, 1-3 words per line (narrow stacked balloons).",
+  "font_roles_sizes": "seen: one casual hand-lettered-style comic face, ALL CAPS; speech upright, thought and quoted memory in italic; cap 28-32 px at 800, pitch 52-53 (1.8x cap), the roomiest of the three titles. inferred: font size about 40-45 px at 800. seen: SFX hand-brushed, rough-edged, black with white edge or white on black (BZT, CREAK!), small neat hand letters for soft actions (FOLD, PET).",
+  "story_beats_cause_links": "seen in order: narration on wanting things and new technology over space and sky (images 1-3) -> bored clerk at a store counter (image 6) -> a rude customer (image 10) -> phone buzzes (image 15) -> remembered jab from someone else (image 20) -> manager warns him to be friendly or be fired (image 25) -> night at home, he thinks about why he can't stay in relationships and pets his cat (image 51) -> something glows outside (image 55) -> forest, creaking, a glowing shape (image 63) -> slow reveal of a glowing figure (image 69) -> closing narration calls the find otherworldly (image 70). cause link inferred: loneliness sets up the encounter.",
+  "hook_and_cliffhanger": "seen: hook = a thematic narration line on the very first screen over a starfield; cliffhanger = a glowing figure revealed by a slow tilt, then a white page with one narration line.",
+  "typography_numbers": {
+   "dialogue": "cap 28-32 px, pitch 52-53 px, ALL CAPS, outline 2-3 px (seen); font size about 40-45 px (inferred)",
+   "thought": "same face, italic, in light-blue filled balloon, no outline (seen)",
+   "narration": "cap 31-32 px, pitch 58-59 px, bare (seen)",
+   "balloon_width": "26-52% of canvas (seen, 3 balloons)",
+   "padding": "27-38 px sides (seen)",
+   "tails": "40-90 px typical, one about 250 px to an off-panel speaker (seen, approximate)",
+   "words_per_balloon": "2-10; lines 1-5; 1-3 words per line (seen)",
+   "gutters_inside_image": "min 21 / median 119 / max 476 px over 9 gaps (measured)",
+   "panels_per_1000px": "1.02 (measured, sample; big panels)",
+   "first_dialogue": "narration on screen 1 (seen); first speech balloon seen on image 10 (about 11,500 px in); images 4-9 only image 6 sampled, so an earlier balloon is possible"
+  },
+  "phone_px_notes": "Canvas 800 px (seen); x 0.4875 for a 390 px phone: dialogue cap 30 -> 14.6 phone px, pitch 53 -> 25.8; narration cap 31 -> 15.1, pitch 59 -> 28.8; balloon outline 3 -> 1.5; panel border 5 -> 2.4. Episode about 88,000 px -> about 43,000 phone px, roughly 60 phone screens of about 700 px (inferred)."
+ },
+ "quotes": [],
+ "adapt": [
+  "Open on a one-line theme statement in bare narration over a wide sky/space image on screen 1; first speech balloon only after the setting (by about image 10, 11,500 px).",
+  "Romance/slice-of-life readability: ALL-CAPS comic face, cap about 30 px at 800 (14.6 phone px), pitch 1.8x cap (52-53 px), balloons 26-52% of width, 1-3 words per line, padding 27-38 px.",
+  "Give thought its own colour: light-blue filled balloon, no outline, italic letters, 2-3 circle trail; speech stays white with a 2-3 px black outline.",
+  "Narration without boxes: bare ALL CAPS, cap about 31 px, pitch about 59 px; white outline when over art, plain black when on an empty white page.",
+  "Switch gutters to black when the day ends; keep the mystery scene wordless except SFX and light.",
+  "Slow reveal: tilt up a glowing figure across 2-3 tall images, then end on a white page holding one short narration line.",
+  "Use one flat-colour cutaway gag panel (single colour field, faceless stand-in) to show a remembered remark without a flashback scene.",
+  "Soft actions get small neat SFX (about 45 px tall) beside the hands; big sounds get rough brush letters 170-190 px tall that may cross the panel edge."
+ ],
+ "do_not_copy": [
+  "Characters (the clerk, his cat, the glowing figure), names and the alien-romance premise",
+  "Any dialogue, narration or SFX words",
+  "The art style, shirt/prop designs and the exact layouts of images 10, 20, 25, 51, 63, 69",
+  "Creator name marks and any logos"
+ ],
+ "_note": "Study-only extraction. Made with scripts/re_extract.py extract on temporary screenshots (deleted) plus manual Pillow measurements; checked by re_extract.py check."
+}

@@ -1,11 +1,15 @@
 # Lettering / narration failure catalogue (hard FAIL list)
 
-From owner screenshots 2026-12-31 (plate 22) + anticipated modes.
-Every item FAILS sample/episode audit by name; validator and
-lettering_render enforce the plan-measurable ones.
+From owner screenshots 2026-12-31 (plate 22), the v1.5.0 review of
+the owner's remnant repair sheets, and anticipated modes. Every item
+FAILS by name. v1.5.0: `scripts/letter.py check` measures items 1-5,
+8, 10-12, 15-16 and 18 from geometry; `scripts/art_check.py` catches
+baked or erased balloons, dirty gutters and repaint repairs; the full
+map of failure -> code is references/failure-gate-map.md.
 
 1. GUTTER BUBBLE: bubble stranded in white gutter between panels.
-2. STRADDLE/CLIPPED: bubble clipped by panel edge, in_panel_pct<100.
+2. STRADDLE/CLIPPED: any part of a balloon on or past the panel edge
+   (BUBBLE-OUTSIDE-PANEL, measured, never typed).
 3. GIANT TRIANGLE / ANTENNA / SPEAR TAIL: tail >60px, or tip gap
    outside 12-45, or speaker_distance_px >160.
 4. DETACHED TAIL: tail floating, not connected bubble-to-mouth.
@@ -50,5 +54,6 @@ lettering_render enforce the plan-measurable ones.
 
 PASS shape: bubble fully inside panel art over reserved empty
 background, adjacent to speaker, stubby connected tail stopping
-short of mouth, one locked font system, narration bare caption
-in gutter matched to its panel beat, SFX on art at source.
+short of mouth, one locked font system, narration in a box inside
+its own panel matched to its panel beat (bare text hugging the panel
+only when the series locks it), SFX on art beside its named source.

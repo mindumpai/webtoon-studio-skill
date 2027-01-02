@@ -1,0 +1,28 @@
+{
+  "genre": "comedy",
+  "audience": "young-adult",
+  "style": "flat",
+  "form": "a-h-scroll",
+  "lettering": "nano-default",
+  "length": "short",
+  "language": "en",
+  "rating": "teen",
+  "content": "no gore, no sexual content",
+  "tone": "absurd",
+  "rendering": "flat",
+  "pacing": "fast",
+  "density": "medium",
+  "dialogue": "natural",
+  "narration": "sparse",
+  "ending": "twist",
+  "camera": "balanced",
+  "background": "simplified",
+  "character_design": "chibi",
+  "palette": "bright, flat fills",
+  "type_kit": "comic-caps",
+  "preset": "comedy",
+  "overrides": {
+    "length": "owner asked for one small episode of 8-12 panels",
+    "ending": "owner asked for an ending that makes them want episode 2; twist chosen by the agent (owner unavailable), not by the owner"
+  }
+}

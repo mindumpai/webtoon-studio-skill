@@ -190,8 +190,13 @@ Story lock requires recorded evidence, checked by
   inference depth rises. A 10-year-old retell needs one clear
   want and signposted scene jumps; a 20-year-old may add irony
   and contradiction, but if they need a wiki to follow the plot,
-  clarity failed at every age. Simulated auditors are labelled
-  simulated; scores are recorded per age.
+  clarity failed at every age. Simulated auditors (the author
+  imagining readers) never pass a gate: `story_check.py` and
+  `validate.py` print each one as PENDING, and `validate.py` fails
+  SIMULATED-AUDIT once the episode reaches audited. A draft plan may
+  hold them as placeholders (the example plans do). An auditor is a
+  person or a separate agent session given only the proof, named as
+  such; scores are recorded per age.
 - **Confusion list.** Every confusion an auditor reports is
   listed with its fix. Any unresolved confusion is a FAIL, not a
   note. Fix the signpost, not the reader.

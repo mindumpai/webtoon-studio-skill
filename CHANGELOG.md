@@ -5,6 +5,164 @@ Semantic Versioning. A version is published only after review, fixes,
 re-test/compare, and merge; the GitHub tag/release is created from the
 merged commit, never from an unreviewed branch.
 
+## [1.5.1] - 2027-01-02 (pull request #13, merged on the owner's request after review; no release tag yet)
+
+Lettering and typography rebuilt to the owner's reference screenshots
+and GitHub issue #14 (feedback on the check episode "The Last Bus
+Home"), the review of pull request #13, and the last v1.5.0 gaps.
+
+### Added
+- Start-here map at the top of SKILL.md: where every reference,
+  example, plate, template, font, check and gap list lives, so a fresh
+  agent with no other context knows where to look at each step.
+- Real published webtoons as references, by genre:
+  `scripts/refs.py pick --genre <genre>` names 2-3 of the nine studied
+  WEBTOON Originals with the link to read each one, what to watch for,
+  the measured numbers and the rules to adapt; `show` prints one study
+  in full; `check` fails on an index/folder mismatch, an unknown genre,
+  a non-viewer link, a study that fails `re_extract.py check`, or a
+  genre with no study. Index: references/real-webtoon-studies/index.json.
+  Fast-path step 6 now starts by reading those episodes. Studies stay
+  study-only (numbers and our notes, no images or dialogue), because
+  the art belongs to its creators and WEBTOON's Terms of Use 6(b)(iii)
+  bar automated downloading.
+- `re_extract.py` now measures speech balloons too: position, size,
+  aspect, fill, line count and glyph height at the 800 master, with a
+  per-image median. Found 14 of 14 balloons with the right line counts
+  on the demo episode and 7 of 8 on the reference episode (it misses
+  tinted balloons); untested on published pages (tests/test_v151_refs.py).
+  A folder's cover* and thumb* files are skipped as not episode pages.
+- A fresh-agent orientation test (a new agent given only the skill
+  folder) answered where the references, example episodes, plates,
+  fonts and gaps are from the start-here map alone; its six findings
+  were fixed: nearest-genre fill-up in `refs.py pick`, a no-browser
+  fallback (`refs.py show`), study output kept in the series folder,
+  a default-lettering row, cover pages skipped, and a step-to-plate
+  list.
+- Font library: 32 bundled faces by role (dialogue, shout, whisper,
+  thought, caption, system, SFX, title, and Bangla roles), each with
+  its licence file (SIL OFL 1.1; Luckiest Guy Apache 2.0), listed in
+  references/font-library.md and shown on plate 27. Kits
+  `comic-caps` (default), `bold-caps`, `comic-mixed`, `hand`,
+  `classic`, `bn-comic`; a series may swap a role (`fonts`), a line
+  may set `font`. New fails: FONT-UNKNOWN, FONT-ROLE-UNKNOWN,
+  FONT-LICENCE-MISSING, FONT-FILE-MISSING, FONT-SCRIPT-MISMATCH.
+- Joined balloons (`join_prev`): lobes, neck and one tail drawn as one
+  filled union with one closed outline; JOIN-TAILS, JOIN-TOO-FAR,
+  JOIN-BROKEN, JOIN-NO-ROOM, JOIN-OUTLINE-OPEN.
+- Gutter balloons as a series lock (`gutter_balloons: true`,
+  `place: "gutter-above"`): wholly in the gap above the panel, tail at
+  most 110px crossing into the panel; GUTTER-NOT-LOCKED,
+  GUTTER-NO-ROOM, GUTTER-BALLOON-OUT, GUTTER-TAIL-SHORT,
+  GUTTER-TAIL-LONG, GUTTER-FAR-FROM-SPEAKER, GUTTER-JOIN,
+  PLACE-UNKNOWN. Plate 28.
+- SFX drawn big (72px default), white with a thick dark outline,
+  leaning (-10 degrees default, cap 35), placed beside or on its
+  source and never on a character: SFX-COVERS-BODY, SFX-ANGLE.
+- Verify before deliver: `letter.py proofs` writes image hashes and a
+  review template; `letter.py verify` PASSes only when every proof was
+  opened after the last render and each check has a PASS and a real
+  note; the validator applies it to `render_proof`
+  (PROOF-NOT-VIEWED, PROOF-REVIEW-STALE, PROOF-REVIEW-FAIL).
+- Nine study-only real-webtoon episode measurements
+  (references/real-webtoon-studies/, references/real-webtoon-typography.md):
+  numbers and notes with source links, no images or copied text.
+- Story logic: `story_check.py --pull` fact ledger (RESTS-ON-MISSING,
+  KEY-FACT-ONLY-SPOKEN, SETUP-MISSING); validator STALE-PANEL-SPEC,
+  STORY-LEAD-NOT-IN-CAST, SPEAKER-NOT-IN-CAST, POWER-USER-NOT-IN-CAST,
+  DUPLICATE-PANEL-BEAT, DUPLICATE-PANEL-LINE (`repeat_of` marks a
+  deliberate callback).
+- Prompt builder per-panel reference views (`views` / `refs`,
+  VIEW-UNKNOWN); tilted type E panels drawn leaning, with letters kept
+  inside the lean (`tilt_deg`, PANEL-TILT); references/field-values.md
+  generated from the code (`scripts/field_values.py --check`).
+- Plates 26 (professional lettering), 27 (font library), 28 (gutter
+  balloons and SFX).
+
+### Changed
+- Default lettering: Kalam Bold in capitals at 44px at 800 (cap 33px,
+  16px on a phone), the owner's A/B/C pick; captions in Noto Sans;
+  system windows dark with a light rim in Chakra Petch; 3px outlines;
+  line pitch 1.62x the cap; ovals fitted 1.3-2.1 wide per unit tall
+  with about one cap height of air.
+- Line breaks scored for every candidate: breaks at phrase ends, never
+  after a lead-in word, no widow; a balloon widens up to 20 % rather
+  than strand a word, and narrows into more lines before NO-ROOM.
+- The reference episode is re-staged and re-lettered in the new look;
+  its proofs were opened and reviewed (proofs/proof-review.json).
+- The genre dry-test plans no longer carry another story's blocks,
+  wrong speakers or a repeated panel.
+- image-prompting.md: real image generation for check episodes, native
+  vertical panels, letter space reserved in the art, clean flat manhwa
+  rendering, sheet attached every generation.
+
+### Fixed
+- Thirteen review findings on pull request #13
+  (tests/test_v151_review_fixes.py), each with a test that failed on
+  v1.5.0.
+
+## [1.5.0] - Unreleased (branch fix/v1.5.0-readability-story-proof, not merged)
+
+Readability first, then reading satisfaction, story pull and skill
+quality. Full record: audit/v1.5.0/ (summary, failure catalogue, bug
+list, research, strategy, test results, gaps).
+
+### Added
+- Geometry lettering engine: `scripts/lettering_core.py` and the
+  `scripts/letter.py` CLI (place, check, render, blocking, proofs,
+  first-read). Every balloon is placed and measured inside its own
+  panel next to its speaker, with a short tail; a line that cannot
+  fit fails NO-ROOM instead of shrinking.
+- Staging gates from seven neutral first-read audits: small speaking
+  faces, missing expressions, tiny subjects in big panels, empty
+  scroll with no reason, off-panel voices nobody is shown, SFX with
+  no source or far from it, text on text, balloons under faces,
+  first speaker on the right, a later balloon higher than an earlier
+  one; in the validator: characters swapping sides, speakers never
+  named on the page, the plan's expression differing from the art's.
+- `scripts/art_check.py` (gutter, baked text or balloons, diff with
+  the text-free master), `scripts/story_options.py` (five options from
+  five methods, separate scorer, ranking), `scripts/controls.py`
+  (12 genre presets, plain conflict fails), `scripts/prompt_builder.py`
+  (identity and style repeated verbatim, empty balloon zones, one
+  action, no text, minimal references, sample-first file),
+  `scripts/story_check.py --pull` (hook, payoff, release, earned
+  cliffhanger), `scripts/re_extract.py` rewritten with a rights gate.
+- References: lettering-law, story-methods, story-pull,
+  image-prompting, audit-first-read, failure-gate-map and
+  research-sources-2027 (108 sourced items). Plates 23-25.
+- Bangla lettering on bundled OFL fonts with raqm shaping and wider
+  balloon padding.
+- Blocking (stand-in) art that tells characters apart, draws props by
+  name (bell, bottle, radio...) and draws devices as objects.
+- Validator `PENDING` lines: simulated or missing neutral judgements
+  are listed and never counted as passes.
+
+### Changed
+- Default caption is a box in a corner of its own panel; bare gutter
+  captions only when the series locks them (4 of 5 neutral readers
+  took gutter captions as floating).
+- Tails 28-60px (off-panel 48-60px), 12px short of the face; text
+  floor 34px at 800 (Bangla 36px); shout 46-60px; thought text
+  upright; SFX within 80px of its source.
+- Plates 05, 06, 07, 08, 14, 21, 22, 25 redrawn by the engine so each
+  DO example passes its own gates; plate 05 and 06 no longer teach
+  gutter or edge-straddling balloons.
+- SKILL.md rewritten (383 lines): one fast path with gates, a path
+  for a single agent with no neutral judge, engine-measured plans.
+
+### Fixed
+- Bugs B01-B15 (tests/test_v150_bypasses.py), the fresh-agent
+  findings (tests/test_v150_engine_tools.py) and the audit findings
+  (tests/test_v150_staging_gates.py); each has a test that fails
+  without the fix.
+- The reference episode claimed an audit and owner approval by
+  invented people (v1.3.0). It is rebuilt on the engine, its status is
+  now story-locked and unaudited, and the publish-gate tests use a
+  labelled fixture copy instead.
+- The reference plan held text from another story (umbrella spirit)
+  and contradicting expressions; both corrected.
+
 ## [1.4.1] - Unreleased
 
 ### Fixed

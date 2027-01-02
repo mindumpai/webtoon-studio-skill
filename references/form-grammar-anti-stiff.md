@@ -36,7 +36,7 @@ reserved inside each panel.
 | E | tilted | 560-800 | 500-850 | thin black, tilt 2-6 deg | anger/shock/rush close face |
 | F | tall peak | 800 | 1150-1500 | borderless, emotion colour field | reveal in lower 40% only |
 | G | fade/memory | 560-800 | 500-950 | black fade band or fade-to-white | memory/scene/time change |
-| H | narration-alone | none | caption only | no panel box | one bare gutter caption (no box), read before the next panel |
+| H | narration-alone | none | caption only | no panel box | one caption (a box in the white beat, or bare text if the series locks bare-gutter), read before the next panel |
 
 Form law is this declared mix: bordered A-E, borderless F/G,
 narration-alone H. A different series may lock a different preset
@@ -85,7 +85,8 @@ never shrink gaps below their band or shrink type to fit.
   structured group-wide waiver is recorded. Background crowd is
   silhouettes with no dialogue attribution from tiny faces.
 - Face floor (inferred house gate, labelled inferred in research):
-  speaking face at least 120px at 800 in dialogue panels, at least
+  speaking face: aim for 120px+ at 800 in dialogue panels (the
+  engine fails under 90px, SPEAKER-FACE-TOO-SMALL), at least
   200px for an emotional turn/reaction (`face_px_at_800`,
   `emotional_turn`). Establishing wide may go smaller only with no
   dialogue and a closer panel following. Crop closer; never add a

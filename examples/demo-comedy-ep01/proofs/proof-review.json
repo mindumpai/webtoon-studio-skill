@@ -1,0 +1,35 @@
+{
+ "viewer": "Claude (lead session; re-staged the demo after the second neutral read)",
+ "viewed_at": "2027-01-02T18:50:00+06:00",
+ "images_sha256": {
+  "phone": "b1f0ce39e3cf9792bf6a1654a3ce411dbb5e58a2936e94585db3df5e32971f88",
+  "tablet": "b8a22a25242fe6902e4ea37252863ac10c5e8aa605d7c914b23dedd210d90b99",
+  "desktop": "d28d2b359488da242b82e9ef73b6b1f738c6176808e42d3d72c0132275801eaf"
+ },
+ "checks": {
+  "outline_closed": {
+   "result": "PASS",
+   "note": "opened phone.png in five crops plus tablet and desktop after the last render: ovals, the P08 burst, the dashed P10 whisper and the device boxes are all closed"
+  },
+  "tails_short": {
+   "result": "PASS",
+   "note": "every tail is a short wedge; the P08 shout now sits over Dilnoza and its tail drops to her, Bartek's reply tail drops to him at the right"
+  },
+  "text_fits": {
+   "result": "PASS",
+   "note": "opened phone top and bottom crops, tablet and desktop: P03 now reads MEET YESSA. / IT'S UPDATING. as Dilnoza's human line; every line sits inside its shape with air"
+  },
+  "sfx_clear": {
+   "result": "PASS",
+   "note": "THUNK in P02 keeps the full margin off the right border now; BLIP in P10 sits above the speaker on the side away from Dilnoza, on no face or body"
+  },
+  "reading_order": {
+   "result": "PASS",
+   "note": "P01, P04 and P08 read left balloon first, then the lower reply at the right; P10 whisper then BLIP"
+  },
+  "phone_first_read": {
+   "result": "PASS",
+   "note": "P10 now shows Dilnoza herself whispering, so the last line lands on her; the white gaps between segments are now short beats, not holes"
+  }
+ }
+}

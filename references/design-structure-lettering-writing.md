@@ -37,7 +37,7 @@ sample segment before batching:
    must never swallow a cast colour. Similar hues separate by value
    and place, stated per location.
 4. **Character visibility base.** Face and character floors are
-   owned by form-grammar (speaking face 120px, emotional 200px at
+   owned by form-grammar (speaking face: aim 120px, engine floor 90px; emotional 200px at
    800, inferred gate; at most 3 named in close/medium; group wide
    establishing only). Stage closer instead of shrinking: fewer
    full bodies, overlapping arcs, foreground shoulders, faces on
@@ -283,8 +283,10 @@ dark outline on dark art, optional action tint from the LOCK
 palette. **One SFX per sound source, max 2 per panel**, each
 with its own visible source named in the plan (`source`,
 `size_band`, `size_px`, `placement: in-panel-at-source` or
-`gutter-before` with `source_next_panel: true` for sound-first
-SFX alone in the gutter, source in the next panel). No SFX
+`gutter-before` with `source_next_panel: true` for a sound-first
+SFX: it goes in its own declared narration-only strip (a panel
+with `narration_only: true` in the lettering layout), and the very
+next panel shows the source). No SFX
 without a source; silence is a deliberate beat, not a missing
 SFX. SFX text is at most 4 words (`sfx.text` cap,
 validator-enforced): SFX is a sound, not narration in

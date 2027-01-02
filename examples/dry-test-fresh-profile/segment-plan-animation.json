@@ -107,7 +107,12 @@
       "spatial_framing": "wide shot, panel 480x140 at 800 width",
       "camera": "establish place and mood"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "hook": true,
+     "shows": [
+      "boat-climbs-waterfall"
+     ]
     },
     {
      "id": "P02",
@@ -199,7 +204,11 @@
       "spatial_framing": "detail shot, panel 460x420 at 800 width",
       "camera": "make the cost/object readable"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "shows": [
+      "paper-boat"
+     ]
     },
     {
      "id": "P03",
@@ -320,7 +329,11 @@
       "spatial_framing": "close shot, panel 800x800 at 800 width",
       "camera": "show emotion at readable face size"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "hold",
+     "tells": [
+      "paper-cannot-climb"
+     ]
     }
    ]
   },
@@ -392,12 +405,11 @@
      "camera_purpose": "delay the speaker reveal",
      "face_px_at_800": 0,
      "caption": {
-      "text": "\"Hold the sail.\"",
-      "kind": "off-camera",
+      "text": "Someone shouted for the sail.",
+      "kind": "narration",
       "shape": "bare",
       "placement": "gutter-above",
-      "speaker": "Nia",
-      "words": 3,
+      "words": 5,
       "w": 460,
       "reading_order": 1,
       "mode": "bare-gutter",
@@ -427,7 +439,11 @@
       "spatial_framing": "none shot, panel 0x0 at 800 width",
       "camera": "delay the speaker reveal"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "tells": [
+      "someone-shouted-for-sail"
+     ]
     },
     {
      "id": "P05",
@@ -550,7 +566,11 @@
       "spatial_framing": "close shot, panel 640x650 at 800 width",
       "camera": "shock and choice in one face"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "hold",
+     "tells": [
+      "paper-cannot-climb"
+     ]
     },
     {
      "id": "P06",
@@ -649,7 +669,16 @@
       "spatial_framing": "detail shot, panel 420x380 at 800 width",
       "camera": "detail and sound carry the turn"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "release",
+     "payoff": "reveal: the one who shouted for the sail is Nia",
+     "shows": [
+      "nia"
+     ],
+     "rests_on": [
+      "boat-climbs-waterfall",
+      "paper-boat"
+     ]
     }
    ]
   },
@@ -800,7 +829,11 @@
       "spatial_framing": "medium shot, panel 620x520 at 800 width",
       "camera": "stage both speakers readable"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "tells": [
+      "wind-turning"
+     ]
     },
     {
      "id": "P08",
@@ -850,7 +883,7 @@
       {
        "speaker": "Pip",
        "type": "dashed",
-       "text": "Let go, Pip.",
+       "text": "Not without you.",
        "words": 3,
        "lines": 1,
        "w": 239,
@@ -956,7 +989,12 @@
       "spatial_framing": "medium shot, panel 800x900 at 800 width",
       "camera": "exchange with clear reading order"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "tells": [
+      "rain-coming",
+      "let-go"
+     ]
     },
     {
      "id": "P09",
@@ -1082,7 +1120,11 @@
       "spatial_framing": "close shot, panel 700x700 at 800 width",
       "camera": "inner turn at emotional face size"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "release",
+     "tells": [
+      "made-the-dock"
+     ]
     }
    ]
   },
@@ -1117,10 +1159,10 @@
      "border": "none",
      "reveal_lower_pct": 40,
      "power": {
-      "user": "Spirit",
-      "form": "rain canopy",
-      "cost": "one memory",
-      "state_change": "rain stops over market"
+      "user": "Nia",
+      "form": "becomes the wind that fills the sail",
+      "cost": "each gust costs a memory",
+      "state_change": "the paper boat rides Nia's wind toward the cloud dock"
      },
      "situation": "Paper Boat Storm beat 4: Nia becomes the wind by letting go (wide shot)",
      "background_elements": [
@@ -1211,7 +1253,16 @@
       "spatial_framing": "wide shot, panel 800x1400 at 800 width",
       "camera": "scale and threat in one image"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "payoff": "reveal: Nia lets go and becomes the wind",
+     "shows": [
+      "nia-becomes-wind"
+     ],
+     "rests_on": [
+      "nia",
+      "boat-climbs-waterfall"
+     ]
     },
     {
      "id": "P11",
@@ -1236,7 +1287,7 @@
       {
        "speaker": "Nia",
        "type": "jagged",
-       "text": "Paper cannot climb water.",
+       "text": "Sail without me, Pip.",
        "words": 4,
        "lines": 2,
        "w": 336,
@@ -1345,7 +1396,14 @@
       "spatial_framing": "ecu shot, panel 800x700 at 800 width",
       "camera": "end on face and question"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "cliffhanger": true,
+     "cliff_fact": "P01 showed the paper boat climbing the waterfall and P10 showed Nia let go to become the wind, so whether the paper boat still holds once she is gone follows from what the reader saw",
+     "rests_on": [
+      "boat-climbs-waterfall",
+      "nia-becomes-wind"
+     ]
     }
    ]
   }
@@ -1359,10 +1417,10 @@
   "recap_panels": 0,
   "ending": "the episode ends on the declared emotional beat, paid honestly in the final panels",
   "causality": [
-   "Mina works alone in the rain because nobody else will mend what the street breaks",
-   "The spirit offers a mend but names a memory as the price",
-   "Mina tries to bargain therefore the spirit shows what hiding costs",
-   "Mina pays openly because the street matters more than pride"
+   "Pip sails a paper boat up a waterfall that paper should not climb",
+   "But the wind is turning and Nia warns that the rain is coming",
+   "Pip will not go without Nia, therefore Nia lets go and becomes the wind",
+   "The boat sails on alone because Nia chose to become its wind"
   ]
  },
  "setting_profile": "mythic",
@@ -1908,45 +1966,45 @@
   "reaudit_after_inserts": false
  },
  "story": {
-  "premise": "A young keeper wants the broken thing mended before night, but pride hides the real cost, so she must ask for help or lose the place she protects (animation dry plan: Paper Boat Storm (animation plan)).",
-  "theme": "Asking for help is not losing; hiding the price is.",
-  "feeling": "Quiet relief after a hard, honest choice.",
+  "premise": "Pip sails a paper boat up a waterfall toward the cloud dock, but rain dissolves paper and the wind is failing, so Nia must let go and become the wind for the boat to go on (animation dry plan: Paper Boat Storm (animation plan)).",
+  "theme": "Letting go can be the strongest way to hold on.",
+  "feeling": "Bright wonder that turns bittersweet in the final gust.",
   "lead": {
-   "name": "Mina",
-   "want": "get the torn umbrella mended before the rain returns",
-   "need": "admit she cannot carry every repair alone",
-   "flaw": "pride from being left to cope alone; she hides need until it breaks",
-   "price": "a memory she wanted to keep, or the trust of the one who offered help"
+   "name": "Pip",
+   "want": "reach the cloud dock before the rain comes",
+   "need": "accept help that costs a friend something real",
+   "flaw": "clings to Nia and the boat so hard that neither can move",
+   "price": "each gust of remembered wind costs a memory"
   },
   "episode_sentence": {
-   "who": "Mina",
-   "wants": "the umbrella mended before night",
-   "blocked_by": "the spirit's price and her own pride",
-   "changes": "she chooses to pay openly instead of hiding the cost",
-   "open_question": "which memory did she actually give up?"
+   "who": "Pip",
+   "wants": "to reach the cloud dock before the rain",
+   "blocked_by": "a failing wind and rain that dissolves paper",
+   "changes": "Nia lets go and becomes the wind that carries the boat",
+   "open_question": "can the paper boat hold once Nia is gone?"
   },
   "beats": [
    {
     "id": "B1",
-    "text": "Mina works alone in the rain because nobody else will mend what the street breaks",
+    "text": "Pip sails a paper boat up a waterfall that paper should not climb",
     "cause_link": "opening",
     "cause_from": ""
    },
    {
     "id": "B2",
-    "text": "The spirit offers a mend but names a memory as the price",
+    "text": "But the wind is turning and Nia warns that the rain is coming",
     "cause_link": "but",
     "cause_from": "B1"
    },
    {
     "id": "B3",
-    "text": "Mina tries to bargain therefore the spirit shows what hiding costs",
+    "text": "Pip will not go without Nia, therefore Nia lets go and becomes the wind",
     "cause_link": "therefore",
     "cause_from": "B2"
    },
    {
     "id": "B4",
-    "text": "Mina pays openly because the street matters more than pride",
+    "text": "The boat sails on alone because Nia chose to become its wind",
     "cause_link": "because",
     "cause_from": "B3"
    }

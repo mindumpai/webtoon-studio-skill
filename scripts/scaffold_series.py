@@ -338,7 +338,7 @@ def render_library_page(library):
         items = []
         for episode in webtoon.get("episodes") or []:
             path = episode["path"]
-            cover = episode.get("cover") or "webtoon/cover.webp"
+            cover = episode.get("cover") or "webtoon/cover.png"
             label = "Episode %s" % episode["episode_number"]
             if episode.get("title"):
                 label += ": " + episode["title"]
@@ -424,7 +424,7 @@ def add_episode(library_dir, webtoon_title, episode_number,
             "%s already has files; refusing to overwrite" % target)
     title = episode_title or webtoon_title
     entry = {"episode_number": episode_number, "title": title,
-             "path": rel_path, "cover": "webtoon/cover.webp"}
+             "path": rel_path, "cover": "webtoon/cover.png"}
     webtoon["episodes"].append(entry)
     webtoon["episodes"].sort(key=lambda e: e["episode_number"])
 

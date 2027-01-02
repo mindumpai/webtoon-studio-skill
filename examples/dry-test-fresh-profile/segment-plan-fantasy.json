@@ -107,7 +107,12 @@
       "spatial_framing": "wide shot, panel 480x140 at 800 width",
       "camera": "establish place and mood"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "hook": true,
+     "shows": [
+      "solid-rock"
+     ]
     },
     {
      "id": "P02",
@@ -199,7 +204,11 @@
       "spatial_framing": "detail shot, panel 460x420 at 800 width",
       "camera": "make the cost/object readable"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "shows": [
+      "sera-at-rock"
+     ]
     },
     {
      "id": "P03",
@@ -320,7 +329,11 @@
       "spatial_framing": "close shot, panel 800x800 at 800 width",
       "camera": "show emotion at readable face size"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "hold",
+     "tells": [
+      "stone-rings"
+     ]
     }
    ]
   },
@@ -392,11 +405,10 @@
      "camera_purpose": "delay the speaker reveal",
      "face_px_at_800": 0,
      "caption": {
-      "text": "\"Then something knocks back.\"",
-      "kind": "off-camera",
+      "text": "Then something knocked back.",
+      "kind": "narration",
       "shape": "bare",
       "placement": "gutter-above",
-      "speaker": "Bram",
       "words": 4,
       "w": 460,
       "reading_order": 1,
@@ -427,7 +439,15 @@
       "spatial_framing": "none shot, panel 0x0 at 800 width",
       "camera": "delay the speaker reveal"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "payoff": "reveal: something inside the rock knocks back",
+     "tells": [
+      "something-knocked-back"
+     ],
+     "rests_on": [
+      "solid-rock"
+     ]
     },
     {
      "id": "P05",
@@ -550,7 +570,11 @@
       "spatial_framing": "close shot, panel 640x650 at 800 width",
       "camera": "shock and choice in one face"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "hold",
+     "tells": [
+      "something-knocked-back"
+     ]
     },
     {
      "id": "P06",
@@ -649,7 +673,11 @@
       "spatial_framing": "detail shot, panel 420x380 at 800 width",
       "camera": "detail and sound carry the turn"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "release",
+     "shows": [
+      "bram"
+     ]
     }
    ]
   },
@@ -800,7 +828,11 @@
       "spatial_framing": "medium shot, panel 620x520 at 800 width",
       "camera": "stage both speakers readable"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "tells": [
+      "guard-listening"
+     ]
     },
     {
      "id": "P08",
@@ -850,7 +882,7 @@
       {
        "speaker": "Sera",
        "type": "dashed",
-       "text": "Your shadow stays here.",
+       "text": "My shadow stays here?",
        "words": 4,
        "lines": 2,
        "w": 336,
@@ -956,7 +988,16 @@
       "spatial_framing": "medium shot, panel 800x900 at 800 width",
       "camera": "exchange with clear reading order"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "payoff": "reveal: one toll costs a shadow",
+     "tells": [
+      "price-is-shadow"
+     ],
+     "rests_on": [
+      "something-knocked-back",
+      "bram"
+     ]
     },
     {
      "id": "P09",
@@ -1082,7 +1123,16 @@
       "spatial_framing": "close shot, panel 700x700 at 800 width",
       "camera": "inner turn at emotional face size"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "hold",
+     "payoff": "choice: Sera gives her shadow for one toll",
+     "tells": [
+      "sera-pays-shadow"
+     ],
+     "rests_on": [
+      "something-knocked-back",
+      "sera-at-rock"
+     ]
     }
    ]
   },
@@ -1117,10 +1167,10 @@
      "border": "none",
      "reveal_lower_pct": 40,
      "power": {
-      "user": "Spirit",
-      "form": "rain canopy",
-      "cost": "one memory",
-      "state_change": "rain stops over market"
+      "user": "Sera",
+      "form": "one toll of the buried bell",
+      "cost": "Sera's shadow",
+      "state_change": "the rock around the bell begins to crack"
      },
      "situation": "The Bell Under the Mountain beat 4: Sera trades her shadow for one toll (wide shot)",
      "background_elements": [
@@ -1211,7 +1261,16 @@
       "spatial_framing": "wide shot, panel 800x1400 at 800 width",
       "camera": "scale and threat in one image"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "payoff": "reveal: Sera's shadow is taken for the one toll",
+     "shows": [
+      "shadow-gone"
+     ],
+     "rests_on": [
+      "sera-at-rock",
+      "solid-rock"
+     ]
     },
     {
      "id": "P11",
@@ -1236,7 +1295,7 @@
       {
        "speaker": "Bram",
        "type": "jagged",
-       "text": "Stone does not ring.",
+       "text": "The guard is waking.",
        "words": 4,
        "lines": 2,
        "w": 336,
@@ -1345,7 +1404,14 @@
       "spatial_framing": "ecu shot, panel 800x700 at 800 width",
       "camera": "end on face and question"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "cliffhanger": true,
+     "cliff_fact": "P10 showed Sera's shadow taken for the toll and P04-P05 said something inside knocked back, so whether the toll frees the bell without waking what guards it follows from what the reader saw",
+     "rests_on": [
+      "shadow-gone",
+      "something-knocked-back"
+     ]
     }
    ]
   }
@@ -1359,10 +1425,10 @@
   "recap_panels": 0,
   "ending": "the episode ends on the declared danger beat, paid honestly in the final panels",
   "causality": [
-   "Mina works alone in the rain because nobody else will mend what the street breaks",
-   "The spirit offers a mend but names a memory as the price",
-   "Mina tries to bargain therefore the spirit shows what hiding costs",
-   "Mina pays openly because the street matters more than pride"
+   "Sera hears a bronze bell ring from inside solid rock",
+   "But something inside knocks back and Bram warns that the guard is listening",
+   "Bram names one toll for one shadow, therefore Sera pays and rings once",
+   "The shadow is gone because the mountain keeps what it is paid"
   ]
  },
  "setting_profile": "fantasy",
@@ -1804,45 +1870,45 @@
   "reaudit_after_inserts": false
  },
  "story": {
-  "premise": "A young keeper wants the broken thing mended before night, but pride hides the real cost, so she must ask for help or lose the place she protects (fantasy dry plan: The Bell Under the Mountain (fantasy plan)).",
-  "theme": "Asking for help is not losing; hiding the price is.",
-  "feeling": "Quiet relief after a hard, honest choice.",
+  "premise": "Sera hears a bronze bell ringing under solid rock, but one toll costs a shadow and something guards it, so Sera must pay the price without waking the guard (fantasy dry plan: The Bell Under the Mountain (fantasy plan)).",
+  "theme": "Every answer the old places give is paid for with something of your own.",
+  "feeling": "Hushed awe under the mountain, edged with dread.",
   "lead": {
-   "name": "Mina",
-   "want": "get the torn umbrella mended before the rain returns",
-   "need": "admit she cannot carry every repair alone",
-   "flaw": "pride from being left to cope alone; she hides need until it breaks",
-   "price": "a memory she wanted to keep, or the trust of the one who offered help"
+   "name": "Sera",
+   "want": "free the bell that rings inside the mountain",
+   "need": "weigh the price before paying it",
+   "flaw": "rushes toward every mystery without counting the cost",
+   "price": "Sera's own shadow, taken for one toll"
   },
   "episode_sentence": {
-   "who": "Mina",
-   "wants": "the umbrella mended before night",
-   "blocked_by": "the spirit's price and her own pride",
-   "changes": "she chooses to pay openly instead of hiding the cost",
-   "open_question": "which memory did she actually give up?"
+   "who": "Sera",
+   "wants": "to free the bell inside the mountain",
+   "blocked_by": "a guard that listens and a toll paid in shadow",
+   "changes": "Sera trades a shadow for one toll of the bell",
+   "open_question": "can Sera free the bell without waking what guards it?"
   },
   "beats": [
    {
     "id": "B1",
-    "text": "Mina works alone in the rain because nobody else will mend what the street breaks",
+    "text": "Sera hears a bronze bell ring from inside solid rock",
     "cause_link": "opening",
     "cause_from": ""
    },
    {
     "id": "B2",
-    "text": "The spirit offers a mend but names a memory as the price",
+    "text": "But something inside knocks back and Bram warns that the guard is listening",
     "cause_link": "but",
     "cause_from": "B1"
    },
    {
     "id": "B3",
-    "text": "Mina tries to bargain therefore the spirit shows what hiding costs",
+    "text": "Bram names one toll for one shadow, therefore Sera pays and rings once",
     "cause_link": "therefore",
     "cause_from": "B2"
    },
    {
     "id": "B4",
-    "text": "Mina pays openly because the street matters more than pride",
+    "text": "The shadow is gone because the mountain keeps what it is paid",
     "cause_link": "because",
     "cause_from": "B3"
    }

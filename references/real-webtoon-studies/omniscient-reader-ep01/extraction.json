@@ -1,0 +1,2183 @@
+{
+ "source": {
+  "title": "Omniscient Reader",
+  "creator": "Episode's closing credit panel shows Redice Studio x 3B2S, published by RIVERSE (seen); adapted from singNsong's web novel (inferred, not checked on the list page)",
+  "platform": "WEBTOON (webtoons.com, English)",
+  "episode_url": "https://www.webtoons.com/en/action/omniscient-reader/episode-1/viewer?title_no=2154&episode_no=2",
+  "also_viewed": "https://www.webtoons.com/en/action/omniscient-reader/episode-0-prologue/viewer?title_no=2154&episode_no=1 (episode_no=1 is the Prologue; title_no 2154 was correct; site files it under action, not fantasy)",
+  "date_viewed": "2027-01-02",
+  "rating_shown": "Teen (13+)",
+  "access": "free, no sign-in, no age gate"
+ },
+ "source_kind": "episode-folder",
+ "rights_basis": "study-only",
+ "licence_or_source": "study-only: numbers and own notes; no images stored; art, characters and words belong to their creators",
+ "stored_images": [],
+ "measured": [
+  {
+   "kind": "manual",
+   "item": "dialogue cap height",
+   "value_px_at_800": "26-28 (12 lines in 4 balloons, images 24, 95, 100)",
+   "method": "dark-ink row runs inside white balloons, threshold 90"
+  },
+  {
+   "kind": "manual",
+   "item": "dialogue line pitch",
+   "value_px_at_800": "39-40 (image 100: 470,509,549,589 line tops)",
+   "method": "difference of successive line tops"
+  },
+  {
+   "kind": "manual",
+   "item": "dialogue balloon widths",
+   "value_px_at_800": "image 24: 292 (38%) and 301 (38%); image 100 joined thought pair 253-744 = 492 (61%)",
+   "method": "first/last outline pixel on a mid row"
+  },
+  {
+   "kind": "manual",
+   "item": "balloon inner padding (text block to outline)",
+   "value_px_at_800": "image 24 balloon 413-714 text 472-659: 59/55 px sides; image 100: 37-46 px sides",
+   "method": "outline x minus text x"
+  },
+  {
+   "kind": "manual",
+   "item": "balloon outline weight",
+   "value_px_at_800": "3-4 (runs 253-256, 741-744 on image 100)",
+   "method": "dark run length across the outline"
+  },
+  {
+   "kind": "manual",
+   "item": "system window box",
+   "value_px_at_800": "image 120: 464 x 263 (x 53-517, y 947-1210); image 121: 444 wide (x 87-531); white border 2-3 px; black fill",
+   "method": "white-pixel scans across the box"
+  },
+  {
+   "kind": "manual",
+   "item": "system text",
+   "value_px_at_800": "cap 28-29, pitch 45-47 (lines at 992,1037,1084,1130 on image 120); colour about rgb(244,91,91); centred on the box (text mid x ~285 = box mid 285)",
+   "method": "colour-matched row runs"
+  },
+  {
+   "kind": "manual",
+   "item": "narration box",
+   "value_px_at_800": "image 55: 442 x 278 black box, white text cap 27-28, pitch 39-40; image 65: 478 x 306, 5 lines, box centred on page (161-639)",
+   "method": "light-ink row runs on black box"
+  },
+  {
+   "kind": "manual",
+   "item": "inner-aside bare text",
+   "value_px_at_800": "cap 22-23 (image 95, lines 1085-1207)",
+   "method": "row runs"
+  },
+  {
+   "kind": "manual",
+   "item": "final narration line",
+   "value_px_at_800": "cap about 42-44, pitch 58-59, bare white on black (image 122)",
+   "method": "light row runs"
+  },
+  {
+   "kind": "manual",
+   "item": "panel side margins",
+   "value_px_at_800": "image 24 panel x 20-779 (20 px each side, 95% width); image 95 panel x 69-502 (inset narrow panel 54%)",
+   "method": "border scans"
+  },
+  {
+   "kind": "manual",
+   "item": "episode length",
+   "value": "Episode 1: 123 viewer images; 20 sampled were 1280 px tall except the last (918) => about 157,000 px at 800 if the rest are 1280 (inferred). Prologue: 64 images; 32 sampled were 1000 px (last 726) => about 63,700 px (inferred)",
+   "method": "count of img elements in the page snapshot + sampled heights"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 5,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#c4c4c4",
+    "#c7c7c7",
+    "#f8f8f8",
+    "#a0a0a0",
+    "#c7808e",
+    "#fef3ed",
+    "#fff4ee"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     233
+    ],
+    [
+     955,
+     1280
+    ]
+   ],
+   "panel_heights_px": [
+    233,
+    325
+   ],
+   "gaps_px": [
+    722
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.56,
+   "distinct_heights": 2,
+   "distinct_gaps": 1,
+   "episode": "Episode 1 (episode_no=2)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 24,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#6a7ea1",
+    "#151513",
+    "#e3e3e3",
+    "#fdfdfd",
+    "#fefefe",
+    "#464646",
+    "#dcdcdc"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     545
+    ],
+    [
+     1076,
+     1280
+    ]
+   ],
+   "panel_heights_px": [
+    545,
+    204
+   ],
+   "gaps_px": [
+    531
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.56,
+   "distinct_heights": 2,
+   "distinct_gaps": 1,
+   "episode": "Episode 1 (episode_no=2)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 25,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#000000",
+    "#5a7499",
+    "#5b759a",
+    "#bfbfbf",
+    "#494949",
+    "#f9f9f9",
+    "#ffdfd2"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     579
+    ],
+    [
+     1177,
+     1280
+    ]
+   ],
+   "panel_heights_px": [
+    579,
+    103
+   ],
+   "gaps_px": [
+    598
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.56,
+   "distinct_heights": 2,
+   "distinct_gaps": 1,
+   "episode": "Episode 1 (episode_no=2)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 30,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#feffff",
+    "#f9f5ea",
+    "#fefefe",
+    "#b9937e",
+    "#ba947f",
+    "#fdfdfd",
+    "#f7f7f7"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     162
+    ],
+    [
+     172,
+     329
+    ],
+    [
+     1082,
+     1280
+    ]
+   ],
+   "panel_heights_px": [
+    162,
+    157,
+    198
+   ],
+   "gaps_px": [
+    10,
+    753
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 2.34,
+   "distinct_heights": 2,
+   "distinct_gaps": 2,
+   "episode": "Episode 1 (episode_no=2)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 40,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#000000",
+    "#fff2ea",
+    "#6a737c",
+    "#4e4e4e",
+    "#080808",
+    "#dbdbdb",
+    "#fbfbfb"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     231
+    ],
+    [
+     482,
+     788
+    ]
+   ],
+   "panel_heights_px": [
+    231,
+    306
+   ],
+   "gaps_px": [
+    251
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.56,
+   "distinct_heights": 2,
+   "distinct_gaps": 1,
+   "episode": "Episode 1 (episode_no=2)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 55,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#000000",
+    "#fdfffe",
+    "#fcfdff",
+    "#fefefe",
+    "#feffff",
+    "#666666",
+    "#fbfcfe"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     936
+    ]
+   ],
+   "panel_heights_px": [
+    936
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 0.78,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 1 (episode_no=2)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 65,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#000000",
+    "#252525",
+    "#f7f7f7",
+    "#383838",
+    "#151515",
+    "#666666",
+    "#ebebeb"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     222
+    ],
+    [
+     254,
+     449
+    ],
+    [
+     892,
+     1199
+    ]
+   ],
+   "panel_heights_px": [
+    222,
+    195,
+    307
+   ],
+   "gaps_px": [
+    32,
+    443
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 2.34,
+   "distinct_heights": 3,
+   "distinct_gaps": 2,
+   "episode": "Episode 1 (episode_no=2)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 75,
+   "width": 815,
+   "height": 1280,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#000000",
+    "#fff1e8",
+    "#fff0e9",
+    "#91a6c3",
+    "#92a7c4",
+    "#fff2e9",
+    "#f6f6f6"
+   ],
+   "panel_bands_y": [
+    [
+     634,
+     1280
+    ]
+   ],
+   "panel_heights_px": [
+    646
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 0.78,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 1 (episode_no=2)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 85,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#7291a3",
+    "#7494a6",
+    "#5e717d",
+    "#dcdcdb",
+    "#f7f5f5",
+    "#697780",
+    "#7191a4"
+   ],
+   "panel_bands_y": [
+    [
+     475,
+     811
+    ]
+   ],
+   "panel_heights_px": [
+    336
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 0.78,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 1 (episode_no=2)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 90,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#7291a3",
+    "#fdfcfb",
+    "#6f90a2",
+    "#8b9296",
+    "#6a899a",
+    "#727f85",
+    "#727e85"
+   ],
+   "panel_bands_y": [
+    [
+     644,
+     1280
+    ]
+   ],
+   "panel_heights_px": [
+    636
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [
+    [
+     0,
+     19
+    ]
+   ],
+   "panels_per_1000px": 0.78,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 1 (episode_no=2)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 95,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#fff1e8",
+    "#000000",
+    "#fff2e9",
+    "#fff4eb",
+    "#fff3ea",
+    "#ae8279",
+    "#0d0e10"
+   ],
+   "panel_bands_y": [
+    [
+     427,
+     1175
+    ]
+   ],
+   "panel_heights_px": [
+    748
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [
+    [
+     1185,
+     1208
+    ]
+   ],
+   "panels_per_1000px": 0.78,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 1 (episode_no=2)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 100,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#f3f4f8",
+    "#eff0f5",
+    "#eeeff4",
+    "#f0f1f6",
+    "#edeef3",
+    "#f1f2f7",
+    "#f4f5f9"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     499
+    ],
+    [
+     508,
+     695
+    ]
+   ],
+   "panel_heights_px": [
+    499,
+    187
+   ],
+   "gaps_px": [
+    9
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.56,
+   "distinct_heights": 2,
+   "distinct_gaps": 1,
+   "episode": "Episode 1 (episode_no=2)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 105,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#d4d4d4",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#000000",
+    "#bbbbbb",
+    "#b5b5b5",
+    "#a6a6a6",
+    "#a9a9a9",
+    "#a7a7a7",
+    "#b8b8b8"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     1280
+    ]
+   ],
+   "panel_heights_px": [
+    1280
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 0.78,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 1 (episode_no=2)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 110,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#040404",
+   "palette_sampled_hex": [
+    "#000000",
+    "#161616",
+    "#060606",
+    "#171717",
+    "#070707",
+    "#1a1a1a",
+    "#090909",
+    "#010101"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     694
+    ]
+   ],
+   "panel_heights_px": [
+    694
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 0.78,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 1 (episode_no=2)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 115,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#040404",
+   "palette_sampled_hex": [
+    "#000000",
+    "#000102",
+    "#5e6881",
+    "#29455d",
+    "#1c3b60",
+    "#000305",
+    "#03090f",
+    "#606a83"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     591
+    ]
+   ],
+   "panel_heights_px": [
+    591
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 0.78,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 1 (episode_no=2)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 118,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#000000",
+    "#ffffff",
+    "#010101",
+    "#a00000",
+    "#fdf9f8",
+    "#280000",
+    "#9e0000",
+    "#9a0000"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     1280
+    ]
+   ],
+   "panel_heights_px": [
+    1280
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 0.78,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 1 (episode_no=2)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 120,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#040404",
+   "palette_sampled_hex": [
+    "#000000",
+    "#171818",
+    "#010000",
+    "#020101",
+    "#010101",
+    "#171918",
+    "#af7573",
+    "#010001"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     112
+    ],
+    [
+     699,
+     1280
+    ]
+   ],
+   "panel_heights_px": [
+    112,
+    581
+   ],
+   "gaps_px": [
+    587
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.56,
+   "distinct_heights": 2,
+   "distinct_gaps": 1,
+   "episode": "Episode 1 (episode_no=2)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 121,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#c4ccc4",
+   "palette_sampled_hex": [
+    "#000000",
+    "#252525",
+    "#000001",
+    "#0b0505",
+    "#120806",
+    "#0e0403",
+    "#0b0c0c",
+    "#0c0c0c"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     1280
+    ]
+   ],
+   "panel_heights_px": [
+    1280
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 0.78,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 1 (episode_no=2)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 122,
+   "width": 800,
+   "height": 1280,
+   "gutter_colour": "#040404",
+   "palette_sampled_hex": [
+    "#000000",
+    "#020202",
+    "#040404",
+    "#030303",
+    "#010101",
+    "#080808",
+    "#4b4b4b",
+    "#252525"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     420
+    ]
+   ],
+   "panel_heights_px": [
+    420
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [
+    [
+     1081,
+     1125
+    ],
+    [
+     1139,
+     1184
+    ],
+    [
+     1198,
+     1242
+    ]
+   ],
+   "panels_per_1000px": 0.78,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 1 (episode_no=2)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 123,
+   "width": 800,
+   "height": 918,
+   "gutter_colour": "#040404",
+   "palette_sampled_hex": [
+    "#000000",
+    "#000101",
+    "#000001",
+    "#1c1c1c",
+    "#151515",
+    "#191919",
+    "#0f0f0f",
+    "#1a1a1a"
+   ],
+   "panel_bands_y": [
+    [
+     829,
+     896
+    ]
+   ],
+   "panel_heights_px": [
+    67
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [
+    [
+     765,
+     804
+    ]
+   ],
+   "panels_per_1000px": 1.09,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 1 (episode_no=2)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 2,
+   "width": 800,
+   "height": 1000,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#000000",
+    "#c3c3c3",
+    "#cecece",
+    "#060606",
+    "#c7c7c7",
+    "#0e0e0e",
+    "#0f0f0f"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     122
+    ]
+   ],
+   "panel_heights_px": [
+    122
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [
+    [
+     947,
+     1000
+    ]
+   ],
+   "panels_per_1000px": 1.0,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 4,
+   "width": 815,
+   "height": 1000,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#6c6c6c",
+    "#6b6b6b",
+    "#f9f9f9",
+    "#fafafa",
+    "#e9e9e9",
+    "#f5f5f5",
+    "#e2e2e2"
+   ],
+   "panel_bands_y": [
+    [
+     187,
+     317
+    ],
+    [
+     930,
+     1000
+    ]
+   ],
+   "panel_heights_px": [
+    130,
+    70
+   ],
+   "gaps_px": [
+    613
+   ],
+   "gutter_text_bands_y": [
+    [
+     337,
+     343
+    ],
+    [
+     370,
+     401
+    ],
+    [
+     429,
+     435
+    ],
+    [
+     461,
+     492
+    ],
+    [
+     520,
+     526
+    ],
+    [
+     557,
+     588
+    ],
+    [
+     615,
+     621
+    ],
+    [
+     651,
+     682
+    ],
+    [
+     710,
+     716
+    ],
+    [
+     745,
+     776
+    ],
+    [
+     801,
+     807
+    ],
+    [
+     837,
+     868
+    ],
+    [
+     895,
+     901
+    ]
+   ],
+   "panels_per_1000px": 2.0,
+   "distinct_heights": 2,
+   "distinct_gaps": 1,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 5,
+   "width": 800,
+   "height": 1000,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#f8f8f8",
+    "#eeeeee",
+    "#a1a1a1",
+    "#cacaca",
+    "#f3f3f3",
+    "#b3b3b3",
+    "#e9e9e9"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     281
+    ]
+   ],
+   "panel_heights_px": [
+    281
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [
+    [
+     294,
+     327
+    ],
+    [
+     343,
+     348
+    ],
+    [
+     889,
+     934
+    ],
+    [
+     947,
+     994
+    ]
+   ],
+   "panels_per_1000px": 1.0,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 6,
+   "width": 800,
+   "height": 1000,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#fefefe",
+    "#fcfcfc",
+    "#fdfdfd",
+    "#000000",
+    "#d9d9d9",
+    "#fafafa",
+    "#d1d1d1"
+   ],
+   "panel_bands_y": [
+    [
+     648,
+     1000
+    ]
+   ],
+   "panel_heights_px": [
+    352
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [
+    [
+     6,
+     51
+    ],
+    [
+     64,
+     108
+    ],
+    [
+     123,
+     167
+    ],
+    [
+     181,
+     225
+    ]
+   ],
+   "panels_per_1000px": 1.0,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 7,
+   "width": 800,
+   "height": 1000,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#000000",
+    "#dbad89",
+    "#434343",
+    "#e3e5e6",
+    "#444444",
+    "#de9a99",
+    "#343a46"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     671
+    ],
+    [
+     721,
+     964
+    ]
+   ],
+   "panel_heights_px": [
+    671,
+    243
+   ],
+   "gaps_px": [
+    50
+   ],
+   "gutter_text_bands_y": [
+    [
+     680,
+     711
+    ],
+    [
+     999,
+     1000
+    ]
+   ],
+   "panels_per_1000px": 2.0,
+   "distinct_heights": 2,
+   "distinct_gaps": 1,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 8,
+   "width": 800,
+   "height": 1000,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#e4e4e4",
+    "#f4f4f4",
+    "#f5f5f5",
+    "#a3a3a3",
+    "#fefefe",
+    "#f9f9f9",
+    "#fcfcfc"
+   ],
+   "panel_bands_y": [
+    [
+     921,
+     997
+    ]
+   ],
+   "panel_heights_px": [
+    76
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [
+    [
+     0,
+     49
+    ],
+    [
+     85,
+     91
+    ],
+    [
+     118,
+     168
+    ],
+    [
+     191,
+     196
+    ]
+   ],
+   "panels_per_1000px": 1.0,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 9,
+   "width": 800,
+   "height": 780,
+   "gutter_colour": "#040404",
+   "palette_sampled_hex": [
+    "#000000",
+    "#010101",
+    "#ffffff",
+    "#444444",
+    "#020202",
+    "#232323",
+    "#0a0a0a",
+    "#c4c4c4"
+   ],
+   "panel_bands_y": [
+    [
+     38,
+     104
+    ]
+   ],
+   "panel_heights_px": [
+    66
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [
+    [
+     0,
+     13
+    ]
+   ],
+   "panels_per_1000px": 1.28,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 10,
+   "width": 800,
+   "height": 1000,
+   "gutter_colour": "#040404",
+   "palette_sampled_hex": [
+    "#000000",
+    "#010101",
+    "#030200",
+    "#020100",
+    "#020001",
+    "#020101",
+    "#d9c1f3",
+    "#030201"
+   ],
+   "panel_bands_y": [
+    [
+     223,
+     567
+    ],
+    [
+     582,
+     1000
+    ]
+   ],
+   "panel_heights_px": [
+    344,
+    418
+   ],
+   "gaps_px": [
+    15
+   ],
+   "gutter_text_bands_y": [
+    [
+     0,
+     10
+    ],
+    [
+     179,
+     188
+    ]
+   ],
+   "panels_per_1000px": 2.0,
+   "distinct_heights": 2,
+   "distinct_gaps": 1,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 12,
+   "width": 800,
+   "height": 1000,
+   "gutter_colour": "#34141c",
+   "palette_sampled_hex": [
+    "#b16c5d",
+    "#d59379",
+    "#140001",
+    "#d6947a",
+    "#433737",
+    "#9d5040",
+    "#d49278",
+    "#d6957a"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     1000
+    ]
+   ],
+   "panel_heights_px": [
+    1000
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.0,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 14,
+   "width": 800,
+   "height": 1000,
+   "gutter_colour": "#d48444",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#feffff",
+    "#502310",
+    "#e7bdb7",
+    "#503e32",
+    "#b08769",
+    "#634732",
+    "#563339"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     1000
+    ]
+   ],
+   "panel_heights_px": [
+    1000
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.0,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 16,
+   "width": 800,
+   "height": 1000,
+   "gutter_colour": "#846454",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#feffff",
+    "#110705",
+    "#452500",
+    "#0d0704",
+    "#24100f",
+    "#d89e86",
+    "#130907"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     1000
+    ]
+   ],
+   "panel_heights_px": [
+    1000
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.0,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 19,
+   "width": 800,
+   "height": 680,
+   "gutter_colour": "#040404",
+   "palette_sampled_hex": [
+    "#000000",
+    "#010101",
+    "#020202",
+    "#030303",
+    "#1a1a1a",
+    "#0b0b0b",
+    "#0a0a0a",
+    "#0f0f0f"
+   ],
+   "panel_bands_y": [],
+   "panel_heights_px": [],
+   "gaps_px": [],
+   "gutter_text_bands_y": [
+    [
+     153,
+     196
+    ],
+    [
+     210,
+     254
+    ],
+    [
+     269,
+     313
+    ]
+   ],
+   "panels_per_1000px": 0.0,
+   "distinct_heights": 0,
+   "distinct_gaps": 0,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 22,
+   "width": 800,
+   "height": 1000,
+   "gutter_colour": "#040404",
+   "palette_sampled_hex": [
+    "#000000",
+    "#010101",
+    "#020202",
+    "#000001",
+    "#1d1c1d",
+    "#020101",
+    "#030303",
+    "#040404"
+   ],
+   "panel_bands_y": [
+    [
+     676,
+     1000
+    ]
+   ],
+   "panel_heights_px": [
+    324
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [
+    [
+     0,
+     11
+    ]
+   ],
+   "panels_per_1000px": 1.0,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 25,
+   "width": 800,
+   "height": 1000,
+   "gutter_colour": "#040404",
+   "palette_sampled_hex": [
+    "#000000",
+    "#8a909c",
+    "#0c0d12",
+    "#0d0e13",
+    "#0f1219",
+    "#101018",
+    "#0f0f17",
+    "#303440"
+   ],
+   "panel_bands_y": [
+    [
+     624,
+     1000
+    ]
+   ],
+   "panel_heights_px": [
+    376
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [
+    [
+     0,
+     20
+    ]
+   ],
+   "panels_per_1000px": 1.0,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 28,
+   "width": 800,
+   "height": 1000,
+   "gutter_colour": "#040404",
+   "palette_sampled_hex": [
+    "#000000",
+    "#010101",
+    "#020001",
+    "#020202",
+    "#868686",
+    "#030102",
+    "#8f8f8f",
+    "#494949"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     128
+    ]
+   ],
+   "panel_heights_px": [
+    128
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [
+    [
+     621,
+     658
+    ],
+    [
+     671,
+     709
+    ],
+    [
+     721,
+     758
+    ],
+    [
+     770,
+     808
+    ]
+   ],
+   "panels_per_1000px": 1.0,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 31,
+   "width": 800,
+   "height": 1000,
+   "gutter_colour": "#040404",
+   "palette_sampled_hex": [
+    "#000000",
+    "#010101",
+    "#020204",
+    "#010103",
+    "#030305",
+    "#000008",
+    "#010005",
+    "#010102"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     1000
+    ]
+   ],
+   "panel_heights_px": [
+    1000
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.0,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 34,
+   "width": 800,
+   "height": 1000,
+   "gutter_colour": "#040404",
+   "palette_sampled_hex": [
+    "#000000",
+    "#040001",
+    "#010101",
+    "#040000",
+    "#060000",
+    "#020001",
+    "#090001",
+    "#030001"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     158
+    ],
+    [
+     517,
+     1000
+    ]
+   ],
+   "panel_heights_px": [
+    158,
+    483
+   ],
+   "gaps_px": [
+    359
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 2.0,
+   "distinct_heights": 2,
+   "distinct_gaps": 1,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 37,
+   "width": 800,
+   "height": 1000,
+   "gutter_colour": "#040404",
+   "palette_sampled_hex": [
+    "#000000",
+    "#010101",
+    "#a79392",
+    "#a38e8b",
+    "#aa9695",
+    "#272624",
+    "#a28f8b",
+    "#282725"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     723
+    ]
+   ],
+   "panel_heights_px": [
+    723
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.0,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 40,
+   "width": 800,
+   "height": 1000,
+   "gutter_colour": "#040404",
+   "palette_sampled_hex": [
+    "#000000",
+    "#010101",
+    "#010000",
+    "#000001",
+    "#746a73",
+    "#000101",
+    "#9f898b",
+    "#010001"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     776
+    ]
+   ],
+   "panel_heights_px": [
+    776
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [
+    [
+     784,
+     805
+    ],
+    [
+     820,
+     872
+    ]
+   ],
+   "panels_per_1000px": 1.0,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 43,
+   "width": 800,
+   "height": 1000,
+   "gutter_colour": "#f4f4ec",
+   "palette_sampled_hex": [
+    "#fff5eb",
+    "#ffffff",
+    "#fff2e9",
+    "#fff8f0",
+    "#faf7f0",
+    "#f8f3ed",
+    "#f8f4eb",
+    "#fff7f0"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     1000
+    ]
+   ],
+   "panel_heights_px": [
+    1000
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.0,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 46,
+   "width": 800,
+   "height": 1000,
+   "gutter_colour": "#040404",
+   "palette_sampled_hex": [
+    "#000000",
+    "#010101",
+    "#020001",
+    "#010000",
+    "#ffffff",
+    "#010001",
+    "#826c5e",
+    "#160700"
+   ],
+   "panel_bands_y": [
+    [
+     106,
+     1000
+    ]
+   ],
+   "panel_heights_px": [
+    894
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.0,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 49,
+   "width": 800,
+   "height": 1000,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#0a0501",
+    "#090400",
+    "#0d0600",
+    "#0f0800",
+    "#0e0701",
+    "#100700",
+    "#3a3b40",
+    "#110801"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     1000
+    ]
+   ],
+   "panel_heights_px": [
+    1000
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.0,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 52,
+   "width": 800,
+   "height": 355,
+   "gutter_colour": "#040404",
+   "palette_sampled_hex": [
+    "#000000",
+    "#010101",
+    "#020202"
+   ],
+   "panel_bands_y": [],
+   "panel_heights_px": [],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 0.0,
+   "distinct_heights": 0,
+   "distinct_gaps": 0,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 53,
+   "width": 800,
+   "height": 1000,
+   "gutter_colour": "#040404",
+   "palette_sampled_hex": [
+    "#020202",
+    "#030303",
+    "#010101",
+    "#040404",
+    "#050505",
+    "#060606",
+    "#070707",
+    "#080808"
+   ],
+   "panel_bands_y": [
+    [
+     262,
+     1000
+    ]
+   ],
+   "panel_heights_px": [
+    738
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.0,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 54,
+   "width": 800,
+   "height": 1000,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#fefefe",
+    "#fdfdfd",
+    "#ebebeb",
+    "#f9f9f9",
+    "#e1e1e1",
+    "#aaaaaa",
+    "#fcfcfc"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     192
+    ],
+    [
+     204,
+     695
+    ]
+   ],
+   "panel_heights_px": [
+    192,
+    491
+   ],
+   "gaps_px": [
+    12
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 2.0,
+   "distinct_heights": 2,
+   "distinct_gaps": 1,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 55,
+   "width": 800,
+   "height": 1000,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#000000",
+    "#fefefe",
+    "#fff1e8",
+    "#434343",
+    "#353535",
+    "#fafafa",
+    "#444444"
+   ],
+   "panel_bands_y": [
+    [
+     234,
+     787
+    ]
+   ],
+   "panel_heights_px": [
+    553
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.0,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 56,
+   "width": 800,
+   "height": 1000,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#fdf2ec",
+    "#fefefe",
+    "#44596e",
+    "#fef3ed",
+    "#fdfdfd",
+    "#cecece",
+    "#bcbcbc"
+   ],
+   "panel_bands_y": [
+    [
+     245,
+     1000
+    ]
+   ],
+   "panel_heights_px": [
+    755
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.0,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 57,
+   "width": 800,
+   "height": 1000,
+   "gutter_colour": "#040404",
+   "palette_sampled_hex": [
+    "#000000",
+    "#ffffff",
+    "#6d6d6d",
+    "#cbcbcb",
+    "#c2c2c2",
+    "#c7c7c7",
+    "#010101",
+    "#040404"
+   ],
+   "panel_bands_y": [
+    [
+     862,
+     928
+    ]
+   ],
+   "panel_heights_px": [
+    66
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [
+    [
+     0,
+     27
+    ],
+    [
+     944,
+     1000
+    ]
+   ],
+   "panels_per_1000px": 1.0,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 58,
+   "width": 800,
+   "height": 863,
+   "gutter_colour": "#040404",
+   "palette_sampled_hex": [
+    "#000000",
+    "#ffffff",
+    "#010101",
+    "#040404",
+    "#050505",
+    "#020202",
+    "#0d0d0d",
+    "#0c0c0c"
+   ],
+   "panel_bands_y": [
+    [
+     29,
+     95
+    ],
+    [
+     112,
+     177
+    ],
+    [
+     194,
+     261
+    ],
+    [
+     279,
+     344
+    ]
+   ],
+   "panel_heights_px": [
+    66,
+    65,
+    67,
+    65
+   ],
+   "gaps_px": [
+    17,
+    17,
+    18
+   ],
+   "gutter_text_bands_y": [
+    [
+     0,
+     11
+    ]
+   ],
+   "panels_per_1000px": 4.63,
+   "distinct_heights": 1,
+   "distinct_gaps": 1,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 61,
+   "width": 800,
+   "height": 1000,
+   "gutter_colour": "#2c446c",
+   "palette_sampled_hex": [
+    "#1e3760",
+    "#1d365f",
+    "#1c355e",
+    "#ffffff",
+    "#203b68",
+    "#1e3966",
+    "#20385e",
+    "#213c69"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     1000
+    ]
+   ],
+   "panel_heights_px": [
+    1000
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.0,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 63,
+   "width": 800,
+   "height": 1000,
+   "gutter_colour": "#242c34",
+   "palette_sampled_hex": [
+    "#899fad",
+    "#8a9dac",
+    "#8ba1af",
+    "#8aa0ae",
+    "#8ca2b0",
+    "#8b9ead",
+    "#8da3b1",
+    "#23282c"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     1000
+    ]
+   ],
+   "panel_heights_px": [
+    1000
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.0,
+   "distinct_heights": 1,
+   "distinct_gaps": 0,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 64,
+   "width": 800,
+   "height": 726,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#fefefe",
+    "#fffffe",
+    "#9aa8b5",
+    "#fefdfd",
+    "#a4b0bc",
+    "#fdfdfd",
+    "#9dabb8"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     179
+    ],
+    [
+     629,
+     696
+    ]
+   ],
+   "panel_heights_px": [
+    179,
+    67
+   ],
+   "gaps_px": [
+    450
+   ],
+   "gutter_text_bands_y": [
+    [
+     565,
+     606
+    ]
+   ],
+   "panels_per_1000px": 2.75,
+   "distinct_heights": 2,
+   "distinct_gaps": 1,
+   "episode": "Episode 0 - Prologue (episode_no=1)"
+  }
+ ],
+ "measured_method": "Viewed in a 900x992 cloud-browser window on webtoons.com; each episode image element screenshotted at its native display size; pixels measured with Pillow (row/column ink scans) from temporary copies, deleted afterwards. 'segment-auto' entries are scripts/re_extract.py extract output per sampled viewer image (gaps/panels found inside one image only, never across image joins; bands under 60px are text strips). 'manual' entries are targeted scans. Cap height = tallest ink run of an all-caps line; pitch = baseline-to-baseline distance.",
+ "summary": {
+  "episode1_auto": {
+   "images": 20,
+   "panels": 30,
+   "median_panel_h": 336,
+   "median_gap": 531,
+   "distinct_heights": 17,
+   "distinct_gaps": 6
+  },
+  "episode1_gaps_panels": {
+   "gap_min": 9,
+   "gap_median": 487.0,
+   "gap_max": 753,
+   "gaps_n": 10,
+   "panel_h_min": 67,
+   "panel_h_median": 330.5,
+   "panel_h_max": 1280,
+   "panels_n": 30,
+   "sampled_px": 25238,
+   "panels_per_1000px_sampled": 1.19
+  },
+  "prologue_auto": {
+   "images": 32,
+   "panels": 39,
+   "median_panel_h": 352,
+   "median_gap": 18,
+   "distinct_heights": 15,
+   "distinct_gaps": 5
+  },
+  "prologue_gaps_panels": {
+   "gap_min": 12,
+   "gap_median": 18,
+   "gap_max": 613,
+   "gaps_n": 9,
+   "panel_h_min": 65,
+   "panel_h_median": 352,
+   "panel_h_max": 1000,
+   "panels_n": 39,
+   "sampled_px": 30404,
+   "panels_per_1000px_sampled": 1.28
+  },
+  "note": "Ep1 sample is 20 of 123 images, chosen across the episode (opening, dialogue, captions, system windows, ending). Gap stats are inside-image only; big white gaps in Ep1 (251-753) come from the quiet commute, tiny ones (9-32) from stacked insets."
+ },
+ "manual": {
+  "design_theme": "seen: present-day city commute (subway car, office worker, phone screen) that breaks into catastrophe late in the episode. seen: the first ~100 images are calm daily life; the system intrusion arrives in the last ~15 images. inferred: ordinary realism first so the game-system intrusion reads as a violation of normal life.",
+  "rendering_palette_line": "seen: clean digital cel shading with soft gradients, thin dark line art. seen: daily-life pages sit on white gutters (#fcfcfc); from about image 110 the gutters turn black (#040404). seen: red (about rgb 244,91,91) is kept for system text and reappears as one highlighted word in the final narration. seen: cool blue/grey for the commute, red/magenta glow for the crash.",
+  "character_positions": "seen: lead seated mid-frame inside a crowd in establishing shots (face small, about 40-60 px tall at 800); seen: talking pairs split left/right with balloons on their own side (image 24). seen: reaction close-ups fill an inset panel (image 95). inferred: the crowd frames him as anonymous before the event.",
+  "camera_shots": "seen: wide train interior; medium two-shot for small talk; insert close-ups of the phone screen with in-world UI text drawn in a serif face into the art (images 55, 100); eye/face close-up reactions; tilted and vertical-motion shots during the crash (images 105-115). seen: 3 of 20 sampled Ep1 images are single full-bleed 1280 px panels (crash spectacle).",
+  "transitions": "seen: long white gutters (measured 251-753 px inside one image) between commute beats; seen: gutters switch to black at the disaster and stay black to the end; seen: SFX crosses the black gutter from one panel into the next (image 120 CRACKLE). inferred: the colour switch of the gutter itself marks the genre shift.",
+  "reactions": "seen: small bare inner-aside text beside a face, no balloon (image 95, cap 22-23 vs 27 for speech); sweat drop; wide eyes; spiky scream balloon during the crash (image 105). seen: narration boxes follow a phone-screen insert to comment on it.",
+  "situation_means": "seen: phone-screen inserts show story facts (the novel, a comment, a search result) as drawn UI; seen: narration boxes give backstory and his view of coworkers; seen: dialogue only for small talk; seen: system windows state the new rule; seen: SFX carries the crash (RATTLE, BEEP, CRASH, CRACKLE).",
+  "narration_system": "seen: first-person narration in black filled rectangles, no border, white all-caps comic letters, centred, cap 26-28 px, pitch 39-40 px. seen: boxes come in staggered pairs, the second offset right and down and overlapping the first (image 55), and boxes overlap panel edges. seen: a single box centred on an empty white page for a pause (image 65, 478 x 306). seen: the last narration is bare white text on black, larger (cap about 42), one word in system red (image 122).",
+  "bubble_grammar": "seen: white ovals, black outline 3-4 px, short wedge tails about 25-35 px pointing toward the speaker's head (image 24, approximate). seen: balloons straddle the panel's bottom border into the white gutter (image 24: balloon y 308-544, border at y about 402). seen: a long balloon alone in the gutter below the panel continues the talk (image 24 bottom). seen: thought = two joined balloons with a trail of 2 small circles (image 100, 492 px wide, 61%). seen: jagged scream balloon for panic (image 105). seen: 2-5 lines per balloon; words per balloon seen 3, 4 and about 14 (image 24), 2 and 13 (image 100).",
+  "font_roles_sizes": "seen: speech and narration share one all-caps comic face; cap 26-28 px at 800 (about 13 px on a 390 phone). inferred: font size about 37-40 px at 800 (cap is about 0.70 of the em in comic faces). seen: system windows use a different face, a bold sans (slight oblique look), red, all caps, cap 28-29 px, pitch 45-47. seen: inner aside cap 22-23. seen: bold italic used for a title word inside a balloon (image 95). seen: SFX hand-drawn, not a font: grey/white letters with dark outline next to the source (RATTLE, RAISE), teal CRACKLE running diagonally across panels, magenta BEEP stacked one letter per line, red/black CRASH letters running down the frame.",
+  "story_beats_cause_links": "seen in order: commute small talk (image 24) -> he reads a web novel on his phone -> narration on the novel, its author and his job situation (images 55, 65) -> search shows the novel gone (image 100) -> lights, beeps, crash on the train (images 105-115) -> system window: free service ended (image 120) -> system window: main scenario begins (image 121) -> closing narration: his life has become a different kind of story (image 122). cause link inferred: the novel ending is tied to the world turning into its scenario.",
+  "hook_and_cliffhanger": "seen: hook is quiet and personal (a reader and his favourite novel), with the prologue (viewed) promising the catastrophe in advance. seen: the cliffhanger is two red system windows then one narration line on black with one red word; final image carries studio credits.",
+  "typography_numbers": {
+   "dialogue": "cap 26-28 px, pitch 39-40 px, all caps, comic face, outline 3-4 px (seen); font size about 37-40 px (inferred)",
+   "system_window": "cap 28-29 px, pitch 45-47 px, red bold sans all caps, box 444-464 px wide, 2-3 px white border (seen)",
+   "narration_box": "cap 27-28 px, pitch 39-40 px, white on black box, box 442-478 px wide, 4-5 lines (seen)",
+   "inner_aside": "cap 22-23 px (seen)",
+   "final_narration": "cap 42-44 px, pitch 58-59 px (seen)",
+   "words_per_balloon": "typical 3-4, max seen about 14 (seen; few balloons sampled)",
+   "lines_per_balloon": "2-5 (seen)",
+   "gutters_ep1_inside_image": "min 9 / median 487.0 / max 753 px over 10 gaps (measured)",
+   "panels_per_1000px": "Ep1 sample 1.19, prologue sample 1.28 (measured; text strips over 60 px count as panels)",
+   "first_dialogue": "Ep1: first balloons captured at image 24 (about 29,000 px in); earlier images 1-23 only image 5 sampled, so the exact first line is not measured"
+  },
+  "phone_px_notes": "Canvas is 800 px wide (seen); at 390 px phone width multiply by 0.4875: dialogue cap 27 -> 13.2 phone px, pitch 40 -> 19.5; system cap 28 -> 13.7, pitch 46 -> 22.4; inner aside 22 -> 10.7; final narration 42 -> 20.5; a 1280 px segment -> 624 phone px. Ep1 at about 157,000 px is about 76,500 phone px, roughly 100-110 phone screens of about 700 px (inferred)."
+ },
+ "quotes": [],
+ "adapt": [
+  "System register: black box, 2-3 px white border, centred red bold sans in ALL CAPS, cap about equal to dialogue cap (28 vs 27 at 800), line pitch 1.6x cap (45-47 px), box 55-58% of canvas width (440-465 px), placed over the art low in the panel; never letter system text in the dialogue comic face.",
+  "Dialogue: one all-caps comic face, cap 27 px at 800 (13 phone px), pitch 40 px (1.5x cap), outline 3-4 px, balloon 38-61% of canvas width, 2-5 lines, inner side padding 40-60 px.",
+  "Narration: black filled boxes with no border and white text in the dialogue face at the same size; for two linked thoughts stagger two boxes, the second about 100 px right and 110 px lower, overlapping the first.",
+  "Use gutter colour as the tone switch: white (#fcfcfc) for ordinary life, black from the moment the world breaks, and keep it black to the end of the episode.",
+  "Quiet beats breathe: 250-750 px white gutters between commute beats; the crash uses full-bleed 1280 px segments and vertical motion SFX.",
+  "Let the system colour leak once: end on bare narration about 1.5x dialogue size on black with one keyword in the system red.",
+  "Inner asides: bare text at about 0.8x dialogue cap (22 vs 27) beside the face, no balloon, for muttered thoughts.",
+  "Show plot facts on in-world screens drawn into the art in a different (serif) face, then comment on them in a narration box directly under the insert.",
+  "Check against this skill's lettering law: real pages let balloons straddle a panel border and SFX cross the gutter; only do so where the series lock allows it."
+ ],
+ "do_not_copy": [
+  "Characters, their designs and names; the novel-within-the-story premise and the exact system-message wording",
+  "Any dialogue, narration or SFX words from the episode",
+  "The art, rendering, colour artwork and the exact layouts of images 24, 55, 100, 120-122",
+  "The exact notched/spiked corner design of the system box and the exact red hex as a brand mark",
+  "Studio and publisher logos and the credit panel"
+ ],
+ "_note": "Study-only extraction. Made with scripts/re_extract.py extract on temporary screenshots (deleted) plus manual Pillow measurements; checked by re_extract.py check."
+}

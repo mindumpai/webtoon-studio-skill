@@ -122,3 +122,48 @@ that notice.
   rhythm, rendering, lettering), never a storyline/story model.
   No other series copies its characters, palette, dialogue, or
   story.
+
+## Fonts added in v1.5.1 (SIL Open Font License 1.1)
+
+Bundled unmodified in `assets/fonts/`, each with its OFL.txt, from
+github.com/google/fonts on 2027-01-02:
+
+- Shantell Sans, Copyright 2022 The Shantell Sans Project Authors
+  (https://github.com/arrowtype/shantell-sans)
+- Atma, Copyright 2015 The Atma Project Authors (www.black-foundry.com)
+- Chakra Petch, Copyright 2018 The Chakra Petch Project Authors
+  (https://github.com/m4rc1e/Chakra-Petch.git)
+- Galada, Copyright (c) 2010 Pablo Impallari, (c) 2015 black foundry
+- Noto Sans, Copyright 2022 The Noto Project Authors
+  (https://github.com/notofonts/latin-greek-cyrillic)
+- Balsamiq Sans, Copyright 2011 The Balsamiq Sans Project Authors
+  (https://github.com/balsamiq/balsamiqsans)
+- Caveat, Copyright 2014 The Caveat Project Authors
+  (https://github.com/googlefonts/caveat)
+- Shadows Into Light, Architects Daughter and Gloria Hallelujah,
+  Copyright (c) 2010 Kimberly Geswein (kimberlygeswein.com)
+- Neucha, Copyright (c) 2008-2010 Jovanny Lemonad (http://www.jovanny.ru)
+- Gaegu, Copyright 2018 The Gaegu Project Authors
+- Baloo 2, Copyright 2019 The Baloo 2 Project Authors
+  (https://github.com/EkType/Baloo2)
+- Kalam (already bundled; now the default dialogue face, the owner's
+  pick in GitHub issue #14), Copyright (c) 2014 Indian Type Foundry
+
+Bangers (Vernon Adams), SIL OFL 1.1, Copyright 2010 The Bangers
+Project Authors, bundled since v1.3.0 as the default SFX face (the
+fresh-agent run found it missing from this file).
+
+Luckiest Guy (Astigmatic), Apache License 2.0, bundled unmodified with
+its LICENSE.txt from github.com/google/fonts (apache/luckiestguy) on
+2027-01-02.
+
+Every bundled face and its roles: references/font-library.md; every
+face rendered: plate 27.
+
+## Real-webtoon studies (v1.5.1)
+
+`references/real-webtoon-studies/` holds study-only measurements and
+our own notes on nine published WEBTOON episodes, each with a link to
+its source page. No images, panels, characters or dialogue (beyond
+quotes of six words or fewer) are stored; the series and their art
+belong to their creators and WEBTOON.

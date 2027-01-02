@@ -87,6 +87,11 @@
        "view": "close-up",
        "why": "visible background element the panel depends on: core-market fixed landmark"
       }
+     ],
+     "tension": "up",
+     "hook": true,
+     "shows": [
+      "core-waterline-low"
      ]
     },
     {
@@ -161,6 +166,10 @@
        "view": "close-up",
        "why": "visible background element the panel depends on: core-market fixed landmark"
       }
+     ],
+     "tension": "up",
+     "shows": [
+      "one-drop-ration"
      ]
     },
     {
@@ -260,6 +269,10 @@
        "view": "close-up",
        "why": "visible background element the panel depends on: core-market fixed landmark"
       }
+     ],
+     "tension": "hold",
+     "tells": [
+      "core-dropping"
      ]
     }
    ]
@@ -331,6 +344,15 @@
        "view": "exterior-day",
        "why": "the day exterior view shown in this shot"
       }
+     ],
+     "tension": "up",
+     "payoff": "reveal: Lumi is drying",
+     "tells": [
+      "lumi-drying"
+     ],
+     "rests_on": [
+      "one-drop-ration",
+      "core-waterline-low"
      ]
     },
     {
@@ -403,6 +425,10 @@
        "view": "close-up",
        "why": "visible background element the panel depends on: core-market fixed landmark"
       }
+     ],
+     "tension": "hold",
+     "shows": [
+      "lumi-drying"
      ]
     },
     {
@@ -477,6 +503,14 @@
        "view": "close-up",
        "why": "visible background element the panel depends on: core-market fixed landmark"
       }
+     ],
+     "tension": "up",
+     "payoff": "reveal: Lumi's crest cracks",
+     "shows": [
+      "crest-cracks"
+     ],
+     "rests_on": [
+      "lumi-drying"
      ]
     }
    ]
@@ -557,7 +591,8 @@
        "view": "close-up",
        "why": "visible background element the panel depends on: core-market fixed landmark"
       }
-     ]
+     ],
+     "tension": "release"
     },
     {
      "id": "P08",
@@ -670,6 +705,15 @@
        "view": "close-up",
        "why": "visible background element the panel depends on: core-market fixed landmark"
       }
+     ],
+     "tension": "up",
+     "payoff": "reveal: the price of the water is one memory",
+     "tells": [
+      "price-one-memory"
+     ],
+     "rests_on": [
+      "lumi-drying",
+      "crest-cracks"
      ]
     },
     {
@@ -769,6 +813,15 @@
        "view": "close-up",
        "why": "visible background element the panel depends on: core-market fixed landmark"
       }
+     ],
+     "tension": "hold",
+     "payoff": "choice: the memory price is refused",
+     "tells": [
+      "find-another-way"
+     ],
+     "rests_on": [
+      "crest-cracks",
+      "core-waterline-low"
      ]
     }
    ]
@@ -855,7 +908,8 @@
        "view": "close-up",
        "why": "visible background element the panel depends on: core-market fixed landmark"
       }
-     ]
+     ],
+     "tension": "up"
     },
     {
      "id": "P11",
@@ -891,7 +945,8 @@
        "speaker_distance_px": 80,
        "x": 40,
        "y": 30,
-       "tail_connected": true
+       "tail_connected": true,
+       "repeat_of": "P03"
       }
      ],
      "sfx": null,
@@ -954,6 +1009,13 @@
        "view": "close-up",
        "why": "visible background element the panel depends on: core-market fixed landmark"
       }
+     ],
+     "tension": "up",
+     "cliffhanger": true,
+     "cliff_fact": "P01 drew the CORE waterline below the last notch and P05-P06 drew Lumi drying and her crest cracking, so the choice to sell a memory or refuse follows from what the reader saw",
+     "rests_on": [
+      "core-waterline-low",
+      "crest-cracks"
      ]
     }
    ]

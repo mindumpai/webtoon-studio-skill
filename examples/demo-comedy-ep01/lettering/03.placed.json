@@ -1,0 +1,446 @@
+{
+ "canvas": {
+  "w": 800,
+  "h": 2960
+ },
+ "panels": [
+  {
+   "id": "P09",
+   "x": 60,
+   "y": 60,
+   "w": 680,
+   "h": 700,
+   "beat": "P09",
+   "beat_text": "silent: they wash the dishes side by side, Dilnoza sulking, Bartek pleased",
+   "bg": [
+    206,
+    224,
+    238
+   ],
+   "ground": 0.8,
+   "ground_color": [
+    176,
+    146,
+    112
+   ]
+  },
+  {
+   "id": "P10",
+   "x": 200,
+   "y": 960,
+   "w": 560,
+   "h": 520,
+   "beat": "P10",
+   "beat_text": "Dilnoza whispers to the speaker; its light blinks",
+   "bg": [
+    206,
+    224,
+    238
+   ],
+   "ground": 0.8,
+   "ground_color": [
+    176,
+    146,
+    112
+   ]
+  },
+  {
+   "id": "P11",
+   "x": 0,
+   "y": 1700,
+   "w": 800,
+   "h": 1200,
+   "beat": "P11",
+   "beat_text": "the updated speaker says she is wrong; both freeze",
+   "bg": [
+    206,
+    224,
+    238
+   ],
+   "ground": 0.5,
+   "ground_color": [
+    176,
+    146,
+    112
+   ]
+  }
+ ],
+ "faces": [
+  {
+   "panel": "P09",
+   "who": "Dilnoza",
+   "box": [
+    120,
+    320,
+    160,
+    170
+   ],
+   "expression": "anger",
+   "body_color": [
+    222,
+    168,
+    52
+   ],
+   "skin": [
+    214,
+    160,
+    120
+   ],
+   "hair": [
+    34,
+    28,
+    26
+   ],
+   "hair_style": "long"
+  },
+  {
+   "panel": "P09",
+   "who": "Bartek",
+   "box": [
+    520,
+    390,
+    160,
+    170
+   ],
+   "expression": "joy",
+   "body_color": [
+    46,
+    128,
+    104
+   ],
+   "skin": [
+    246,
+    206,
+    170
+   ],
+   "hair": [
+    156,
+    68,
+    40
+   ],
+   "hair_style": "short"
+  },
+  {
+   "panel": "P10",
+   "who": "Yessa",
+   "box": [
+    560,
+    1320,
+    160,
+    130
+   ],
+   "expression": "neutral",
+   "kind": "device",
+   "body_color": [
+    150,
+    96,
+    176
+   ]
+  },
+  {
+   "panel": "P11",
+   "who": "Dilnoza",
+   "box": [
+    60,
+    1880,
+    200,
+    210
+   ],
+   "expression": "shock",
+   "body_color": [
+    222,
+    168,
+    52
+   ],
+   "skin": [
+    214,
+    160,
+    120
+   ],
+   "hair": [
+    34,
+    28,
+    26
+   ],
+   "hair_style": "long",
+   "floor_y": 2300
+  },
+  {
+   "panel": "P11",
+   "who": "Bartek",
+   "box": [
+    540,
+    1940,
+    200,
+    210
+   ],
+   "expression": "shock",
+   "body_color": [
+    46,
+    128,
+    104
+   ],
+   "skin": [
+    246,
+    206,
+    170
+   ],
+   "hair": [
+    156,
+    68,
+    40
+   ],
+   "hair_style": "short",
+   "floor_y": 2300
+  },
+  {
+   "panel": "P11",
+   "who": "Yessa",
+   "box": [
+    230,
+    2560,
+    340,
+    260
+   ],
+   "expression": "neutral",
+   "kind": "device",
+   "body_color": [
+    150,
+    96,
+    176
+   ]
+  },
+  {
+   "panel": "P10",
+   "who": "Dilnoza",
+   "box": [
+    230,
+    1170,
+    150,
+    160
+   ],
+   "expression": "fear",
+   "body_color": [
+    222,
+    168,
+    52
+   ],
+   "skin": [
+    214,
+    160,
+    120
+   ],
+   "hair": [
+    34,
+    28,
+    26
+   ],
+   "hair_style": "long"
+  }
+ ],
+ "keep_clear": [
+  {
+   "panel": "P09",
+   "box": [
+    300,
+    600,
+    200,
+    130
+   ],
+   "what": "sink full of soap suds",
+   "shape": "box",
+   "color": [
+    190,
+    222,
+    240
+   ]
+  },
+  {
+   "panel": "P09",
+   "box": [
+    340,
+    560,
+    120,
+    36
+   ],
+   "what": "stacked dirty plate",
+   "shape": "box",
+   "color": [
+    240,
+    240,
+    232
+   ]
+  },
+  {
+   "panel": "P09",
+   "box": [
+    305,
+    620,
+    80,
+    70
+   ],
+   "what": "Dilnoza's hand",
+   "color": [
+    214,
+    160,
+    120
+   ],
+   "sleeve": [
+    222,
+    168,
+    52
+   ]
+  },
+  {
+   "panel": "P09",
+   "box": [
+    415,
+    620,
+    80,
+    70
+   ],
+   "what": "Bartek's hand",
+   "color": [
+    246,
+    206,
+    170
+   ],
+   "sleeve": [
+    46,
+    128,
+    104
+   ]
+  }
+ ],
+ "items": [
+  {
+   "kind": "bubble",
+   "panel": "P10",
+   "order": 1,
+   "speaker": "Dilnoza",
+   "register": "whisper",
+   "text": "Yessa... am I ever wrong?",
+   "kit": "comic-caps",
+   "font_role": "whisper",
+   "font_id": "kalam",
+   "lines": [
+    "YESSA...",
+    "AM I EVER",
+    "WRONG?"
+   ],
+   "rx": 158.6,
+   "ry": 119.7,
+   "size": 44,
+   "lang": "en",
+   "cx": 516.6,
+   "cy": 1093.7,
+   "tail": {
+    "kind": "triangle",
+    "poly": [
+     [
+      410.8,
+      1172.0
+     ],
+     [
+      428.2,
+      1191.2
+     ],
+     [
+      392.0,
+      1206.5
+     ]
+    ],
+    "tip": [
+     392.0,
+     1206.5
+    ],
+    "base": [
+     415.0,
+     1185.6
+    ],
+    "target": [
+     305.0,
+     1285.2
+    ],
+    "length": 31.0563386575182
+   }
+  },
+  {
+   "kind": "sfx",
+   "panel": "P10",
+   "order": 2,
+   "text": "BLIP",
+   "source": "Yessa",
+   "kit": "comic-caps",
+   "font_id": "bangers",
+   "tw0": 108.65,
+   "th0": 93.60000000000001,
+   "lines": [
+    "BLIP"
+   ],
+   "size": 72,
+   "lang": "en",
+   "tw": 123.3,
+   "th": 111.0,
+   "x": 578.4,
+   "y": 1199.0
+  },
+  {
+   "kind": "bubble",
+   "panel": "P11",
+   "order": 1,
+   "speaker": "Yessa",
+   "register": "device",
+   "text": "Update complete. You are wrong.",
+   "kit": "comic-caps",
+   "font_role": "dialogue",
+   "font_id": "kalam-bold",
+   "lines": [
+    "UPDATE COMPLETE.",
+    "YOU ARE WRONG."
+   ],
+   "rx": 319.0,
+   "ry": 106.7,
+   "size": 44,
+   "lang": "en",
+   "cx": 397.0,
+   "cy": 2412.7,
+   "tail": {
+    "kind": "triangle",
+    "poly": [
+     [
+      384.9,
+      2513.5
+     ],
+     [
+      410.9,
+      2513.3
+     ],
+     [
+      398.2,
+      2548.0
+     ]
+    ],
+    "tip": [
+     398.2,
+     2548.0
+    ],
+    "base": [
+     398.0,
+     2519.4
+    ],
+    "target": [
+     400.0,
+     2747.2
+    ],
+    "length": 28.56848960308276
+   }
+  }
+ ],
+ "lang": "en",
+ "type_kit": "comic-caps",
+ "register_locks": [
+  "shout"
+ ],
+ "placed_by": "scripts/letter.py place"
+}

@@ -212,7 +212,7 @@ class LetteringLaw(_Plan):
         # nano-default preset bands supersede ledger/large-form.
         def too_small(plan):
             plan["lettering"]["sizes_px_at_800"]["dialogue"] = 18
-        self.assertFailsWith(too_small, "outside 34-38")
+        self.assertFailsWith(too_small, "outside 34-48")  # v1.5.1 band
         def preset_ok(plan):
             plan["lettering"]["sizes_px_at_800"].update(
                 dialogue=36, whisper=36, caption=38, shout=54)
@@ -597,15 +597,28 @@ class FreshProfile(_Plan):
                     else "switching by scroll reveal"
                 panel.update(
                     place_id=good_panels[panel["id"]]["place_id"],
-                    story_beat="something changes in this panel",
+                    story_beat="something changes in panel %s"
+                    % panel["id"],
                     composition="framing, bubble zone clear of face",
                     continuity_link="cause before, consequence next",
                     camera_purpose="shot size shows the emotion")
+                # v1.5.1 STALE-PANEL-SPEC: a copied spec must describe
+                # THIS panel (its shot, size and beat)
+                spec = panel.get("panel_spec")
+                if isinstance(spec, dict):
+                    spec["spatial_framing"] = "%s shot, panel %sx%s at " \
+                        "800 width" % (panel.get("shot"), panel.get("w"),
+                                       panel.get("h"))
+                    spec["scene"] = "%s - something changes in panel " \
+                        "%s" % (panel["place_id"], panel["id"])
                 for bubble in panel["bubbles"]:
                     bubble["speaker"] = names.get(
                         bubble["speaker"], bubble["speaker"])
                     bubble["tail_target"] = bubble["speaker"]
-                    bubble.update(text="Exact line here.", words=3)
+                    # v1.5.1 DUPLICATE-PANEL-LINE: every panel's line is
+                    # its own (a copied line needs repeat_of)
+                    bubble.update(text="Exact line %s." % panel["id"],
+                                  words=3)
                 if panel.get("caption"):
                     panel["caption"].update(
                         text="Fix my umbrella.", words=3)
@@ -645,13 +658,13 @@ class FreshProfile(_Plan):
 
     def test_version_130_and_base_reconcile_note(self):
         self.assertEqual((REPO / "VERSION").read_text().strip(),
-                         "1.4.1")
+                         "1.5.1")  # bumped in v1.5.1
         changelog = (REPO / "CHANGELOG.md").read_text()
         self.assertIn("## [1.3.0]", changelog)
         self.assertNotIn("Version-collision flag", changelog)
         self.assertIn("reconciled/rebased onto that merged main",
                       changelog)
-        self.assertIn("version: 1.4.1",
+        self.assertIn("version: 1.5.1",
                       (REPO / "SKILL.md").read_text())
 
 
@@ -699,8 +712,8 @@ class LargeFormBands(_Plan):
             plan["lettering"]["sizes_px_at_800"].update(
                 dialogue=28, whisper=22, caption=24, shout=42)
         fails = self.fails(mutate)
-        for word in ("dialogue size 28 outside 34-38",
-                     "whisper size 22 outside 34-38",
+        for word in ("dialogue size 28 outside 34-48",
+                     "whisper size 22 outside 34-46",
                      "caption size 24 outside 36-42",
                      "shout size 42 outside 46-60"):
             self.assertIn(word, fails)
@@ -720,7 +733,9 @@ class GoodPlansStillPass(unittest.TestCase):
         path = (REPO / "examples" / "dry-test-fresh-profile"
                 / "segment-plan-stiff-bad.json")
         fails = "\n".join(validate_series(path).failures)
-        for word in ("uniform", "same shot", "bubble"):
+        # v1.5.0: "bubble" dropped - the bubble-shape quota was removed
+        # on purpose (finding F-D7); stiffness still fails by name.
+        for word in ("uniform", "same shot"):
             self.assertIn(word, fails)
 
     def test_series_lock_template_and_scaffold(self):

@@ -11,15 +11,15 @@
    1,
    3
   ],
-  "image": "torn umbrella drips upward",
-  "open_question": "why does the rain fall up?"
+  "image": "her lost umbrella comes back kept and dry",
+  "open_question": "who kept her umbrella all this time?"
  },
  "cliffhanger": {
   "panels": [
    10,
    11
   ],
-  "unresolved": "spirit offers to stop the rain for one memory",
+  "unresolved": "will the Spirit stay once the bell ends?",
   "resolution": false
  },
  "title": "The Umbrella Returned (romance plan)",
@@ -27,8 +27,8 @@
   {
    "file": "webtoon/01.webp",
    "beat": "The Umbrella Returned (romance plan) beat: You kept my umbrella.",
-   "cause": "storm bell rings",
-   "consequence": "Mina sees impossible drip",
+   "cause": "her lost umbrella comes back",
+   "consequence": "Mina knows who kept it",
    "panels": 3,
    "panels_detail": [
     {
@@ -107,7 +107,12 @@
       "spatial_framing": "wide shot, panel 480x140 at 800 width",
       "camera": "establish place and mood"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "hook": true,
+     "shows": [
+      "kept-umbrella"
+     ]
     },
     {
      "id": "P02",
@@ -199,7 +204,11 @@
       "spatial_framing": "detail shot, panel 460x420 at 800 width",
       "camera": "make the cost/object readable"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "hold",
+     "shows": [
+      "kept-umbrella"
+     ]
     },
     {
      "id": "P03",
@@ -320,15 +329,23 @@
       "spatial_framing": "close shot, panel 800x800 at 800 width",
       "camera": "show emotion at readable face size"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "payoff": "reveal: the umbrella that was kept is Mina's",
+     "tells": [
+      "kept-umbrella"
+     ],
+     "rests_on": [
+      "kept-umbrella"
+     ]
     }
    ]
   },
   {
    "file": "webtoon/02.webp",
    "beat": "The Umbrella Returned (romance plan) beat: It still smells of rain.",
-   "cause": "voice from alley",
-   "consequence": "Mina follows sound",
+   "cause": "the room still smells of rain",
+   "consequence": "Mina learns the Spirit waited in the rain",
    "panels": 3,
    "panels_detail": [
     {
@@ -382,12 +399,11 @@
      "camera_purpose": "delay the speaker reveal",
      "face_px_at_800": 0,
      "caption": {
-      "text": "\"It still smells of rain.\"",
-      "kind": "off-camera",
+      "text": "The room still smelled of rain.",
+      "kind": "narration",
       "shape": "bare",
       "placement": "gutter-above",
-      "speaker": "Spirit",
-      "words": 5,
+      "words": 6,
       "w": 460,
       "reading_order": 1,
       "mode": "bare-gutter",
@@ -417,7 +433,11 @@
       "spatial_framing": "none shot, panel 0x0 at 800 width",
       "camera": "delay the speaker reveal"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "hold",
+     "tells": [
+      "smells-of-rain"
+     ]
     },
     {
      "id": "P05",
@@ -540,7 +560,11 @@
       "spatial_framing": "close shot, panel 640x650 at 800 width",
       "camera": "shock and choice in one face"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "tells": [
+      "waited-in-rain"
+     ]
     },
     {
      "id": "P06",
@@ -561,7 +585,7 @@
      "place_id": "market-lane",
      "bubbles": [],
      "sfx": {
-      "text": "rip",
+      "text": "drip",
       "placement": "gutter-before",
       "source_next_panel": true,
       "size_band": "small",
@@ -639,15 +663,19 @@
       "spatial_framing": "detail shot, panel 420x380 at 800 width",
       "camera": "detail and sound carry the turn"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "release",
+     "shows": [
+      "spirit"
+     ]
     }
    ]
   },
   {
    "file": "webtoon/03.webp",
    "beat": "The Umbrella Returned (romance plan) beat: One coffee. Then decide.",
-   "cause": "spirit shows torn canopy",
-   "consequence": "price named: one memory",
+   "cause": "the bell is close",
+   "consequence": "Mina says she has already decided",
    "panels": 3,
    "panels_detail": [
     {
@@ -790,7 +818,11 @@
       "spatial_framing": "medium shot, panel 620x520 at 800 width",
       "camera": "stage both speakers readable"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "tells": [
+      "bell-is-close"
+     ]
     },
     {
      "id": "P08",
@@ -946,7 +978,16 @@
       "spatial_framing": "medium shot, panel 800x900 at 800 width",
       "camera": "exchange with clear reading order"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "payoff": "choice: Mina says she has already decided",
+     "tells": [
+      "one-coffee-then-decide"
+     ],
+     "rests_on": [
+      "kept-umbrella",
+      "spirit"
+     ]
     },
     {
      "id": "P09",
@@ -1082,15 +1123,24 @@
       "spatial_framing": "close shot, panel 700x700 at 800 width",
       "camera": "inner turn at emotional face size"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "release",
+     "payoff": "choice: Mina asks the Spirit to stay",
+     "tells": [
+      "asks-to-stay"
+     ],
+     "rests_on": [
+      "kept-umbrella",
+      "spirit"
+     ]
     }
    ]
   },
   {
    "file": "webtoon/04.webp",
    "beat": "The Umbrella Returned (romance plan) beat: You kept my umbrella.",
-   "cause": "canopy opens over market",
-   "consequence": "Mina must choose, unresolved",
+   "cause": "Mina asks the Spirit to stay",
+   "consequence": "the Spirit answers with Mina's own words, unresolved",
    "panels": 2,
    "panels_detail": [
     {
@@ -1118,9 +1168,9 @@
      "reveal_lower_pct": 40,
      "power": {
       "user": "Spirit",
-      "form": "rain canopy",
-      "cost": "one memory",
-      "state_change": "rain stops over market"
+      "form": "holds the rain off the room while they talk",
+      "cost": "the Spirit must leave when the bell ends",
+      "state_change": "the rain outside stops for one last talk"
      },
      "situation": "The Umbrella Returned (romance plan) beat: You kept my umbrella. (wide shot)",
      "background_elements": [
@@ -1211,7 +1261,8 @@
       "spatial_framing": "wide shot, panel 800x1400 at 800 width",
       "camera": "scale and threat in one image"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up"
     },
     {
      "id": "P11",
@@ -1256,7 +1307,8 @@
        "speaker_distance_px": 80,
        "x": 40,
        "y": 30,
-       "tail_connected": true
+       "tail_connected": true,
+       "repeat_of": "P03"
       }
      ],
      "sfx": null,
@@ -1345,7 +1397,14 @@
       "spatial_framing": "ecu shot, panel 800x700 at 800 width",
       "camera": "end on face and question"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "hold",
+     "cliffhanger": true,
+     "cliff_fact": "P01-P02 showed the kept umbrella and P06 drew the Spirit, whom Mina asks to stay in P09; the Spirit answering with her own line leaves the stay unanswered, which follows from what the reader saw",
+     "rests_on": [
+      "kept-umbrella",
+      "spirit"
+     ]
     }
    ]
   }
@@ -1359,10 +1418,10 @@
   "recap_panels": 0,
   "ending": "the episode ends on the declared interrupted beat, paid honestly in the final panels",
   "causality": [
-   "Mina works alone in the rain because nobody else will mend what the street breaks",
-   "The spirit offers a mend but names a memory as the price",
-   "Mina tries to bargain therefore the spirit shows what hiding costs",
-   "Mina pays openly because the street matters more than pride"
+   "Mina finds her lost umbrella kept dry by the one who waited in the rain",
+   "But the Spirit says the bell is close and offers one coffee before she decides",
+   "Mina has already decided, therefore she asks the Spirit to stay",
+   "The Spirit answers with Mina's own words because the bell leaves no time for more"
   ]
  },
  "adaptation_notes": [],
@@ -1749,45 +1808,45 @@
   "reaudit_after_inserts": false
  },
  "story": {
-  "premise": "A young keeper wants the broken thing mended before night, but pride hides the real cost, so she must ask for help or lose the place she protects (romance dry plan: The Umbrella Returned (romance plan)).",
-  "theme": "Asking for help is not losing; hiding the price is.",
-  "feeling": "Quiet relief after a hard, honest choice.",
+  "premise": "Mina finds that the rain Spirit kept her lost umbrella and waited in the rain for her, but the storm bell will call the Spirit away, so Mina must say what she feels before the bell ends (romance dry plan: The Umbrella Returned (romance plan)).",
+  "theme": "Saying it out loud is braver than keeping it safe.",
+  "feeling": "Warm, nervous hope with the bell ticking close.",
   "lead": {
    "name": "Mina",
-   "want": "get the torn umbrella mended before the rain returns",
-   "need": "admit she cannot carry every repair alone",
-   "flaw": "pride from being left to cope alone; she hides need until it breaks",
-   "price": "a memory she wanted to keep, or the trust of the one who offered help"
+   "want": "ask the Spirit to stay before the storm bell ends",
+   "need": "say what she feels instead of waiting to be sure",
+   "flaw": "keeps her feelings folded away like a spare umbrella",
+   "price": "the safe distance she has kept from everyone"
   },
   "episode_sentence": {
    "who": "Mina",
-   "wants": "the umbrella mended before night",
-   "blocked_by": "the spirit's price and her own pride",
-   "changes": "she chooses to pay openly instead of hiding the cost",
-   "open_question": "which memory did she actually give up?"
+   "wants": "the Spirit to stay past the bell",
+   "blocked_by": "the bell that calls the Spirit away and her own caution",
+   "changes": "she chooses honesty over safety and asks the Spirit to stay",
+   "open_question": "will the Spirit stay once the bell ends?"
   },
   "beats": [
    {
     "id": "B1",
-    "text": "Mina works alone in the rain because nobody else will mend what the street breaks",
+    "text": "Mina finds her lost umbrella kept dry by the one who waited in the rain",
     "cause_link": "opening",
     "cause_from": ""
    },
    {
     "id": "B2",
-    "text": "The spirit offers a mend but names a memory as the price",
+    "text": "But the Spirit says the bell is close and offers one coffee before she decides",
     "cause_link": "but",
     "cause_from": "B1"
    },
    {
     "id": "B3",
-    "text": "Mina tries to bargain therefore the spirit shows what hiding costs",
+    "text": "Mina has already decided, therefore she asks the Spirit to stay",
     "cause_link": "therefore",
     "cause_from": "B2"
    },
    {
     "id": "B4",
-    "text": "Mina pays openly because the street matters more than pride",
+    "text": "The Spirit answers with Mina's own words because the bell leaves no time for more",
     "cause_link": "because",
     "cause_from": "B3"
    }

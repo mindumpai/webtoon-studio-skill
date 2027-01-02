@@ -1,0 +1,992 @@
+{
+ "source": {
+  "title": "Eleceed",
+  "creator": "End credit panel shows JHS Studio and zhenastudio (seen); writer Son Jeho and artist ZHENA (inferred, not checked on the list page)",
+  "platform": "WEBTOON (webtoons.com, English)",
+  "episode_url": "https://www.webtoons.com/en/action/eleceed/episode-1/viewer?title_no=1571&episode_no=1",
+  "date_viewed": "2027-01-02",
+  "access": "free, no sign-in, no age gate; title_no 1571 correct"
+ },
+ "source_kind": "episode-folder",
+ "rights_basis": "study-only",
+ "licence_or_source": "study-only: numbers and own notes; no images stored; art, characters and words belong to their creators",
+ "stored_images": [],
+ "measured": [
+  {
+   "kind": "manual",
+   "item": "native image width",
+   "value": "700 px (every sampled image; the viewer shows them at 700 inside the 800 column)",
+   "method": "screenshot of each image element"
+  },
+  {
+   "kind": "manual",
+   "item": "dialogue cap height",
+   "value_px_at_700": "17-19 (images 6, 15, 45)",
+   "value_px_at_800": "19.4-21.7",
+   "method": "dark-ink row runs inside white balloons"
+  },
+  {
+   "kind": "manual",
+   "item": "dialogue line pitch",
+   "value_px_at_700": "31-34 (image 6: 444,478,512; image 45: 895,926,957)",
+   "value_px_at_800": "35.4-38.9",
+   "method": "difference of line tops"
+  },
+  {
+   "kind": "manual",
+   "item": "crowd chatter balloons",
+   "value_px_at_700": "cap 18, pitch 28 (image 35); fill rgb(194,202,215) and rgb(228,228,230); no outline, soft edge",
+   "method": "row runs + pixel samples"
+  },
+  {
+   "kind": "manual",
+   "item": "balloon widths",
+   "value_px_at_700": "image 45 small balloon 104-278 = 174 (25%); image 15 balloon 374-672 = 298 (43%)",
+   "method": "outline scan on a mid row"
+  },
+  {
+   "kind": "manual",
+   "item": "balloon inner side padding",
+   "value_px_at_700": "image 45: 16 / 21 px (text 120-257 inside 104-278)",
+   "method": "outline x minus text x"
+  },
+  {
+   "kind": "manual",
+   "item": "balloon outline weight",
+   "value_px_at_700": "1-2 (image 45 runs at 104 and 277-278)",
+   "method": "dark run length"
+  },
+  {
+   "kind": "manual",
+   "item": "shout narration over art",
+   "value_px_at_700": "cap 43, pitch 68 (image 65, two lines at 11 and 79, 546-553 wide)",
+   "value_px_at_800": "cap 49.1",
+   "method": "row runs"
+  },
+  {
+   "kind": "manual",
+   "item": "fuzzy burst balloon (inner shout)",
+   "value_px_at_700": "cap 44-47, pitch 66 (image 105)",
+   "value_px_at_800": "cap 50.3-53.7",
+   "method": "row runs"
+  },
+  {
+   "kind": "manual",
+   "item": "SFX sizes",
+   "value_px_at_700": "SPPPPPT! 244 x 57 white italic (image 1); FLASH!! about 210 x 110 incl. glow (image 3); scream balloon with giant letters about 460 x 600 (image 106); CLICK small, letters about 25 px (seen)",
+   "method": "light/dark bounding runs; FLASH and scream boxes include outline/glow"
+  },
+  {
+   "kind": "manual",
+   "item": "panel side margins",
+   "value_px_at_700": "30 each side (image 45 panels x 30-628; image 75 row x 30-670) = 34.3 at 800; side-by-side gutters about 15 px (image 75, seen)",
+   "method": "border scans"
+  },
+  {
+   "kind": "manual",
+   "item": "episode length",
+   "value": "107 viewer images at 700 px; 21 sampled, most 1000 px tall (594-683 for three) => about 100,000 px at 700, about 114,000 at 800 (inferred)",
+   "method": "img count in page snapshot + sampled heights"
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 1,
+   "width": 700,
+   "height": 1000,
+   "gutter_colour": "#1c242c",
+   "palette_sampled_hex": [
+    "#1c2329",
+    "#202632",
+    "#1c232b",
+    "#1d242e",
+    "#1e252d",
+    "#1d242c",
+    "#1e252f",
+    "#1c232d"
+   ],
+   "panel_bands_y": [
+    [
+     22,
+     519
+    ],
+    [
+     528,
+     712
+    ],
+    [
+     744,
+     1000
+    ]
+   ],
+   "panel_heights_px": [
+    497,
+    184,
+    256
+   ],
+   "gaps_px": [
+    9,
+    32
+   ],
+   "gutter_text_bands_y": [
+    [
+     0,
+     10
+    ],
+    [
+     720,
+     736
+    ]
+   ],
+   "panels_per_1000px": 3.0,
+   "distinct_heights": 3,
+   "distinct_gaps": 1
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 3,
+   "width": 700,
+   "height": 1000,
+   "gutter_colour": "#240404",
+   "palette_sampled_hex": [
+    "#240000",
+    "#230000",
+    "#250202",
+    "#211d1e",
+    "#240101",
+    "#250101",
+    "#201c1d",
+    "#250000"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     100
+    ],
+    [
+     244,
+     485
+    ],
+    [
+     578,
+     1000
+    ]
+   ],
+   "panel_heights_px": [
+    100,
+    241,
+    422
+   ],
+   "gaps_px": [
+    144,
+    93
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 3.0,
+   "distinct_heights": 3,
+   "distinct_gaps": 2
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 5,
+   "width": 715,
+   "height": 1000,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#240000",
+    "#ffffff",
+    "#c7ced8",
+    "#220000",
+    "#1d0000",
+    "#250202",
+    "#baafaf",
+    "#f7e9e6"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     1000
+    ]
+   ],
+   "panel_heights_px": [
+    1000
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.0,
+   "distinct_heights": 1,
+   "distinct_gaps": 0
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 6,
+   "width": 700,
+   "height": 1000,
+   "gutter_colour": "#240404",
+   "palette_sampled_hex": [
+    "#240000",
+    "#ffffff",
+    "#250202",
+    "#230000",
+    "#201f24",
+    "#fefefe",
+    "#383b44",
+    "#220000"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     160
+    ],
+    [
+     332,
+     1000
+    ]
+   ],
+   "panel_heights_px": [
+    160,
+    668
+   ],
+   "gaps_px": [
+    172
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 2.0,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 10,
+   "width": 700,
+   "height": 1000,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#fefefe",
+    "#fdfdfd",
+    "#fcfcfc",
+    "#2d1c24",
+    "#2c1b23",
+    "#fbfbfb",
+    "#2e1f26"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     851
+    ]
+   ],
+   "panel_heights_px": [
+    851
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.0,
+   "distinct_heights": 1,
+   "distinct_gaps": 0
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 15,
+   "width": 700,
+   "height": 1000,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#fefefe",
+    "#f3f3f3",
+    "#fcfcfc",
+    "#fdfdfd",
+    "#f8f8f8",
+    "#6885a5",
+    "#c9c6c7"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     655
+    ],
+    [
+     697,
+     979
+    ]
+   ],
+   "panel_heights_px": [
+    655,
+    282
+   ],
+   "gaps_px": [
+    42
+   ],
+   "gutter_text_bands_y": [
+    [
+     663,
+     686
+    ],
+    [
+     987,
+     999
+    ]
+   ],
+   "panels_per_1000px": 2.0,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 20,
+   "width": 700,
+   "height": 683,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#fdfdfd",
+    "#fefefe",
+    "#dcd8d7",
+    "#dcd9d7",
+    "#b49195",
+    "#3f3c33",
+    "#424034"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     204
+    ],
+    [
+     278,
+     628
+    ]
+   ],
+   "panel_heights_px": [
+    204,
+    350
+   ],
+   "gaps_px": [
+    74
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 2.93,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 25,
+   "width": 700,
+   "height": 1000,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#fffffd",
+    "#fffffe",
+    "#fefefd",
+    "#fefefc",
+    "#fefefa",
+    "#6c593b",
+    "#6b583a"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     632
+    ]
+   ],
+   "panel_heights_px": [
+    632
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.0,
+   "distinct_heights": 1,
+   "distinct_gaps": 0
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 30,
+   "width": 700,
+   "height": 1000,
+   "gutter_colour": "#443c34",
+   "palette_sampled_hex": [
+    "#6e5f40",
+    "#6f6041",
+    "#5a4f39",
+    "#706142",
+    "#594e38",
+    "#6d5e3f",
+    "#5b503a",
+    "#695b3e"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     1000
+    ]
+   ],
+   "panel_heights_px": [
+    1000
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.0,
+   "distinct_heights": 1,
+   "distinct_gaps": 0
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 35,
+   "width": 700,
+   "height": 1000,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#d4d8e1",
+    "#c4cad6",
+    "#dce1e7",
+    "#c3c9d5",
+    "#d5d9e2",
+    "#f7f6f7",
+    "#dbe0e6"
+   ],
+   "panel_bands_y": [
+    [
+     38,
+     161
+    ],
+    [
+     195,
+     912
+    ]
+   ],
+   "panel_heights_px": [
+    123,
+    717
+   ],
+   "gaps_px": [
+    34
+   ],
+   "gutter_text_bands_y": [
+    [
+     923,
+     948
+    ],
+    [
+     957,
+     983
+    ]
+   ],
+   "panels_per_1000px": 2.0,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 40,
+   "width": 700,
+   "height": 594,
+   "gutter_colour": "#844c34",
+   "palette_sampled_hex": [
+    "#b7a49e",
+    "#9c8798",
+    "#4b5676",
+    "#b8a59f",
+    "#3e343c",
+    "#584d5e",
+    "#b5a29c",
+    "#b9a6a0"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     594
+    ]
+   ],
+   "panel_heights_px": [
+    594
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.68,
+   "distinct_heights": 1,
+   "distinct_gaps": 0
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 45,
+   "width": 700,
+   "height": 1000,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#6c7280",
+    "#63666d",
+    "#2a3247",
+    "#e4e2e2",
+    "#283045",
+    "#293146",
+    "#e5e3e2"
+   ],
+   "panel_bands_y": [
+    [
+     126,
+     340
+    ],
+    [
+     455,
+     1000
+    ]
+   ],
+   "panel_heights_px": [
+    214,
+    545
+   ],
+   "gaps_px": [
+    115
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 2.0,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 55,
+   "width": 700,
+   "height": 1000,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#fefefe",
+    "#282f37",
+    "#293038",
+    "#20272f",
+    "#767477",
+    "#faf9f8",
+    "#272e36"
+   ],
+   "panel_bands_y": [
+    [
+     35,
+     357
+    ],
+    [
+     557,
+     887
+    ]
+   ],
+   "panel_heights_px": [
+    322,
+    330
+   ],
+   "gaps_px": [
+    200
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 2.0,
+   "distinct_heights": 1,
+   "distinct_gaps": 1
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 65,
+   "width": 700,
+   "height": 1000,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#302931",
+    "#fefefe",
+    "#312a32",
+    "#2f2830",
+    "#fefdfe",
+    "#fcfcfc",
+    "#fdfdfd"
+   ],
+   "panel_bands_y": [
+    [
+     69,
+     633
+    ],
+    [
+     702,
+     1000
+    ]
+   ],
+   "panel_heights_px": [
+    564,
+    298
+   ],
+   "gaps_px": [
+    69
+   ],
+   "gutter_text_bands_y": [
+    [
+     0,
+     58
+    ]
+   ],
+   "panels_per_1000px": 2.0,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 75,
+   "width": 700,
+   "height": 1000,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#fdf1db",
+    "#fefefe",
+    "#c5c3c2",
+    "#fbfbfb",
+    "#f6f6f6",
+    "#f6f6f5",
+    "#d9d7d6"
+   ],
+   "panel_bands_y": [
+    [
+     81,
+     149
+    ],
+    [
+     278,
+     678
+    ],
+    [
+     822,
+     940
+    ]
+   ],
+   "panel_heights_px": [
+    68,
+    400,
+    118
+   ],
+   "gaps_px": [
+    129,
+    144
+   ],
+   "gutter_text_bands_y": [
+    [
+     0,
+     58
+    ],
+    [
+     952,
+     1000
+    ]
+   ],
+   "panels_per_1000px": 3.0,
+   "distinct_heights": 3,
+   "distinct_gaps": 1
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 85,
+   "width": 700,
+   "height": 1000,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#d2bfae",
+    "#645c71",
+    "#d3c0af",
+    "#d4c1b0",
+    "#f9dd8a",
+    "#fefefe",
+    "#d4c1af"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     877
+    ]
+   ],
+   "panel_heights_px": [
+    877
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.0,
+   "distinct_heights": 1,
+   "distinct_gaps": 0
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 95,
+   "width": 700,
+   "height": 1000,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#413c42",
+    "#d1c0a6",
+    "#eeebe9",
+    "#f9f7f8",
+    "#c9b9a7",
+    "#403b41",
+    "#d2c0a5"
+   ],
+   "panel_bands_y": [
+    [
+     29,
+     417
+    ],
+    [
+     721,
+     1000
+    ]
+   ],
+   "panel_heights_px": [
+    388,
+    279
+   ],
+   "gaps_px": [
+    304
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 2.0,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 103,
+   "width": 700,
+   "height": 1000,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#f9dd8a",
+    "#fefefe",
+    "#d8d5d4",
+    "#c4c2c1",
+    "#fbfafa",
+    "#fcfcfc",
+    "#514c53"
+   ],
+   "panel_bands_y": [
+    [
+     23,
+     604
+    ],
+    [
+     715,
+     985
+    ]
+   ],
+   "panel_heights_px": [
+    581,
+    270
+   ],
+   "gaps_px": [
+    111
+   ],
+   "gutter_text_bands_y": [
+    [
+     613,
+     672
+    ]
+   ],
+   "panels_per_1000px": 2.0,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 105,
+   "width": 700,
+   "height": 1000,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#fefefe",
+    "#f9dd8a",
+    "#1e1e20",
+    "#fdfdfd",
+    "#1f1f21",
+    "#1d1d1f",
+    "#f2f2f1"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     512
+    ],
+    [
+     587,
+     928
+    ]
+   ],
+   "panel_heights_px": [
+    512,
+    341
+   ],
+   "gaps_px": [
+    75
+   ],
+   "gutter_text_bands_y": [
+    [
+     957,
+     960
+    ]
+   ],
+   "panels_per_1000px": 2.0,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 106,
+   "width": 700,
+   "height": 1000,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#000000",
+    "#fefefe",
+    "#f3f2f2",
+    "#c9c4c4",
+    "#fcfcfc",
+    "#fdfdfd",
+    "#d9d7d7"
+   ],
+   "panel_bands_y": [
+    [
+     46,
+     109
+    ],
+    [
+     148,
+     1000
+    ]
+   ],
+   "panel_heights_px": [
+    63,
+    852
+   ],
+   "gaps_px": [
+    39
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 2.0,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "kind": "segment-auto",
+   "viewer_image_index": 107,
+   "width": 700,
+   "height": 663,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#fefefe",
+    "#fdfdfd",
+    "#f3f3f3",
+    "#fcfcfc",
+    "#000000",
+    "#919191",
+    "#fbfbfb"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     211
+    ],
+    [
+     465,
+     528
+    ]
+   ],
+   "panel_heights_px": [
+    211,
+    63
+   ],
+   "gaps_px": [
+    254
+   ],
+   "gutter_text_bands_y": [
+    [
+     542,
+     572
+    ]
+   ],
+   "panels_per_1000px": 3.02,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  }
+ ],
+ "measured_method": "Viewed in a 900x992 cloud-browser window on webtoons.com; each episode image element screenshotted at its native display size; pixels measured with Pillow (row/column ink scans) from temporary copies, deleted afterwards. 'segment-auto' entries are scripts/re_extract.py extract output per sampled viewer image (gaps/panels found inside one image only, never across image joins; bands under 60px are text strips). 'manual' entries are targeted scans. Cap height = tallest ink run of an all-caps line; pitch = baseline-to-baseline distance. Eleceed images are 700 px wide: px values are at 700 unless marked at_800 (x 1.143).",
+ "summary": {
+  "auto": {
+   "images": 21,
+   "panels": 39,
+   "median_panel_h": 341,
+   "median_gap": 111,
+   "distinct_heights": 18,
+   "distinct_gaps": 8
+  },
+  "gaps_panels_at_700": {
+   "gap_min": 9,
+   "gap_median": 102.0,
+   "gap_max": 304,
+   "gaps_n": 18,
+   "panel_h_min": 63,
+   "panel_h_median": 341,
+   "panel_h_max": 1000,
+   "panels_n": 39,
+   "sampled_px": 19940,
+   "panels_per_1000px_sampled": 1.96
+  },
+  "note": "21 of 107 images sampled, every 5th-10th plus the ending. Gaps are inside-image only."
+ },
+ "manual": {
+  "design_theme": "seen: action comedy in a modern Korean neighbourhood; a high-school boy with lightning speed and a fat cat who is secretly a powerful fighter. seen: episode opens in a dark night chase, then switches to warm daylight street life and a comic home scene. inferred: tension first, then comedy earns the reveal.",
+  "rendering_palette_line": "seen: polished digital colour; night chase in navy and blood-red with black-red gutters (#240404); day scenes in warm orange sunset light; the cat scenes in yellow/white with soft lilac shadows. seen: thin dark-brown line art; cartoony squash for comedy close-ups (image 85) beside detailed backgrounds.",
+  "character_positions": "seen: bystanders grouped across a wide sidewalk shot with their balloons scattered over them (image 35); the lead small in the bottom corner looking back (image 35); in the home scene the boy stands right, cats lower left (image 45). seen: comic close-ups put the cat's face or belly filling the panel (images 65, 85, 105).",
+  "camera_shots": "seen: top-down shot of a crosswalk and car for the near-accident (image 30); wide street shot for witnesses; establishing exterior of the house (image 45); low-angle ceiling lights for waking up (image 55); extreme close-up on the cat's eye (image 103); a row of three side-by-side inset panels for a fast action (can opening, image 75).",
+  "transitions": "seen: gutter colour follows the scene: dark red in the chase, white at home; white gutters of 100-300 px between home beats (measured max 304 at 700); one inset establishing panel then a 110 px gap then the scene (image 45). seen: time/space jump from night chase to day with no caption (inferred from images 6-30).",
+  "reactions": "seen: 'silent' balloons holding only dots used at least 4 times as a reaction beat (images 75, 85, 95, 106); sweat drops; speed-line burst behind the cat for shock (image 65); a huge jagged scream balloon ending the episode (image 106).",
+  "situation_means": "seen: the near-accident is shown, not told (car, ball, then witnesses talking about it); the cat's hidden identity is told by shout narration over its face and a fuzzy black inner burst balloon; SFX carry lightning and movement.",
+  "narration_system": "seen: no narration boxes in the sampled images; narration is bare ALL-CAPS letters on the art or on a speed-line burst, black on white, large (cap 43 at 700, image 65). seen: inner thoughts in the chase are white spiky burst balloons on dark red (image 6).",
+  "bubble_grammar": "seen: white rounded balloons with thin dark outline (1-2 px at 700); thin line tails about 40-50 px at 700 from the balloon edge toward the speaker's head (image 45, approximate). seen: balloons sit above or beside the speaker's head, about 20-40 px away (image 45 'hello' balloon just above-left of the head). seen: witness balloons are soft grey fills with no outline to push them into the background (image 35). seen: balloons straddle the panel top border (image 35) and sit in white gutters. seen: jagged-edge balloon for surprise, fuzzy black-fringed burst for the cat's inner shout (images 103, 105). seen: words per balloon 1-6 typical, max about 15; lines 1-5; 2-4 words per line.",
+  "font_roles_sizes": "seen: one hand-lettered-style comic face, ALL CAPS, for speech (cap 17-19 at 700 = 19-22 at 800); same face larger for shouts (cap 43-47 at 700); grey witness balloons use the same face at cap 18. seen: SFX hand-drawn and coloured per source: white italic for a streak in the sky, red letters with white glow for a flash, small dark-red letters for a click, black letters for a soft sound, giant black letters for a scream. seen: no bold-word emphasis observed in sampled balloons.",
+  "story_beats_cause_links": "seen in order: injured figure flees lightning attackers at night (images 1-6) -> day: a kid nearly hit by a car, the boy vanishes and saves him (images 25-30) -> witnesses ask what happened (image 35) -> boy walks home smiling (image 40) -> feeds his cats (image 45) -> a new cat wakes in the house (images 55-65) -> it is fed and handled like a pet (images 75-95) -> it realises its fat cat body (image 103) -> shouts its own name (image 105) -> both scream (image 106). cause link inferred: the fleeing figure transformed into the cat to hide.",
+  "hook_and_cliffhanger": "seen: hook = first screen is a lone SFX streak across a night sky, then a wounded fugitive; cliffhanger = comic reveal (the powerful fugitive is stuck as a chubby cat) ending on a mutual scream, not on danger.",
+  "typography_numbers": {
+   "dialogue": "cap 17-19 px at 700 = 19.4-21.7 at 800; pitch 31-34 at 700 = 35-39 at 800; ALL CAPS comic face; outline 1-2 px (seen)",
+   "witness_balloons": "cap 18, pitch 28 at 700; grey fill, no outline (seen)",
+   "shout_narration": "cap 43 at 700 = 49 at 800 (seen)",
+   "inner_burst": "cap 44-47 at 700 = 50-54 at 800 (seen)",
+   "balloon_width": "25-43% of panel/canvas width (seen, 2 balloons measured)",
+   "padding": "16-21 px at 700 (seen)",
+   "tails": "thin line tails about 40-50 px at 700 toward the head (seen, approximate)",
+   "words_per_balloon": "typical 1-6, max about 15; lines 1-5 (seen)",
+   "gutters_inside_image": "min 9 / median 102.0 / max 304 px at 700 over 18 gaps (measured)",
+   "panels_per_1000px": "1.96 at 700 (about 1.72 per 1000 px at 800) (measured, sample)",
+   "first_dialogue": "first balloon (a breath sound) on image 3, about 2,000-3,000 px in (seen); first SFX on image 1 (seen)"
+  },
+  "phone_px_notes": "The 700 px image is shown 700 wide on desktop and fills a 390 px phone (scale 0.557; same as 800 x 0.4875 after the x1.143 step): dialogue cap 17-19 -> 9.5-10.6 phone px, pitch 31-34 -> 17-19; shout cap 43 -> 24; inner burst cap 46 -> 25.6. Cap 19-22 at 800 implies a font size of about 27-31 px at 800 (cap about 0.70 of the em, inferred), under this skill's 34 px-at-800 house minimum; the house rule is a deliberate readability choice (inferred comparison)."
+ },
+ "quotes": [],
+ "adapt": [
+  "Open with a sound, not a word: first screen is sky plus one SFX streak; first balloon is a breath sound about 2 screens in; first full line only after the chase.",
+  "Dialogue cap 19-22 px at 800 in ALL CAPS, pitch about 37 px (1.8x cap), balloon 25-43% of width, tight padding about 20 px; 1-6 words typical, split long speeches over 4-5 short lines of 2-4 words.",
+  "Push background talk back: witnesses get grey-filled balloons with no outline at the same letter size; the lead keeps white outlined balloons.",
+  "Use a dots-only balloon as a reaction beat: a flat wide ellipse with only dots, no words, at least 3-4 times in a comedy episode.",
+  "Match gutter colour to the scene: dark red/black in the night chase, white at home.",
+  "Give each sound its own colour and weight next to its source: small dark letters for a click, white italic for a streak, coloured letters with glow for a flash, 2x-3x letter height for a scream.",
+  "For a fast mini-action, use one row of three side-by-side inset panels with about 15 px gaps and 30-34 px side margins.",
+  "End on a comic reversal: the reveal in a large inner-shout burst (cap about 2.5x dialogue), then a scream balloon that fills most of the width."
+ ],
+ "do_not_copy": [
+  "Characters (the boy, the cat and the cats' designs), names and the transforming-fighter premise",
+  "Any dialogue, narration or SFX words",
+  "The art, colour rendering and the exact layouts of images 35, 45, 75, 103-106",
+  "Studio logos and the credit panel"
+ ],
+ "_note": "Study-only extraction. Made with scripts/re_extract.py extract on temporary screenshots (deleted) plus manual Pillow measurements; checked by re_extract.py check."
+}

@@ -1,0 +1,265 @@
+{
+  "seed": "the owner's one-line idea",
+  "genre": "TODO",
+  "audience": "TODO",
+  "options": [
+    {
+      "id": "O1",
+      "method": "save-the-cat",
+      "method_note": "Save the Cat beats: opening image, catalyst, debate, break into two, fun and games, midpoint, bad guys close in, all is lost, finale (Snyder).",
+      "title": "TODO",
+      "logline": "TODO",
+      "lead": "TODO",
+      "want": "TODO",
+      "price": "TODO",
+      "hook_panels_1_3": "TODO: what the reader sees in panels 1-3 and the question it raises",
+      "stages": {
+        "hook": "TODO",
+        "want_price": "TODO",
+        "reversal": "TODO",
+        "climax_choice": "TODO",
+        "aftermath": "TODO"
+      },
+      "cause_chain": [
+        "TODO",
+        "but TODO",
+        "therefore TODO"
+      ],
+      "open_loops": [
+        {
+          "question": "TODO",
+          "closes_in": "TODO"
+        }
+      ],
+      "payoffs_every_few_panels": [
+        "TODO"
+      ],
+      "episode1_cliffhanger": "TODO",
+      "cliffhanger_honesty": "TODO: which established fact makes it fair (no fake danger, no hidden who/where)",
+      "age10_retell": "TODO",
+      "why_readers_keep_scrolling": "TODO",
+      "risks": [
+        "TODO"
+      ],
+      "written_by": "TODO",
+      "scored_by": "TODO",
+      "scores": {
+        "hook": 0,
+        "clarity": 0,
+        "character": 0,
+        "causality": 0,
+        "cliffhanger": 0,
+        "local_truth": 0,
+        "ending": 0
+      }
+    },
+    {
+      "id": "O2",
+      "method": "kishotenketsu",
+      "method_note": "Ki-seung-jeon-gyeol: introduce, develop, twist with a new element, reconcile. Conflict optional; the twist re-reads what came before.",
+      "title": "TODO",
+      "logline": "TODO",
+      "lead": "TODO",
+      "want": "TODO",
+      "price": "TODO",
+      "hook_panels_1_3": "TODO: what the reader sees in panels 1-3 and the question it raises",
+      "stages": {
+        "hook": "TODO",
+        "want_price": "TODO",
+        "reversal": "TODO",
+        "climax_choice": "TODO",
+        "aftermath": "TODO"
+      },
+      "cause_chain": [
+        "TODO",
+        "but TODO",
+        "therefore TODO"
+      ],
+      "open_loops": [
+        {
+          "question": "TODO",
+          "closes_in": "TODO"
+        }
+      ],
+      "payoffs_every_few_panels": [
+        "TODO"
+      ],
+      "episode1_cliffhanger": "TODO",
+      "cliffhanger_honesty": "TODO: which established fact makes it fair (no fake danger, no hidden who/where)",
+      "age10_retell": "TODO",
+      "why_readers_keep_scrolling": "TODO",
+      "risks": [
+        "TODO"
+      ],
+      "written_by": "TODO",
+      "scored_by": "TODO",
+      "scores": {
+        "hook": 0,
+        "clarity": 0,
+        "character": 0,
+        "causality": 0,
+        "cliffhanger": 0,
+        "local_truth": 0,
+        "ending": 0
+      }
+    },
+    {
+      "id": "O3",
+      "method": "story-circle",
+      "method_note": "Harmon's circle: comfort, want, unfamiliar situation, adapt, get it, pay a heavy price, return, changed.",
+      "title": "TODO",
+      "logline": "TODO",
+      "lead": "TODO",
+      "want": "TODO",
+      "price": "TODO",
+      "hook_panels_1_3": "TODO: what the reader sees in panels 1-3 and the question it raises",
+      "stages": {
+        "hook": "TODO",
+        "want_price": "TODO",
+        "reversal": "TODO",
+        "climax_choice": "TODO",
+        "aftermath": "TODO"
+      },
+      "cause_chain": [
+        "TODO",
+        "but TODO",
+        "therefore TODO"
+      ],
+      "open_loops": [
+        {
+          "question": "TODO",
+          "closes_in": "TODO"
+        }
+      ],
+      "payoffs_every_few_panels": [
+        "TODO"
+      ],
+      "episode1_cliffhanger": "TODO",
+      "cliffhanger_honesty": "TODO: which established fact makes it fair (no fake danger, no hidden who/where)",
+      "age10_retell": "TODO",
+      "why_readers_keep_scrolling": "TODO",
+      "risks": [
+        "TODO"
+      ],
+      "written_by": "TODO",
+      "scored_by": "TODO",
+      "scores": {
+        "hook": 0,
+        "clarity": 0,
+        "character": 0,
+        "causality": 0,
+        "cliffhanger": 0,
+        "local_truth": 0,
+        "ending": 0
+      }
+    },
+    {
+      "id": "O4",
+      "method": "seven-point",
+      "method_note": "Wells's seven points: hook, plot turn 1, pinch 1, midpoint, pinch 2, plot turn 2, resolution; design the resolution first, the hook is its opposite.",
+      "title": "TODO",
+      "logline": "TODO",
+      "lead": "TODO",
+      "want": "TODO",
+      "price": "TODO",
+      "hook_panels_1_3": "TODO: what the reader sees in panels 1-3 and the question it raises",
+      "stages": {
+        "hook": "TODO",
+        "want_price": "TODO",
+        "reversal": "TODO",
+        "climax_choice": "TODO",
+        "aftermath": "TODO"
+      },
+      "cause_chain": [
+        "TODO",
+        "but TODO",
+        "therefore TODO"
+      ],
+      "open_loops": [
+        {
+          "question": "TODO",
+          "closes_in": "TODO"
+        }
+      ],
+      "payoffs_every_few_panels": [
+        "TODO"
+      ],
+      "episode1_cliffhanger": "TODO",
+      "cliffhanger_honesty": "TODO: which established fact makes it fair (no fake danger, no hidden who/where)",
+      "age10_retell": "TODO",
+      "why_readers_keep_scrolling": "TODO",
+      "risks": [
+        "TODO"
+      ],
+      "written_by": "TODO",
+      "scored_by": "TODO",
+      "scores": {
+        "hook": 0,
+        "clarity": 0,
+        "character": 0,
+        "causality": 0,
+        "cliffhanger": 0,
+        "local_truth": 0,
+        "ending": 0
+      }
+    },
+    {
+      "id": "O5",
+      "method": "pulp-dent",
+      "method_note": "Dent's pulp quarters: hero in trouble plus a twist each quarter, menace escalates, twists surprising but never arbitrary.",
+      "title": "TODO",
+      "logline": "TODO",
+      "lead": "TODO",
+      "want": "TODO",
+      "price": "TODO",
+      "hook_panels_1_3": "TODO: what the reader sees in panels 1-3 and the question it raises",
+      "stages": {
+        "hook": "TODO",
+        "want_price": "TODO",
+        "reversal": "TODO",
+        "climax_choice": "TODO",
+        "aftermath": "TODO"
+      },
+      "cause_chain": [
+        "TODO",
+        "but TODO",
+        "therefore TODO"
+      ],
+      "open_loops": [
+        {
+          "question": "TODO",
+          "closes_in": "TODO"
+        }
+      ],
+      "payoffs_every_few_panels": [
+        "TODO"
+      ],
+      "episode1_cliffhanger": "TODO",
+      "cliffhanger_honesty": "TODO: which established fact makes it fair (no fake danger, no hidden who/where)",
+      "age10_retell": "TODO",
+      "why_readers_keep_scrolling": "TODO",
+      "risks": [
+        "TODO"
+      ],
+      "written_by": "TODO",
+      "scored_by": "TODO",
+      "scores": {
+        "hook": 0,
+        "clarity": 0,
+        "character": 0,
+        "causality": 0,
+        "cliffhanger": 0,
+        "local_truth": 0,
+        "ending": 0
+      }
+    }
+  ],
+  "ranking": [],
+  "owner_choice": {
+    "status": "pending",
+    "pick": null,
+    "mix_of": [],
+    "mix_note": "",
+    "why": ""
+  }
+}

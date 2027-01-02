@@ -107,7 +107,11 @@
       "spatial_framing": "wide shot, panel 480x140 at 800 width",
       "camera": "establish place and mood"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "hold",
+     "shows": [
+      "rooftops"
+     ]
     },
     {
      "id": "P02",
@@ -199,7 +203,12 @@
       "spatial_framing": "detail shot, panel 460x420 at 800 width",
       "camera": "make the cost/object readable"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "hook": true,
+     "shows": [
+      "ticking-parcel"
+     ]
     },
     {
      "id": "P03",
@@ -320,7 +329,11 @@
       "spatial_framing": "close shot, panel 800x800 at 800 width",
       "camera": "show emotion at readable face size"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "hold",
+     "tells": [
+      "must-not-drop-parcel"
+     ]
     }
    ]
   },
@@ -392,12 +405,11 @@
      "camera_purpose": "delay the speaker reveal",
      "face_px_at_800": 0,
      "caption": {
-      "text": "\"Timer says nine minutes.\"",
-      "kind": "off-camera",
+      "text": "Nine minutes left on the timer.",
+      "kind": "narration",
       "shape": "bare",
       "placement": "gutter-above",
-      "speaker": "Mika",
-      "words": 4,
+      "words": 6,
       "w": 460,
       "reading_order": 1,
       "mode": "bare-gutter",
@@ -427,7 +439,15 @@
       "spatial_framing": "none shot, panel 0x0 at 800 width",
       "camera": "delay the speaker reveal"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "payoff": "reveal: the ticking is a nine-minute timer",
+     "tells": [
+      "nine-minute-timer"
+     ],
+     "rests_on": [
+      "ticking-parcel"
+     ]
     },
     {
      "id": "P05",
@@ -550,7 +570,11 @@
       "spatial_framing": "close shot, panel 640x650 at 800 width",
       "camera": "shock and choice in one face"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "hold",
+     "tells": [
+      "nine-minute-timer"
+     ]
     },
     {
      "id": "P06",
@@ -649,7 +673,11 @@
       "spatial_framing": "detail shot, panel 420x380 at 800 width",
       "camera": "detail and sound carry the turn"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "release",
+     "shows": [
+      "mika-arrives"
+     ]
     }
    ]
   },
@@ -800,7 +828,11 @@
       "spatial_framing": "medium shot, panel 620x520 at 800 width",
       "camera": "stage both speakers readable"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "tells": [
+      "stairs-blocked"
+     ]
     },
     {
      "id": "P08",
@@ -956,7 +988,16 @@
       "spatial_framing": "medium shot, panel 800x900 at 800 width",
       "camera": "exchange with clear reading order"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "payoff": "choice: with the stairs blocked, Jae takes the roof-gap jump",
+     "tells": [
+      "roof-gap-jump"
+     ],
+     "rests_on": [
+      "ticking-parcel",
+      "nine-minute-timer"
+     ]
     },
     {
      "id": "P09",
@@ -1082,7 +1123,11 @@
       "spatial_framing": "close shot, panel 700x700 at 800 width",
       "camera": "inner turn at emotional face size"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "release",
+     "tells": [
+      "hospital-door"
+     ]
     }
    ]
   },
@@ -1117,10 +1162,10 @@
      "border": "none",
      "reveal_lower_pct": 40,
      "power": {
-      "user": "Spirit",
-      "form": "rain canopy",
-      "cost": "one memory",
-      "state_change": "rain stops over market"
+      "user": "Jae",
+      "form": "a level-carry leap across the roof gap",
+      "cost": "every jolt loses seconds",
+      "state_change": "the parcel crosses the gap still level"
      },
      "situation": "Rooftop Relay beat 4: the parcel is a heart for transplant (wide shot)",
      "background_elements": [
@@ -1211,7 +1256,15 @@
       "spatial_framing": "wide shot, panel 800x1400 at 800 width",
       "camera": "scale and threat in one image"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "payoff": "reveal: the parcel is a heart for transplant",
+     "shows": [
+      "parcel-is-heart"
+     ],
+     "rests_on": [
+      "ticking-parcel"
+     ]
     },
     {
      "id": "P11",
@@ -1236,7 +1289,7 @@
       {
        "speaker": "Mika",
        "type": "jagged",
-       "text": "Do not drop it.",
+       "text": "Timer is red. Go!",
        "words": 4,
        "lines": 1,
        "w": 239,
@@ -1345,7 +1398,15 @@
       "spatial_framing": "ecu shot, panel 800x700 at 800 width",
       "camera": "end on face and question"
      },
-     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone"
+     "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
+     "tension": "up",
+     "cliffhanger": true,
+     "cliff_fact": "P02 showed the ticking parcel, P04-P05 said nine minutes are left and P10 showed it is a heart, so whether Jae delivers it without dropping it before the timer ends follows from what the reader saw",
+     "rests_on": [
+      "ticking-parcel",
+      "nine-minute-timer",
+      "parcel-is-heart"
+     ]
     }
    ]
   }
@@ -1359,10 +1420,10 @@
   "recap_panels": 0,
   "ending": "the episode ends on the declared danger beat, paid honestly in the final panels",
   "causality": [
-   "Mina works alone in the rain because nobody else will mend what the street breaks",
-   "The spirit offers a mend but names a memory as the price",
-   "Mina tries to bargain therefore the spirit shows what hiding costs",
-   "Mina pays openly because the street matters more than pride"
+   "Jae runs the roofs carrying a ticking parcel that must not drop",
+   "But the timer shows nine minutes and Mika says the stairs are blocked",
+   "Mika calls the roof gap, therefore Jae jumps and lands toward the hospital door",
+   "The stakes become a life because the parcel Jae carries is a heart for transplant"
   ]
  },
  "setting_profile": "contemporary",
@@ -1804,45 +1865,45 @@
   "reaudit_after_inserts": false
  },
  "story": {
-  "premise": "A young keeper wants the broken thing mended before night, but pride hides the real cost, so she must ask for help or lose the place she protects (action dry plan: Rooftop Relay (action plan)).",
-  "theme": "Asking for help is not losing; hiding the price is.",
-  "feeling": "Quiet relief after a hard, honest choice.",
+  "premise": "Jae, a rooftop courier, must carry a ticking parcel across the city in nine minutes, but the stairs are blocked, so Jae must trust Mika's risky roof route or lose the delivery (action dry plan: Rooftop Relay (action plan)).",
+  "theme": "Speed is nothing without someone you trust to call the jump.",
+  "feeling": "Breathless urgency with one held breath before the landing.",
   "lead": {
-   "name": "Mina",
-   "want": "get the torn umbrella mended before the rain returns",
-   "need": "admit she cannot carry every repair alone",
-   "flaw": "pride from being left to cope alone; she hides need until it breaks",
-   "price": "a memory she wanted to keep, or the trust of the one who offered help"
+   "name": "Jae",
+   "want": "deliver the ticking parcel before the timer ends",
+   "need": "trust Mika's call instead of running every route alone",
+   "flaw": "a solo habit of trusting no route but the one Jae already knows",
+   "price": "every jolt loses seconds and could break what is inside"
   },
   "episode_sentence": {
-   "who": "Mina",
-   "wants": "the umbrella mended before night",
-   "blocked_by": "the spirit's price and her own pride",
-   "changes": "she chooses to pay openly instead of hiding the cost",
-   "open_question": "which memory did she actually give up?"
+   "who": "Jae",
+   "wants": "the parcel delivered before the timer ends",
+   "blocked_by": "blocked stairs and a roof gap too wide to be safe",
+   "changes": "Jae takes Mika's jump and learns the parcel is a heart",
+   "open_question": "can Jae deliver the parcel before the timer ends?"
   },
   "beats": [
    {
     "id": "B1",
-    "text": "Mina works alone in the rain because nobody else will mend what the street breaks",
+    "text": "Jae runs the roofs carrying a ticking parcel that must not drop",
     "cause_link": "opening",
     "cause_from": ""
    },
    {
     "id": "B2",
-    "text": "The spirit offers a mend but names a memory as the price",
+    "text": "But the timer shows nine minutes and Mika says the stairs are blocked",
     "cause_link": "but",
     "cause_from": "B1"
    },
    {
     "id": "B3",
-    "text": "Mina tries to bargain therefore the spirit shows what hiding costs",
+    "text": "Mika calls the roof gap, therefore Jae jumps and lands toward the hospital door",
     "cause_link": "therefore",
     "cause_from": "B2"
    },
    {
     "id": "B4",
-    "text": "Mina pays openly because the street matters more than pride",
+    "text": "The stakes become a life because the parcel Jae carries is a heart for transplant",
     "cause_link": "because",
     "cause_from": "B3"
    }
