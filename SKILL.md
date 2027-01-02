@@ -46,7 +46,7 @@ lettering fails. Both must pass.
 
 Read only the reference for the step you are on. Attach only the 1-3
 plates for that step (plate 16). All plates: references/images,
-plates 01-25.
+plates 01-28.
 
 ## STOP gates
 

@@ -1,6 +1,6 @@
 # Image reference plates (open / attach these)
 
-Twenty-five plates (01-25), one per decision point. They teach
+Twenty-eight plates (01-28), one per decision point. They teach
 **structure**, never a style to copy into a series. Plates 11, 12 and
 17-20 are the owner's own work as visual/structure only reference,
 never a storyline model. The written
@@ -312,3 +312,39 @@ preview.
 - **Copy:** the question list (`templates/first-read-audit.md`).
 - **Attach when:** every segment audit.
 - **Origin:** code-rendered with the engine.
+
+## 26 - Professional lettering
+
+![Two engine-lettered panels in the default kit, Kalam Bold capitals in roomy ovals with a joined two-lobe balloon and a dark system window, beside the same scene in the old thin mixed-case look.](26-professional-lettering.png)
+
+- **Caption:** Hand-lettered capitals at 44 px (16 px on a phone),
+  phrase breaks, ovals 1.3-2.1 times as wide as tall, one joined shape
+  with one closed outline for two lines of one speaker.
+- **Copy:** the numbers and `join_prev` (references/lettering-law.md).
+- **Attach when:** lettering any segment; choosing the series kit.
+- **Origin:** code-rendered with the engine; numbers from nine measured
+  real episodes (references/real-webtoon-typography.md).
+
+## 27 - Font library sample sheet
+
+![Every bundled font, grouped by role, each with its id, licence and roles, rendering the same line at engine size, with Bangla faces rendering a Bangla line.](27-font-library.png)
+
+- **Caption:** Pick a face by role from evidence, not by name. Every
+  face is free for commercial use and ships with its licence file.
+- **Copy:** the font ids into a kit, a series `fonts` lock or an item
+  `font` (references/font-library.md).
+- **Attach when:** choosing or changing a series voice.
+- **Origin:** code-rendered from the bundled fonts.
+
+## 28 - Gutter balloons and sound effects
+
+![Left, a balloon in the white gap above a panel with a short tail to the speaker, and big leaning white outlined SFX beside a puddle and a cup; right, a spear tail from the gap and an SFX over a body, which the engine fails.](28-gutter-balloons-sfx.png)
+
+- **Caption:** A gutter balloon sits wholly in the gap above its panel
+  with a tail of at most 110 px. A sound sits at its source, never on a
+  face or body.
+- **Copy:** `place: "gutter-above"`, the series lock
+  `gutter_balloons: true`, and SFX `source` and `angle`.
+- **Attach when:** a series locks gutter balloons; any segment with SFX.
+- **Origin:** code-rendered with the engine; the right side is the DO
+  layout moved by hand and fails the gates it teaches.

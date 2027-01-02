@@ -18,6 +18,8 @@
       the layout guide, or to use as stand-in art for a dry run.
   python3 scripts/letter.py proofs seg1.png [seg2.png ...] \
       --out-dir proofs/
+  python3 scripts/letter.py verify proofs/        (after you OPENED
+      every proof image and wrote proofs/proof-review.json)
       stitches the WHOLE episode and writes phone (390), tablet
       (768) and desktop (1280) proof images.
   python3 scripts/letter.py first-read placed.json
@@ -536,10 +538,50 @@ def cmd_proofs(args):
         page.save(out_dir / ("%s.png" % name))
     meta = {"segments": segs, "segment_count": len(segs),
             "master_width": width, "strip_height_at_master": total,
-            "phone_height": int(total * 390 / width)}
+            "phone_height": int(total * 390 / width),
+            "images_sha256": {v: core.file_sha256(out_dir / ("%s.png" % v))
+                              for v in core.PROOF_VIEWS}}
     (out_dir / "proofs.json").write_text(json.dumps(meta, indent=1) + "\n")
+    (out_dir / "proof-review.TEMPLATE.json").write_text(
+        json.dumps(core.review_template(out_dir), indent=1) + "\n")
     print("PASS: phone/tablet/desktop proofs of all %d segments in %s"
           % (len(segs), out_dir))
+    print("NEXT (required before you deliver or call it done): OPEN "
+          "phone.png, tablet.png and desktop.png and look. Copy "
+          "proof-review.TEMPLATE.json to proof-review.json, write what you "
+          "saw for every check, then run: letter.py verify %s" % out_dir)
+    return 0
+
+
+def cmd_review_template(args):
+    if not args:
+        print("usage: letter.py review-template proofs/")
+        return 2
+    d = Path(args[0])
+    out = d / "proof-review.TEMPLATE.json"
+    out.write_text(json.dumps(core.review_template(d), indent=1) + "\n")
+    print("wrote %s: open every proof image, then fill it in as "
+          "proof-review.json" % out)
+    return 0
+
+
+def cmd_verify(args):
+    """Verify-before-deliver gate: the proofs were opened and checked
+    after the last render (GitHub issue #14)."""
+    if not args:
+        print("usage: letter.py verify proofs/ [--review proof-review.json]")
+        return 2
+    review = args[args.index("--review") + 1] if "--review" in args else None
+    probs = core.proof_review_problems(args[0], review)
+    for p in probs:
+        code, _, msg = p.partition(": ")
+        print("FAIL %s: %s" % (code, msg))
+    if probs:
+        print("RESULT: FAIL (the proofs are not verified; nothing may be "
+              "delivered or claimed as proof)")
+        return 1
+    print("RESULT: PASS (every proof image was opened after the last render "
+          "and every check is written down)")
     return 0
 
 
@@ -575,6 +617,7 @@ def cmd_first_read(args):
 
 COMMANDS = {"place": cmd_place, "check": cmd_check, "render": cmd_render,
             "blocking": cmd_blocking, "proofs": cmd_proofs,
+            "review-template": cmd_review_template, "verify": cmd_verify,
             "first-read": cmd_first_read}
 
 

@@ -136,6 +136,8 @@ github.com/google/fonts on 2027-01-02:
 - Galada, Copyright (c) 2010 Pablo Impallari, (c) 2015 black foundry
 - Noto Sans, Copyright 2022 The Noto Project Authors
   (https://github.com/notofonts/latin-greek-cyrillic)
+- Balsamiq Sans, Copyright 2011 The Balsamiq Sans Project Authors
+  (https://github.com/balsamiq/balsamiqsans)
 
 ## Real-webtoon studies (v1.5.1)
 

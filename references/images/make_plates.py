@@ -489,39 +489,40 @@ def p05():
     panels,faces,items=[],[],[]
     for k,(reg,who,txt,_) in enumerate(cells):
         col,row=k%2,k//2
-        x,y=10+col*395,10+row*420
+        x,y=10+col*395,10+row*510
         pid="R%d"%(k+1)
-        panels.append({"id":pid,"x":x,"y":y,"w":385,"h":400,"beat":pid,
+        panels.append({"id":pid,"x":x,"y":y,"w":385,"h":490,"beat":pid,
                        "bg":[232,238,248],"ground":0.82,"ground_color":[200,190,170]})
         if who=="phone":
             faces.append({"panel":pid,"who":"phone","kind":"device",
-                          "box":[x+230,y+270,90,110],"mouth":[x+275,y+280]})
+                          "box":[x+230,y+360,90,110],"mouth":[x+275,y+370]})
         elif not who.startswith("offpanel"):
-            faces.append(F_(who,pid,[x+145,y+280,96,104],
+            faces.append(F_(who,pid,[x+145,y+370,96,104],
                             expression="shout" if reg=="shout" else
                             ("sad" if reg=="thought" else "calm")))
         else:
-            faces.append(F_("ava",pid,[x+60,y+270,96,104],look=-6,
+            faces.append(F_("ava",pid,[x+60,y+360,96,104],look=-6,
                             expression="calm"))
         item={"kind":"bubble","panel":pid,"order":1,"speaker":who,
               "register":reg,"text":txt}
         if who.startswith("offpanel"):
             item.update(voice="bo", voice_named_in_line=True)
         items.append(item)
-    lay={"canvas":{"w":800,"h":1280},"panels":panels,"faces":faces,"items":items}
+    lay={"canvas":{"w":800,"h":1550},"panels":panels,"faces":faces,"items":items,
+         "sizes":{"dialogue":38}}  # half-width teaching cells; a full-width panel uses the default 42
     seg=must_pass(engine(lay),"plate 05")
-    im,d=canvas(2110,"05  Bubble registers (v1.5.0)",
+    im,d=canvas(2420,"05  Bubble registers (v1.5.0)",
                 "Every bubble sits INSIDE its own panel next to its speaker. Shape says how the line is said.")
     paste_scaled(im,seg,36,120,928)
-    y=120+int(1280*928/800)+24
+    y=120+int(1550*928/800)+24
     for k,(reg,who,txt,note) in enumerate(cells):
         y=wrap(d,"%d. %s"%(k+1,note),36,y,928,23)+6
     y+=10
     rules=("Rules the engine enforces (scripts/letter.py check): bubble fully inside its panel, "
            "14px clear of the border; never in the gutter, never straddling the edge; off every face; "
            "nearer its speaker than anyone else; tail 28-60px (off-panel 48-60px), stops 12px short of the face, aims at the mouth; "
-           "max 3 bubbles per panel, 15 words and 2 sentences per bubble; text at least 34px at 800 "
-           "(16.6px on a 390px phone). Despair (black bubble) and urgent-thought (spike-rim cloud with dots) "
+           "max 3 bubbles per panel, 15 words and 2 sentences per bubble; text at least 34px at 800, default 42 "
+           "(16.6/20.5px on a 390px phone). Despair (black bubble) and urgent-thought (spike-rim cloud with dots) "
            "need a series lock, because at phone width a spike rim can read as a shout.")
     y=wrap(d,rules,36,y,928,21,True)
     save(im,"05-bubble-system.png")
@@ -830,11 +831,11 @@ def p24():
 
 # 25 first-read audit ---------------------------------------------------
 def p25():
-    seg={"canvas":{"w":800,"h":1520},
-         "panels":[{"id":"P1","x":0,"y":100,"w":800,"h":660,"beat":"P1","bg":[250,206,160],"ground":0.75},
-                   {"id":"P2","x":100,"y":840,"w":600,"h":640,"beat":"P2","bg":[214,232,204],"ground":0.8}],
-         "faces":[F_("kai","P1",[140,470,150,160]),F_("ava","P1",[510,480,150,160]),
-                  F_("ava","P2",[320,1120,150,160],expression="sad")],
+    seg={"canvas":{"w":800,"h":1880},
+         "panels":[{"id":"P1","x":0,"y":100,"w":800,"h":900,"beat":"P1","bg":[250,206,160],"ground":0.76},
+                   {"id":"P2","x":60,"y":1080,"w":680,"h":760,"beat":"P2","bg":[214,232,204],"ground":0.8}],
+         "faces":[F_("kai","P1",[110,640,200,215]),F_("ava","P1",[490,650,200,215]),
+                  F_("ava","P2",[300,1440,200,215],expression="sad")],
          "items":[{"kind":"caption","panel":"P1","order":1,"beat":"P1","text":"The morning of the exam."},
                   {"kind":"bubble","panel":"P1","order":2,"speaker":"kai","text":"You forgot your pass."},
                   {"kind":"bubble","panel":"P1","order":3,"speaker":"ava","text":"No. I left it on purpose."},
@@ -863,9 +864,9 @@ def p25():
 # 21 Bangla, engine-lettered (v1.4.1 plate had a detached tail, a
 # faceless figure and an SFX with no visible source) ----------------
 def p21():
-    seg={"canvas":{"w":800,"h":760},"lang":"bn",
-         "panels":[{"id":"B1","x":0,"y":110,"w":800,"h":620,"beat":"B1","bg":[250,214,165],"ground":0.8}],
-         "faces":[F_("ava","B1",[300,400,130,140])],
+    seg={"canvas":{"w":800,"h":900},"lang":"bn",
+         "panels":[{"id":"B1","x":0,"y":110,"w":800,"h":760,"beat":"B1","bg":[250,214,165],"ground":0.8}],
+         "faces":[F_("ava","B1",[300,540,150,160])],
          "keep_clear":[{"panel":"B1","box":[560,160,200,230],"what":"rainy window","color":[120,150,190]}],
          "items":[{"kind":"caption","panel":"B1","order":1,"beat":"B1","text":"রাত ৩টা। ঢাকা।"},
                   {"kind":"sfx","panel":"B1","order":2,"x":600,"y":200,"size":56,"text":"ঝমঝম","source":"rainy window"},
@@ -888,14 +889,140 @@ def p21():
     for head,body,col in notes:
         tag(d,620,y,head,col); y+=46
         y=wrap(d,body,620,y,350,20)+20
-    y=max(y,110+int(760*560/800))+24
+    y=max(y,110+int(900*560/800))+24
     bn=core.font("caption",34,"bn")
     d.text((36,y),"যুক্তাক্ষর পরীক্ষা: ক্ষত্রিয় স্ত্রী স্বপ্ন কৃষ্ণ",font=bn,fill=INK); y+=70
     wrap(d,"Conjunct proof line: if any of these four words shows a broken or detached mark at 390px, the font or shaping is wrong. Fix before lettering a Bangla episode (references/bangla-lettering.md).",36,y,928,21,True)
     save(im,"21-bangla-lettering.png")
 
+# 26 ------------------------------------------------------------------
+def p26():
+    """Professional lettering (v1.5.1): the owner's reference look,
+    measured on nine real episodes. DO is engine-lettered with the
+    default caps kit; DON'T is the same scene in the old look."""
+    do={"canvas":{"w":800,"h":1900},"type_kit":"comic-caps",
+        "panels":[{"id":"A","x":0,"y":10,"w":800,"h":1000,"beat":"A","bg":[206,214,228],"ground":0.8},
+                  {"id":"B","x":0,"y":1090,"w":800,"h":800,"beat":"B","bg":[228,222,206],"ground":0.8}],
+        "faces":[F_("kai","A",[500,700,220,240],expression="calm"),
+                 F_("ava","B",[90,1600,200,215],expression="calm"),
+                 {"panel":"B","who":"screen","kind":"device","box":[600,1700,170,140],"mouth":[685,1720]}],
+        "items":[{"kind":"bubble","panel":"A","order":1,"speaker":"kai","text":"A single cup after all these long years of waiting..."},
+                 {"kind":"bubble","panel":"A","order":2,"speaker":"kai","join_prev":True,"text":"You're a cold-hearted one, that you are."},
+                 {"kind":"bubble","panel":"B","order":1,"speaker":"ava","text":"Then pour me another."},
+                 {"kind":"bubble","panel":"B","order":2,"speaker":"screen","register":"system","text":"Quest accepted."}]}
+    good=must_pass(engine(do),"plate 26 DO")
+    bad=copy.deepcopy(do); bad["type_kit"]="classic"; bad["sizes"]={"dialogue":34}
+    for it in bad["items"]: it.pop("join_prev",None)
+    bad["items"]=bad["items"][:1]+[dict(bad["items"][1],order=3)]+bad["items"][2:]
+    bimg,_=engine(bad)
+    im,d=canvas(1800,"26  Professional lettering (v1.5.1)",
+                "Hand-lettered capitals, roomy ovals, phrase breaks, one joined shape. Left: DO. Right: the old look.")
+    paste_scaled(im,good,36,120,440); paste_scaled(im,bimg,524,120,440)
+    tag(d,36,120+int(1900*440/800)+12,"DO: comic-caps kit",GREEN)
+    tag(d,524,120+int(1900*440/800)+12,"DON'T: thin text, split lines",RED)
+    y=120+int(1900*440/800)+70
+    rules=("Type: one kit per series (controls.json type_kit). Default comic-caps = Kalam Bold in capitals at 44 px "
+           "(a 33 px cap, 16 px on a phone; the owner's pick, issue #14); captions in a different clean sans; system windows "
+           "dark with a light rim. Other faces: references/font-library.md and plate 27. "
+           "Line pitch 1.6x the cap. Breaks fall after punctuation, never after the/a/to/is, no lone word at the end. "
+           "Ovals 1.3-2.1 times as wide as tall, about one cap height of air at the sides, 3 px outline, a short inked tail. "
+           "Two lines of one speaker in a row: set join_prev: true on the second; the engine draws the lobes, neck and tail as "
+           "ONE filled shape with ONE closed outline (JOIN-OUTLINE-OPEN fails a broken one). Sources: nine measured episodes in references/real-webtoon-typography.md.")
+    wrap(d,rules,36,y,928,21,True)
+    save(im,"26-professional-lettering.png")
+
+
+def p27():
+    """Font library sample sheet (issue #14): the same line in every
+    bundled face, grouped by role, with its id and licence, so an agent
+    picks from evidence, not from a name."""
+    groups=[("Dialogue (default first)",("kalam-bold","patrick-hand","comic-neue-bold","balsamiq-bold","shantell","architects-daughter","gloria-hallelujah","neucha","gaegu-bold")),
+            ("Shout",("shantell-heavy","luckiest-guy","baloo2-heavy")),
+            ("Whisper / thought",("kalam","comic-neue-italic","balsamiq-bold-italic","shantell-italic","caveat","shadows-into-light","gaegu")),
+            ("Caption / narration",("noto-sans","source-serif")),
+            ("System window",("chakra-petch-bold","chakra-petch")),
+            ("SFX / title",("bangers",)),
+            ("Bangla dialogue",("atma-semibold","atma-bold","atma","hind-siliguri-semibold")),
+            ("Bangla caption / system",("hind-siliguri-bold","noto-sans-bengali")),
+            ("Bangla SFX / title",("baloo-da2-heavy","galada"))]
+    shown_ids=[f for _,g in groups for f in g]
+    missing=[f for f in core.FONT_LIBRARY if f not in shown_ids]
+    if missing:
+        raise SystemExit("plate 27 misses library fonts: %s" % missing)
+    rows=sum(len(g) for _,g in groups); h=150+len(groups)*44+rows*70+260
+    im,d=canvas(h,"27  Font library sample sheet (v1.5.1)",
+                "Every bundled face, same line, engine size at the 800 master. Pick by role; lock one kit per series.")
+    en="CATCH THE LAST BUS!"; enm="Catch the last bus!"
+    bn="\u09b6\u09c7\u09b7 \u09ac\u09be\u09b8\u099f\u09be \u09a7\u09b0\u09cb!"
+    y=116
+    for title,ids in groups:
+        d.text((36,y),title,font=F(24,True),fill=TEAL); y+=40
+        for fid in ids:
+            rel,_,script,roles=core.FONT_LIBRARY[fid]
+            lic="Apache 2.0" if os.path.isfile(os.path.join(FD,os.path.dirname(rel),"LICENSE.txt")) else "SIL OFL 1.1"
+            size=38 if script=="bengali" else 44
+            role=roles[0].replace("bn-","")
+            f=core.font(role,size,"bn" if script=="bengali" else "en",None,fid)
+            txt=bn if script=="bengali" else (enm if fid in ("source-serif","noto-sans","chakra-petch","caveat","shadows-into-light") else en)
+            d.text((36,y+6),fid,font=F(18,True),fill=INK)
+            d.text((36,y+30),lic+" | "+", ".join(roles),font=F(14),fill=MUT)
+            d.text((320,y+30),txt,font=f,fill=INK,anchor="lm")
+            y+=70
+        y+=4
+    rules=("How to choose: keep the default kit (comic-caps: Kalam Bold capitals, the owner's pick) unless the series brief asks for "
+           "another voice. Change a role for the whole series with layout \"fonts\": {\"dialogue\": \"patrick-hand\"}; one line may set "
+           "\"font\". The engine FAILs FONT-UNKNOWN (not bundled), FONT-LICENCE-MISSING and FONT-SCRIPT-MISMATCH (Bangla text in a "
+           "Latin face). Every face here is free for commercial use; licences sit beside each file in assets/fonts.")
+    wrap(d,rules,36,y+10,928,20,True)
+    save(im,"27-font-library.png")
+
+
+def p28():
+    """Gutter balloons and sound effects (issue #14): DO places a balloon
+    in the white gap above a panel with a short tail, and big, leaning,
+    white outlined SFX at their sources; DON'T is a spear tail and SFX
+    over a body."""
+    do={"canvas":{"w":800,"h":1700},"type_kit":"comic-caps","gutter_balloons":True,
+        "panels":[{"id":"A","x":0,"y":10,"w":800,"h":700,"beat":"A","bg":[214,222,236],"ground":0.78},
+                  {"id":"B","x":0,"y":960,"w":800,"h":720,"beat":"B","bg":[226,230,214],"ground":0.8}],
+        "faces":[F_("ava","A",[300,330,200,215],expression="shock"),
+                 F_("bo","B",[320,1010,190,205],expression="worried")],
+        "keep_clear":[{"panel":"A","what":"puddle","box":[40,600,230,70]},
+                      {"panel":"B","what":"cup","box":[630,1420,80,90]}],
+        "items":[{"kind":"bubble","panel":"A","order":1,"speaker":"ava","text":"My new shoes!"},
+                 {"kind":"sfx","panel":"A","order":2,"text":"SPLASH","source":"puddle","angle":-12},
+                 {"kind":"bubble","panel":"B","order":1,"speaker":"bo","place":"gutter-above","text":"Told you it would rain."},
+                 {"kind":"sfx","panel":"B","order":2,"text":"DRIP DRIP","source":"cup","size":54,"angle":9}]}
+    good=must_pass(engine(do),"plate 28 DO")
+    data=copy.deepcopy(do); layout,_=core.load_layout(data); core.place(layout)
+    it={i["text"]:i for i in layout["items"]}
+    sp=it["SPLASH"]; sp["x"],sp["y"]=300,470          # over Ava's body
+    g=it["Told you it would rain."]; fc=[f for f in layout["faces"] if f["who"]=="bo"][0]
+    g["cy"]-=90; tip=(fc["mouth"][0],fc["rect"][1]+6); bx,by=g["cx"],g["cy"]+g["ry"]-4
+    g["tail"]={"kind":"triangle","poly":[(bx-13,by),(bx+13,by),tip],"tip":tip,"base":(bx,by),"target":fc["mouth"],"length":tip[1]-by}
+    bad_codes=codes(core.check(layout))
+    bimg=core.draw(letter_cli.blocking_image(layout),layout)
+    im,d=canvas(1700,"28  Gutter balloons and sound effects (v1.5.1)",
+                "Left: DO. Right: DON'T (spear tail, sound on a body). The engine fails the right side.")
+    paste_scaled(im,good,36,120,440); paste_scaled(im,bimg,524,120,440)
+    yb=120+int(1700*440/800)+12
+    tag(d,36,yb,"DO: short tail, SFX at source",GREEN)
+    tag(d,524,yb,"DON'T: spear tail, sound on a body",RED)
+    bad_list=", ".join(c for c in bad_codes if c.startswith(("GUTTER","SFX")))
+    if "SFX-COVERS-BODY" not in bad_list or "GUTTER" not in bad_list:
+        raise SystemExit("plate 28 DON'T no longer fails the gates it teaches: %s" % bad_list)
+    rules=("Gutter balloon: only when the series locks gutter_balloons: true. Set place: \"gutter-above\" on the line; the engine "
+           "puts the balloon wholly in the white gap above the panel and a tail of at most 110 px (54 px on a phone) that crosses "
+           "the border toward the speaker's head. Stage the head near the top border; a speaker deep in the panel gets "
+           "GUTTER-NO-ROOM or GUTTER-TAIL-LONG. SFX: big display letters, white fill, thick dark outline, leaning -35 to 35 degrees "
+           "(default -10), beside or on the thing that makes the sound. SFX-COVERS-FACE and SFX-COVERS-BODY fail a sound on a "
+           "character; SFX-FAR-FROM-SOURCE fails a floating one. The right side fails: "+bad_list+".")
+    wrap(d,rules,36,yb+56,928,21,True)
+    save(im,"28-gutter-balloons-sfx.png")
+
+
 ALL=[p01,p02,p03,p04,p05,p06,p07,p08,p09,p10,p11,p12,p13,p14,p15,p16,
-     p17,p18,p19,p20,p21,p22,p23,p24,p25]
+     p17,p18,p19,p20,p21,p22,p23,p24,p25,p26,p27,p28]
 
 if __name__=="__main__":
     args=sys.argv[1:]

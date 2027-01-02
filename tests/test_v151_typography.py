@@ -36,18 +36,26 @@ def run(base):
 class Kits(unittest.TestCase):
     def test_every_kit_file_is_bundled_with_its_licence(self):
         for name, kit in core.TYPE_KITS.items():
-            for role, spec in kit.items():
+            for role, fid in kit.items():
                 if role == "case":
                     continue
-                path = REPO / "assets" / "fonts" / spec[0]
-                self.assertTrue(path.is_file(), (name, role, path))
-                self.assertTrue((path.parent / "OFL.txt").is_file(), path)
+                self.assertIn(fid, core.FONT_LIBRARY, (name, role))
+                self.assertEqual(core.font_problems(fid), [], (name, fid))
+
+    def test_every_library_font_is_bundled_with_its_licence(self):
+        for fid, (rel, _, script, roles) in core.FONT_LIBRARY.items():
+            path = REPO / "assets" / "fonts" / rel
+            self.assertTrue(path.is_file(), path)
+            self.assertTrue(any((path.parent / n).is_file()
+                                for n in ("OFL.txt", "LICENSE.txt")), path)
+            self.assertIn(script, ("latin", "bengali"))
+            self.assertTrue(roles)
 
     def test_speech_and_caption_use_different_faces(self):
         for name in ("comic-mixed", "comic-caps", "bn-comic"):
             kit = core.TYPE_KITS[name]
-            self.assertNotEqual(kit["dialogue"][0], kit["caption"][0], name)
-            self.assertNotEqual(kit["dialogue"][0], kit["system"][0], name)
+            self.assertNotEqual(kit["dialogue"], kit["caption"], name)
+            self.assertNotEqual(kit["dialogue"], kit["system"], name)
 
     def test_each_kit_letters_a_clean_layout(self):
         for name in ("comic-mixed", "comic-caps", "hand", "classic"):
@@ -64,9 +72,9 @@ class Kits(unittest.TestCase):
         self.assertEqual(it["text"], "You came back, Bo.")
         self.assertEqual(" ".join(it["lines"]), "YOU CAME BACK, BO.")
 
-    def test_default_kit_is_the_new_comic_hand(self):
+    def test_default_kit_is_bold_caps_lettering(self):
         lay, _ = run(BASE)
-        self.assertEqual(lay["items"][0]["kit"], "comic-mixed")
+        self.assertEqual(lay["items"][0]["kit"], "comic-caps")
 
 
 class LineBreaks(unittest.TestCase):
@@ -125,7 +133,7 @@ class Rendering(unittest.TestCase):
 class ControlsKit(unittest.TestCase):
     def test_genre_picks_a_kit(self):
         self.assertEqual(controls.new("action")["type_kit"], "comic-caps")
-        self.assertEqual(controls.new("romance")["type_kit"], "comic-mixed")
+        self.assertEqual(controls.new("romance")["type_kit"], "comic-caps")
         self.assertEqual(controls.check(controls.new("horror")), [])
 
     def test_language_kit_conflicts_fail_plainly(self):
@@ -158,3 +166,72 @@ class RealStudies(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+JOIN = {"canvas": {"w": 800, "h": 1000},
+        "panels": [{"id": "P", "x": 0, "y": 0, "w": 800, "h": 1000,
+                    "beat": "P"}],
+        "faces": [{"panel": "P", "who": "ava", "box": [500, 660, 230, 250],
+                   "expression": "neutral"}],
+        "items": [{"kind": "bubble", "panel": "P", "order": 1,
+                   "speaker": "ava",
+                   "text": "A single nip after these long decades of waiting..."},
+                  {"kind": "bubble", "panel": "P", "order": 2,
+                   "speaker": "ava", "join_prev": True,
+                   "text": "You're a cold-hearted one, that you are."}]}
+
+
+class JoinedBalloons(unittest.TestCase):
+    """Owner's reference screenshot: two lines of one speaker drawn as
+    one joined shape with one tail."""
+
+    def test_join_places_one_shape_one_tail(self):
+        lay, codes = run(JOIN)
+        self.assertEqual(codes, [])
+        self.assertEqual(sum(1 for i in lay["items"] if i.get("tail")), 1)
+        a, b = lay["items"]
+        self.assertLessEqual(core._ellipse_gap(a, b), core.JOIN_MAX_GAP)
+
+    def test_join_counts_as_one_balloon(self):
+        self.assertEqual(len(core._join_groups(run(JOIN)[0]["items"])), 1)
+
+    def test_broken_join_fails(self):
+        b = copy.deepcopy(JOIN)
+        b["faces"].append({"panel": "P", "who": "bo", "box": [60, 700, 200,
+                                                             220],
+                           "expression": "neutral"})
+        b["items"][1]["speaker"] = "bo"
+        self.assertIn("JOIN-BROKEN", run(b)[1])
+
+    def test_two_tails_on_a_join_fail(self):
+        lay, _ = run(JOIN)
+        lead = [i for i in lay["items"] if i.get("tail")][0]
+        other = [i for i in lay["items"] if i is not lead][0]
+        other["tail"] = dict(lead["tail"])
+        self.assertIn("JOIN-TAILS", {f.code for f in core.check(lay)})
+
+    def test_join_draws_without_a_seam(self):
+        from PIL import Image
+        lay, _ = run(JOIN)
+        img = core.draw(Image.new("RGB", (800, 1000), (120, 130, 150)), lay)
+        a, b = lay["items"]
+        mx, my = int((a["cx"] + b["cx"]) / 2), int((a["cy"] + b["cy"]) / 2)
+        self.assertEqual(img.getpixel((mx, my)), (255, 255, 255))
+
+    def test_narrow_space_reshapes_before_failing(self):
+        # a balloon that fits beside a head only as more, shorter lines
+        lay, codes = run(BASE)
+        self.assertEqual(codes, [])
+
+
+class ProfessionalDefaults(unittest.TestCase):
+    def test_caps_kit_is_bold_lettering_at_a_real_size(self):
+        self.assertEqual(core.DEFAULT_KIT["en"], "comic-caps")
+        f = core.font("dialogue", core.DEFAULT_SIZE["dialogue"], "en",
+                      "comic-caps")
+        cap = f.getbbox("H")[3] - f.getbbox("H")[1]
+        self.assertTrue(28 <= cap <= 34, cap)   # owner reference: ~31-33
+
+    def test_typographic_apostrophe(self):
+        self.assertEqual(core.shown("you're", "comic-caps"), "YOU\u2019RE")
+        self.assertEqual(core.shown("'Hi'", "comic-mixed"), "'Hi'")

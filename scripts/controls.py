@@ -53,12 +53,13 @@ FREE_TEXT = ("palette", "content")
 # action, fantasy and thriller titles letter in capitals; romance, drama
 # and slice-of-life titles mostly in mixed case.
 TYPE_KITS = ("comic-mixed", "comic-caps", "hand", "classic", "bn-comic")
-KIT_FOR_GENRE = {"romance": "comic-mixed", "drama": "comic-mixed",
-                 "slice": "comic-mixed", "comedy": "comic-mixed",
-                 "mystery": "comic-mixed", "action": "comic-caps",
-                 "fantasy": "comic-caps", "sci-fi": "comic-caps",
-                 "thriller": "comic-caps", "horror": "comic-caps",
-                 "anime": "comic-caps", "animation": "hand"}
+KIT_FOR_GENRE = {g: "comic-caps" for g in (
+    "romance", "drama", "slice", "comedy", "mystery", "action", "fantasy",
+    "sci-fi", "thriller", "horror", "anime")}
+KIT_FOR_GENRE["animation"] = "hand"
+# comic-caps (bold all-caps lettering) is the owner's chosen look for
+# every genre; comic-mixed stays available for a softer romance or
+# slice-of-life series that asks for mixed case.
 LENGTH_PANELS = {"short": (8, 20), "indie": (20, 40), "standard": (40, 60),
                  "full-story": (48, 64), "long-drama": (60, 76)}
 DENSITY_WORDS = {"light": 4, "medium": 7, "dense": 10}

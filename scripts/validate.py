@@ -4482,6 +4482,30 @@ def _check_render_proof(series, meta, result, required):
         else:
             _check_proof_content(series, meta, path, view, dims,
                                  result)
+    _check_proof_review(series, proof, result)
+
+
+def _check_proof_review(series, proof, result):
+    """v1.5.1 verify-before-deliver (GitHub issue #14): listed proof
+    images must carry a proof-review.json written after the builder
+    opened them; a re-render after the review makes it stale."""
+    views = [proof.get(v) for v in ("phone", "tablet", "desktop")
+             if proof.get(v)]
+    if not views:
+        return
+    first = series / str(views[0])
+    if not first.is_file():
+        return
+    try:
+        import lettering_core as _lc
+    except ImportError:
+        result.fail("render_proof review could not be checked "
+                    "(scripts/lettering_core.py missing)")
+        return
+    review = proof.get("review")
+    rp = (series / str(review)) if review else None
+    for p in _lc.proof_review_problems(first.parent, rp):
+        result.fail("render_proof %s" % p)
 
 
 def _proof_stats(path):

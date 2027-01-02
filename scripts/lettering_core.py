@@ -22,77 +22,133 @@ Needs Pillow (the checks measure real glyphs). Standard library
 otherwise. No paid APIs.
 """
 import math
+import json
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "assets" / "fonts"
 
-# Bundled OFL fonts. Role -> file. Variable fonts get a named style.
-FONT_FILES = {
-    # legacy roles (kit "classic", and the fallback for any role a kit
-    # does not name)
-    "dialogue": ("comicneue/ComicNeue-Bold.ttf", None),
-    "dialogue-italic": ("comicneue/ComicNeue-Italic.ttf", None),
-    "dialogue-hand": ("patrickhand/PatrickHand-Regular.ttf", None),
-    "caption": ("sourceserif4/SourceSerif4.ttf", b"SemiBold"),
-    "sfx": ("bangers/Bangers-Regular.ttf", None),
-    "bn-dialogue": ("hindsiliguri/HindSiliguri-SemiBold.ttf", None),
-    "bn-caption": ("notosansbengali/NotoSansBengali.ttf", b"Medium"),
-    "bn-sfx": ("balooda2/BalooDa2.ttf", b"ExtraBold"),
+# v1.5.1 font library (GitHub issue #14: "use more fonts so agents have
+# options"). Every face is bundled in assets/fonts/ with its licence file
+# (SIL OFL 1.1, or Apache 2.0 for Luckiest Guy); CREDITS.md records the
+# source. An agent picks by ROLE from references/font-library.md and the
+# sample sheet (plate 27), never by guessing a name. script says which
+# writing system the face covers: Bangla text in a Latin face FAILs.
+FONT_LIBRARY = {
+    # id: (file, axes or named instance, script, roles)
+    "kalam-bold": ("kalam/Kalam-Bold.ttf", None, "latin",
+                   ("dialogue", "shout", "title")),
+    "kalam": ("kalam/Kalam-Regular.ttf", None, "latin",
+              ("whisper", "thought", "caption")),
+    "patrick-hand": ("patrickhand/PatrickHand-Regular.ttf", None, "latin",
+                     ("dialogue", "whisper", "thought")),
+    "comic-neue-bold": ("comicneue/ComicNeue-Bold.ttf", None, "latin",
+                        ("dialogue", "shout")),
+    "comic-neue-italic": ("comicneue/ComicNeue-Italic.ttf", None, "latin",
+                          ("whisper", "thought")),
+    "balsamiq-bold": ("balsamiqsans/BalsamiqSans-Bold.ttf", None, "latin",
+                      ("dialogue", "shout")),
+    "balsamiq-bold-italic": ("balsamiqsans/BalsamiqSans-BoldItalic.ttf", None,
+                             "latin", ("whisper", "thought")),
+    "shantell": ("shantellsans/ShantellSans.ttf",
+                 {"Weight": 600, "Informality": 55}, "latin", ("dialogue",)),
+    "shantell-heavy": ("shantellsans/ShantellSans.ttf",
+                       {"Weight": 800, "Informality": 75}, "latin",
+                       ("shout",)),
+    "shantell-italic": ("shantellsans/ShantellSans-Italic.ttf",
+                        {"Weight": 560, "Informality": 55}, "latin",
+                        ("whisper", "thought")),
+    "architects-daughter": ("architectsdaughter/ArchitectsDaughter-Regular"
+                            ".ttf", None, "latin",
+                            ("dialogue", "whisper", "thought")),
+    "gloria-hallelujah": ("gloriahallelujah/GloriaHallelujah.ttf", None,
+                          "latin", ("dialogue", "thought")),
+    "neucha": ("neucha/Neucha.ttf", None, "latin",
+               ("dialogue", "caption", "whisper")),
+    "gaegu-bold": ("gaegu/Gaegu-Bold.ttf", None, "latin",
+                   ("dialogue", "shout")),
+    "gaegu": ("gaegu/Gaegu-Regular.ttf", None, "latin",
+              ("whisper", "thought")),
+    "caveat": ("caveat/Caveat.ttf", {"Weight": 600}, "latin",
+               ("thought", "whisper", "caption")),
+    "shadows-into-light": ("shadowsintolight/ShadowsIntoLight.ttf", None,
+                           "latin", ("thought", "whisper")),
+    "noto-sans": ("notosans/NotoSans.ttf", {"Weight": 650}, "latin",
+                  ("caption", "system")),
+    "source-serif": ("sourceserif4/SourceSerif4.ttf", b"SemiBold", "latin",
+                     ("caption",)),
+    "chakra-petch-bold": ("chakrapetch/ChakraPetch-Bold.ttf", None, "latin",
+                          ("system", "title")),
+    "chakra-petch": ("chakrapetch/ChakraPetch-SemiBold.ttf", None, "latin",
+                     ("system", "caption")),
+    "bangers": ("bangers/Bangers-Regular.ttf", None, "latin",
+                ("sfx", "title", "shout")),
+    "luckiest-guy": ("luckiestguy/LuckiestGuy-Regular.ttf", None, "latin",
+                     ("sfx", "title", "shout")),
+    "baloo2-heavy": ("baloo2/Baloo2.ttf", {"Weight": 800}, "latin",
+                     ("sfx", "title", "shout")),
+    "atma-semibold": ("atma/Atma-SemiBold.ttf", None, "bengali",
+                      ("bn-dialogue",)),
+    "atma-bold": ("atma/Atma-Bold.ttf", None, "bengali",
+                  ("bn-dialogue", "bn-shout")),
+    "atma": ("atma/Atma-Regular.ttf", None, "bengali",
+             ("bn-whisper", "bn-thought")),
+    "hind-siliguri-semibold": ("hindsiliguri/HindSiliguri-SemiBold.ttf", None,
+                               "bengali", ("bn-dialogue", "bn-caption")),
+    "hind-siliguri-bold": ("hindsiliguri/HindSiliguri-Bold.ttf", None,
+                           "bengali", ("bn-shout", "bn-system",
+                                       "bn-caption")),
+    "noto-sans-bengali": ("notosansbengali/NotoSansBengali.ttf", b"Medium",
+                          "bengali", ("bn-caption", "bn-system",
+                                      "bn-dialogue")),
+    "baloo-da2-heavy": ("balooda2/BalooDa2.ttf", b"ExtraBold", "bengali",
+                        ("bn-sfx", "bn-shout", "bn-title")),
+    "galada": ("galada/Galada-Regular.ttf", None, "bengali",
+               ("bn-sfx", "bn-title")),
 }
+FONT_ROLES = ("dialogue", "shout", "whisper", "thought", "caption", "system",
+              "sfx", "title")
+FONT_ROLES = FONT_ROLES + tuple("bn-" + r for r in FONT_ROLES)
+ROLE_ALIASES = {"dialogue-italic": "whisper", "dialogue-hand": "dialogue"}
 
-# v1.5.1 type kits, chosen from nine measured real episodes
-# (references/real-webtoon-typography.md). A kit names one face per
-# role, the variable-font axes, and the letter case. Every file is SIL
-# OFL 1.1 (assets/fonts/README.md). Lock ONE kit per series.
-#   comic-mixed: mixed-case comic hand (Lore Olympus, True Beauty,
-#                unOrdinary letter mixed case); clean sans captions
-#   comic-caps:  the same faces in capitals (Tower of God, Sweet Home,
-#                Omniscient Reader, Eleceed letter all caps)
-#   hand:        softer handwriting for gentle slice-of-life
-#   classic:     the v1.5.0 faces (Comic Neue + Source Serif)
-#   bn-comic:    Bangla comic hand (Atma) with Hind Siliguri captions
-_SHANTELL = "shantellsans/ShantellSans.ttf"
-_SHANTELL_I = "shantellsans/ShantellSans-Italic.ttf"
+# Type kits: one face per role (font ids above) plus the letter case.
+# Lock ONE kit per series (controls.json type_kit); a series may swap a
+# role with "fonts": {"dialogue": "patrick-hand"} and one line with an
+# item "font". Default (owner's A/B/C pick, issue #14): Kalam Bold in
+# capitals for dialogue.
 TYPE_KITS = {
-    "comic-mixed": {
-        "case": None,
-        "dialogue": (_SHANTELL, {"Weight": 600, "Informality": 55}),
-        "dialogue-italic": (_SHANTELL_I, {"Weight": 560,
-                                          "Informality": 55}),
-        "shout": (_SHANTELL, {"Weight": 800, "Informality": 75}),
-        "system": ("chakrapetch/ChakraPetch-Bold.ttf", None),
-        "caption": ("notosans/NotoSans.ttf", {"Weight": 600}),
-        "sfx": ("bangers/Bangers-Regular.ttf", None)},
-    "comic-caps": {
-        "case": "upper",
-        "dialogue": (_SHANTELL, {"Weight": 640, "Informality": 70}),
-        "dialogue-italic": (_SHANTELL_I, {"Weight": 600,
-                                          "Informality": 70}),
-        "shout": (_SHANTELL, {"Weight": 800, "Informality": 85}),
-        "system": ("chakrapetch/ChakraPetch-Bold.ttf", None),
-        "caption": ("notosans/NotoSans.ttf", {"Weight": 650}),
-        "sfx": ("bangers/Bangers-Regular.ttf", None)},
-    "hand": {
-        "case": None,
-        "dialogue": ("patrickhand/PatrickHand-Regular.ttf", None),
-        "dialogue-italic": ("comicneue/ComicNeue-Italic.ttf", None),
-        "shout": ("kalam/Kalam-Bold.ttf", None),
-        "system": ("chakrapetch/ChakraPetch-SemiBold.ttf", None),
-        "caption": ("kalam/Kalam-Regular.ttf", None),
-        "sfx": ("bangers/Bangers-Regular.ttf", None)},
-    "classic": {"case": None},
-    "bn-comic": {
-        "case": None,
-        "dialogue": ("atma/Atma-SemiBold.ttf", None),
-        "dialogue-italic": ("atma/Atma-Regular.ttf", None),
-        "shout": ("atma/Atma-Bold.ttf", None),
-        "system": ("hindsiliguri/HindSiliguri-Bold.ttf", None),
-        "caption": ("hindsiliguri/HindSiliguri-SemiBold.ttf", None),
-        "sfx": ("balooda2/BalooDa2.ttf", b"ExtraBold")},
+    "comic-caps": {"case": "upper", "dialogue": "kalam-bold",
+                   "shout": "kalam-bold", "whisper": "kalam",
+                   "thought": "kalam", "caption": "noto-sans",
+                   "system": "chakra-petch-bold", "sfx": "bangers",
+                   "title": "luckiest-guy"},
+    "bold-caps": {"case": "upper", "dialogue": "balsamiq-bold",
+                  "shout": "balsamiq-bold", "whisper": "balsamiq-bold-italic",
+                  "thought": "balsamiq-bold-italic", "caption": "noto-sans",
+                  "system": "chakra-petch-bold", "sfx": "bangers",
+                  "title": "luckiest-guy"},
+    "comic-mixed": {"case": None, "dialogue": "shantell",
+                    "shout": "shantell-heavy", "whisper": "shantell-italic",
+                    "thought": "shantell-italic", "caption": "noto-sans",
+                    "system": "chakra-petch-bold", "sfx": "bangers",
+                    "title": "luckiest-guy"},
+    "hand": {"case": None, "dialogue": "patrick-hand", "shout": "kalam-bold",
+             "whisper": "comic-neue-italic", "thought": "caveat",
+             "caption": "kalam", "system": "chakra-petch",
+             "sfx": "bangers", "title": "baloo2-heavy"},
+    "classic": {"case": None, "dialogue": "comic-neue-bold",
+                "shout": "comic-neue-bold", "whisper": "comic-neue-italic",
+                "thought": "comic-neue-bold", "caption": "source-serif",
+                "system": "comic-neue-bold", "sfx": "bangers",
+                "title": "bangers"},
+    "bn-comic": {"case": None, "dialogue": "atma-semibold",
+                 "shout": "atma-bold", "whisper": "atma", "thought": "atma",
+                 "caption": "hind-siliguri-semibold",
+                 "system": "hind-siliguri-bold", "sfx": "baloo-da2-heavy",
+                 "title": "galada"},
 }
-DEFAULT_KIT = {"en": "comic-mixed", "bn": "bn-comic"}
+DEFAULT_KIT = {"en": "comic-caps", "bn": "bn-comic"}
 
 
 def kit_name(layout_or_item, lang="en"):
@@ -101,13 +157,17 @@ def kit_name(layout_or_item, lang="en"):
         (layout_or_item or {}).get("kit")
     if lang == "bn" and k not in ("bn-comic", "classic"):
         return "bn-comic"      # Latin kits have no Bangla glyphs
-    return k if k in TYPE_KITS else DEFAULT_KIT.get(lang, "comic-mixed")
+    return k if k in TYPE_KITS else DEFAULT_KIT.get(lang, "comic-caps")
 
 
 def shown(text, kit):
     """The letters as drawn: a caps kit draws capitals; the stored text
     (what every diff compares) never changes."""
     t = str(text or "")
+    if kit != "bn-comic":
+        # typographer's apostrophe in a word (don't, you're); quotes at
+        # a word edge stay as typed
+        t = re.sub(r"(?<=\w)'(?=\w)", "\u2019", t)
     return t.upper() if TYPE_KITS.get(kit, {}).get("case") == "upper" \
         else t
 
@@ -117,12 +177,14 @@ def shown(text, kit):
 # reasoning are in references/lettering-law.md.
 # ---------------------------------------------------------------
 MIN_SIZE = {"dialogue": 34, "caption": 34, "sfx": 40}   # 16.6/16.6/19.5 at phone
-DEFAULT_SIZE = {"dialogue": 36, "caption": 36, "sfx": 64}
+DEFAULT_SIZE = {"dialogue": 44, "caption": 38, "sfx": 72}   # 44 Kalam Bold = cap 33 (real 17-34; owner: 36 "read weak")
 BN_MIN_SIZE = {"dialogue": 36, "caption": 36, "sfx": 44}
-OUTLINE_W = 4              # balloon outline at 800 (real: 2-8, median 3-4)
+OUTLINE_W = 3              # balloon outline at 800 (real: 2-8, median 3)
 PANEL_MARGIN = 14          # bubble/tail keep this far inside the border
 FACE_CLEAR = 6             # gap kept between lettering and any face box
 MAX_BUBBLES_PER_PANEL = 3  # WEBTOON handbook: three or fewer is ideal
+BOX_CIRCUM = math.sqrt(2)  # ellipse semi-axes that circumscribe a box
+JOIN_MAX_GAP = 4           # joined balloons touch or overlap
 MAX_WORDS_PER_BUBBLE = 15  # real max in 9 measured episodes; median 3-6
 MAX_SENTENCES_PER_BUBBLE = 2
 MAX_LINES = 5
@@ -148,10 +210,21 @@ def caption_style(item):
 # Staging gates added after the v1.5.0 neutral first-read audits
 # (audit/v1.5.0/FIRST-READ-AUDITS.md). Numbers are 800px-canvas pixels.
 OFFPANEL_TAIL_MIN = 48     # 23px on a phone; a shorter off-panel tail read as a notch
+# v1.5.1 gutter balloons (GitHub issue #14, owner reference screenshots):
+# a series that locks "gutter_balloons": true may set place:"gutter-above"
+# on a line. The balloon sits wholly in the white gap above its panel and
+# a SHORT tail crosses the border to the speaker below.
+GUTTER_BORDER_CLEAR = 10   # balloon bottom this far above the border
+GUTTER_TAIL_INTO = 18      # tail tip at least this far inside the panel
+GUTTER_TAIL_MAX = 110      # 54px phone; longer reads as a spear (issue #14)
+GUTTER_FACE_GAP = 70       # gutter tail tip to the speaker's head, at most
 SPEAKER_FACE_MIN = 90      # 44px on a phone; smaller faces hide the expression
 SUBJECT_MIN_SHARE = 0.04   # largest face/subject in a big panel vs panel area
 BIG_PANEL_AREA = 300000    # panels this large need a subject worth the scroll
 GAP_NEEDS_REASON = 240     # 117px phone gap between panels needs gap_reason
+SFX_ANGLE_DEFAULT = -10    # degrees; real SFX lean (issue #14: "big, diagonal")
+SFX_ANGLE_MAX = 35
+SFX_STROKE = 0.10          # outline width as a share of the SFX size
 SFX_SOURCE_GAP = 80        # SFX must sit this close to its named source (E3 audit: 150px read as floating)
 # Research gutter bands (references/research-sources-2027.md 2.1, 2.5):
 # a gap longer than GAP_NEEDS_REASON is a story beat only when the
@@ -171,7 +244,7 @@ REGISTERS = {
     # a vote pair is two equal ovals with no tail (validate.py
     # NO_TAIL_REGISTERS); v1.5.0 drew a tail on it (review fix)
     "vote": ("oval", "dialogue", "none", False),
-    "whisper": ("dashed-oval", "dialogue-italic", "triangle", False),
+    "whisper": ("dashed-oval", "whisper", "triangle", False),
     "shout": ("burst", "dialogue", "triangle", False),
     # thought: upright bold; the cloud carries the register. The thin
     # italic read as the weakest text on the page (E4 audit).
@@ -182,7 +255,7 @@ REGISTERS = {
     # v1.5.0: urgent thought keeps its spike rim but always has dots to
     # the thinker (v1.4.1 taught "no tail, alone in the gutter": readers
     # could not tell whose thought it was)
-    "urgent-thought": ("spike-rim", "dialogue-italic", "dots", True),
+    "urgent-thought": ("spike-rim", "shout", "dots", True),
 }
 
 SENTENCE_END = re.compile(r"[.!?\u0964]+(\s|$)")
@@ -217,29 +290,60 @@ def pil():
 _FONT_CACHE = {}
 
 
-def font(role, size, lang="en", kit=None):
-    """Load a bundled font at a size for a role. kit (a TYPE_KITS name)
-    picks the face; a role the kit does not name falls back to the
-    legacy FONT_FILES (Bangla roles when lang=bn)."""
+def font_id_for(role, lang="en", kit=None, fonts=None, item_font=None):
+    """The font id a role letters in: an item's own font, else the
+    series "fonts" lock for the role, else the kit's face."""
+    role = ROLE_ALIASES.get(role, role)
+    if item_font:
+        return item_font
+    key = ("bn-" + role) if lang == "bn" else role
+    if fonts and fonts.get(key):
+        return fonts[key]
+    kit = kit if kit in TYPE_KITS else DEFAULT_KIT.get(lang, "comic-caps")
+    if lang == "bn" and kit not in ("bn-comic",):
+        kit = "bn-comic"
+    table = TYPE_KITS[kit]
+    return table.get(role) or table.get("dialogue")
+
+
+def font_problems(font_id, text="", role=None):
+    """Plain reasons a font choice cannot be used (unknown, no licence
+    file, Latin face for Bangla text)."""
+    out = []
+    if font_id not in FONT_LIBRARY:
+        return ["FONT-UNKNOWN: %r is not a bundled font; pick one from "
+                "references/font-library.md" % (font_id,)]
+    rel, _, script, _roles = FONT_LIBRARY[font_id]
+    folder = (FONTS / rel).parent
+    if not (FONTS / rel).is_file():
+        out.append("FONT-FILE-MISSING: %s" % rel)
+    if not any((folder / n).is_file() for n in ("OFL.txt", "LICENSE.txt")):
+        out.append("FONT-LICENCE-MISSING: %s has no licence file beside it"
+                   % rel)
+    if has_bengali(text) and script != "bengali":
+        out.append("FONT-SCRIPT-MISMATCH: Bangla text in the Latin face %r; "
+                   "use a bengali font (atma-semibold, hind-siliguri-semibold)"
+                   % font_id)
+    elif text and not has_bengali(text) and script == "bengali" and \
+            any(c.isalpha() for c in text):
+        out.append("FONT-SCRIPT-MISMATCH: Latin text in the Bangla face %r"
+                   % font_id)
+    return out
+
+
+def font(role, size, lang="en", kit=None, font_id=None, fonts=None):
+    """Load a bundled font at a size for a role (see font_id_for)."""
     _, _, ImageFont, features = pil()
-    kit = kit if kit in TYPE_KITS else DEFAULT_KIT.get(lang, "classic")
-    spec = TYPE_KITS[kit].get(role)
-    if spec is None:
-        if role in ("shout",):
-            role = "dialogue"
-        elif role == "system":
-            role = "dialogue"
-        if lang == "bn":
-            base = "dialogue" if role.startswith("dialogue") else role
-            role = "bn-" + base
-        spec = FONT_FILES[role]
-    key = (spec[0], repr(spec[1]), int(size))
+    fid = font_id_for(role, lang, kit, fonts, font_id)
+    if fid not in FONT_LIBRARY:
+        fid = font_id_for(role, lang, kit)       # check() names the error
+    rel, style, script, _ = FONT_LIBRARY[fid]
+    key = (fid, int(size))
     if key in _FONT_CACHE:
         return _FONT_CACHE[key]
-    rel, style = spec
     engine = ImageFont.Layout.RAQM if features.check("raqm") \
         else ImageFont.Layout.BASIC
-    if lang == "bn" and engine != ImageFont.Layout.RAQM:
+    if script == "bengali" and engine != ImageFont.Layout.RAQM:
         raise SystemExit("STOP: Bangla lettering needs Pillow built "
                          "with raqm (HarfBuzz shaping); without it "
                          "conjuncts break. Install a Pillow wheel "
@@ -248,9 +352,8 @@ def font(role, size, lang="en", kit=None):
                            layout_engine=engine)
     if isinstance(style, dict):
         try:
-            axes = f.get_variation_axes()
             vals = []
-            for ax in axes:
+            for ax in f.get_variation_axes():
                 name = ax["name"].decode() if isinstance(ax["name"], bytes) \
                     else str(ax["name"])
                 vals.append(style.get(name, ax["default"]))
@@ -291,7 +394,7 @@ def line_height(f):
         else asc + desc
 
 
-def diamond_wrap(text, f, max_w):
+def diamond_wrap(text, f, max_w, min_lines=1):
     """Break text into balanced lines that fit max_w and make a balloon
     a professional letterer would draw: an oval about 1.5x as wide as
     tall, lines in a lozenge (middle longest), breaks at phrase ends,
@@ -302,7 +405,7 @@ def diamond_wrap(text, f, max_w):
         return [""]
     best = None
     top = min(2, len(words)) if len(words) <= 3 else min(MAX_LINES, len(words))
-    for n in range(1, top + 1):
+    for n in range(max(1, min(min_lines, top)), top + 1):
         lines = _balanced(words, n, f)
         if lines is None:
             continue
@@ -403,21 +506,32 @@ def _balanced(words, n, f):
 
 
 def fit_ellipse(lines, f, pad_x=22, pad_y=16):
-    """Smallest ellipse semi-axes (a, b) that hold every line's box
-    with padding. Exact corner test, not a width guess."""
+    """Smallest comfortable ellipse semi-axes (a, b) that hold every
+    line's box with padding (exact corner test). v1.5.1: the height is
+    searched, not fixed, so a two-line balloon becomes a generous oval
+    (about 1.3-2.1 wide per unit of height, as measured on real pages)
+    instead of a flat slab three times wider than tall."""
     lh = line_height(f) * 1.12
     n = len(lines)
     block_h = lh * n
-    b = (block_h / 2 + pad_y) * 1.32
-    a = 0.0
-    for i, line in enumerate(lines):
-        half_w = text_w(f, line) / 2 + pad_x
-        top = -block_h / 2 + i * lh
-        y = max(abs(top), abs(top + lh)) + pad_y * 0.5
-        ratio = min(0.97, (y / b) ** 2)
-        a = max(a, half_w / math.sqrt(1 - ratio))
-    a = max(a, b * 1.15)
-    return a, b
+    b_min = block_h / 2 + pad_y
+    best = None
+    for k in range(0, 61):
+        b = b_min * (1.05 + k * 0.025)
+        a = 0.0
+        for i, line in enumerate(lines):
+            half_w = text_w(f, line) / 2 + pad_x
+            top = -block_h / 2 + i * lh
+            y = max(abs(top), abs(top + lh)) + pad_y * 0.5
+            ratio = min(0.97, (y / b) ** 2)
+            a = max(a, half_w / math.sqrt(1 - ratio))
+        a = max(a, b * 1.15)
+        r = a / b
+        cost = a * b * (1.0 + max(0.0, r - 2.1) * 0.8 +
+                        max(0.0, 1.3 - r) * 0.8)
+        if best is None or cost < best[0]:
+            best = (cost, a, b)
+    return best[1], best[2]
 
 
 def text_fits(item, f):
@@ -562,13 +676,19 @@ def load_layout(data):
             "canvas": data.get("canvas") or {"w": 800, "h": 1280},
             "register_locks": set(data.get("register_locks") or []),
             "sizes": data.get("sizes") or {},
+            "fonts": data.get("fonts") or {},
+            "gutter_balloons": bool(data.get("gutter_balloons")),
             "type_kit": data.get("type_kit")}, fails
 
 
-def _size(layout, role):
+BN_DEFAULT_SIZE = {"dialogue": 38, "caption": 38, "sfx": 64}
+
+
+def _size(layout, role, lang="en"):
     key = "sfx" if role == "sfx" else (
         "caption" if role == "caption" else "dialogue")
-    return layout["sizes"].get(key, DEFAULT_SIZE[key])
+    base = BN_DEFAULT_SIZE if lang == "bn" else DEFAULT_SIZE
+    return layout["sizes"].get(key, base[key])
 
 
 def measure(layout, item):
@@ -578,7 +698,7 @@ def measure(layout, item):
     if kind == "bubble":
         reg = item.get("register", "speech")
         shape, role, _, _ = REGISTERS.get(reg, REGISTERS["speech"])
-        size = item.get("size") or _size(layout, "dialogue")
+        size = item.get("size") or _size(layout, "dialogue", lang)
         kit = kit_name(layout, lang)
         if reg == "shout":
             # 1.25x the dialogue size, inside the validator's 46-60px shout band
@@ -587,25 +707,50 @@ def measure(layout, item):
         elif reg == "system":
             role = "system"
         item["kit"], item["font_role"] = kit, role
-        f = font(role, size, lang, kit)
+        item["font_id"] = font_id_for(role, lang, kit, layout.get("fonts"),
+                                      item.get("font"))
+        f = font(role, size, lang, kit, item["font_id"])
         panel = layout["panels"].get(item.get("panel"))
-        max_w = min(560, (panel["w"] if panel else 800) * 0.62)
-        lines = diamond_wrap(shown(item.get("text", ""), kit), f, max_w)
+        # text block at most half the panel (real balloons: 15-61 % of
+        # the canvas), so two speakers share a panel side by side
+        pw = panel["w"] if panel else 800
+        speakers = {i.get("speaker") for i in layout["items"]
+                    if i.get("panel") == item.get("panel") and
+                    i.get("kind", "bubble") == "bubble"}
+        if len(speakers) > 1:   # two voices share the width
+            max_w = min(400, max(pw * 0.5, min(pw - 2 * PANEL_MARGIN - 60,
+                                               280)))
+        else:                   # one voice: real blocks reach ~470 px
+            max_w = min(480, max(pw * 0.6, min(pw - 2 * PANEL_MARGIN - 60,
+                                               280)))
+        lines = diamond_wrap(shown(item.get("text", ""), kit), f, max_w,
+                             item.get("_min_lines", 1))
         if lines is None:
             return f, None
         # Bangla: matras and below-base signs need more air (bangla-lettering.md)
-        a, b = fit_ellipse(lines, f, *((30, 20) if lang == "bn" else (22, 16)))
+        # roomy padding: the text block floats in the oval with about one
+        # cap height of air at the sides (real: 20-70 px)
+        a, b = fit_ellipse(lines, f, *((30, 20) if lang == "bn" else (26, 18)))
         if shape in ("burst", "cloud", "spike-rim"):
             a, b = a * 1.18, b * 1.22
         if shape in ("tinted-box", "angular"):
-            a, b = a * 0.92, b * 0.95
+            # a box holds the text block directly; the geometry checks
+            # use the ellipse that circumscribes the box, so no corner
+            # can sit on a face, a panel edge or another balloon (v1.5.1:
+            # a system window's corner overlapped a balloon on plate 26)
+            lh = line_height(f) * 1.12
+            hw = max(text_w(f, l) for l in lines) / 2 + 30
+            hh = lh * len(lines) / 2 + 22
+            a, b = hw * BOX_CIRCUM, hh * BOX_CIRCUM
         item.update(lines=lines, rx=a, ry=b, size=size, lang=lang)
         return f, lines
     role = "caption" if kind == "caption" else "sfx"
-    size = item.get("size") or _size(layout, role)
+    size = item.get("size") or _size(layout, role, lang)
     kit = kit_name(layout, lang)
     item["kit"] = kit
-    f = font(role, size, lang, kit)
+    item["font_id"] = font_id_for(role, lang, kit, layout.get("fonts"),
+                                  item.get("font"))
+    f = font(role, size, lang, kit, item["font_id"])
     panel = layout["panels"].get(item.get("panel"))
     if kind == "caption" and str(caption_style(item)).startswith(
             "bare-") and caption_style(item) != "bare-inside":
@@ -617,9 +762,43 @@ def measure(layout, item):
     if lines is None:
         return f, None
     lh = line_height(f) * 1.12
-    item.update(lines=lines, size=size, lang=lang,
-                tw=max(text_w(f, l) for l in lines), th=lh * len(lines))
+    tw, th = max(text_w(f, l) for l in lines), lh * len(lines)
+    if kind == "sfx":
+        # an SFX is drawn big, white, outlined and tilted; its box is the
+        # tilted word's bounding box plus the outline
+        pad = 2 * SFX_STROKE * size
+        ang = math.radians(sfx_angle(item))
+        w0, h0 = tw + pad, size * 1.1 + pad
+        item.update(tw0=w0, th0=h0)
+        tw = w0 * abs(math.cos(ang)) + h0 * abs(math.sin(ang))
+        th = w0 * abs(math.sin(ang)) + h0 * abs(math.cos(ang))
+    item.update(lines=lines, size=size, lang=lang, tw=tw, th=th)
     return f, lines
+
+
+def sfx_angle(item):
+    a = item.get("angle", SFX_ANGLE_DEFAULT)
+    return a if isinstance(a, (int, float)) else SFX_ANGLE_DEFAULT
+
+
+def body_rects(layout, panel_id):
+    """Where each character's body is: a face's own "body" box when the
+    layout gives one, else the torso under the face (face width plus 30 %
+    a side, from the chin to the panel bottom)."""
+    out = []
+    panel = layout["panels"].get(panel_id)
+    for fc in layout["faces"]:
+        if fc.get("panel") != panel_id:
+            continue
+        if fc.get("body_rect"):
+            out.append((fc.get("who"), fc["body_rect"]))
+            continue
+        fr = fc["rect"]
+        fw = fr[2] - fr[0]
+        bottom = panel["rect"][3] if panel else fr[3] + 3 * (fr[3] - fr[1])
+        out.append((fc.get("who"), (fr[0] - fw * 0.3, fr[3] + 4,
+                                    fr[2] + fw * 0.3, bottom)))
+    return out
 
 
 def bubble_rect(item):
@@ -659,8 +838,43 @@ def place(layout):
                               "that is not in panels" % item.get("panel"),
                               "every item belongs to one panel"))
             continue
+        if kind == "bubble" and "cx" not in item and item.get("join_prev"):
+            spot = _join_spot(layout, item, panel, placed)
+            if spot is None:
+                fails.append(Fail("JOIN-NO-ROOM", where, "no room inside %s "
+                                  "to join %r under the balloon before it"
+                                  % (panel["id"], item.get("text")),
+                                  "split the speech across panels, or give "
+                                  "the panel more empty space above the "
+                                  "speaker"))
+                continue
+            item["cx"], item["cy"] = spot
+        if kind == "bubble" and "cx" not in item and \
+                item.get("place") == "gutter-above":
+            spot = _gutter_spot(layout, item, panel, placed)
+            if spot is None:
+                fails.append(Fail("GUTTER-NO-ROOM", where, "the gap above "
+                                  "%s cannot hold %r with a short tail to %s"
+                                  % (panel["id"], item.get("text"),
+                                     item.get("speaker")),
+                                  "widen the gap above the panel, stage the "
+                                  "speaker's head near the top border, or "
+                                  "letter the line inside the panel"))
+                continue
+            item["cx"], item["cy"] = spot
         if kind == "bubble" and "cx" not in item:
             spot = _best_bubble_spot(layout, item, panel, placed)
+            tried = len(lines)
+            while spot is None and tried < MAX_LINES:
+                # reshape before giving up: a letterer narrows a balloon
+                # into more, shorter lines to fit the space beside a head
+                tried += 1
+                item["_min_lines"] = tried
+                _, again = measure(layout, item)
+                if again is None or len(again) < tried:
+                    break
+                spot = _best_bubble_spot(layout, item, panel, placed)
+            item.pop("_min_lines", None)
             if spot is None:
                 fails.append(Fail("NO-ROOM", where, "no spot inside %s "
                                   "holds %r next to %s without covering "
@@ -687,7 +901,80 @@ def place(layout):
         if kind == "bubble":
             _make_tail(layout, item, panel)
         placed.append(item)
+    _assign_join_tails(layout)
     return fails
+
+
+def _join_spot(layout, item, panel, placed):
+    """Set a joined balloon just below the one before it, overlapping by
+    a quarter of the smaller height and staggered toward the speaker, the
+    way letterers chain one speaker's lines (Tower of God, Return-style
+    murim titles: two or three balloons read as one shape)."""
+    prev = [p for p in placed if p.get("panel") == item.get("panel")
+            and p.get("kind", "bubble") == "bubble" and "cx" in p]
+    if not prev or prev[-1].get("speaker") != item.get("speaker"):
+        return None
+    p = prev[-1]
+    a, b = item["rx"], item["ry"]
+    pr = inflate(panel["rect"], -PANEL_MARGIN)
+    face = _speaker_face(layout, item)
+    side = 1.0
+    if face:
+        side = 1.0 if (face["rect"][0] + face["rect"][2]) / 2 >= p["cx"] \
+            else -1.0
+    dy = p["ry"] + b - 0.25 * min(p["ry"], b)
+    blockers = [fc["rect"] for fc in layout["faces"]
+                if fc.get("panel") == panel["id"]] + \
+        [k["rect"] for k in layout["keep"] if k.get("panel") == panel["id"]]
+    others = [q for q in prev[:-1]]
+
+    head = face["rect"] if face else None
+
+    def free(cx, cy, aa, bb):
+        if cx - aa < pr[0] or cx + aa > pr[2] or cy - bb < pr[1] or \
+                cy + bb > pr[3]:
+            return False
+        # leave the speaker's head a full tail's length of air
+        if head and ellipse_hits_rect(cx, cy, aa, bb, inflate(
+                head, TAIL_MIN + TAIL_FACE_GAP)):
+            return False
+        if any(ellipse_hits_rect(cx, cy, aa, bb, inflate(r, FACE_CLEAR))
+               for r in blockers):
+            return False
+        return not any(ellipses_hit((cx, cy, aa, bb), (q["cx"], q["cy"],
+                                                       q["rx"], q["ry"]))
+                       for q in others)
+    # lift the balloon before it (never above the panel) until the pair
+    # fits: a joined pair needs its height together, above the speaker
+    base_cx, base_cy = p["cx"], p["cy"]
+    lift = 0
+    while base_cy - lift - p["ry"] >= pr[1]:
+        pcy = base_cy - lift
+        if lift == 0 or free(base_cx, pcy, p["rx"], p["ry"]):
+            for f in (0.45, 0.25, 0.0, -0.25, -0.45):
+                cx, cy = base_cx + side * f * p["rx"], pcy + dy
+                if free(cx, cy, a, b):
+                    if lift:
+                        p["cy"] = pcy
+                        _make_tail(layout, p, panel)
+                    return cx, cy
+        lift += 10
+    return None
+
+
+def _assign_join_tails(layout):
+    """One tail per joined shape, on the member nearest the speaker."""
+    for g in _join_groups(layout["items"]):
+        face = _speaker_face(layout, g[0])
+        if face:
+            mx, my = face["mouth"]
+            lead = min(g, key=lambda m: math.hypot(m["cx"] - mx,
+                                                   m["cy"] - my))
+        else:
+            lead = g[-1]
+        for m in g:
+            if m is not lead:
+                m["tail"] = None
 
 
 def _place_sfx(layout, item, panel, placed):
@@ -710,9 +997,14 @@ def _place_sfx(layout, item, panel, placed):
              ((r[0] + r[2]) / 2 - w / 2, r[1] - gap - h),
              ((r[0] + r[2]) / 2 - w / 2, r[3] + gap),
              (r[2] + gap, r[1]), (r[0] - gap - w, r[1]),
-             (r[2] + gap, r[3] - h), (r[0] - gap - w, r[3] - h)]
+             (r[2] + gap, r[3] - h), (r[0] - gap - w, r[3] - h),
+             # on the source itself (a splash sits on its puddle)
+             ((r[0] + r[2]) / 2 - w / 2, (r[1] + r[3]) / 2 - h / 2),
+             ((r[0] + r[2]) / 2 - w / 2, r[1] - h * 0.6),
+             (r[0], r[1] - h * 0.6), (r[2] - w, r[1] - h * 0.6)]
     taken = [fc["rect"] for fc in layout["faces"]
              if fc.get("panel") == panel["id"]]
+    taken += [inflate(r_, -4) for _, r_ in body_rects(layout, panel["id"])]
     for p in placed:
         if p.get("panel") == panel["id"]:
             tr = _text_rect(p)
@@ -858,6 +1150,65 @@ def _best_bubble_spot(layout, item, panel, placed):
     return best[1] if best else None
 
 
+def gutter_zone(layout, panel):
+    """The white gap above a panel: from the bottom of the panel above
+    it (or the canvas top) to GUTTER_BORDER_CLEAR above its border."""
+    pr = panel["rect"]
+    top = 0
+    for q in layout["panels"].values():
+        r = q["rect"]
+        if q is panel or r[3] > pr[1] + 1:
+            continue
+        if r[2] > pr[0] and r[0] < pr[2]:
+            top = max(top, r[3])
+    return (pr[0] + PANEL_MARGIN, top + PANEL_MARGIN, pr[2] - PANEL_MARGIN,
+            pr[1] - GUTTER_BORDER_CLEAR)
+
+
+def _gutter_tail_length(item, panel, face, ex, ey, ux, uy):
+    """(length a gutter tail needs to cross into the panel, the room
+    before the face) along the aim."""
+    if uy <= 0.2:
+        return None, 0
+    need = (panel["rect"][1] + GUTTER_TAIL_INTO - ey) / uy
+    room = ray_rect_distance((ex, ey), (ux, uy),
+                             inflate(face["rect"], TAIL_FACE_GAP))
+    return need, (room if room is not None else 1e9)
+
+
+def _gutter_spot(layout, item, panel, placed):
+    z = gutter_zone(layout, panel)
+    a, b = item["rx"], item["ry"]
+    face = _speaker_face(layout, item)
+    if not face or z[3] - z[1] < 2 * b or z[2] - z[0] < 2 * a:
+        return None
+    cy = z[3] - b
+    prev = [p for p in placed if p.get("panel") == panel["id"]
+            and p.get("place") == "gutter-above" and "cx" in p]
+    mouth = face["mouth"]
+    best = None
+    x = z[0] + a
+    while x <= z[2] - a:
+        ok = all(not ellipses_hit((x, cy, a + 10, b + 10),
+                                  (p["cx"], p["cy"], p["rx"], p["ry"]))
+                 and x > p["cx"] for p in prev)
+        if ok:
+            ex, ey, _ = ellipse_edge_toward(x, cy, a, b, *mouth)
+            dist = max(1e-6, math.hypot(mouth[0] - ex, mouth[1] - ey))
+            ux, uy = (mouth[0] - ex) / dist, (mouth[1] - ey) / dist
+            need, room = _gutter_tail_length(item, panel, face, ex, ey,
+                                             ux, uy)
+            if need is None or need > GUTTER_TAIL_MAX or need > room or \
+                    room - GUTTER_TAIL_MAX > GUTTER_FACE_GAP:
+                ok = False
+        if ok:
+            score = abs(x - (face["rect"][0] + face["rect"][2]) / 2)
+            if best is None or score < best[0]:
+                best = (score, (x, cy))
+        x += 8
+    return best[1] if best else None
+
+
 def offpanel_target(panel, speaker, cx, cy):
     """Where an off-panel voice's tail ends: on the inner border on
     the named side, level with the bubble (Blambot: the tail butts
@@ -931,7 +1282,13 @@ def _make_tail(layout, item, panel):
     dist = max(1.0, math.hypot(dx, dy))
     ux, uy = dx / dist, dy / dist
     length = min(TAIL_MAX, max(TAIL_MIN, 0.55 * dist))
-    if face:
+    if face and item.get("place") == "gutter-above":
+        need, room = _gutter_tail_length(item, panel, face, ex, ey, ux, uy)
+        if need is not None:
+            # reach toward the head (stopping TAIL_FACE_GAP short), never
+            # past the cap; at least far enough to cross the border
+            length = max(min(GUTTER_TAIL_MAX, room), min(need, room))
+    elif face:
         # stop short of the face box
         hit = ray_rect_distance((ex, ey), (ux, uy),
                                 inflate(face["rect"], TAIL_FACE_GAP))
@@ -972,11 +1329,64 @@ def check(layout):
     panels = layout["panels"]
     locks = layout["register_locks"]
     per_panel = {}
+    # joined balloons (join_prev): one shape, one tail, counted once
+    groups = _join_groups(items)
+    group_of = {}
+    for g in groups:
+        for m in g:
+            group_of[id(m)] = g
+        tails = [m for m in g if m.get("tail")]
+        if len(tails) != 1:
+            fails.append(Fail("JOIN-TAILS", "%s #%s" % (g[0].get("panel"),
+                                                         g[0].get("order")),
+                              "joined balloons carry %d tails" % len(tails),
+                              "one tail per joined shape, from the balloon "
+                              "nearest the speaker (letter.py place does this)"))
+        for m in g:
+            if m not in tails[:1]:
+                m["_joined_no_tail"] = True
+        for a_, b_ in zip(g, g[1:]):
+            if _ellipse_gap(a_, b_) > JOIN_MAX_GAP:
+                fails.append(Fail("JOIN-TOO-FAR", "%s #%s" % (
+                    b_.get("panel"), b_.get("order")), "%r is %dpx from the "
+                    "balloon it joins" % (b_.get("text"), _ellipse_gap(a_, b_)),
+                    "joined balloons touch or overlap (letter.py place)"))
+    for g in groups:
+        if len(g) > 1 and all("cx" in m and "rx" in m for m in g):
+            if mask_components(union_mask(g, 0.5)[0]) != 1:
+                fails.append(Fail("JOIN-OUTLINE-OPEN", "%s #%s" % (
+                    g[0].get("panel"), g[0].get("order")), "the joined "
+                    "lobes do not make one closed shape",
+                    "joined lobes touch and share one outline (letter.py "
+                    "place and render do this)"))
+    for item in items:
+        if item.get("join_prev") and id(item) not in group_of:
+            fails.append(Fail("JOIN-BROKEN", "%s #%s" % (item.get("panel"),
+                                                          item.get("order")),
+                              "join_prev, but the balloon before it is not "
+                              "the same speaker in the same panel",
+                              "join only consecutive lines of one speaker"))
+    for role, fid in (layout.get("fonts") or {}).items():
+        if ROLE_ALIASES.get(role, role) not in FONT_ROLES:
+            fails.append(Fail("FONT-ROLE-UNKNOWN", "layout fonts", "%r is "
+                              "not a font role" % role, "roles: %s"
+                              % ", ".join(FONT_ROLES)))
+        for msg in font_problems(fid):
+            fails.append(Fail(msg.split(":")[0], "layout fonts[%s]" % role,
+                              msg.split(": ", 1)[1], "pick a bundled font "
+                              "from references/font-library.md"))
     for item in items:
         kind = item.get("kind", "bubble")
         where = "%s #%s" % (item.get("panel"), item.get("order"))
         text = str(item.get("text") or "").strip()
         panel = panels.get(item.get("panel"))
+        if text and (item.get("font") or item.get("font_id")):
+            for msg in font_problems(item.get("font") or item["font_id"],
+                                     text):
+                fails.append(Fail(msg.split(":")[0], where,
+                                  msg.split(": ", 1)[1], "pick a bundled "
+                                  "font for this role and script "
+                                  "(references/font-library.md)"))
         if not text:
             fails.append(Fail("NO-TEXT", where, "item has no exact text",
                               "copy the locked script line verbatim"))
@@ -991,7 +1401,7 @@ def check(layout):
         role = {"bubble": "dialogue", "caption": "caption",
                 "sfx": "sfx"}.get(kind, "dialogue")
         floor = (BN_MIN_SIZE if lang == "bn" else MIN_SIZE)[role]
-        size = item.get("size") or _size(layout, role)
+        size = item.get("size") or _size(layout, role, lang)
         if size < floor:
             fails.append(Fail("TEXT-TOO-SMALL", where, "%s text is %gpx "
                               "at 800 (%.1fpx on a 390px phone); floor is "
@@ -1008,7 +1418,7 @@ def check(layout):
         elif kind == "caption":
             fails += _check_caption(layout, item, panel, blockers, where)
         elif kind == "sfx":
-            fails += _check_sfx(item, panel, inner, blockers, where)
+            fails += _check_sfx(item, panel, inner, blockers, where, layout)
             fails += _check_sfx_source(layout, item, panel, where)
     fails += _check_staging(layout)
     # per panel: count, overlap, reading order, tails crossing
@@ -1034,15 +1444,19 @@ def check(layout):
                 break
         bubbles = [i for i in group if i.get("kind", "bubble") == "bubble"
                    and "cx" in i]
-        if len(bubbles) > MAX_BUBBLES_PER_PANEL:
+        shapes = len({id(group_of.get(id(i), [i])[0]) for i in bubbles})
+        if shapes > MAX_BUBBLES_PER_PANEL:
             fails.append(Fail("TOO-MANY-BUBBLES", pid, "%d bubbles in one "
-                              "panel (cap %d)" % (len(bubbles),
+                              "panel (cap %d)" % (shapes,
                                                   MAX_BUBBLES_PER_PANEL),
                               "move lines to the next panel; a crowded "
                               "panel reads as a wall of text"))
         for i in range(len(bubbles)):
             for j in range(i + 1, len(bubbles)):
                 a, c = bubbles[i], bubbles[j]
+                if group_of.get(id(a)) is not None and \
+                        group_of.get(id(a)) is group_of.get(id(c)):
+                    continue            # one joined shape
                 if ellipses_hit((a["cx"], a["cy"], a["rx"], a["ry"]),
                                 (c["cx"], c["cy"], c["rx"], c["ry"])):
                     fails.append(Fail("BUBBLE-OVERLAP", pid, "%r and %r "
@@ -1097,6 +1511,8 @@ def check(layout):
                                              i0["order"], i0["text"]),
                                   "the eye reads top-to-bottom then "
                                   "left-to-right: reorder or move"))
+    for item in items:
+        item.pop("_joined_no_tail", None)
     return fails
 
 
@@ -1183,8 +1599,10 @@ def _check_staging(layout):
         gap = b["rect"][1] - a["rect"][3]
         band = GAP_INTENT_BANDS.get(str(b.get("gap_intent") or ""))
         by_intent = band is not None and band[0] <= gap <= band[1]
-        if gap > GAP_NEEDS_REASON and not by_intent and not str(
-                b.get("gap_reason") or "").strip():
+        holds_balloon = any(it.get("place") == "gutter-above" and
+                            it.get("panel") == b["id"] for it in items)
+        if gap > GAP_NEEDS_REASON and not by_intent and not holds_balloon \
+                and not str(b.get("gap_reason") or "").strip():
             fails.append(Fail("GAP-NO-REASON", b["id"], "%dpx of empty "
                               "scroll before %s (%.0fpx on a phone)"
                               % (gap, b["id"], gap * 390 / 800),
@@ -1291,7 +1709,31 @@ def _check_bubble(layout, item, panel, inner, blockers, locks, where, text):
                           % text, "run scripts/letter.py place"))
         return fails
     cx, cy, a, b = item["cx"], item["cy"], item["rx"], item["ry"]
-    if not ellipse_inside_rect(cx, cy, a, b, inner):
+    gutter = item.get("place") == "gutter-above"
+    if item.get("place") not in (None, "inside", "gutter-above"):
+        fails.append(Fail("PLACE-UNKNOWN", where, "place %r is not inside "
+                          "or gutter-above" % item.get("place"),
+                          "leave place out (inside) or use gutter-above"))
+    if gutter and not layout.get("gutter_balloons"):
+        fails.append(Fail("GUTTER-NOT-LOCKED", where, "%r asks for the gap "
+                          "above the panel, but the series has not locked "
+                          "gutter_balloons" % text, "lock \"gutter_balloons\": "
+                          "true in the layout (and controls.json lettering) "
+                          "for the whole series, or letter inside the panel"))
+    if gutter and item.get("join_prev"):
+        fails.append(Fail("GUTTER-JOIN", where, "a gutter balloon cannot "
+                          "join another balloon", "join inside the panel, "
+                          "or give each line its own gutter balloon"))
+    if gutter:
+        z = gutter_zone(layout, panel)
+        if not ellipse_inside_rect(cx, cy, a, b, inflate(z, 2)):
+            fails.append(Fail("GUTTER-BALLOON-OUT", where, "%r is not wholly "
+                              "in the white gap above %s (it touches the "
+                              "border or the panel above)" % (text,
+                                                              panel["id"]),
+                              "letter.py place sets it %dpx above the border"
+                              % GUTTER_BORDER_CLEAR))
+    elif not ellipse_inside_rect(cx, cy, a, b, inner):
         inside_canvas = ellipse_inside_rect(cx, cy, a, b, panel["rect"])
         fails.append(Fail("BUBBLE-OUTSIDE-PANEL", where, "%r is not fully "
                           "inside panel %s%s" % (text, panel["id"],
@@ -1313,7 +1755,8 @@ def _check_bubble(layout, item, panel, inner, blockers, locks, where, text):
                               "%s" % (text, kc.get("what", "key art")),
                               "move it; key art reads first"))
     f = font(item.get("font_role") or REGISTERS[reg][1], item.get("size") or
-             _size(layout, "dialogue"), item.get("lang", "en"),
+             _size(layout, "dialogue", item.get("lang", "en")),
+             item.get("lang", "en"),
              item.get("kit"))
     if item.get("lines") and not text_fits(item, f):
         fails.append(Fail("TEXT-OVERFLOW", where, "text of %r spills past "
@@ -1327,8 +1770,8 @@ def _check_bubble(layout, item, panel, inner, blockers, locks, where, text):
                           "use a pale tint such as [233,220,214] (real "
                           "speaker tints are pale: references/"
                           "real-webtoon-typography.md)"))
-    if " ".join(item.get("lines") or [text]).lower().split() != \
-            text.lower().split():
+    if " ".join(item.get("lines") or [text]).lower().replace(
+            "\u2019", "'").split() != text.lower().split():
         fails.append(Fail("TEXT-DIFF", where, "rendered lines differ from "
                           "the locked text %r" % text,
                           "lettering copies the script exactly"))
@@ -1363,7 +1806,8 @@ def _check_bubble(layout, item, panel, inner, blockers, locks, where, text):
                                   "readers give a bubble to the nearest "
                                   "face: move it to the speaker's side"))
                 break
-        if gap > MAX_SPEAKER_GAP:
+        if gap > MAX_SPEAKER_GAP and not item.get("_joined_no_tail") \
+                and not gutter:
             fails.append(Fail("FAR-FROM-SPEAKER", where, "%r is %dpx from "
                               "%s (cap %d)" % (text, gap, face.get("who"),
                                                MAX_SPEAKER_GAP),
@@ -1371,6 +1815,8 @@ def _check_bubble(layout, item, panel, inner, blockers, locks, where, text):
     tail = item.get("tail")
     if kind == "none":
         return fails
+    if not tail and item.get("_joined_no_tail"):
+        return fails            # its joined partner carries the tail
     if not tail:
         fails.append(Fail("NO-TAIL", where, "%s bubble %r has no tail"
                           % (reg, text), "a tail names the speaker at a "
@@ -1387,13 +1833,33 @@ def _check_bubble(layout, item, panel, inner, blockers, locks, where, text):
                   for q in tail["poly"][:2])
         near = min(((q[0] - cx) / a) ** 2 + ((q[1] - cy) / b) ** 2
                    for q in tail["poly"][:2])
-        if near > 1.3 or far > TAIL_MAX + TAIL_BASE:
+        if near > 1.3 or far > (GUTTER_TAIL_MAX if gutter else TAIL_MAX) \
+                + TAIL_BASE:
             fails.append(Fail("DETACHED-TAIL", where, "tail shape of %r "
                               "floats away from the bubble" % text,
                               "one connected tail from the bubble rim"))
     # an off-panel voice's tail tip may reach the border itself
     box = inflate(panel["rect"], -2) if off else inflate(inner, 2)
-    for p in [tip] + list(tail.get("poly") or []):
+    if gutter:
+        # the tail starts in the gap and must end inside the panel
+        if not (box[0] <= tip[0] <= box[2] and
+                panel["rect"][1] + GUTTER_TAIL_INTO - 4 <= tip[1] <= box[3]):
+            fails.append(Fail("GUTTER-TAIL-SHORT", where, "the tail of "
+                              "gutter balloon %r does not cross into %s"
+                              % (text, panel["id"]),
+                              "the tip ends %dpx inside the border, aimed "
+                              "at the speaker" % GUTTER_TAIL_INTO))
+        if face and _gap_to_face(tip[0], tip[1], 0.5, 0.5, face["rect"]) > \
+                GUTTER_FACE_GAP + TAIL_FACE_GAP:
+            fails.append(Fail("GUTTER-FAR-FROM-SPEAKER", where, "the tail of "
+                              "gutter balloon %r stops %dpx from %s's head "
+                              "(cap %d)" % (text, _gap_to_face(
+                                  tip[0], tip[1], 0.5, 0.5, face["rect"]),
+                                  face.get("who"), GUTTER_FACE_GAP +
+                                  TAIL_FACE_GAP),
+                              "stage the speaker's head near the top border "
+                              "or letter the line inside the panel"))
+    for p in ([] if gutter else [tip] + list(tail.get("poly") or [])):
         if not (box[0] <= p[0] <= box[2] and box[1] <= p[1] <= box[3]):
             fails.append(Fail("TAIL-OUTSIDE-PANEL", where, "tail of %r "
                               "leaves the panel" % text,
@@ -1407,7 +1873,14 @@ def _check_bubble(layout, item, panel, inner, blockers, locks, where, text):
                                                                   length),
                               "leave %d-%dpx between bubble and speaker"
                               % (TAIL_MIN, TAIL_MAX)))
-        if length > TAIL_MAX + 1:
+        if gutter and length > GUTTER_TAIL_MAX + 1:
+            fails.append(Fail("GUTTER-TAIL-LONG", where, "tail of gutter "
+                              "balloon %r is %dpx (cap %d): a long spear "
+                              "into the panel" % (text, length,
+                                                  GUTTER_TAIL_MAX),
+                              "stage the speaker's head near the top border "
+                              "or letter inside the panel"))
+        elif length > TAIL_MAX + 1 and not gutter:
             fails.append(Fail("TAIL-TOO-LONG", where, "tail of %r is %dpx "
                               "(cap %d)" % (text, length, TAIL_MAX),
                               "move the bubble closer instead of "
@@ -1507,7 +1980,8 @@ def _check_caption(layout, item, panel, blockers, where):
     return fails
 
 
-def _check_sfx(item, panel, inner, blockers, where):
+def _check_sfx(item, panel, inner, blockers, where, layout=None):
+    layout = layout or {"faces": [], "panels": {}}
     fails = []
     if not all(isinstance(item.get(k), (int, float)) for k in ("x", "y")):
         return [Fail("UNPLACED", where, "SFX has no position",
@@ -1528,6 +2002,20 @@ def _check_sfx(item, panel, inner, blockers, where):
             fails.append(Fail("SFX-COVERS-FACE", where, "SFX %r covers %s's "
                               "face" % (item["text"], fc.get("who")),
                               "move it beside the sound source"))
+    for who, br in body_rects(layout, panel["id"]):
+        if rects_hit(inflate(r, -4), br):
+            fails.append(Fail("SFX-COVERS-BODY", where, "SFX %r covers %s's "
+                              "body" % (item["text"], who),
+                              "put the sound at its source (the puddle, the "
+                              "cup, the door), clear of every character "
+                              "(issue #14)"))
+            break
+    if abs(sfx_angle(item)) > SFX_ANGLE_MAX:
+        fails.append(Fail("SFX-ANGLE", where, "SFX %r leans %s degrees (cap "
+                          "%d); it stops reading as a word"
+                          % (item["text"], sfx_angle(item), SFX_ANGLE_MAX),
+                          "lean it between -%d and %d degrees"
+                          % (SFX_ANGLE_MAX, SFX_ANGLE_MAX)))
     return fails
 
 
@@ -1548,19 +2036,48 @@ def lettering_layer(layout, size):
     layer = Image.new("RGBA", (W * scale, H * scale), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     s = scale
+    groups = _join_groups(layout["items"])
+    grouped = {id(it) for g in groups for it in g}
+    for g in groups:
+        _draw_join_group(d, g, layout, s)
     for item in sorted(layout["items"], key=lambda i: i.get("order", 99)):
         kind = item.get("kind", "bubble")
         if kind == "bubble" and "cx" in item:
+            if id(item) in grouped:
+                continue
             _draw_bubble(d, item, layout, s)
         elif kind == "caption" and "x" in item:
             _draw_caption(d, item, s)
         elif kind == "sfx" and "x" in item:
-            f = font("sfx", item.get("size", 64) * s, item.get("lang", "en"),
-                     item.get("kit"))
-            d.text((item["x"] * s, item["y"] * s), item["text"], font=f,
-                   fill=tuple(item.get("color", (230, 80, 60))) + (255,),
-                   stroke_width=3 * s, stroke_fill=WHITE + (255,))
+            _draw_sfx(layer, item, s)
     return layer.resize((W, H), Image.LANCZOS)
+
+
+def _draw_sfx(layer, item, s):
+    """A sound effect: big display letters, white fill, thick black
+    outline, leaning (issue #14). A series may tint the fill with
+    "color"; the outline stays dark so it reads on any art."""
+    Image, ImageDraw, _, _ = pil()
+    size = item.get("size", 64)
+    f = font("sfx", size * s, item.get("lang", "en"), item.get("kit"),
+             item.get("font_id"))
+    w0 = int((item.get("tw0") or item.get("tw", size * 3)) * s) + 4
+    h0 = int((item.get("th0") or size * 1.3) * s) + 4
+    tile = Image.new("RGBA", (w0, h0), (0, 0, 0, 0))
+    td = ImageDraw.Draw(tile)
+    fill = tuple(item["color"]) if isinstance(item.get("color"), (list,
+                                                                   tuple)) \
+        and len(item["color"]) == 3 else WHITE
+    td.text((w0 / 2, h0 / 2), item["text"], font=f, anchor="mm",
+            fill=fill + (255,), stroke_width=max(2, int(SFX_STROKE * size * s)),
+            stroke_fill=INK + (255,))
+    tile = tile.rotate(sfx_angle(item), resample=Image.BICUBIC, expand=True)
+    cx = (item["x"] + item["tw"] / 2) * s
+    cy = (item["y"] + item["th"] / 2) * s
+    over = Image.new("RGBA", layer.size, (0, 0, 0, 0))
+    over.paste(tile, (int(cx - tile.width / 2), int(cy - tile.height / 2)),
+               tile)
+    layer.alpha_composite(over)
 
 
 def draw(image, layout, proof=False):
@@ -1579,6 +2096,18 @@ def draw(image, layout, proof=False):
         for fc in layout["faces"]:
             dd.rectangle(fc["rect"], outline=(0, 160, 255), width=1)
     return out
+
+
+def _tail_to_box(poly, item):
+    """Slide a tail's base from the circumscribing ellipse in to the
+    drawn box edge, so a device balloon's tail stays attached."""
+    (b0, b1, tip) = [tuple(p) for p in poly[:3]]
+    cx, cy = item["cx"], item["cy"]
+    ba, bb = item["rx"] / BOX_CIRCUM, item["ry"] / BOX_CIRCUM
+    mx, my = (b0[0] + b1[0]) / 2 - cx, (b0[1] + b1[1]) / 2 - cy
+    k = min(ba / abs(mx) if mx else 9e9, bb / abs(my) if my else 9e9, 1.0)
+    dx, dy = mx * (k - 1.0), my * (k - 1.0)
+    return [(b0[0] + dx, b0[1] + dy), (b1[0] + dx, b1[1] + dy), tip]
 
 
 def _valid_fill(v):
@@ -1612,7 +2141,146 @@ def _curved_tail(poly, bow=0.18, steps=8):
     return out
 
 
-def _draw_bubble(d, item, layout, s):
+def _ellipse_gap(a_, b_):
+    """Approximate gap between two balloons along their centre line
+    (negative when they overlap)."""
+    dx, dy = b_["cx"] - a_["cx"], b_["cy"] - a_["cy"]
+    d = math.hypot(dx, dy) or 1.0
+    ux, uy = dx / d, dy / d
+
+    def r(it, x, y):
+        return 1.0 / math.sqrt((x / it["rx"]) ** 2 + (y / it["ry"]) ** 2)
+    return d - r(a_, ux, uy) - r(b_, ux, uy)
+
+
+def _join_groups(items):
+    """Chains of balloons joined into one shape (join_prev: true on each
+    follower). Returns lists of items, first member first."""
+    groups, cur = [], None
+    for it in sorted(items, key=lambda i: (i.get("panel", ""),
+                                           i.get("order", 99))):
+        if it.get("kind", "bubble") != "bubble" or "cx" not in it:
+            continue
+        if it.get("join_prev") and cur and cur[-1].get("panel") == \
+                it.get("panel") and cur[-1].get("speaker") == \
+                it.get("speaker"):
+            cur.append(it)
+        else:
+            cur = [it]
+            groups.append(cur)
+    return [g for g in groups if len(g) > 1]
+
+
+def _neck(a_, b_, s, shrink=0.0):
+    """A band joining two balloon centres, as wide as half the smaller
+    balloon (the joined-balloon neck real letterers draw)."""
+    x1, y1, x2, y2 = a_["cx"] * s, a_["cy"] * s, b_["cx"] * s, b_["cy"] * s
+    w = (0.5 * min(a_["ry"], b_["ry"]) - shrink) * s
+    dx, dy = x2 - x1, y2 - y1
+    n = math.hypot(dx, dy) or 1.0
+    px, py = -dy / n * w / 2, dx / n * w / 2
+    return [(x1 + px, y1 + py), (x2 + px, y2 + py),
+            (x2 - px, y2 - py), (x1 - px, y1 - py)]
+
+
+def union_mask(group, s=1.0, pad=None):
+    """The joined shape as ONE filled mask: every lobe, the necks
+    between them and the one tail. Returns (mask, (ox, oy)). Drawing the
+    outline from this mask makes one continuous closed outline by
+    construction (GitHub issue #14: never disconnected lobes, never an
+    outline with a seam erased open)."""
+    Image, ImageDraw, _, _ = pil()
+    lw = OUTLINE_W * s
+    pad = pad if pad is not None else lw * 2 + 4
+    pts = []
+    for it in group:
+        pts += [((it["cx"] - it["rx"]) * s, (it["cy"] - it["ry"]) * s),
+                ((it["cx"] + it["rx"]) * s, (it["cy"] + it["ry"]) * s)]
+        t = it.get("tail")
+        if t and t.get("poly"):
+            pts += [(x * s, y * s) for x, y in t["poly"]]
+    ox = int(min(p[0] for p in pts) - pad)
+    oy = int(min(p[1] for p in pts) - pad)
+    w = int(max(p[0] for p in pts) + pad) - ox
+    h = int(max(p[1] for p in pts) + pad) - oy
+    mask = Image.new("L", (max(1, w), max(1, h)), 0)
+    md = ImageDraw.Draw(mask)
+    for it in group:
+        cx, cy = it["cx"] * s - ox, it["cy"] * s - oy
+        a, b = it["rx"] * s, it["ry"] * s
+        md.ellipse([cx - a, cy - b, cx + a, cy + b], fill=255)
+        t = it.get("tail")
+        if t and t.get("kind") == "triangle":
+            md.polygon([(x * s - ox, y * s - oy)
+                        for x, y in _curved_tail(t["poly"])], fill=255)
+    for a_, b_ in zip(group, group[1:]):
+        md.polygon([(x - ox, y - oy) for x, y in _neck(a_, b_, s)],
+                   fill=255)
+    return mask, (ox, oy)
+
+
+def mask_components(mask):
+    """How many separate filled pieces a mask has (4-connected)."""
+    w, h = mask.size
+    px = mask.load()
+    seen = bytearray(w * h)
+    count = 0
+    for y0 in range(0, h, 2):
+        for x0 in range(0, w, 2):
+            if px[x0, y0] < 128 or seen[y0 * w + x0]:
+                continue
+            count += 1
+            stack = [(x0, y0)]
+            seen[y0 * w + x0] = 1
+            while stack:
+                x, y = stack.pop()
+                for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1),
+                               (x, y - 1)):
+                    if 0 <= nx < w and 0 <= ny < h and \
+                            not seen[ny * w + nx] and px[nx, ny] >= 128:
+                        seen[ny * w + nx] = 1
+                        stack.append((nx, ny))
+    return count
+
+
+def _draw_join_group(d, group, layout, s):
+    """Joined balloons read as one shape with ONE closed outline: the
+    union of the lobes, necks and tail is filled, and the outline is that
+    union grown by the outline width, so no seam and no gap can exist."""
+    Image, _, _, _ = pil()
+    from PIL import ImageFilter
+    lw = max(1, int(round(OUTLINE_W * s)))
+    mask, (ox, oy) = union_mask(group, s)
+    grown = mask.filter(ImageFilter.MaxFilter(2 * lw + 1))
+    img = d._image
+    fill = WHITE
+    for it in group:
+        if _valid_fill(it.get("fill")):
+            fill = tuple(int(v) for v in it["fill"])
+    img.paste(Image.new("RGB", mask.size, INK), (ox, oy), grown)
+    img.paste(Image.new("RGB", mask.size, fill), (ox, oy), mask)
+    for it in group:
+        _draw_words(d, it, s)
+
+
+def _draw_words(d, item, s, ink=None):
+    reg = item.get("register", "speech")
+    role = REGISTERS.get(reg, REGISTERS["speech"])[1]
+    if ink is None:
+        ink = (236, 242, 255) if REGISTERS.get(reg, REGISTERS["speech"])[0] \
+            == "tinted-box" else ((245, 240, 230) if REGISTERS.get(
+                reg, REGISTERS["speech"])[0] == "black-oval" else INK)
+    f = font(item.get("font_role") or role, item["size"] * s,
+             item.get("lang", "en"), item.get("kit"), item.get("font_id"))
+    lh = line_height(f) * 1.12
+    cx, cy = item["cx"] * s, item["cy"] * s
+    top = cy - lh * len(item["lines"]) / 2
+    for k, line in enumerate(item["lines"]):
+        d.text((cx, top + k * lh + lh / 2), line, font=f, fill=ink,
+               anchor="mm")
+
+
+def _draw_bubble(d, item, layout, s, text=True):
     reg = item.get("register", "speech")
     shape, role, _, _ = REGISTERS.get(reg, REGISTERS["speech"])
     cx, cy, a, b = item["cx"] * s, item["cy"] * s, item["rx"] * s, item["ry"] * s
@@ -1629,7 +2297,10 @@ def _draw_bubble(d, item, layout, s):
     lw = OUTLINE_W * s
     tail = item.get("tail")
     if tail and tail["kind"] == "triangle":
-        d.polygon([(x * s, y * s) for x, y in _curved_tail(tail["poly"])],
+        poly = tail["poly"]
+        if shape in ("tinted-box", "angular"):
+            poly = _tail_to_box(poly, item)
+        d.polygon([(x * s, y * s) for x, y in _curved_tail(poly)],
                   fill=fill, outline=edge, width=lw)
     if shape in ("oval", "black-oval", "dashed-oval"):
         d.ellipse([cx - a, cy - b, cx + a, cy + b], fill=fill, outline=INK,
@@ -1674,17 +2345,19 @@ def _draw_bubble(d, item, layout, s):
         d.ellipse([cx - a * 0.9, cy - b * 0.86, cx + a * 0.9, cy + b * 0.86],
                   fill=fill)
     elif shape in ("tinted-box", "angular"):
+        ba, bb = a / BOX_CIRCUM, b / BOX_CIRCUM
         if shape == "tinted-box":
-            d.rounded_rectangle([cx - a, cy - b, cx + a, cy + b],
-                                radius=int(min(a, b) * 0.18), fill=fill,
+            d.rounded_rectangle([cx - ba, cy - bb, cx + ba, cy + bb],
+                                radius=int(min(ba, bb) * 0.18), fill=fill,
                                 outline=edge, width=lw)
         else:
-            d.polygon([(cx - a + 14 * s, cy - b), (cx + a, cy - b + 8 * s),
-                       (cx + a - 14 * s, cy + b), (cx - a, cy + b - 8 * s)],
+            d.polygon([(cx - ba + 14 * s, cy - bb), (cx + ba, cy - bb + 8 * s),
+                       (cx + ba - 14 * s, cy + bb), (cx - ba, cy + bb - 8 * s)],
                       fill=fill, outline=INK, width=lw)
     if tail and tail["kind"] == "triangle":
         # erase the outline where the tail joins the bubble
-        p = tail["poly"]
+        p = tail["poly"] if shape not in ("tinted-box", "angular") else \
+            _tail_to_box(tail["poly"], item)
         mid = ((p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2)
         inset = [(mid[0] + (q[0] - mid[0]) * 0.8 - (p[2][0] - mid[0]) * 0.08,
                   mid[1] + (q[1] - mid[1]) * 0.8 - (p[2][1] - mid[1]) * 0.08)
@@ -1696,18 +2369,13 @@ def _draw_bubble(d, item, layout, s):
         for x, y, r in tail["dots"]:
             d.ellipse([(x - r) * s, (y - r) * s, (x + r) * s, (y + r) * s],
                       fill=fill, outline=INK, width=lw)
-    f = font(item.get("font_role") or role, item["size"] * s,
-             item.get("lang", "en"), item.get("kit"))
-    lh = line_height(f) * 1.12
-    top = cy - lh * len(item["lines"]) / 2
-    for k, line in enumerate(item["lines"]):
-        d.text((cx, top + k * lh + lh / 2), line, font=f, fill=ink,
-               anchor="mm")
+    if text:
+        _draw_words(d, item, s, ink)
 
 
 def _draw_caption(d, item, s):
     f = font("caption", item["size"] * s, item.get("lang", "en"),
-             item.get("kit"))
+             item.get("kit"), item.get("font_id"))
     x, y, w, h = [v * s for v in (item["x"], item["y"], item["w"], item["h"])]
     if caption_style(item) == "box-inside":
         d.rectangle([x, y, x + w, y + h], fill=(255, 248, 230),
@@ -1717,3 +2385,103 @@ def _draw_caption(d, item, s):
     for k, line in enumerate(item["lines"]):
         d.text((x + w / 2, top + k * lh + lh / 2), line, font=f, fill=INK,
                anchor="mm")
+
+
+# ---------------- verify before deliver (GitHub issue #14) ----------------
+# The owner was once sent a sample nobody had looked at (disconnected
+# lobes, an open outline, a huge tail). A render is delivered or claimed
+# as proof only after the builder has OPENED each proof image and
+# written what it saw, check by check, into proof-review.json. The
+# record names each image by its SHA-256, so any re-render after the
+# review makes the record stale and the gate fails again.
+PROOF_REVIEW_CHECKS = (
+    ("outline_closed", "every balloon and joined shape has one closed "
+                       "outline; no lobe floats apart"),
+    ("tails_short", "every tail is short, connected and points at its "
+                    "speaker; none is a long spear"),
+    ("text_fits", "every line sits inside its balloon with air around it"),
+    ("sfx_clear", "every sound sits at its source, off faces and bodies"),
+    ("reading_order", "balloons read top to bottom, left to right"),
+    ("phone_first_read", "at phone width, who speaks and what changed "
+                         "reads on the first pass"),
+)
+PROOF_VIEWS = ("phone", "tablet", "desktop")
+
+
+def file_sha256(path):
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 16), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def review_template(proof_dir):
+    """A proof-review.json skeleton: hashes filled, every check TODO."""
+    d = Path(proof_dir)
+    return {
+        "viewer": "TODO: who opened the images (the builder's name/role)",
+        "viewed_at": "TODO: ISO date-time after the last render",
+        "images_sha256": {v: file_sha256(d / ("%s.png" % v))
+                          for v in PROOF_VIEWS if (d / ("%s.png" % v)).is_file()},
+        "checks": {k: {"result": "TODO: PASS or FAIL",
+                       "note": "TODO: what you saw, naming panels: " + q}
+                   for k, q in PROOF_REVIEW_CHECKS},
+    }
+
+
+def proof_review_problems(proof_dir, review_path=None):
+    """Reasons the proofs in proof_dir are not verified. Empty = PASS."""
+    d = Path(proof_dir)
+    rp = Path(review_path) if review_path else d / "proof-review.json"
+    out = []
+    if not rp.is_file():
+        return ["PROOF-NOT-VIEWED: %s is missing; open every proof image, "
+                "then write what you saw (letter.py review-template %s)"
+                % (rp, d)]
+    try:
+        rev = json.loads(rp.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        return ["PROOF-NOT-VIEWED: %s is not JSON (%s)" % (rp, e)]
+    def filled(v, words=1):
+        t = str(v or "").strip()
+        return t and not t.upper().startswith("TODO") and \
+            len(t.split()) >= words
+    if not filled(rev.get("viewer"), 1):
+        out.append("PROOF-NOT-VIEWED: viewer is empty")
+    if not filled(rev.get("viewed_at"), 1):
+        out.append("PROOF-NOT-VIEWED: viewed_at is empty")
+    hashes = rev.get("images_sha256") or {}
+    found = 0
+    for v in PROOF_VIEWS:
+        f = d / ("%s.png" % v)
+        if not f.is_file():
+            continue
+        found += 1
+        if hashes.get(v) != file_sha256(f):
+            out.append("PROOF-REVIEW-STALE: %s.png changed after the review "
+                       "(or was never reviewed); open it again and update "
+                       "the record" % v)
+    if not found:
+        out.append("PROOF-NOT-VIEWED: no phone/tablet/desktop proof images "
+                   "in %s" % d)
+    checks = rev.get("checks") or {}
+    notes = []
+    for k, q in PROOF_REVIEW_CHECKS:
+        c = checks.get(k) or {}
+        res = str(c.get("result") or "").strip().upper()
+        if res == "FAIL":
+            out.append("PROOF-REVIEW-FAIL: %s failed in the review: %s"
+                       % (k, c.get("note")))
+        elif res != "PASS":
+            out.append("PROOF-NOT-VIEWED: check %s has no PASS/FAIL (%s)"
+                       % (k, q))
+        if not filled(c.get("note"), 6):
+            out.append("PROOF-NOT-VIEWED: check %s needs a note of six or "
+                       "more words saying what you saw" % k)
+        notes.append(str(c.get("note") or "").strip().lower())
+    if len([n for n in notes if n]) > 1 and len(set(notes)) < len(notes):
+        out.append("PROOF-NOT-VIEWED: two checks share the same note; say "
+                   "what you saw for each")
+    return out
