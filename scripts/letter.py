@@ -4,6 +4,10 @@
   python3 scripts/letter.py place  layout.json --out placed.json
       auto-fits every bubble from real font metrics and places it
       inside its panel next to its speaker, then runs every check.
+  python3 scripts/letter.py chain  layout.json --out layout.json
+      splits a line too long for one balloon (or a narration over 18
+      words) word for word into a chain: joined balloons, or caption
+      boxes stacked in one panel. The script keeps the whole line.
   python3 scripts/letter.py check  placed.json
       measures a placed layout (yours or the tool's) and FAILs by
       name: gutter/straddle/clipped bubbles, faces covered, tails
@@ -143,7 +147,7 @@ def cmd_render(args):
         out = args[args.index("--out") + 1]
     except (IndexError, ValueError):
         print("usage: letter.py render placed.json --art textfree.png "
-              "--out lettered.png [--proof]")
+              "--out lettered.png [--proof] [--master-out master.png]")
         return 2
     data, err = _load(src)
     if err:
@@ -163,13 +167,24 @@ def cmd_render(args):
     image = Image.open(art)
     cw = layout["canvas"].get("w", 800)
     ch = layout["canvas"].get("h")
-    if image.width != cw or (ch and image.height != ch):
-        print("STOP: art is %dx%d but the layout canvas is %sx%s; "
-              "letter the art at the layout size." % (image.width,
-                                                       image.height, cw, ch))
+    # v1.6.0: art may be the layout size, or exactly 2x or 3x it (an HD
+    # master from a high-resolution image model); lettering is then drawn
+    # at that resolution, never scaled up
+    m = image.width / float(cw)
+    if m not in (1.0, 2.0, 3.0) or (ch and abs(image.height - ch * m) > 0.5):
+        print("STOP: art is %dx%d but the layout canvas is %sx%s; give art "
+              "at the layout size or exactly 2x or 3x it." % (
+                  image.width, image.height, cw, ch))
         return 1
-    core.draw(image, layout, proof="--proof" in args).save(out)
-    print("PASS: lettered %s -> %s" % (art, out))
+    lettered = core.draw(image, layout, proof="--proof" in args)
+    lettered.save(out)
+    print("PASS: lettered %s -> %s (%dx%d)" % (art, out, lettered.width,
+                                               lettered.height))
+    if m != 1.0 and "--master-out" in args:
+        mo = args[args.index("--master-out") + 1]
+        lettered.resize((int(cw), int(round(lettered.height / m))),
+                        Image.LANCZOS).save(mo)
+        print("PASS: %dpx master -> %s" % (cw, mo))
     return 0
 
 
@@ -650,7 +665,35 @@ def cmd_first_read(args):
     return 0
 
 
-COMMANDS = {"place": cmd_place, "check": cmd_check, "render": cmd_render,
+def cmd_chain(args):
+    """Split over-long lines into chains, word for word (v1.6.0)."""
+    try:
+        src = args[0]
+        out = args[args.index("--out") + 1]
+    except (IndexError, ValueError):
+        print("usage: letter.py chain layout.json --out layout.json")
+        return 2
+    data, err = _load(src)
+    if err:
+        print(err)
+        return 1
+    new, changed = core.chain_layout(data)
+    Path(out).write_text(json.dumps(new, indent=1, ensure_ascii=False) + "\n",
+                         encoding="utf-8")
+    if not changed:
+        print("PASS: no line needed a chain; %s written unchanged" % out)
+        return 0
+    for where, old, pieces in changed:
+        print("CHAIN %s: %d pieces" % (where, len(pieces)))
+        for pc in pieces:
+            print("   | %s" % pc)
+    print("PASS: %d line(s) chained into %s. The script keeps each line "
+          "WHOLE; the pieces rejoin to it exactly. Next: letter.py place."
+          % (len(changed), out))
+    return 0
+
+
+COMMANDS = {"place": cmd_place, "chain": cmd_chain, "check": cmd_check, "render": cmd_render,
             "blocking": cmd_blocking, "proofs": cmd_proofs,
             "review-template": cmd_review_template, "verify": cmd_verify,
             "first-read": cmd_first_read}

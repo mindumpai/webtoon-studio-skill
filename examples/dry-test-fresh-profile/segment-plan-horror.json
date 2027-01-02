@@ -333,7 +333,8 @@
      "tension": "hold",
      "tells": [
       "hall-light-on"
-     ]
+     ],
+     "pull_next": "Who turned on the hall light?"
     }
    ]
   },
@@ -635,7 +636,8 @@
       "camera": "detail and sound carry the turn"
      },
      "visual_cause": "shot size, gutter length, and silence carry the feeling; no mood word stands alone",
-     "tension": "release"
+     "tension": "release",
+     "pull_next": "Then who is in Flat 404?"
     }
    ]
   },
@@ -1036,7 +1038,8 @@
      "tension": "release",
      "shows": [
       "mina-frozen"
-     ]
+     ],
+     "pull_next": "What is waiting behind the door?"
     }
    ]
   },

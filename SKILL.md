@@ -1,6 +1,6 @@
 ---
 name: webtoon
-version: 1.5.1
+version: 1.6.0
 description: Build, plan, letter, fix or audit a vertical-scroll webtoon or manhwa episode from any idea, any genre (romance, action, fantasy, sci-fi, horror, comedy, drama, slice of life, mystery, thriller, anime style), in English or Bangla. Use whenever someone wants a comic from a story, a webtoon episode, storyboards, character or place sheets, speech bubbles and lettering, image-model prompts for comic panels, a story hook or cliffhanger, or a review of why a webtoon reads badly on a phone, even if they never say webtoon. Five story options from five story methods (owner picks or mixes), story lock, character and place sheets, text-free art plus a geometry-checked lettering engine, phone-width first-read audit by a neutral reader, publish gate. Self-contained; free tools only; original work only.
 ---
 
@@ -37,8 +37,8 @@ the folder that holds this SKILL.md. Run scripts from that folder.
 | The order of work | the Fast path table below; do its rows in order |
 | **Real published webtoons to learn from** | `python3 scripts/refs.py pick --genre <genre>`: it names up to 3 real episodes (exact genre first, then the nearest genres), with the link to read each one, what to watch for, measured numbers and rules to adapt. With a browser, open each link and read the whole episode at phone width before you plan. Without one, `refs.py show <id>` prints the study in full; work from that and say you did not see the pages. All nine studies: `references/real-webtoon-studies/` (index.json), summary: `references/real-webtoon-typography.md` |
 | A real episode the owner names | open its link and read it. If the owner saved its pages, pass only the episode's panel pages (no cover or thumbnail; files named cover* or thumb* are skipped): `python3 scripts/re_extract.py extract <folder> --rights study-only --out <your-series>/refs/<name>/` measures panels, gaps and balloons; then fill the rest by eye (`references/reverse-engineering.md`). Keep study output in the series folder, never inside this skill folder |
-| Default lettering | Kalam Bold capitals, 44px dialogue, 38px captions, 72px SFX at the 800px master (kit `comic-caps`); all kits and fonts in `references/font-library.md`, rules in `references/lettering-law.md` |
-| Pictures of every rule (DO and DON'T) | plates 01-28 in `references/images/`, index in `references/images/README.md` (each entry says which step to attach it at). By step: 1 plates 15, 16; 2-3 plates 01, 02, 23; 4 plates 09, 10, 14; 6 plates 03, 04, 11, 12, 23; 7 plates 05, 06, 07, 22, 26, 27, 28 (Bangla 21); 8 plates 13, 16, 17-20, 24; 9 plates 08, 25. Attach only the 1-3 plates for your step |
+| Default lettering | Kalam Bold capitals, 44px dialogue, 38px captions, 72px SFX at the 800px master (kit `comic-caps`); all kits and fonts in `references/font-library.md`, rules in `references/lettering-law.md`; 22 balloon looks, 8 caption looks, 13 balloon shapes, 6 containers and long-line chains in `references/lettering-looks.md` |
+| Pictures of every rule (DO and DON'T) | plates 01-31 in `references/images/`, index in `references/images/README.md` (each entry says which step to attach it at). By step: 1 plates 15, 16; 2-3 plates 01, 02, 23; 4 plates 09, 10, 14; 6 plates 03, 04, 11, 12, 23; 7 plates 05, 06, 07, 22, 26, 27, 28, 29, 30, 31 (Bangla 21); 8 plates 13, 16, 17-20, 24; 9 plates 08, 25. Attach only the 1-3 plates for your step |
 | A finished episode made with this skill, start to end | `examples/reference-episode/` (plan, script, layouts, lettered segments, proofs, proof review) and `examples/demo-comedy-ep01/` (built by a fresh agent from this skill alone) |
 | Blank files to fill | `templates/` (README lists each one and its step) |
 | Fonts | `assets/fonts/` (all free for commercial use, licences beside them); table and kits: `references/font-library.md` |
@@ -71,7 +71,7 @@ browser is fine; downloading or scraping WEBTOON with a tool is not
 
 Read only the reference for the step you are on. Attach only the 1-3
 plates for that step (plate 16). All plates: references/images,
-plates 01-28.
+plates 01-31.
 
 ## STOP gates
 
@@ -235,8 +235,30 @@ not.
   last word) and fits an oval 1.3-2.1 times as wide as tall with
   about one cap height of air; 3px outline. Shape follows emotion:
   speech oval, whisper dashed, shout burst, thought cloud + dots,
-  system dark window (no tail), device angular; despair and urgent
+  fuzzy-thought radiating edge + dots, tremble and flashback wavy,
+  electric (phone, radio, TV) toothed, system dark window (no tail),
+  device angular; despair and urgent
   thought only when the series LOCK lists them in `register_locks`.
+- Looks (plates 29, 30, references/lettering-looks.md): every balloon is
+  drawn at 4x and scaled down, one shape with one smooth outline and a
+  rounded tail joint, never pixelated. The series picks one look for
+  ordinary speech in the layout (`balloon_look`: classic, soft,
+  borderless, tint, gradient, ink, grey, retro, pop; `controls.py`
+  suggests one per genre); one line may set `look` (glow, neon, dark,
+  veil, impact, warm, cool, sepia, ghost, fire, ice, toxic, royal)
+  where the story changes mode; `speaker_fills` gives each speaker a
+  pale colour; captions take `caption_look` (paper, dark, clean,
+  float, night, sepia, bar, float-dark).
+  Text under 7:1 contrast fails (LOOK-CONTRAST). If the image model
+  gives art at exactly 2x or 3x the canvas, `letter.py render`
+  letters it at that size (`--master-out` writes the 800px master).
+- Containers and chains (plate 31): plain talk may sit in any
+  container that suits the scene: `shape` on a line or
+  `balloon_shape` for the series (oval, box, rect, pill, cushion,
+  cut). A line too long for one balloon, or a narration over 18 words,
+  is never cut: `letter.py chain` splits it word for word into joined
+  balloons or stacked caption boxes (a piece may move to the next
+  panel); the script keeps the whole line.
 - Two lines of one speaker in a row: `join_prev: true` on the second.
   The engine draws the lobes, a neck and ONE tail as one filled shape
   with ONE closed outline (JOIN-OUTLINE-OPEN, JOIN-TAILS fail a
@@ -288,7 +310,9 @@ not.
 
 Hook in the first screen; lead, want and price clear by the first
 third; stakes rise each stage; a payoff or reversal at least every 6
-panels; at most 3 open questions at once, each closed fairly; tension
+panels; every segment ends pulling (rising, a `pull_next` question or
+a payoff; SEGMENT-NO-PULL); the story decides the words and the
+lettering never cuts them; at most 3 open questions at once, each closed fairly; tension
 released after at most 3 rising panels; the last panel follows from a
 shown fact and raises the cost of a choice. Cliffhangers made of
 confusion, fake danger or a withheld payoff break trust and fail.
@@ -423,6 +447,7 @@ when it did not.
 | `validate.py` | plan, episode or library checks (`--checklist` groups the fix list) |
 | `letter.py` | place, check, render, blocking guide, proofs, verify (proof review), first-read sheet |
 | `lettering_core.py` | the engine behind letter.py (font metrics, geometry, codes) |
+| `lettering_looks.py` | clean 4x drawing of balloons, captions and sounds, and the looks (LOOK-UNKNOWN, LOOK-CONTRAST) |
 | `art_check.py` | gutter clean, baked/erased balloons, repaint diff |
 | `prompt_builder.py` | per-panel image prompts, guide images, sample-first note |
 | `re_extract.py` | rights-gated measurement of a reference image, episode or video: panel bands, gaps, and (v1.5.1) balloon size, line count and glyph height |

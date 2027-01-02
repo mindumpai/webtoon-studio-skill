@@ -333,7 +333,8 @@
      "tension": "hold",
      "tells": [
       "paper-cannot-climb"
-     ]
+     ],
+     "pull_next": "Why does the boat sail up the waterfall?"
     }
    ]
   },
@@ -1124,7 +1125,8 @@
      "tension": "release",
      "tells": [
       "made-the-dock"
-     ]
+     ],
+     "pull_next": "What happens to Nia now that she is the wind?"
     }
    ]
   },

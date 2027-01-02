@@ -61,6 +61,26 @@ except (ImportError, SystemExit):      # pragma: no cover - engine missing
     TYPE_KITS = ("comic-caps", "bold-caps", "comic-mixed", "hand",
                  "classic", "bn-comic")
     FONT_IDS, FONT_ROLES = (), ()
+try:                                   # v1.6.0 balloon and caption looks
+    import lettering_looks as _ll
+    BALLOON_LOOKS = tuple(sorted(_ll.LOOKS))
+    CAPTION_LOOKS = tuple(sorted(_ll.CAPTION_LOOKS))
+except ImportError:                    # pragma: no cover
+    BALLOON_LOOKS, CAPTION_LOOKS = (), ()
+# a series default per genre (references/lettering-looks.md); the owner
+# may choose any look. glow, neon, dark, veil and impact are for single
+# lines where the story changes mode, never a whole series.
+SERIES_LOOKS = ("classic", "soft", "borderless", "tint", "gradient",
+                "ink", "grey", "retro", "pop")
+LOOK_FOR_GENRE = {"romance": "soft", "drama": "soft", "slice": "classic",
+                  "comedy": "classic", "mystery": "soft",
+                  "action": "classic", "fantasy": "soft",
+                  "sci-fi": "soft", "thriller": "borderless",
+                  "horror": "borderless", "anime": "classic",
+                  "animation": "classic"}
+CAPTION_LOOK_FOR_GENRE = {"horror": "dark", "thriller": "dark",
+                          "action": "dark", "sci-fi": "dark",
+                          "mystery": "dark"}
 KIT_FOR_GENRE = {g: "comic-caps" for g in (
     "romance", "drama", "slice", "comedy", "mystery", "action", "fantasy",
     "sci-fi", "thriller", "horror", "anime")}
@@ -144,6 +164,8 @@ def new(genre):
          "rating": "teen", "content": "no gore, no sexual content"}
     c.update(PRESETS[genre])
     c["type_kit"] = KIT_FOR_GENRE.get(genre, "comic-mixed")
+    c["balloon_look"] = LOOK_FOR_GENRE.get(genre, "classic")
+    c["caption_look"] = CAPTION_LOOK_FOR_GENRE.get(genre, "paper")
     c["preset"] = genre
     c["overrides"] = {}
     return c
@@ -177,6 +199,20 @@ def check(c):
     elif kit and kit != "bn-comic" and c.get("language") == "bn":
         f.append("CONFLICT type_kit=%s + language=bn: Bangla story text "
                  "needs the Bangla kit bn-comic (plate 21)" % kit)
+    bl = c.get("balloon_look")
+    if bl is not None and BALLOON_LOOKS:
+        if bl not in BALLOON_LOOKS:
+            f.append("VALUE: balloon_look=%r is not a look (allowed: %s)"
+                     % (bl, ", ".join(BALLOON_LOOKS)))
+        elif bl not in SERIES_LOOKS:
+            f.append("CONFLICT balloon_look=%s: %s is for single lines "
+                     "where the story changes mode (set look on the line); "
+                     "a series look is one of %s" % (bl, bl,
+                                                     ", ".join(SERIES_LOOKS)))
+    cl = c.get("caption_look")
+    if cl is not None and CAPTION_LOOKS and cl not in CAPTION_LOOKS:
+        f.append("VALUE: caption_look=%r is not a look (allowed: %s)"
+                 % (cl, ", ".join(CAPTION_LOOKS)))
     fonts = c.get("fonts") or {}
     if not isinstance(fonts, dict):
         f.append("VALUE: fonts must be an object {role: font id}")

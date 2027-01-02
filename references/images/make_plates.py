@@ -1021,8 +1021,235 @@ def p28():
     save(im,"28-gutter-balloons-sfx.png")
 
 
+def _paint(img, layout, tops):
+    """Replace each panel's flat blocking colour with a soft vertical
+    gradient and a few out-of-focus lights, so the plate shows looks on
+    something like painted art (the figures stay)."""
+    from PIL import ImageFilter
+    out = img.copy()
+    for p in layout["panels"].values():
+        x0, y0, x1, y1 = [int(v) for v in p["rect"]]
+        flat = tuple(p.get("bg") or (220, 220, 220))
+        top, bot = tops.get(p["id"], (flat, flat))
+        w, h = x1 - x0, y1 - y0
+        g = Image.new("RGB", (1, h))
+        for yy in range(h):
+            t = yy / max(1, h - 1)
+            g.putpixel((0, yy), tuple(int(top[c] + (bot[c] - top[c]) * t) for c in range(3)))
+        g = g.resize((w, h))
+        lights = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        ld = ImageDraw.Draw(lights)
+        for k in range(6):
+            cx = (k * 97 + 31) % max(1, w); cy = (k * 53 + 17) % max(1, int(h * 0.6))
+            r = 18 + (k * 11) % 26
+            ld.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(255, 255, 255, 46))
+        lights = lights.filter(ImageFilter.GaussianBlur(6))
+        g = g.convert("RGBA"); g.alpha_composite(lights); g = g.convert("RGB")
+        crop = out.crop((x0, y0, x1, y1))
+        px, gp = crop.load(), g.load()
+        for yy in range(h):
+            for xx in range(w):
+                c = px[xx, yy]
+                if abs(c[0] - flat[0]) + abs(c[1] - flat[1]) + abs(c[2] - flat[2]) < 10:
+                    px[xx, yy] = gp[xx, yy]
+        out.paste(crop, (x0, y0))
+    return out
+
+
+def _looks_plate(looks, pal, caps, cap_tops, fname, title, sub, note, zoom=True):
+    """A sheet of balloon looks on painted panels (2 columns) plus a row
+    of caption looks. Every balloon is placed and checked by the engine
+    first, so the plate fails if a look breaks a gate."""
+    rows = (len(looks) + 1) // 2
+    H = 10 + rows * 442
+    tops, panels, faces, items = {}, [], [], []
+    who = ["ava", "bo", "kai"]
+    for n, spec in enumerate(looks):
+        look, reg, txt = spec[:3]
+        shape = spec[3] if len(spec) > 3 else None
+        col, row = n % 2, n // 2
+        pid = "L%d" % n
+        x, y = col * 405, 10 + row * 442
+        panels.append({"id": pid, "x": x, "y": y, "w": 395, "h": 430,
+                       "beat": look, "bg": list(pal[n][0]), "ground": 0.86})
+        tops[pid] = pal[n]
+        faces.append(F_(who[n % 3], pid, [x + 150, y + 300, 100, 104],
+                        expression="shout" if reg == "shout" else "calm"))
+        it = {"kind": "bubble", "panel": pid, "order": 1, "speaker": who[n % 3],
+              "register": reg, "text": txt, "look": look}
+        if look == "tint":
+            it["fill"] = [226, 240, 255]       # this speaker's colour
+        if shape:
+            it["shape"] = shape
+        items.append(it)
+    lay = {"canvas": {"w": 800, "h": H}, "type_kit": "comic-caps",
+           "register_locks": ["despair"],
+           "panels": panels, "faces": faces, "items": items}
+    layout, f0 = core.load_layout(copy.deepcopy(lay))
+    fails = f0 + core.place(layout) + core.check(layout)
+    if fails:
+        raise SystemExit("%s looks fail their gates: %s" %
+                         (fname, "; ".join(str(f) for f in fails)))
+    good = core.draw(_paint(letter_cli.blocking_image(layout), layout, tops), layout)
+    cp, ci, ctops = [], [], {}
+    for n, look in enumerate(caps):
+        pid = "C%d" % n
+        x = n * 200
+        cp.append({"id": pid, "x": x, "y": 10, "w": 192, "h": 300,
+                   "beat": look, "bg": [190, 200, 214], "ground": 0.86})
+        ctops[pid] = cap_tops[n]
+        ci.append({"kind": "caption", "panel": pid, "order": 1, "beat": look,
+                   "text": look.upper().replace("-", " "), "look": look, "size": 36})
+    cl, cf0 = core.load_layout(copy.deepcopy({"canvas": {"w": 800, "h": 320},
+                                             "type_kit": "comic-caps",
+                                             "panels": cp, "faces": [],
+                                             "items": ci}))
+    cfails = cf0 + core.place(cl) + core.check(cl)
+    if cfails:
+        raise SystemExit("%s captions fail: %s" % (fname, "; ".join(str(f) for f in cfails)))
+    cimg = core.draw(_paint(letter_cli.blocking_image(cl), cl, ctops), cl)
+    hh = int(H * 560 / 800)
+    im, d = canvas(120 + hh + 16 + int(320 * 928 / 800) + 110, title, sub)
+    paste_scaled(im, good, 36, 120, 560)
+    x2 = 36 + 560 + 24
+    ytxt = 120
+    if zoom:
+        t = layout["items"][0]["tail"]["poly"]
+        zx = int(min(q[0] for q in t)) - 40; zy = int(min(q[1] for q in t)) - 46
+        z = good.crop((zx, zy, zx + 110, zy + 110)).resize((330, 330), Image.NEAREST)
+        im.paste(z, (x2, 120)); d.rectangle([x2, 120, x2 + 330, 450], outline=INK, width=2)
+        tag(d, x2, 460, "4x zoom: tail joint", GREEN)
+        ytxt = 512
+    wrap(d, note, x2, ytxt, 330, 19)
+    yc = 120 + hh + 16
+    paste_scaled(im, cimg, 36, yc, 928)
+    tag(d, 36, yc + int(320 * 928 / 800) + 10, "Caption looks: " + ", ".join(caps), GREEN)
+    save(im, fname)
+
+
+def p29():
+    """Balloon and caption looks, first set (v1.6.0)."""
+    looks = [("classic", "speech", "Classic line."),
+             ("soft", "speech", "Soft edge."),
+             ("borderless", "speech", "No line."),
+             ("tint", "speech", "My colour."),
+             ("gradient", "speech", "Warm glow."),
+             ("glow", "speech", "A memory."),
+             ("neon", "device", "Phone voice."),
+             ("dark", "despair", "It's over."),
+             ("veil", "thought", "Inner voice."),
+             ("impact", "shout", "RUN!")]
+    pal = [((206, 222, 240), (150, 176, 214)), ((246, 226, 214), (214, 170, 160)),
+           ((220, 236, 222), (150, 190, 160)), ((236, 230, 246), (186, 170, 214)),
+           ((252, 232, 236), (226, 170, 188)), ((44, 52, 90), (20, 24, 48)),
+           ((36, 44, 66), (16, 20, 34)), ((70, 60, 64), (30, 24, 28)),
+           ((214, 226, 236), (160, 180, 200)), ((255, 232, 190), (240, 170, 110))]
+    _looks_plate(looks, pal, ("paper", "dark", "clean", "float"),
+                 [((230, 220, 200), (170, 150, 130)), ((120, 150, 190), (60, 70, 96))] * 2,
+                 "29-balloon-looks.png", "29  Balloon and caption looks (v1.6.0)",
+                 "Drawn at 4x and scaled down: smooth, sharp edges; one outline per shape; a rounded tail joint.",
+                 "Set a series look with balloon_look in the lettering layout, or one line with look. "
+                 "system lines are always neon, despair lines dark and flashback lines sepia. "
+                 "Tint reads each speaker's colour from speaker_fills. Every look keeps its words at "
+                 "7:1 contrast or better (LOOK-CONTRAST); an unknown name fails (LOOK-UNKNOWN). "
+                 "Pick one look for ordinary speech per series, and use glow, neon, dark and impact "
+                 "only where the story changes mode. More looks and shapes: plate 30.")
+
+
+def p30():
+    """Balloon looks and shapes, second set (v1.6.0): series looks ink,
+    grey, retro, pop; single-line looks warm, cool, sepia, ghost, fire,
+    ice, toxic, royal; new shapes tremble, electric, flashback and
+    fuzzy thought; caption looks night, sepia, bar, float-dark."""
+    looks = [("ink", "speech", "Heavy ink."),
+             ("grey", "speech", "Quiet talk."),
+             ("retro", "speech", "Retro card."),
+             ("pop", "speech", "Pop! Comedy!"),
+             ("warm", "speech", "Good morning."),
+             ("cool", "speech", "I'm fine."),
+             ("sepia", "flashback", "Years ago..."),
+             ("ghost", "fuzzy-thought", "Is it real?"),
+             ("fire", "shout", "STOP!"),
+             ("ice", "tremble", "S-so cold..."),
+             ("toxic", "electric", "Signal lost."),
+             ("royal", "speech", "Kneel."),]
+    pal = [((236, 236, 236), (196, 196, 200)), ((30, 30, 34), (12, 12, 14)),
+           ((246, 230, 196), (214, 180, 130)), ((255, 214, 64), (250, 150, 60)),
+           ((255, 236, 200), (250, 190, 140)), ((200, 214, 232), (130, 150, 180)),
+           ((214, 196, 160), (160, 130, 96)), ((40, 48, 80), (18, 22, 40)),
+           ((60, 20, 14), (20, 8, 6)), ((220, 240, 252), (150, 196, 226)),
+           ((20, 28, 20), (8, 14, 8)), ((90, 30, 60), (40, 12, 30))]
+    _looks_plate(looks, pal, ("night", "sepia", "bar", "float-dark"),
+                 [((60, 80, 130), (20, 30, 60)), ((214, 196, 160), (160, 130, 96)),
+                  ((150, 170, 196), (90, 110, 140)), ((236, 240, 246), (200, 210, 224))],
+                 "30-balloon-looks-more.png", "30  More looks and shapes (v1.6.0)",
+                 "Four more series looks, eight single-line looks, four new balloon shapes.",
+                 "Series looks (balloon_look): ink (heavy line), grey (background talk, dark pages), "
+                 "retro and pop (hard offset shadow, comedy). Single lines (look): warm, cool, sepia, "
+                 "ghost, fire, ice, toxic, royal. New registers: tremble (a shaking voice), electric "
+                 "(phone, radio, TV), flashback (wavy edge, always sepia) and fuzzy-thought (fine "
+                 "radiating edge, dots to the thinker). Caption looks: night, sepia, bar, float-dark.",
+                 zoom=False)
+
+
+def p31():
+    """Containers and chains (v1.6.0): plain talk in an oval, box,
+    rectangle, capsule, cushion or cut-corner box; and a long narration
+    and a long speech split word for word into a chain, never cut."""
+    looks = [("classic", "speech", "Oval.", "oval"),
+             ("classic", "speech", "Box.", "box"),
+             ("ink", "speech", "Sharp.", "rect"),
+             ("soft", "speech", "Capsule.", "pill"),
+             ("tint", "speech", "Cushion.", "cushion"),
+             ("neon", "speech", "Cut.", "cut")]
+    pal = [((206, 222, 240), (150, 176, 214)), ((246, 226, 214), (214, 170, 160)),
+           ((236, 236, 236), (196, 196, 200)), ((220, 236, 222), (150, 190, 160)),
+           ((236, 230, 246), (186, 170, 214)), ((36, 44, 66), (16, 20, 34))]
+    tmp = os.path.join(OUT, "_p31_shapes.png")
+    # build the shapes sheet with the shared looks plate, to a temp name
+    _looks_plate(looks, pal, ("paper", "dark", "clean", "float"),
+                 [((230, 220, 200), (170, 150, 130)), ((120, 150, 190), (60, 70, 96))] * 2,
+                 "_p31_shapes.png", "31", "", "", zoom=False)
+    shapes = Image.open(tmp).convert("RGB").crop((36, 120, 36 + 560, 120 + int((10 + 3 * 442) * 560 / 800)))
+    os.remove(tmp)
+    # the chain example: a 30-word narration and a 19-word speech
+    lay = {"canvas": {"w": 800, "h": 2000}, "type_kit": "comic-caps",
+           "panels": [{"id": "P1", "x": 0, "y": 0, "w": 800, "h": 800, "beat": "a",
+                       "bg": [236, 214, 180], "ground": 0.8},
+                      {"id": "P2", "x": 0, "y": 900, "w": 800, "h": 1100, "beat": "b",
+                       "bg": [236, 214, 180], "ground": 0.8}],
+           "faces": [F_("kai", "P1", [300, 470, 200, 210]),
+                     F_("ava", "P2", [300, 1640, 220, 240])],
+           "items": [{"kind": "caption", "panel": "P1", "order": 1, "beat": "a",
+                      "text": "The city had been quiet for three winters. Nobody remembered "
+                              "why the bells stopped ringing at dusk, or who had taken the "
+                              "ropes down from the tower."},
+                     {"kind": "bubble", "panel": "P2", "order": 1, "speaker": "ava",
+                      "text": "I know you think the rule is stupid, but my mother wrote it "
+                              "after the storm took my father."}]}
+    chained, changed = core.chain_layout(copy.deepcopy(lay))
+    if len(changed) != 2:
+        raise SystemExit("plate 31: chain_layout no longer splits both lines")
+    chain_img = must_pass(engine(chained), "plate 31 chain")
+    H = 120 + int(2000 * 360 / 800) + 200
+    im, d = canvas(max(H, 120 + int(shapes.height * 480 / shapes.width) + 340), "31  Containers and chains (v1.6.0)",
+                   "Any container that suits the scene; a long line is split word for word, never cut.")
+    im.paste(shapes.resize((480, int(shapes.height * 480 / shapes.width)), Image.LANCZOS), (36, 120))
+    paste_scaled(im, chain_img, 560, 120, 360)
+    y = 120 + int(shapes.height * 480 / shapes.width) + 14
+    tag(d, 36, y, "shape: oval, box, rect, pill, cushion, cut", GREEN)
+    tag(d, 560, 120 + int(2000 * 360 / 800) + 10, "letter.py chain", GREEN)
+    wrap(d, "Plain talk (speech, vote, device) may sit in any container: set shape on the line or "
+            "balloon_shape for the series. Whisper, shout, thought, tremble, electric and system keep "
+            "their own shape (SHAPE-LOCKED). A line too long for one balloon, or a narration over 18 "
+            "words, is never cut: letter.py chain splits it word for word into joined balloons or "
+            "caption boxes stacked top to bottom. A piece may move on to the next panel. The script "
+            "keeps the whole line; the text check rejoins the pieces.", 36, y + 50, 480, 19)
+    save(im, "31-containers-and-chains.png")
+
+
 ALL=[p01,p02,p03,p04,p05,p06,p07,p08,p09,p10,p11,p12,p13,p14,p15,p16,
-     p17,p18,p19,p20,p21,p22,p23,p24,p25,p26,p27,p28]
+     p17,p18,p19,p20,p21,p22,p23,p24,p25,p26,p27,p28,p29,p30,p31]
 
 if __name__=="__main__":
     args=sys.argv[1:]

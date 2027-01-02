@@ -333,7 +333,8 @@
      "tension": "hold",
      "tells": [
       "must-not-drop-parcel"
-     ]
+     ],
+     "pull_next": "Will the parcel survive the jump?"
     }
    ]
   },
@@ -677,7 +678,8 @@
      "tension": "release",
      "shows": [
       "mika-arrives"
-     ]
+     ],
+     "pull_next": "A heart for transplant: whose life is on the clock?"
     }
    ]
   },
@@ -1127,7 +1129,8 @@
      "tension": "release",
      "tells": [
       "hospital-door"
-     ]
+     ],
+     "pull_next": "Can he reach the hospital before it stops?"
     }
    ]
   },

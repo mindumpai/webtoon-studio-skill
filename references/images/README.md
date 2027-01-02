@@ -1,6 +1,6 @@
 # Image reference plates (open / attach these)
 
-Twenty-eight plates (01-28), one per decision point. They teach
+Thirty-one plates (01-31), one per decision point. They teach
 **structure**, never a style to copy into a series. Plates 11, 12 and
 17-20 are the owner's own work as visual/structure only reference,
 never a storyline model. The written
@@ -348,3 +348,41 @@ preview.
 - **Attach when:** a series locks gutter balloons; any segment with SFX.
 - **Origin:** code-rendered with the engine; the right side is the DO
   layout moved by hand and fails the gates it teaches.
+
+## 29 - Balloon and caption looks
+
+![Ten painted panels, each with one balloon look: classic, soft, borderless, tint, gradient, glow, neon phone box, dark, a see-through thought cloud and a yellow-ringed shout burst; a 4x zoom of a smooth rounded tail joint; four caption cards: paper, dark, clean and float.](29-balloon-looks.png)
+
+- **Caption:** Every balloon is drawn at 4x and scaled down, as one
+  shape with one outline and a rounded tail joint. A series picks one
+  look for ordinary speech; glow, neon, dark, veil and impact are for
+  single lines where the story changes mode.
+- **Copy:** layout `balloon_look` (series), line `look`, `speaker_fills`,
+  `caption_look`; the look names and what each is for.
+- **Attach when:** series lock (choosing the look) and lettering (step 7).
+- **Origin:** code-rendered with the engine on painted stand-in panels;
+  every balloon passes the engine's gates.
+
+## 30 - More looks and shapes
+
+![Twelve painted panels: heavy-ink, grey, retro and pop series balloons; warm and cool gradient balloons; a sepia flashback balloon with a wavy edge; a ghostly fuzzy thought; a fiery shout burst; an icy trembling balloon; a toxic green electric balloon; a gold royal balloon; caption cards night, sepia, bar and float-dark.](30-balloon-looks-more.png)
+
+- **Caption:** Four more series looks, eight single-line looks and four
+  new shapes (tremble, electric, flashback, fuzzy-thought), each drawn
+  by the engine and passing its gates.
+- **Copy:** the look and register names and what each is for.
+- **Attach when:** choosing a series look, or lettering a line that
+  changes mode (step 7).
+- **Origin:** code-rendered with the engine on painted stand-in panels.
+
+## 31 - Containers and chains
+
+![Left, six painted panels with plain talk in an oval, a rounded box, a sharp box, a capsule, a cushion and a cut-corner box; right, a long narration split into three stacked caption boxes and a long speech split into two joined balloons above the speaker.](31-containers-and-chains.png)
+
+- **Caption:** Plain talk may sit in any container that suits the scene.
+  A long line is split word for word into a chain, never cut.
+- **Copy:** `shape`, `balloon_shape`, `letter.py chain`, `cont`.
+- **Attach when:** choosing a series container; lettering a long line or
+  narration (step 7).
+- **Origin:** code-rendered with the engine; both halves pass its gates.
+

@@ -783,7 +783,8 @@
      "shows": [
       "sundown-passed",
       "bell-unrung"
-     ]
+     ],
+     "pull_next": "Will Mina break the sundown rule for him?"
     }
    ]
   },
@@ -1264,7 +1265,8 @@
      "tells": [
       "rule-last-bell",
       "last-winter"
-     ]
+     ],
+     "pull_next": "What will the harbour master do when the bell rings late?"
     }
    ]
   },

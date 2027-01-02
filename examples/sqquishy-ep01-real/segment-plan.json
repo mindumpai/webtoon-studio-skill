@@ -273,7 +273,8 @@
      "tension": "hold",
      "tells": [
       "core-dropping"
-     ]
+     ],
+     "pull_next": "How will Lumi pay for the jar before she dries out?"
     }
    ]
   },

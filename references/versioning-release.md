@@ -24,7 +24,7 @@ Publish the skill as a version from now on.
 
 Episodes must pin `skill_version` (required, not optional; a
 missing pin fails). The validator supports 1.1.0, 1.1.1, 1.2.0
-(the merged place/character release), 1.3.0, 1.4.0, 1.4.1, 1.5.0, and 1.5.1; anything else
+(the merged place/character release), 1.3.0, 1.4.0, 1.4.1, 1.5.0, 1.5.1, and 1.6.0; anything else
 fails plainly instead of validating clean against rules it was
 never checked under. Note: a pre-1.3.0 segment plan without the
 LOCK/lettering/gate fields (gutter speech bubbles, legacy bubble

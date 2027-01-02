@@ -333,7 +333,8 @@
      "tension": "hold",
      "tells": [
       "signal-in-ivos-voice"
-     ]
+     ],
+     "pull_next": "How can a dead station speak with Ivo's voice?"
     }
    ]
   },
@@ -678,7 +679,8 @@
      "tension": "release",
      "shows": [
       "renn"
-     ]
+     ],
+     "pull_next": "What is his future self warning him about?"
     }
    ]
   },

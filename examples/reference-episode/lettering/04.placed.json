@@ -236,6 +236,7 @@
    "speaker": "Mina",
    "register": "speech",
    "text": "I rang it late. The harbour master will hear it from me.",
+   "shape_drawn": "oval",
    "kit": "comic-caps",
    "font_role": "dialogue",
    "font_id": "kalam-bold",
