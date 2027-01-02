@@ -1,0 +1,338 @@
+{
+ "source": {
+  "title": "My Giant Nerd Boyfriend",
+  "episode": "001: Introduction (episode_no=1, there is no prologue); 004: High Shelves (episode_no=4) also studied because Ep. 1 is only two screens long",
+  "creator": "fishball (as shown on the series list page)",
+  "platform": "WEBTOON (webtoons.com, English)",
+  "genre": "slice of life (gag-strip autobiographical comedy)",
+  "url": "https://www.webtoons.com/en/slice-of-life/my-giant-nerd-boyfriend/001-introduction/viewer?title_no=958&episode_no=1",
+  "url_ep4": "https://www.webtoons.com/en/slice-of-life/my-giant-nerd-boyfriend/004-high-shelves/viewer?title_no=958&episode_no=4",
+  "list_page": "https://www.webtoons.com/en/slice-of-life/my-giant-nerd-boyfriend/list?title_no=958",
+  "date_viewed": "2027-01-02",
+  "rating_shown": "Teen (13+) shown on the list and viewer pages; no age gate appeared",
+  "why_picked": "Let's Play is unavailable. This is one of the most-read slice-of-life WEBTOON Originals (the list page shows about 858M views and 1,298 episodes), it was viewable without sign-in, and its very short, borderless, hand-lettered gag format is the opposite end of the scale from the long cinematic episodes already studied, so it tests the skill's rules against a different but popular form."
+ },
+ "source_kind": "episode-folder",
+ "rights_basis": "study-only",
+ "licence_or_source": "Study-only notes on a copyrighted WEBTOON Original. No images stored; numbers and our own notes only.",
+ "stored_images": [],
+ "method": "Viewed in a desktop browser at 1200x992. The off-white page starts at x=350 and ends at x=1049 on screen, so the column is a native 700 px; numbers are measured at 700 and converted to 800 with x1.143; phone px = 800 value x 0.4875. Ep. 1 fits in 2 viewport screenshots and Ep. 4 in 3 (PageDown steps of 854 px, verified by image correlation), so both episodes were seen whole. Pixels were measured with Pillow on temporary copies (deleted). 'measured' is re_extract.py extract on screenshots cropped to the 700 px column and trimmed to comic pixels; with no frames, its 'panels' are lettered drawings and its 'gaps' are white runs between them.",
+ "measured": [
+  {
+   "file": "ep1-screen-00",
+   "width": 700,
+   "height": 884,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#fcfcfc",
+    "#fdfdfd",
+    "#fcfcfb",
+    "#ffffff",
+    "#fcfdfc",
+    "#fdfdfc",
+    "#fcfcfa",
+    "#fcfcfd"
+   ],
+   "panel_bands_y": [
+    [
+     49,
+     334
+    ],
+    [
+     387,
+     846
+    ]
+   ],
+   "panel_heights_px": [
+    285,
+    459
+   ],
+   "gaps_px": [
+    53
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 2.26,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "file": "ep1-screen-01",
+   "width": 700,
+   "height": 858,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#fcfcfc",
+    "#fcfcfb",
+    "#fdfdfd",
+    "#fcfdfc",
+    "#ffffff",
+    "#fcfcfa",
+    "#fcfcfd",
+    "#fdfdfc"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     84
+    ],
+    [
+     128,
+     540
+    ],
+    [
+     595,
+     858
+    ]
+   ],
+   "panel_heights_px": [
+    84,
+    412,
+    263
+   ],
+   "gaps_px": [
+    44,
+    55
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 3.5,
+   "distinct_heights": 3,
+   "distinct_gaps": 1
+  },
+  {
+   "file": "ep4-screen-00",
+   "width": 700,
+   "height": 884,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#fefaf9",
+    "#fcfcfc",
+    "#fcfcfb",
+    "#fcfcfa",
+    "#ffffff",
+    "#fbfbfb",
+    "#fff9f9",
+    "#fbfcfc"
+   ],
+   "panel_bands_y": [
+    [
+     61,
+     440
+    ],
+    [
+     562,
+     884
+    ]
+   ],
+   "panel_heights_px": [
+    379,
+    322
+   ],
+   "gaps_px": [
+    122
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 2.26,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "file": "ep4-screen-01",
+   "width": 700,
+   "height": 976,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#fcfcfc",
+    "#fefaf9",
+    "#fcfcfb",
+    "#fcfcfa",
+    "#ffffff",
+    "#fbfbfb",
+    "#fbfdfc",
+    "#fbfcfc"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     520
+    ],
+    [
+     629,
+     976
+    ]
+   ],
+   "panel_heights_px": [
+    520,
+    347
+   ],
+   "gaps_px": [
+    109
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 2.05,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "file": "ep4-screen-02",
+   "width": 700,
+   "height": 516,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#fcfcfc",
+    "#fefaf9",
+    "#fcfcfb",
+    "#fcfcfa",
+    "#ffffff",
+    "#fbfbfb",
+    "#fbfcfc",
+    "#fcfcfd"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     509
+    ]
+   ],
+   "panel_heights_px": [
+    509
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.94,
+   "distinct_heights": 1,
+   "distinct_gaps": 0
+  }
+ ],
+ "summary": {
+  "images": 5,
+  "panels": 10,
+  "median_panel_h": 379,
+  "median_gap": 55,
+  "distinct_heights": 9,
+  "distinct_gaps": 3,
+  "native_width_px": 700,
+  "image_segments": "2 (Ep. 1); 3 (Ep. 4, studied as a second sample)",
+  "gutter_colour": "off-white page: #fcfcfc (Ep. 1), warm #fefaf9 (Ep. 4); no panel borders (seen)",
+  "episode_length_px": "Ep. 1 about 1,620 px at 700 = about 1,850 at 800 (2 screens); Ep. 4 about 2,130 px at 700 = about 2,440 at 800 (3 screens) (seen: measured from the first comic pixel under the viewer bar to the end of the image column)",
+  "screens_before_first_dialogue": "1st screen (seen): the first lettered line sits right under the title burst at about 390 px",
+  "beat_gap_px_700": {
+   "ep1": [
+    43,
+    51,
+    44,
+    55
+   ],
+   "ep4": [
+    122,
+    109
+   ],
+   "note": "white runs between lettered drawings; there are no frames"
+  },
+  "beat_gap_px_800": {
+   "ep1_range": "49-63",
+   "ep4_range": "125-139"
+  },
+  "beat_heights_px_700": "Ep. 1: title 292, beats 460, 412, 264; Ep. 4: title about 450, beats about 830 and about 800 (seen)",
+  "note": "summary 'images..distinct_gaps' come from re_extract.py on 700 px crops trimmed to the comic pixels; other numbers from content-band and lettering measurement, in 700 px units unless the key says 800"
+ },
+ "manual": {
+  "design_theme": [
+   "[seen] an off-white paper page with a faint grain; each beat is a drawing floating on it, no borders",
+   "[seen] Ep. 4 sets each beat on a very slightly greyer paper rectangle (#fafafa-#fbfbf9 on a #fefaf9 page, about 4 levels darker), felt more than seen",
+   "[inferred] the diary-like page makes the strip read as the author talking to the reader"
+  ],
+  "rendering_palette_line": [
+   "[seen] thick, wobbly brown-black brush outlines, flat muted colours (denim blue, brick red, khaki), small blush marks",
+   "[seen] simple dot-and-line faces with big round glasses; bodies drawn full-figure",
+   "[seen] sampled palettes per screen in 'measured'"
+  ],
+  "character_positions": [
+   "[seen] the two leads stand side by side, full figure, filling about 70-85% of the column width",
+   "[seen] the tall partner's head is cropped out of the top of the drawing in the first beat, so his height is the joke before it is stated",
+   "[seen] a dashed height line with a cm label runs from each head to the edge, a diagram device inside the drawing"
+  ],
+  "camera_shots": [
+   "[seen] eye-level full shots only; no close-ups, no establishing shots",
+   "[seen] the title burst repeats at the top of every episode as a header",
+   "[seen] Ep. 4 is two matched full shots: a manga-style expectation, then the real-life version"
+  ],
+  "transitions": [
+   "[seen] beats are only 43-55 px apart in Ep. 1 and 109-122 px in Ep. 4 (at 700)",
+   "[seen] a one-word lettered label at the top-left of a beat ('expectation' style vs 'IRL') marks the switch instead of a caption box",
+   "[inferred] with no frames, white space and the label carry all scene division"
+  ],
+  "reactions": [
+   "[seen] small motion marks (short strokes beside a shoulder or head) for a jolt or a wave",
+   "[seen] a deadpan face on the short lead against a beaming tall partner for the punchline",
+   "[seen] no super-deformed redraws; the whole cast is already chibi-proportioned"
+  ],
+  "situation_means": [
+   "[seen] the premise (height difference) is told by the drawing first (head out of frame), then by height labels, then by one line",
+   "[seen] Ep. 4 tells the joke by contrast: the romance-comic pose, then the reversed real pose, each with a two-word label",
+   "[seen] the partner's tiny greeting is a small red hand-lettered word floating by his hand, not a balloon"
+  ],
+  "narration_system": [
+   "[seen] the narrator talks straight to the reader in hand-lettered mixed-case lines floating beside her head",
+   "[seen] no caption boxes, no balloons, no tails in either episode",
+   "[seen] text colour differs by line (dark blue, maroon, small red for the partner); labels are lettered in the same hand"
+  ],
+  "bubble_grammar": [
+   "[seen] there are no balloons at all; every spoken or narrated line is free-floating hand lettering placed next to the speaker's head (about 0-120 px away, judged by eye)",
+   "[seen] attribution comes from placement beside the head and from the colour of the lettering",
+   "[inferred] this only works with 1-2 speakers and 1-3 short lines per beat"
+  ],
+  "font_roles_sizes": [
+   "[seen] all text is hand-lettered in mixed case with a marker-pen look (upright, slightly irregular)",
+   "[seen] narration/dialogue lines 22-29 px tall ascender-to-baseline at 700 (measured on 3 lines); a capitals-only label 27 px tall",
+   "[seen] the partner's whispered greeting 14 px tall (about half size) in red",
+   "[seen] title: white hand-drawn capitals inside a pink burst with a yellow rim"
+  ],
+  "story_beats_cause_links": [
+   "[seen] Ep. 1: header -> introduction with the tall partner's head out of frame -> height comparison with a third person -> punchline comparison with the partner -> end",
+   "[seen] Ep. 4: header -> romance-comic cliche of reaching a high shelf -> the real-life reversal -> creator's social link",
+   "[inferred] one premise, three beats, punchline last; no continuing plot"
+  ],
+  "hook_and_cliffhanger": [
+   "[seen] hook: the visual gag in the first beat (cropped head) under the title header",
+   "[seen] ending: the punchline drawing is the last beat, followed only by the creator's social link in Ep. 4; no cliffhanger",
+   "[inferred] readers return for the voice and the recurring premise, not for suspense"
+  ],
+  "typography_numbers": [
+   "[seen] lettering line height 22-29 px at 700 = 25-33 px at 800 (ascender to baseline, includes descenders on some lines); label caps 27 px = 31 px at 800",
+   "[seen] line pitch 27-37 px at 700 in the narration blocks (tight, handwritten leading)",
+   "[seen] words per text block (Ep. 1, 4 blocks read): 1, 6, 7, 9 -> median 6.5, max 9; lines per block 1-4; Ep. 4 has 2 labels of 1-2 words",
+   "[seen] whispered word 14 px tall = 16 px at 800"
+  ],
+  "phone_px_notes": [
+   "[seen] conversion: 700 px value x 1.143 = 800 px value; 800 px value x 0.4875 = phone px (390 px)",
+   "lettering 22-29 (700) -> 25-33 (800) -> 12.2-16.1 px phone; label caps 27 -> 31 -> 15.0 px phone",
+   "whisper 14 -> 16 -> 7.8 px phone",
+   "beat gap 43-55 (700) -> 49-63 (800) -> 24-31 px phone; Ep. 4 109-122 -> 125-139 -> 61-68 px phone",
+   "whole Ep. 1 about 1,850 px at 800 -> about 900 px phone: under two phone screens"
+  ]
+ },
+ "quotes": [
+  "shojo manga.",
+  "IRL."
+ ],
+ "adapt": [
+  "For a gag or diary strip, drop frames and balloons: float 1-3 short hand-lettered lines (about 6-9 words) right beside the speaker's head.",
+  "Keep such a strip to 3 beats (setup, twist, punchline) and 2-3 phone screens in all (about 1,800-2,500 px at 800).",
+  "Space borderless beats tightly, about 50-140 px at 800, and let a one- or two-word label at the top-left of a beat announce a switch (expectation vs reality).",
+  "Let the drawing tell the joke first (crop the tall character's head out of the frame) and the words confirm it second.",
+  "Give each speaker a lettering colour when there are no balloons, and keep it the same in every episode.",
+  "Show a small voice by lettering the word at about half size beside the speaker's hand, no balloon.",
+  "Use a diagram device (dashed height lines with labels) inside the drawing when the joke is a measurement.",
+  "Repeat a title burst as a header at the top of every strip so a short episode is still branded."
+ ],
+ "do_not_copy": [
+  "The real people portrayed, their names, likenesses and the height-difference premise as a series",
+  "Any lines or labels of these episodes (the quotes above are short study markers only)",
+  "The brush-line art style and colouring",
+  "The title burst logo and the creator's social link",
+  "The creator's handwriting as a font (hand-letter or use an openly licensed handwriting face)",
+  "Exact beat compositions of Ep. 1 and Ep. 4",
+  "The 14 px whisper size at 700 (below the skill's phone minimum)"
+ ],
+ "_note": "Study-only extraction. Images were viewed in a browser and measured from temporary screenshots that were deleted; nothing visual is stored."
+}

@@ -1,0 +1,1233 @@
+{
+ "source": {
+  "title": "True Beauty",
+  "episode": "Episode 1 (episode_no=2); the site's first entry is Episode 0 (episode_no=1), noted briefly",
+  "creator": "Yaongyi (as shown on the series list page and the viewer's Creator line)",
+  "platform": "WEBTOON (webtoons.com, English)",
+  "genre": "romance / comedy (listed under Romance)",
+  "url": "https://www.webtoons.com/en/romance/truebeauty/episode-1/viewer?title_no=1436&episode_no=2",
+  "url_ep0": "https://www.webtoons.com/en/romance/truebeauty/episode-0-/viewer?title_no=1436&episode_no=1",
+  "list_page": "https://www.webtoons.com/en/romance/truebeauty/list?title_no=1436",
+  "date_viewed": "2027-01-02",
+  "rating_shown": "none shown on the list or viewer page; no age gate appeared"
+ },
+ "source_kind": "episode-folder",
+ "rights_basis": "study-only",
+ "licence_or_source": "Study-only notes on a copyrighted WEBTOON Original. No images stored; numbers and our own notes only.",
+ "stored_images": [],
+ "method": "Viewed in a desktop browser at 1200x992. Full-bleed panels end exactly at x=350 and x=1049 on screen, so the image column is a native 700 px; numbers are measured at 700 and converted to the skill's 800 px canvas with x1.143; phone px = 800 value x 0.4875. 24 viewport screenshots: screens 00-09 consecutive PageDown steps (854 px each), then jumps to image segments 20, 31, 38, 48, 58, 67 and 74 of 78 with PageDowns after some, down to the last content. One screen of Episode 0 was looked at. Pixels were measured with Pillow on temporary copies (deleted). 'measured' is re_extract.py extract on screenshots cropped to the 700 px column; its 'panels' are any non-white bands (art, balloons, captions, SFX) and its 'gaps' are white runs between them. Frame-to-frame gaps come from the 2-3 px black panel borders; balloon and caption sizes from flood-filling their white interiors.",
+ "measured": [
+  {
+   "file": "ep1-screen-00",
+   "width": 700,
+   "height": 976,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#3c3c3c",
+    "#7a7a7a",
+    "#353535",
+    "#e6e6e6",
+    "#dedede",
+    "#cecece",
+    "#d5d5d5"
+   ],
+   "panel_bands_y": [
+    [
+     618,
+     698
+    ],
+    [
+     730,
+     976
+    ]
+   ],
+   "panel_heights_px": [
+    80,
+    246
+   ],
+   "gaps_px": [
+    32
+   ],
+   "gutter_text_bands_y": [
+    [
+     0,
+     50
+    ],
+    [
+     79,
+     82
+    ],
+    [
+     131,
+     154
+    ],
+    [
+     201,
+     204
+    ],
+    [
+     554,
+     605
+    ]
+   ],
+   "panels_per_1000px": 2.05,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "file": "ep1-screen-01",
+   "width": 700,
+   "height": 976,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#000000",
+    "#353c66",
+    "#e2e2e2",
+    "#f5f5f5",
+    "#fefefe",
+    "#eaeaea",
+    "#f9f9f9"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     223
+    ],
+    [
+     337,
+     444
+    ],
+    [
+     518,
+     968
+    ]
+   ],
+   "panel_heights_px": [
+    223,
+    107,
+    450
+   ],
+   "gaps_px": [
+    114,
+    74
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 3.07,
+   "distinct_heights": 3,
+   "distinct_gaps": 2
+  },
+  {
+   "file": "ep1-screen-02",
+   "width": 700,
+   "height": 976,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#000000",
+    "#fefefe",
+    "#fafafa",
+    "#000004",
+    "#fdfdfd",
+    "#f9f9f9",
+    "#888789"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     114
+    ],
+    [
+     217,
+     359
+    ],
+    [
+     494,
+     784
+    ]
+   ],
+   "panel_heights_px": [
+    114,
+    142,
+    290
+   ],
+   "gaps_px": [
+    103,
+    135
+   ],
+   "gutter_text_bands_y": [
+    [
+     198,
+     200
+    ],
+    [
+     390,
+     403
+    ],
+    [
+     969,
+     976
+    ]
+   ],
+   "panels_per_1000px": 3.07,
+   "distinct_heights": 3,
+   "distinct_gaps": 2
+  },
+  {
+   "file": "ep1-screen-03",
+   "width": 700,
+   "height": 976,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#fdfdfd",
+    "#fefefe",
+    "#fafafa",
+    "#f5f5f5",
+    "#c0c0c0",
+    "#fbfbfb",
+    "#f8f8f8"
+   ],
+   "panel_bands_y": [
+    [
+     115,
+     218
+    ],
+    [
+     236,
+     948
+    ]
+   ],
+   "panel_heights_px": [
+    103,
+    712
+   ],
+   "gaps_px": [
+    18
+   ],
+   "gutter_text_bands_y": [
+    [
+     226,
+     227
+    ]
+   ],
+   "panels_per_1000px": 2.05,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "file": "ep1-screen-04",
+   "width": 700,
+   "height": 976,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#9f9b82",
+    "#000000",
+    "#fefeff",
+    "#dedede",
+    "#a09c83",
+    "#fefefe",
+    "#939188"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     95
+    ],
+    [
+     280,
+     860
+    ],
+    [
+     900,
+     976
+    ]
+   ],
+   "panel_heights_px": [
+    95,
+    580,
+    76
+   ],
+   "gaps_px": [
+    185,
+    40
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 3.07,
+   "distinct_heights": 3,
+   "distinct_gaps": 2
+  },
+  {
+   "file": "ep1-screen-05",
+   "width": 700,
+   "height": 976,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#fefefe",
+    "#fdfdfd",
+    "#fcfcfc",
+    "#fbfbfb",
+    "#9e9c98",
+    "#fafafa",
+    "#bdbdbd"
+   ],
+   "panel_bands_y": [
+    [
+     46,
+     226
+    ],
+    [
+     442,
+     715
+    ]
+   ],
+   "panel_heights_px": [
+    180,
+    273
+   ],
+   "gaps_px": [
+    216
+   ],
+   "gutter_text_bands_y": [
+    [
+     0,
+     6
+    ],
+    [
+     723,
+     768
+    ]
+   ],
+   "panels_per_1000px": 2.05,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "file": "ep1-screen-06",
+   "width": 700,
+   "height": 976,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#bebebe",
+    "#ececec",
+    "#fbfbfb",
+    "#c8c8c8",
+    "#fcfcfc",
+    "#e4e4e4",
+    "#dcdcdc"
+   ],
+   "panel_bands_y": [
+    [
+     206,
+     322
+    ],
+    [
+     556,
+     693
+    ]
+   ],
+   "panel_heights_px": [
+    116,
+    137
+   ],
+   "gaps_px": [
+    234
+   ],
+   "gutter_text_bands_y": [
+    [
+     334,
+     358
+    ],
+    [
+     367,
+     389
+    ],
+    [
+     438,
+     442
+    ],
+    [
+     451,
+     454
+    ],
+    [
+     521,
+     543
+    ],
+    [
+     728,
+     750
+    ],
+    [
+     761,
+     783
+    ],
+    [
+     794,
+     815
+    ],
+    [
+     872,
+     876
+    ]
+   ],
+   "panels_per_1000px": 2.05,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "file": "ep1-screen-07",
+   "width": 700,
+   "height": 976,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#c3c3c3",
+    "#f3f3f3",
+    "#feffff",
+    "#fffffe",
+    "#fefefe",
+    "#fefffe",
+    "#fefcfd"
+   ],
+   "panel_bands_y": [
+    [
+     410,
+     680
+    ],
+    [
+     824,
+     976
+    ]
+   ],
+   "panel_heights_px": [
+    270,
+    152
+   ],
+   "gaps_px": [
+    144
+   ],
+   "gutter_text_bands_y": [
+    [
+     18,
+     22
+    ],
+    [
+     695,
+     720
+    ]
+   ],
+   "panels_per_1000px": 2.05,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "file": "ep1-screen-08",
+   "width": 700,
+   "height": 976,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#1f2322",
+    "#1e2221",
+    "#1d2120",
+    "#1e2120",
+    "#fefdfc",
+    "#1f2221",
+    "#202322"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     623
+    ]
+   ],
+   "panel_heights_px": [
+    623
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.02,
+   "distinct_heights": 1,
+   "distinct_gaps": 0
+  },
+  {
+   "file": "ep1-screen-09",
+   "width": 700,
+   "height": 976,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#bde0fe",
+    "#d6ebfe",
+    "#f8f7f6",
+    "#e8e9e4",
+    "#cfeaff",
+    "#d0ebfe",
+    "#cde7fe"
+   ],
+   "panel_bands_y": [
+    [
+     256,
+     674
+    ]
+   ],
+   "panel_heights_px": [
+    418
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.02,
+   "distinct_heights": 1,
+   "distinct_gaps": 0
+  },
+  {
+   "file": "ep1-seg20",
+   "width": 700,
+   "height": 976,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#222431",
+    "#191921",
+    "#2e3057",
+    "#d1d0cc",
+    "#e0e0e0",
+    "#24213c",
+    "#d7d6d4"
+   ],
+   "panel_bands_y": [
+    [
+     40,
+     467
+    ],
+    [
+     747,
+     976
+    ]
+   ],
+   "panel_heights_px": [
+    427,
+    229
+   ],
+   "gaps_px": [
+    280
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 2.05,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "file": "ep1-seg20-next",
+   "width": 700,
+   "height": 976,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#dad5d1",
+    "#2e3057",
+    "#eeede9",
+    "#d1d0cc",
+    "#393945",
+    "#f8f8f8",
+    "#cbcaca"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     303
+    ],
+    [
+     553,
+     976
+    ]
+   ],
+   "panel_heights_px": [
+    303,
+    423
+   ],
+   "gaps_px": [
+    250
+   ],
+   "gutter_text_bands_y": [
+    [
+     318,
+     332
+    ],
+    [
+     340,
+     341
+    ]
+   ],
+   "panels_per_1000px": 2.05,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "file": "ep1-seg20-next2",
+   "width": 700,
+   "height": 976,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#e5e0ca",
+    "#d3cfcc",
+    "#d1cdca",
+    "#cfcbc8",
+    "#d0ccc9",
+    "#d5d1ce",
+    "#cac5c2"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     191
+    ],
+    [
+     443,
+     866
+    ]
+   ],
+   "panel_heights_px": [
+    191,
+    423
+   ],
+   "gaps_px": [
+    252
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 2.05,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "file": "ep1-seg31",
+   "width": 700,
+   "height": 976,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#e3eee6",
+    "#edd8c7",
+    "#e1e1e1",
+    "#f0f6f2",
+    "#f2f7f3",
+    "#eef4f0",
+    "#f4f9f5"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     353
+    ],
+    [
+     725,
+     976
+    ]
+   ],
+   "panel_heights_px": [
+    353,
+    251
+   ],
+   "gaps_px": [
+    372
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 2.05,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "file": "ep1-seg38",
+   "width": 700,
+   "height": 976,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#ced1b2",
+    "#2d3a40",
+    "#fefefe",
+    "#e8e7e7",
+    "#dcd9d4",
+    "#bebcb8",
+    "#c2bdb9"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     124
+    ],
+    [
+     403,
+     786
+    ],
+    [
+     869,
+     976
+    ]
+   ],
+   "panel_heights_px": [
+    124,
+    383,
+    107
+   ],
+   "gaps_px": [
+    279,
+    83
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 3.07,
+   "distinct_heights": 3,
+   "distinct_gaps": 2
+  },
+  {
+   "file": "ep1-seg38-next",
+   "width": 700,
+   "height": 976,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#fbd8c4",
+    "#fefefe",
+    "#d9d9d9",
+    "#dedace",
+    "#f9f9f9",
+    "#0c0c0c",
+    "#fdfdfd"
+   ],
+   "panel_bands_y": [
+    [
+     15,
+     294
+    ],
+    [
+     552,
+     976
+    ]
+   ],
+   "panel_heights_px": [
+    279,
+    424
+   ],
+   "gaps_px": [
+    258
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 2.05,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "file": "ep1-seg48",
+   "width": 700,
+   "height": 976,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#db7b7c",
+    "#402921",
+    "#e8e8e8",
+    "#fafafa",
+    "#f8f8f8",
+    "#edc6a5",
+    "#343233"
+   ],
+   "panel_bands_y": [
+    [
+     26,
+     94
+    ],
+    [
+     371,
+     976
+    ]
+   ],
+   "panel_heights_px": [
+    68,
+    605
+   ],
+   "gaps_px": [
+    277
+   ],
+   "gutter_text_bands_y": [
+    [
+     0,
+     16
+    ],
+    [
+     103,
+     125
+    ],
+    [
+     134,
+     181
+    ]
+   ],
+   "panels_per_1000px": 2.05,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "file": "ep1-seg58",
+   "width": 700,
+   "height": 976,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#f9ff7b",
+    "#393945",
+    "#fdfdff",
+    "#3a3a46",
+    "#cdd2cc",
+    "#ca917e",
+    "#29282e"
+   ],
+   "panel_bands_y": [
+    [
+     121,
+     341
+    ],
+    [
+     386,
+     886
+    ]
+   ],
+   "panel_heights_px": [
+    220,
+    500
+   ],
+   "gaps_px": [
+    45
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 2.05,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "file": "ep1-seg67",
+   "width": 700,
+   "height": 976,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#99917a",
+    "#efc7ad",
+    "#dadada",
+    "#deddd8",
+    "#9a927b",
+    "#8c846e",
+    "#fefefe"
+   ],
+   "panel_bands_y": [
+    [
+     323,
+     976
+    ]
+   ],
+   "panel_heights_px": [
+    653
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [
+    [
+     0,
+     3
+    ]
+   ],
+   "panels_per_1000px": 1.02,
+   "distinct_heights": 1,
+   "distinct_gaps": 0
+  },
+  {
+   "file": "ep1-seg74",
+   "width": 700,
+   "height": 976,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#fdfdfd",
+    "#fcfcfc",
+    "#fefefe",
+    "#f8f8f8",
+    "#f7f7f7",
+    "#f6f6f6",
+    "#deddd8"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     86
+    ],
+    [
+     128,
+     192
+    ],
+    [
+     200,
+     265
+    ],
+    [
+     806,
+     905
+    ]
+   ],
+   "panel_heights_px": [
+    86,
+    64,
+    65,
+    99
+   ],
+   "gaps_px": [
+    42,
+    8,
+    541
+   ],
+   "gutter_text_bands_y": [
+    [
+     913,
+     931
+    ],
+    [
+     940,
+     951
+    ],
+    [
+     959,
+     976
+    ]
+   ],
+   "panels_per_1000px": 4.1,
+   "distinct_heights": 2,
+   "distinct_gaps": 3
+  },
+  {
+   "file": "ep1-seg74-next",
+   "width": 700,
+   "height": 976,
+   "gutter_colour": "#f4f4f4",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#e2ac8a",
+    "#efc5ad",
+    "#f8f9f8",
+    "#fbfbfb",
+    "#fdfdfd",
+    "#f5f4f7",
+    "#fcfcfc"
+   ],
+   "panel_bands_y": [
+    [
+     353,
+     662
+    ]
+   ],
+   "panel_heights_px": [
+    309
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [
+    [
+     0,
+     8
+    ],
+    [
+     18,
+     51
+    ],
+    [
+     60,
+     77
+    ],
+    [
+     87,
+     96
+    ],
+    [
+     105,
+     106
+    ],
+    [
+     118,
+     133
+    ],
+    [
+     150,
+     177
+    ]
+   ],
+   "panels_per_1000px": 1.02,
+   "distinct_heights": 1,
+   "distinct_gaps": 0
+  },
+  {
+   "file": "ep1-seg74-next2",
+   "width": 700,
+   "height": 976,
+   "gutter_colour": "#f4f4f4",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#e2ac8a",
+    "#e3ad8b",
+    "#2e191e",
+    "#000000",
+    "#f5f5f5",
+    "#010101",
+    "#f8f9f8"
+   ],
+   "panel_bands_y": [
+    [
+     137,
+     433
+    ],
+    [
+     888,
+     976
+    ]
+   ],
+   "panel_heights_px": [
+    296,
+    88
+   ],
+   "gaps_px": [
+    455
+   ],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 2.05,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  },
+  {
+   "file": "ep1-seg74-next3",
+   "width": 700,
+   "height": 976,
+   "gutter_colour": "#040404",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#deddd8",
+    "#020202",
+    "#040404",
+    "#030303",
+    "#010101",
+    "#050505",
+    "#060606"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     976
+    ]
+   ],
+   "panel_heights_px": [
+    976
+   ],
+   "gaps_px": [],
+   "gutter_text_bands_y": [],
+   "panels_per_1000px": 1.02,
+   "distinct_heights": 1,
+   "distinct_gaps": 0
+  },
+  {
+   "file": "ep1-seg74-next4",
+   "width": 700,
+   "height": 976,
+   "gutter_colour": "#fcfcfc",
+   "palette_sampled_hex": [
+    "#ffffff",
+    "#fafafa",
+    "#fefefe",
+    "#fcfcfc",
+    "#fbfbfb",
+    "#bababa",
+    "#c6c6c6",
+    "#e9e9e9"
+   ],
+   "panel_bands_y": [
+    [
+     0,
+     152
+    ],
+    [
+     228,
+     309
+    ]
+   ],
+   "panel_heights_px": [
+    152,
+    81
+   ],
+   "gaps_px": [
+    76
+   ],
+   "gutter_text_bands_y": [
+    [
+     161,
+     193
+    ],
+    [
+     558,
+     580
+    ]
+   ],
+   "panels_per_1000px": 2.05,
+   "distinct_heights": 2,
+   "distinct_gaps": 1
+  }
+ ],
+ "summary": {
+  "images": 24,
+  "panels": 49,
+  "median_panel_h": 229,
+  "median_gap": 144,
+  "distinct_heights": 17,
+  "distinct_gaps": 11,
+  "native_width_px": 700,
+  "image_segments": 78,
+  "gutter_colour": "white #fcfcfc (seen); one black full-bleed reaction panel near the end",
+  "episode_length_inferred": "about 70,500 px at 700 = about 80,600 px at 800, about 83 PageDown screens (inferred: scrollbar thumb moved 94 px over 9 measured 854 px steps = 82 px of page per thumb px; content ends at thumb 873)",
+  "screens_before_first_dialogue": "5th screen for the first spoken line (seen, about 3,700 px at 700); sung lyrics in script type start on screen 1 right under a boxed time caption",
+  "title_card_position": "about 6,390 px at 700 (7,300 at 800), after a cold open of about 7.5 screens (seen)",
+  "frame_to_frame_gap_px_700": {
+   "n": 9,
+   "min": 256,
+   "median": 376,
+   "max": 504
+  },
+  "frame_to_frame_gap_px_800": {
+   "min": 293,
+   "median": 430,
+   "max": 576
+  },
+  "longest_frameless_run_px_700": "3,670 px between two framed panels in the cold open, filled with 3 balloons, 3 stepped caption boxes, the title card and a frameless full-figure character spot (seen)",
+  "panel_height_px_700": {
+   "n": 11,
+   "median": 447,
+   "min": 288,
+   "max": 725
+  },
+  "panel_width_px_700": "mostly 520-700 (74-100%); side-by-side staggered pair 287 and 308 px; inset panels 315-539 px (seen)",
+  "note": "summary 'images..distinct_gaps' come from re_extract.py on 700 px crops (white gutter, no filtering needed); other numbers from frame-border detection and balloon flood-fill, in 700 px units unless the key says 800"
+ },
+ "manual": {
+  "design_theme": [
+   "[seen] bright, clean white page; clean-line digital art with soft cel shading; school-life palette (navy uniforms, pale walls, blue sky)",
+   "[seen] emotional beats switch the panel background to a flat or decorative field: flat yellow with white speed lines for an outburst, pink bokeh for a daydream, black radiating lines for a shock",
+   "[inferred] the white page lets captions, floating balloons and cut-out spots sit freely, scrapbook-like"
+  ],
+  "rendering_palette_line": [
+   "[seen] even black contour lines, flat colour with one shadow tone, blush and freckle marks drawn on faces",
+   "[seen] panel borders black, 2-3 px (measured); some panels overlap a neighbour (an inset close-up over a wider two-shot)",
+   "[seen] sampled palettes per screen in 'measured'"
+  ],
+  "character_positions": [
+   "[seen] the protagonist is usually centred or right of centre, chest-up, face about a third of the panel width",
+   "[seen] a frameless full-figure 'character intro' spot of the protagonist under the title card, no panel border",
+   "[seen] two-shots put the listener in the foreground at the edge and the speaker mid-ground; a low shot from the floor past someone's legs frames her approaching"
+  ],
+  "camera_shots": [
+   "[seen] cold open on object close-ups (a horror comic, posters, dolls, a concert) that describe the character before she appears",
+   "[seen] establishing shots of the school and an apartment block at night open each new location",
+   "[seen] tight close-ups of feet tripping, food flying, a thumb on a phone; a full-bleed black radiating-line close-up for the final discovery",
+   "[seen] a phone-screen UI panel, full column width, shows what she reads online"
+  ],
+  "transitions": [
+   "[seen] a boxed time caption at the very top opens the flashback (box 373 x 119 px at 700)",
+   "[seen] framed panels are 256-504 px apart (median 376, n=9) = 293-576 at 800; those white gaps usually hold lyrics, floating balloons or SFX",
+   "[seen] location change = an establishing shot after a white gap, no caption"
+  ],
+  "reactions": [
+   "[seen] super-deformed comedy reaction: a screaming face with a huge jagged mouth and motion blur, with a shout SFX crossing the panel top",
+   "[seen] embarrassed giggle: blush, tension hash marks drawn outside the panel, a squiggle-tailed giggle SFX",
+   "[seen] tearful outburst on a flat yellow speed-line background with a spiky balloon and a long tail",
+   "[seen] sweat drops and wide eyes in small reaction panels"
+  ],
+  "situation_means": [
+   "[seen] her tastes are shown by objects and sung lyrics before any dialogue",
+   "[seen] her inner life is told in caption boxes and in fuzzy or radiating-line thought balloons set in a clean sans face",
+   "[seen] background chatter is lettered bare on the art in small tilted hand-lettering with a white halo, no balloon",
+   "[seen] an off-panel parent's shout arrives as a big angular balloon with no tail floating in the white gutter, answered by a small oval",
+   "[seen] the solution (a makeup post) is shown as an on-screen social-media page inside a phone frame"
+  ],
+  "narration_system": [
+   "[seen] boxed captions: white box, black 2-3 px border, centred all-caps clean sans, cap 20-21 px at 700",
+   "[seen] three caption boxes step down and to the right diagonally across the white page, each overlapping the next by a few px, with small prop drawings breaking the box corners",
+   "[seen] sung lyrics are set in a cursive script font, mixed case, bare on the white page with music-note glyphs, once inside a wavy 'song' balloon"
+  ],
+  "bubble_grammar": [
+   "[seen] spoken lines: plain white ovals with a thin 2-3 px black outline; in the white gutter they usually have NO tail and sit next to the panel of the speaker",
+   "[seen] shouts: big angular spiky balloons (522 x 245 px at 700, 75% of width) with a long tail: at least 52 px of tail fill, tip ending about 8 px above the panel border over the speaker's head",
+   "[seen] inner thoughts: oval balloons edged with dense black radiating hair-lines (fuzzy) or a spiky radiating burst",
+   "[seen] excitement: a wide burst balloon with an SFX word overlapping its top edge",
+   "[seen] spoken-oval widths 260-286 px at 700 (37-41%); fuzzy-thought inner oval 182 px; shout balloons 522-523 px"
+  ],
+  "font_roles_sizes": [
+   "[seen] spoken dialogue: a bouncy hand-lettering comic face, ALL CAPS, black, cap 22 px at 700",
+   "[seen] captions and inner thoughts: a clean grotesque sans, ALL CAPS, cap 20-21 px at 700",
+   "[seen] sung lyrics: cursive script, mixed case (one line 429 x 60 px incl. notes)",
+   "[seen] SFX: hand-drawn capitals, white fill with a thick black outline, tilted, placed over the panel border beside the source (BUMP about 220 x 160 px bbox; WHISH 145 x 63 gutter part; SNIFFLE 159 x 105 tilted)",
+   "[inferred] the font switch itself tells the reader 'said aloud' vs 'thought', so speaker and mode are clear even without tails"
+  ],
+  "story_beats_cause_links": [
+   "[seen] time caption -> her room: horror comics, rock posters, sung lyrics -> she fangirls at a concert video -> a parent shouts to turn it down",
+   "[seen] -> captions: her life is good (music, cartoons) -> title card and character spot",
+   "[seen] -> at school she is tripped while carrying food (comedy fall) -> she daydreams about a boy who greets her",
+   "[seen] -> classmates praise a prettier girl -> she demands cosmetic surgery in tears -> sulks in bed, scrolls her phone",
+   "[seen] -> finds a 'miracle of makeup' post with before/after images -> shock close-up -> she decides this is the answer",
+   "[inferred] each humiliation causes the next wish, ending on the tool that drives the series"
+  ],
+  "hook_and_cliffhanger": [
+   "[seen] hook: a cold open that characterises her through objects and lyrics before she appears, with a boxed time-jump caption on the first screen",
+   "[seen] ending: a full-bleed black radiating-line close-up of her staring at the phone, then a big burst balloon of resolve, then the creator's contact line",
+   "[inferred] the cliffhanger is a decision (she will try makeup), not a danger: the reader wants to see the transformation"
+  ],
+  "typography_numbers": [
+   "[seen] spoken dialogue cap 22 px at 700 = 25 px at 800, line pitch 33 px at 700 = 38 at 800 (1.5 x cap; measured on 3 balloons)",
+   "[seen] caption cap 20-21 px at 700 = 23-24 at 800, pitch 33 px; caption box padding about 38 px left/right and 55 px top in a 319 px box",
+   "[seen] caption boxes 319, 373, 373 and 399 px wide (46-57% of width); time caption box 373 x 119",
+   "[seen] balloon and caption outlines 2-3 px; panel borders 2-3 px",
+   "[seen] words per balloon (14 complete lines read): 1,1,2,2,3,5,5,5,7,7,7,9,9,10 -> median 5, max 10; lines per balloon 1-3",
+   "[seen] a shout balloon's last line is larger (28 px cap vs 22)"
+  ],
+  "phone_px_notes": [
+   "[seen] conversion: 700 px value x 1.143 = 800 px value; 800 px value x 0.4875 = phone px (390 px)",
+   "spoken cap 22 (700) -> 25 (800) -> 12.3 px phone; line pitch 33 -> 38 -> 18.4 px phone",
+   "caption cap 20-21 -> 23-24 -> 11.1-11.7 px phone",
+   "spoken oval 274 px -> 313 -> 153 px phone; shout balloon 522 -> 597 -> 291 px phone",
+   "frame-to-frame gap median 376 (700) -> 430 (800) -> 210 px phone",
+   "[inferred] 12 px phone caps are below the skill's house minimum; copy the two-font role split, not the size"
+  ],
+  "prologue_note": [
+   "[seen] Episode 0 (episode_no=1) has 49 image segments and opens on a framed low-angle city establishing shot on a white page",
+   "[inferred] Episode 0 is set in the present; Episode 1 then jumps back with its time caption"
+  ]
+ },
+ "quotes": [
+  "I wonder what it is...",
+  "Oh, okay~"
+ ],
+ "adapt": [
+  "Give spoken lines and inner thoughts two different faces (a bouncy hand-lettering face for speech, a clean sans for captions and thoughts) so the mode reads without a tail.",
+  "For a parent or crowd shouting off-panel, float a big angular balloon (about 75% of the width) in the white gutter and answer it with a small plain oval.",
+  "Open a romance-comedy episode with a cold open of object close-ups that describe the lead before her face appears; put the title card after about 7 screens.",
+  "Tell backstory with 2-3 boxed captions stepping diagonally down and right (boxes about 45-57% of the width, overlapping a few px), each with a small prop drawing breaking a corner.",
+  "Use a flat colour or decorative background (yellow speed lines, pink bokeh, black radiating lines) inside the panel to mark an emotional beat instead of narration.",
+  "Give a shout balloon a long tail (about 50-75 px at 700) that stops about 8 px before the speaker's panel; leave calm ovals in the gutter tailless only when the font and position already name the speaker.",
+  "Keep framed panels about 300-500 px apart at 700 (median about 430 at 800) and let lyrics, balloons or SFX occupy that white space.",
+  "End on a decision: a shock close-up on a full-bleed dark field, then one burst balloon of resolve."
+ ],
+ "do_not_copy": [
+  "Characters, names, the school setting and the makeup-transformation premise",
+  "Any dialogue, captions, lyrics, band or brand parodies and the social-media page of this episode (the two quotes above are short study markers only)",
+  "The art style, faces and colouring",
+  "The title logo and the creator contact line",
+  "The lettering and SFX fonts themselves (use openly licensed faces with similar roles)",
+  "Exact panel layouts and the sequence of the cold open, the trip, the outburst and the discovery",
+  "The 20-22 px caps at 700 (below the skill's phone minimum)"
+ ],
+ "_note": "Study-only extraction. Images were viewed in a browser and measured from temporary screenshots that were deleted; nothing visual is stored."
+}

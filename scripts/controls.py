@@ -48,6 +48,17 @@ CHOICES = {
     "character_design": {"realistic", "stylised", "chibi", "creature"},
 }
 FREE_TEXT = ("palette", "content")
+# v1.5.1 type kits (scripts/lettering_core.py TYPE_KITS), chosen from the
+# nine measured real episodes (references/real-webtoon-typography.md):
+# action, fantasy and thriller titles letter in capitals; romance, drama
+# and slice-of-life titles mostly in mixed case.
+TYPE_KITS = ("comic-mixed", "comic-caps", "hand", "classic", "bn-comic")
+KIT_FOR_GENRE = {"romance": "comic-mixed", "drama": "comic-mixed",
+                 "slice": "comic-mixed", "comedy": "comic-mixed",
+                 "mystery": "comic-mixed", "action": "comic-caps",
+                 "fantasy": "comic-caps", "sci-fi": "comic-caps",
+                 "thriller": "comic-caps", "horror": "comic-caps",
+                 "anime": "comic-caps", "animation": "hand"}
 LENGTH_PANELS = {"short": (8, 20), "indie": (20, 40), "standard": (40, 60),
                  "full-story": (48, 64), "long-drama": (60, 76)}
 DENSITY_WORDS = {"light": 4, "medium": 7, "dense": 10}
@@ -123,6 +134,7 @@ def new(genre):
          "lettering": "nano-default", "length": "indie", "language": "en",
          "rating": "teen", "content": "no gore, no sexual content"}
     c.update(PRESETS[genre])
+    c["type_kit"] = KIT_FOR_GENRE.get(genre, "comic-mixed")
     c["preset"] = genre
     c["overrides"] = {}
     return c
@@ -145,6 +157,17 @@ def check(c):
     for k in FREE_TEXT:
         if not str(c.get(k, "")).strip():
             f.append("MISSING: %s needs a short description" % k)
+    kit = c.get("type_kit")
+    if kit is not None and kit not in TYPE_KITS:
+        f.append("VALUE: type_kit=%r is not allowed (allowed: %s)"
+                 % (kit, ", ".join(TYPE_KITS)))
+    elif kit == "bn-comic" and c.get("language") != "bn":
+        f.append("CONFLICT type_kit=bn-comic + language=%s: the Bangla kit "
+                 "letters Bangla; use comic-mixed or comic-caps"
+                 % c.get("language"))
+    elif kit and kit != "bn-comic" and c.get("language") == "bn":
+        f.append("CONFLICT type_kit=%s + language=bn: Bangla story text "
+                 "needs the Bangla kit bn-comic (plate 21)" % kit)
     if f:
         return f
     prof = GENRE_PROFILES[g]
@@ -191,8 +214,8 @@ def check(c):
         f.append("CONFLICT language=bn + lettering=custom: custom Bangla "
                  "fonts must pass the conjunct proof (plate 21); set "
                  "bn_fonts_ok only after it passes, or use nano-default, "
-                 "which bundles Hind Siliguri / Noto Sans Bengali / "
-                 "Baloo Da 2")
+                 "which bundles Atma / Hind Siliguri / Noto Sans Bengali "
+                 "/ Baloo Da 2")
     if c["character_design"] == "chibi" and c["tone"] in ("dark", "eerie") \
             and g != "comedy":
         f.append("CONFLICT character_design=chibi + tone=%s: chibi reads as "

@@ -16,7 +16,7 @@ code that now stops it.
 | The tail names the right speaker: its line meets the speaker's face first | TAIL-WRONG-SPEAKER | note 1.10 |
 | Tails never cross each other or a balloon | TAILS-CROSS, TAIL-CROSSES-BUBBLE | notes 1.12, 1.13 |
 | Read top to bottom, then left to right | READING-ORDER | notes 1.7, 1.13 |
-| At most 3 balloons per panel, 2 sentences and 20 words per balloon | TOO-MANY-BUBBLES, TOO-MANY-SENTENCES, TOO-MANY-WORDS | note 1.2 |
+| At most 3 balloons per panel, 2 sentences and 15 words per balloon (aim for 3-8; real median 3-6) | TOO-MANY-BUBBLES, TOO-MANY-SENTENCES, TOO-MANY-WORDS | note 1.2 |
 | Text at least 34px at 800 (Bangla 36px, SFX 40/44px) | TEXT-TOO-SMALL | notes 1.1, 1.20-1.22 (see below) |
 | Text fits its balloon with padding; no overflow | TEXT-OVERFLOW | note 1.23 |
 | No balloon overlaps another | BUBBLE-OVERLAP | note 1.12 |

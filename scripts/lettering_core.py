@@ -30,6 +30,8 @@ FONTS = ROOT / "assets" / "fonts"
 
 # Bundled OFL fonts. Role -> file. Variable fonts get a named style.
 FONT_FILES = {
+    # legacy roles (kit "classic", and the fallback for any role a kit
+    # does not name)
     "dialogue": ("comicneue/ComicNeue-Bold.ttf", None),
     "dialogue-italic": ("comicneue/ComicNeue-Italic.ttf", None),
     "dialogue-hand": ("patrickhand/PatrickHand-Regular.ttf", None),
@@ -40,6 +42,75 @@ FONT_FILES = {
     "bn-sfx": ("balooda2/BalooDa2.ttf", b"ExtraBold"),
 }
 
+# v1.5.1 type kits, chosen from nine measured real episodes
+# (references/real-webtoon-typography.md). A kit names one face per
+# role, the variable-font axes, and the letter case. Every file is SIL
+# OFL 1.1 (assets/fonts/README.md). Lock ONE kit per series.
+#   comic-mixed: mixed-case comic hand (Lore Olympus, True Beauty,
+#                unOrdinary letter mixed case); clean sans captions
+#   comic-caps:  the same faces in capitals (Tower of God, Sweet Home,
+#                Omniscient Reader, Eleceed letter all caps)
+#   hand:        softer handwriting for gentle slice-of-life
+#   classic:     the v1.5.0 faces (Comic Neue + Source Serif)
+#   bn-comic:    Bangla comic hand (Atma) with Hind Siliguri captions
+_SHANTELL = "shantellsans/ShantellSans.ttf"
+_SHANTELL_I = "shantellsans/ShantellSans-Italic.ttf"
+TYPE_KITS = {
+    "comic-mixed": {
+        "case": None,
+        "dialogue": (_SHANTELL, {"Weight": 600, "Informality": 55}),
+        "dialogue-italic": (_SHANTELL_I, {"Weight": 560,
+                                          "Informality": 55}),
+        "shout": (_SHANTELL, {"Weight": 800, "Informality": 75}),
+        "system": ("chakrapetch/ChakraPetch-Bold.ttf", None),
+        "caption": ("notosans/NotoSans.ttf", {"Weight": 600}),
+        "sfx": ("bangers/Bangers-Regular.ttf", None)},
+    "comic-caps": {
+        "case": "upper",
+        "dialogue": (_SHANTELL, {"Weight": 640, "Informality": 70}),
+        "dialogue-italic": (_SHANTELL_I, {"Weight": 600,
+                                          "Informality": 70}),
+        "shout": (_SHANTELL, {"Weight": 800, "Informality": 85}),
+        "system": ("chakrapetch/ChakraPetch-Bold.ttf", None),
+        "caption": ("notosans/NotoSans.ttf", {"Weight": 650}),
+        "sfx": ("bangers/Bangers-Regular.ttf", None)},
+    "hand": {
+        "case": None,
+        "dialogue": ("patrickhand/PatrickHand-Regular.ttf", None),
+        "dialogue-italic": ("comicneue/ComicNeue-Italic.ttf", None),
+        "shout": ("kalam/Kalam-Bold.ttf", None),
+        "system": ("chakrapetch/ChakraPetch-SemiBold.ttf", None),
+        "caption": ("kalam/Kalam-Regular.ttf", None),
+        "sfx": ("bangers/Bangers-Regular.ttf", None)},
+    "classic": {"case": None},
+    "bn-comic": {
+        "case": None,
+        "dialogue": ("atma/Atma-SemiBold.ttf", None),
+        "dialogue-italic": ("atma/Atma-Regular.ttf", None),
+        "shout": ("atma/Atma-Bold.ttf", None),
+        "system": ("hindsiliguri/HindSiliguri-Bold.ttf", None),
+        "caption": ("hindsiliguri/HindSiliguri-SemiBold.ttf", None),
+        "sfx": ("balooda2/BalooDa2.ttf", b"ExtraBold")},
+}
+DEFAULT_KIT = {"en": "comic-mixed", "bn": "bn-comic"}
+
+
+def kit_name(layout_or_item, lang="en"):
+    """The kit a layout (or an item measured from it) letters with."""
+    k = (layout_or_item or {}).get("type_kit") or \
+        (layout_or_item or {}).get("kit")
+    if lang == "bn" and k not in ("bn-comic", "classic"):
+        return "bn-comic"      # Latin kits have no Bangla glyphs
+    return k if k in TYPE_KITS else DEFAULT_KIT.get(lang, "comic-mixed")
+
+
+def shown(text, kit):
+    """The letters as drawn: a caps kit draws capitals; the stored text
+    (what every diff compares) never changes."""
+    t = str(text or "")
+    return t.upper() if TYPE_KITS.get(kit, {}).get("case") == "upper" \
+        else t
+
 # ---------------------------------------------------------------
 # House numbers (at the 800px master). Phone = 390 CSS px, so the
 # phone size is value * 390 / 800 (about 0.49). Sources and the
@@ -48,10 +119,11 @@ FONT_FILES = {
 MIN_SIZE = {"dialogue": 34, "caption": 34, "sfx": 40}   # 16.6/16.6/19.5 at phone
 DEFAULT_SIZE = {"dialogue": 36, "caption": 36, "sfx": 64}
 BN_MIN_SIZE = {"dialogue": 36, "caption": 36, "sfx": 44}
+OUTLINE_W = 4              # balloon outline at 800 (real: 2-8, median 3-4)
 PANEL_MARGIN = 14          # bubble/tail keep this far inside the border
 FACE_CLEAR = 6             # gap kept between lettering and any face box
 MAX_BUBBLES_PER_PANEL = 3  # WEBTOON handbook: three or fewer is ideal
-MAX_WORDS_PER_BUBBLE = 20  # split longer lines across bubbles/panels
+MAX_WORDS_PER_BUBBLE = 15  # real max in 9 measured episodes; median 3-6
 MAX_SENTENCES_PER_BUBBLE = 2
 MAX_LINES = 5
 TAIL_MIN, TAIL_MAX = 28, 60
@@ -145,16 +217,26 @@ def pil():
 _FONT_CACHE = {}
 
 
-def font(role, size, lang="en"):
-    """Load a bundled font at a size; Bangla roles when lang=bn."""
+def font(role, size, lang="en", kit=None):
+    """Load a bundled font at a size for a role. kit (a TYPE_KITS name)
+    picks the face; a role the kit does not name falls back to the
+    legacy FONT_FILES (Bangla roles when lang=bn)."""
     _, _, ImageFont, features = pil()
-    if lang == "bn":
-        base = "dialogue" if role.startswith("dialogue") else role
-        role = "bn-" + base
-    key = (role, int(size))
+    kit = kit if kit in TYPE_KITS else DEFAULT_KIT.get(lang, "classic")
+    spec = TYPE_KITS[kit].get(role)
+    if spec is None:
+        if role in ("shout",):
+            role = "dialogue"
+        elif role == "system":
+            role = "dialogue"
+        if lang == "bn":
+            base = "dialogue" if role.startswith("dialogue") else role
+            role = "bn-" + base
+        spec = FONT_FILES[role]
+    key = (spec[0], repr(spec[1]), int(size))
     if key in _FONT_CACHE:
         return _FONT_CACHE[key]
-    rel, style = FONT_FILES[role]
+    rel, style = spec
     engine = ImageFont.Layout.RAQM if features.check("raqm") \
         else ImageFont.Layout.BASIC
     if lang == "bn" and engine != ImageFont.Layout.RAQM:
@@ -164,7 +246,18 @@ def font(role, size, lang="en"):
                          "with raqm, nothing was written.")
     f = ImageFont.truetype(str(FONTS / rel), int(size),
                            layout_engine=engine)
-    if style:
+    if isinstance(style, dict):
+        try:
+            axes = f.get_variation_axes()
+            vals = []
+            for ax in axes:
+                name = ax["name"].decode() if isinstance(ax["name"], bytes) \
+                    else str(ax["name"])
+                vals.append(style.get(name, ax["default"]))
+            f.set_variation_by_axes(vals)
+        except (OSError, ValueError, AttributeError, KeyError):
+            pass
+    elif style:
         try:
             f.set_variation_by_name(style)
         except (OSError, ValueError, AttributeError):
@@ -177,14 +270,33 @@ def text_w(f, s):
     return f.getlength(s)
 
 
+_BN_FACES = ("atma", "hindsiliguri", "notosansbengali", "balooda2",
+             "galada")
+LATIN_PITCH = 1.62         # line pitch / cap height (real: 1.4-1.9)
+
+
 def line_height(f):
+    """Line box height; callers multiply by 1.12 for the pitch. Bangla
+    keeps the full ascent+descent (matras and below-base signs need the
+    air); Latin faces use the measured real-webtoon pitch of about 1.6x
+    the cap height, because tall font metrics spread comic lines too far
+    apart (v1.5.1, references/real-webtoon-typography.md)."""
     asc, desc = f.getmetrics()
-    return asc + desc
+    path = str(getattr(f, "path", "") or "")
+    if any(b in path for b in _BN_FACES):
+        return asc + desc
+    box = f.getbbox("H")
+    cap = box[3] - box[1]
+    return min(asc + desc, cap * LATIN_PITCH / 1.12) if cap > 0 \
+        else asc + desc
 
 
 def diamond_wrap(text, f, max_w):
-    """Break text into balanced lines (middle lines longest where
-    possible) that fit max_w. Returns the best line list."""
+    """Break text into balanced lines that fit max_w and make a balloon
+    a professional letterer would draw: an oval about 1.5x as wide as
+    tall, lines in a lozenge (middle longest), breaks at phrase ends,
+    no stranded short word, and no more lines than the words need.
+    Returns the best line list, or None when nothing fits."""
     words = str(text).split()
     if not words:
         return [""]
@@ -194,20 +306,40 @@ def diamond_wrap(text, f, max_w):
         lines = _balanced(words, n, f)
         if lines is None:
             continue
-        widest = max(text_w(f, l) for l in lines)
-        if widest > max_w:
+        widths = [text_w(f, l) for l in lines]
+        if max(widths) > max_w:
             continue
-        lh = line_height(f) * 1.12
-        block_h = lh * len(lines)
-        aspect = (widest + 60) / (block_h + 40)
         if len(lines) > 1 and min(len(l) for l in lines) <= 3:
-            aspect = 99  # never strand "I" or "a" on its own line
-        # Prefer a lozenge about 1.5-2.1 wide; middle line longest.
-        score = abs(aspect - 1.8)
+            continue            # never strand "I" or "a" on its own line
+        a, b = fit_ellipse(lines, f)
+        r = a / b
+        # a comfortable oval is 1.35-2.4 wide per unit of height
+        score = max(0.0, 1.35 - r, r - 2.4) + 0.06 * len(lines)
+        # words per line: 2-4 reads best on a phone (real median 3-5
+        # words per balloon); a line of one word in a long balloon or
+        # a fourth line for a short line both cost
+        wpl = len(words) / float(len(lines))
+        if wpl < 2 and len(words) >= 4:
+            score += 0.35
+        if len(lines) >= 4 and len(words) < 14:
+            score += 0.4
         if len(lines) >= 3:
-            mid = text_w(f, lines[len(lines) // 2])
-            if mid < max(text_w(f, lines[0]), text_w(f, lines[-1])):
+            mid = max(widths[1:-1])
+            if mid < max(widths[0], widths[-1]):
                 score += 0.15
+        if len(lines) > 1 and len(words) > 3 and \
+                len(lines[-1].split()) == 1 and \
+                lines[-2][-1:] not in ",.!?;:\u2026\u0964":
+            score += 0.3        # a widow: one word left over at the end
+        for ln in lines[:-1]:
+            if len(ln.split()) == 1 and ln[-1:] not in ",.!?;:\u2026\u0964":
+                score += 0.25   # a lone lead-in word ("Then") on top
+        for i in range(len(lines) - 1):
+            last = lines[i].split()[-1]
+            if last[-1:] in ",.!?;:\u2026\u0964":
+                score -= 0.12
+            elif last.lower().strip("\"'") in LEAD_IN_WORDS:
+                score += 0.2
         if best is None or score < best[0]:
             best = (score, lines)
     if best is None:
@@ -223,6 +355,13 @@ def wide_wrap(text, f, max_w):
         if lines and max(text_w(f, l) for l in lines) <= max_w:
             return lines
     return None
+
+
+LEAD_IN_WORDS = {"a", "an", "the", "to", "of", "in", "on", "at", "for",
+                 "and", "or", "but", "is", "are", "was", "my", "your",
+                 "his", "her", "their", "our", "its", "i", "with", "from",
+                 "by", "as", "if", "so", "that", "this", "not", "no",
+                 "be", "am", "we", "you", "it"}
 
 
 def _balanced(words, n, f):
@@ -248,6 +387,15 @@ def _balanced(words, n, f):
         for i, l in enumerate(lines):
             if len(l.split()) == 1 and (0 < i < n - 1 or len(l) <= 3):
                 penalty += 0.3 * widest
+        # v1.5.1 phrase-aware breaks (professional lettering practice):
+        # break after punctuation where possible, and never end a line
+        # on a word that leads into the next (the, a, to, is, of...)
+        for i in range(n - 1):
+            last = lines[i].split()[-1]
+            if last[-1:] in ",.!?;:\u2026\u0964":
+                penalty -= 0.16 * widest
+            elif last.lower().strip("\"'") in LEAD_IN_WORDS:
+                penalty += 0.22 * widest
         score = widest + penalty
         if best is None or score < best[0]:
             best = (score, lines)
@@ -372,6 +520,12 @@ def load_layout(data):
         if it.get("register") in REGISTER_ALIASES:
             it["register"] = REGISTER_ALIASES[it["register"]]
     lang = data.get("lang", "en")
+    if data.get("type_kit") is not None and \
+            data["type_kit"] not in TYPE_KITS:
+        fails.append(Fail("TYPE-KIT-UNKNOWN", "layout", "type_kit %r is not "
+                          "one of %s" % (data["type_kit"],
+                                         ", ".join(TYPE_KITS)),
+                          "use the kit controls.json names"))
     panels = {}
     for p in data.get("panels") or []:
         if not all(isinstance(p.get(k), (int, float))
@@ -407,7 +561,8 @@ def load_layout(data):
             "keep": keep, "items": list(data.get("items") or []),
             "canvas": data.get("canvas") or {"w": 800, "h": 1280},
             "register_locks": set(data.get("register_locks") or []),
-            "sizes": data.get("sizes") or {}}, fails
+            "sizes": data.get("sizes") or {},
+            "type_kit": data.get("type_kit")}, fails
 
 
 def _size(layout, role):
@@ -424,13 +579,18 @@ def measure(layout, item):
         reg = item.get("register", "speech")
         shape, role, _, _ = REGISTERS.get(reg, REGISTERS["speech"])
         size = item.get("size") or _size(layout, "dialogue")
+        kit = kit_name(layout, lang)
         if reg == "shout":
             # 1.25x the dialogue size, inside the validator's 46-60px shout band
             size = min(60, max(46, int(size * 1.25)))
-        f = font(role, size, lang)
+            role = "shout"
+        elif reg == "system":
+            role = "system"
+        item["kit"], item["font_role"] = kit, role
+        f = font(role, size, lang, kit)
         panel = layout["panels"].get(item.get("panel"))
         max_w = min(560, (panel["w"] if panel else 800) * 0.62)
-        lines = diamond_wrap(item.get("text", ""), f, max_w)
+        lines = diamond_wrap(shown(item.get("text", ""), kit), f, max_w)
         if lines is None:
             return f, None
         # Bangla: matras and below-base signs need more air (bangla-lettering.md)
@@ -443,14 +603,16 @@ def measure(layout, item):
         return f, lines
     role = "caption" if kind == "caption" else "sfx"
     size = item.get("size") or _size(layout, role)
-    f = font(role, size, lang)
+    kit = kit_name(layout, lang)
+    item["kit"] = kit
+    f = font(role, size, lang, kit)
     panel = layout["panels"].get(item.get("panel"))
     if kind == "caption" and str(caption_style(item)).startswith(
             "bare-") and caption_style(item) != "bare-inside":
         max_w = layout["canvas"].get("w", 800) * 0.88
     else:
         max_w = (panel["w"] if panel else 800) * 0.86
-    lines = wide_wrap(item.get("text", ""), f, max_w) if \
+    lines = wide_wrap(shown(item.get("text", ""), kit), f, max_w) if \
         kind == "caption" else [item.get("text", "")]
     if lines is None:
         return f, None
@@ -1150,13 +1312,23 @@ def _check_bubble(layout, item, panel, inner, blockers, locks, where, text):
             fails.append(Fail("BUBBLE-COVERS-KEY-ART", where, "%r covers "
                               "%s" % (text, kc.get("what", "key art")),
                               "move it; key art reads first"))
-    f = font(REGISTERS[reg][1], item.get("size") or
-             _size(layout, "dialogue"), item.get("lang", "en"))
+    f = font(item.get("font_role") or REGISTERS[reg][1], item.get("size") or
+             _size(layout, "dialogue"), item.get("lang", "en"),
+             item.get("kit"))
     if item.get("lines") and not text_fits(item, f):
         fails.append(Fail("TEXT-OVERFLOW", where, "text of %r spills past "
                           "the bubble outline" % text,
                           "let the tool fit the bubble (letter.py place)"))
-    if " ".join(item.get("lines") or [text]).split() != text.split():
+    if "fill" in item and not (_valid_fill(item["fill"]) and
+                               fill_luminance(item["fill"]) >= 0.72):
+        fails.append(Fail("BUBBLE-FILL-DARK", where, "fill %r is not a pale "
+                          "[r,g,b] tint; dark ink on it loses contrast at "
+                          "phone width" % (item.get("fill"),),
+                          "use a pale tint such as [233,220,214] (real "
+                          "speaker tints are pale: references/"
+                          "real-webtoon-typography.md)"))
+    if " ".join(item.get("lines") or [text]).lower().split() != \
+            text.lower().split():
         fails.append(Fail("TEXT-DIFF", where, "rendered lines differ from "
                           "the locked text %r" % text,
                           "lettering copies the script exactly"))
@@ -1383,7 +1555,8 @@ def lettering_layer(layout, size):
         elif kind == "caption" and "x" in item:
             _draw_caption(d, item, s)
         elif kind == "sfx" and "x" in item:
-            f = font("sfx", item.get("size", 64) * s, item.get("lang", "en"))
+            f = font("sfx", item.get("size", 64) * s, item.get("lang", "en"),
+                     item.get("kit"))
             d.text((item["x"] * s, item["y"] * s), item["text"], font=f,
                    fill=tuple(item.get("color", (230, 80, 60))) + (255,),
                    stroke_width=3 * s, stroke_fill=WHITE + (255,))
@@ -1408,6 +1581,37 @@ def draw(image, layout, proof=False):
     return out
 
 
+def _valid_fill(v):
+    return isinstance(v, (list, tuple)) and len(v) == 3 and \
+        all(isinstance(c, int) and 0 <= c <= 255 for c in v)
+
+
+def fill_luminance(v):
+    r, g, b = [c / 255.0 for c in v]
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def _curved_tail(poly, bow=0.18, steps=8):
+    """A hand-lettered tail: both sides bow slightly inward, so the
+    tail tapers like an inked wedge instead of a ruler spike. The curve
+    stays inside the measured triangle, so every tail check and the
+    lettering mask still hold."""
+    (b0, b1, tip) = [tuple(p) for p in poly[:3]]
+    mid = ((b0[0] + b1[0]) / 2, (b0[1] + b1[1]) / 2)
+    out = []
+    for a_, z in ((b0, tip), (tip, b1)):
+        m = ((a_[0] + z[0]) / 2, (a_[1] + z[1]) / 2)
+        axis = ((mid[0] + tip[0]) / 2, (mid[1] + tip[1]) / 2)
+        c = (m[0] + (axis[0] - m[0]) * bow * 2, m[1] + (axis[1] - m[1]) * bow * 2)
+        for k in range(steps + 1):
+            t = k / steps
+            if out and k == 0:
+                continue
+            out.append(((1 - t) ** 2 * a_[0] + 2 * (1 - t) * t * c[0] + t * t * z[0],
+                        (1 - t) ** 2 * a_[1] + 2 * (1 - t) * t * c[1] + t * t * z[1]))
+    return out
+
+
 def _draw_bubble(d, item, layout, s):
     reg = item.get("register", "speech")
     shape, role, _, _ = REGISTERS.get(reg, REGISTERS["speech"])
@@ -1415,13 +1619,18 @@ def _draw_bubble(d, item, layout, s):
     fill, ink = WHITE, INK
     if shape == "black-oval":
         fill, ink = (20, 18, 16), (245, 240, 230)
+    edge = INK
+    if _valid_fill(item.get("fill")) and shape != "black-oval":
+        fill = tuple(int(v) for v in item["fill"])   # speaker/bystander tint
     if shape == "tinted-box":
-        fill = (214, 222, 233)
-    lw = 3 * s
+        # system window: dark panel, light frame, light letters (the
+        # measured game-system windows are dark boxes with a light rim)
+        fill, ink, edge = (24, 30, 46), (236, 242, 255), (188, 206, 238)
+    lw = OUTLINE_W * s
     tail = item.get("tail")
     if tail and tail["kind"] == "triangle":
-        d.polygon([(x * s, y * s) for x, y in tail["poly"]], fill=fill,
-                  outline=INK, width=lw)
+        d.polygon([(x * s, y * s) for x, y in _curved_tail(tail["poly"])],
+                  fill=fill, outline=edge, width=lw)
     if shape in ("oval", "black-oval", "dashed-oval"):
         d.ellipse([cx - a, cy - b, cx + a, cy + b], fill=fill, outline=INK,
                   width=lw)
@@ -1467,8 +1676,8 @@ def _draw_bubble(d, item, layout, s):
     elif shape in ("tinted-box", "angular"):
         if shape == "tinted-box":
             d.rounded_rectangle([cx - a, cy - b, cx + a, cy + b],
-                                radius=int(b * 0.35), fill=fill,
-                                outline=INK, width=lw)
+                                radius=int(min(a, b) * 0.18), fill=fill,
+                                outline=edge, width=lw)
         else:
             d.polygon([(cx - a + 14 * s, cy - b), (cx + a, cy - b + 8 * s),
                        (cx + a - 14 * s, cy + b), (cx - a, cy + b - 8 * s)],
@@ -1487,7 +1696,8 @@ def _draw_bubble(d, item, layout, s):
         for x, y, r in tail["dots"]:
             d.ellipse([(x - r) * s, (y - r) * s, (x + r) * s, (y + r) * s],
                       fill=fill, outline=INK, width=lw)
-    f = font(role, item["size"] * s, item.get("lang", "en"))
+    f = font(item.get("font_role") or role, item["size"] * s,
+             item.get("lang", "en"), item.get("kit"))
     lh = line_height(f) * 1.12
     top = cy - lh * len(item["lines"]) / 2
     for k, line in enumerate(item["lines"]):
@@ -1496,7 +1706,8 @@ def _draw_bubble(d, item, layout, s):
 
 
 def _draw_caption(d, item, s):
-    f = font("caption", item["size"] * s, item.get("lang", "en"))
+    f = font("caption", item["size"] * s, item.get("lang", "en"),
+             item.get("kit"))
     x, y, w, h = [v * s for v in (item["x"], item["y"], item["w"], item["h"])]
     if caption_style(item) == "box-inside":
         d.rectangle([x, y, x + w, y + h], fill=(255, 248, 230),

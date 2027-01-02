@@ -200,7 +200,7 @@ not.
   of the face, and its line meets the speaker's face first. Thought
   uses dots to the thinker, never no tail.
 - Reading order top to bottom, then left to right. At most 3
-  balloons per panel, 2 sentences and 20 words each.
+  balloons per panel, 2 sentences and 15 words each (aim for 3-8).
 - Text at least 34px at 800 wide (16.6px at 390), Bangla 36px, SFX
   40px (Bangla 44px). Split lines; never shrink.
 - Registers: speech oval, whisper dashed, shout burst, thought cloud

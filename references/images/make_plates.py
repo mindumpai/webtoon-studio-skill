@@ -485,7 +485,7 @@ def p05():
            ("shout","bo","RUN!","Shout: burst outline, bigger bold text."),
            ("thought","ava","He lied to me.","Thought: cloud + three shrinking dots."),
            ("device","phone","Battery low.","Device/system: angular or tinted box."),
-           ("speech","offpanel:right","It's me, Bo! Over here!","Off-panel voice: tail reaches the border; the line names who calls.")]
+           ("speech","offpanel:right","It's me, Bo!","Off-panel voice: tail reaches the border; the line names who calls.")]
     panels,faces,items=[],[],[]
     for k,(reg,who,txt,_) in enumerate(cells):
         col,row=k%2,k//2
@@ -520,7 +520,7 @@ def p05():
     rules=("Rules the engine enforces (scripts/letter.py check): bubble fully inside its panel, "
            "14px clear of the border; never in the gutter, never straddling the edge; off every face; "
            "nearer its speaker than anyone else; tail 28-60px (off-panel 48-60px), stops 12px short of the face, aims at the mouth; "
-           "max 3 bubbles per panel, 20 words and 2 sentences per bubble; text at least 34px at 800 "
+           "max 3 bubbles per panel, 15 words and 2 sentences per bubble; text at least 34px at 800 "
            "(16.6px on a 390px phone). Despair (black bubble) and urgent-thought (spike-rim cloud with dots) "
            "need a series lock, because at phone width a spike rim can read as a shout.")
     y=wrap(d,rules,36,y,928,21,True)
@@ -878,7 +878,7 @@ def p21():
     if fails: raise SystemExit("plate 21 DO fails its own gate:\n"+"\n".join(map(str,fails)))
     good=core.draw(art,lay)
     im,d=canvas(1400,"21  Bangla lettering (v1.5.0, engine-lettered)",
-                "Hind Siliguri dialogue, Noto Sans Bengali captions, Baloo Da 2 SFX - all bundled OFL, shaped with raqm.")
+                "Atma comic-hand dialogue, Hind Siliguri captions, Baloo Da 2 SFX (kit bn-comic) - all bundled OFL, shaped with raqm.")
     paste_scaled(im,good,36,110,560)
     notes=[("FLOOR","Bangla text 36px+ at 800 (SFX 44px+); the checker fails smaller (TEXT-TOO-SMALL).",GREEN),
            ("SHAPING","Needs Pillow with raqm; without it letter.py STOPs instead of breaking conjuncts.",TEAL),

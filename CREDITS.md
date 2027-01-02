@@ -122,3 +122,25 @@ that notice.
   rhythm, rendering, lettering), never a storyline/story model.
   No other series copies its characters, palette, dialogue, or
   story.
+
+## Fonts added in v1.5.1 (SIL Open Font License 1.1)
+
+Bundled unmodified in `assets/fonts/`, each with its OFL.txt, from
+github.com/google/fonts on 2027-01-02:
+
+- Shantell Sans, Copyright 2022 The Shantell Sans Project Authors
+  (https://github.com/arrowtype/shantell-sans)
+- Atma, Copyright 2015 The Atma Project Authors (www.black-foundry.com)
+- Chakra Petch, Copyright 2018 The Chakra Petch Project Authors
+  (https://github.com/m4rc1e/Chakra-Petch.git)
+- Galada, Copyright (c) 2010 Pablo Impallari, (c) 2015 black foundry
+- Noto Sans, Copyright 2022 The Noto Project Authors
+  (https://github.com/notofonts/latin-greek-cyrillic)
+
+## Real-webtoon studies (v1.5.1)
+
+`references/real-webtoon-studies/` holds study-only measurements and
+our own notes on nine published WEBTOON episodes, each with a link to
+its source page. No images, panels, characters or dialogue (beyond
+quotes of six words or fewer) are stored; the series and their art
+belong to their creators and WEBTOON.

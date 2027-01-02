@@ -3161,9 +3161,12 @@ def _engine_lettering(plan, base_dir, result, label):
                 plan_texts.setdefault(x.get("id"), []).append(
                     str(cap.get("text") or "").strip())
     seen = {}
+    kits = {}
     for rel in files:
         path = Path(base_dir or ".") / rel
         data = _silent_json(path)
+        if isinstance(data, dict):
+            kits.setdefault(data.get("type_kit") or "(default)", []).append(rel)
         if not isinstance(data, dict):
             result.fail("%s lettering layout %s is missing or not JSON"
                         % (label, rel))
@@ -3183,6 +3186,11 @@ def _engine_lettering(plan, base_dir, result, label):
             if it.get("kind") in ("bubble", "caption", None):
                 seen.setdefault(it.get("panel"), []).append(
                     str(it.get("text") or "").strip())
+    if len(kits) > 1:
+        result.fail("%s TYPE-KIT-MIXED: layouts use different type kits %s; "
+                    "lock ONE kit per series (controls.json type_kit)"
+                    % (label, "; ".join("%s: %s" % (k, ", ".join(v))
+                                        for k, v in sorted(kits.items()))))
     # the art must show the face the plan asked the image model for
     # (the reference episode planned "shock" and drew a calm smile)
     plan_expr = {}
