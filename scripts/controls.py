@@ -52,14 +52,22 @@ FREE_TEXT = ("palette", "content")
 # nine measured real episodes (references/real-webtoon-typography.md):
 # action, fantasy and thriller titles letter in capitals; romance, drama
 # and slice-of-life titles mostly in mixed case.
-TYPE_KITS = ("comic-mixed", "comic-caps", "hand", "classic", "bn-comic")
+try:                                   # one source of truth for kits/fonts
+    import lettering_core as _lc
+    TYPE_KITS = tuple(_lc.TYPE_KITS)
+    FONT_IDS = tuple(_lc.FONT_LIBRARY)
+    FONT_ROLES = tuple(_lc.FONT_ROLES)
+except (ImportError, SystemExit):      # pragma: no cover - engine missing
+    TYPE_KITS = ("comic-caps", "bold-caps", "comic-mixed", "hand",
+                 "classic", "bn-comic")
+    FONT_IDS, FONT_ROLES = (), ()
 KIT_FOR_GENRE = {g: "comic-caps" for g in (
     "romance", "drama", "slice", "comedy", "mystery", "action", "fantasy",
     "sci-fi", "thriller", "horror", "anime")}
 KIT_FOR_GENRE["animation"] = "hand"
-# comic-caps (bold all-caps lettering) is the owner's chosen look for
-# every genre; comic-mixed stays available for a softer romance or
-# slice-of-life series that asks for mixed case.
+# comic-caps (Kalam Bold capitals, GitHub issue #14: the owner's A/B/C
+# pick) is the default for every genre; bold-caps, comic-mixed, hand and
+# classic stay available when a series brief asks for another voice.
 LENGTH_PANELS = {"short": (8, 20), "indie": (20, 40), "standard": (40, 60),
                  "full-story": (48, 64), "long-drama": (60, 76)}
 DENSITY_WORDS = {"light": 4, "medium": 7, "dense": 10}
@@ -169,6 +177,19 @@ def check(c):
     elif kit and kit != "bn-comic" and c.get("language") == "bn":
         f.append("CONFLICT type_kit=%s + language=bn: Bangla story text "
                  "needs the Bangla kit bn-comic (plate 21)" % kit)
+    fonts = c.get("fonts") or {}
+    if not isinstance(fonts, dict):
+        f.append("VALUE: fonts must be an object {role: font id}")
+        fonts = {}
+    for role, fid in fonts.items():
+        if FONT_ROLES and role not in FONT_ROLES:
+            f.append("VALUE: fonts role %r is not a font role (allowed: %s)"
+                     % (role, ", ".join(FONT_ROLES)))
+        if FONT_IDS and fid not in FONT_IDS:
+            f.append("VALUE: fonts[%s]=%r is not a bundled font (see "
+                     "references/font-library.md)" % (role, fid))
+    if "gutter_balloons" in c and not isinstance(c["gutter_balloons"], bool):
+        f.append("VALUE: gutter_balloons must be true or false")
     if f:
         return f
     prof = GENRE_PROFILES[g]

@@ -39,7 +39,7 @@ lettering fails. Both must pass.
 | 6 Form, genre, pull | segment plan with panel types, gaps, tension/payoff marks ([form](references/form-grammar-anti-stiff.md), [story-pull](references/story-pull.md); plates 03, 04, 23) | `validate.py plan.json` + `story_check.py --pull plan.json` PASS |
 | 7 Dialogue + lettering layout | exact script, then `lettering/NN.layout.json` ([lettering-law](references/lettering-law.md); template `templates/lettering-layout.json`) | `letter.py place` PASS (NO-ROOM = re-stage now) |
 | 8 Prompts, sample first, generation | `python3 scripts/prompt_builder.py prompt-plan.json --out-dir prompts/` ([image-prompting](references/image-prompting.md); plate 24) | sample panel: `art_check.py baked` PASS + look beside sheets |
-| 9 Letter + continuity + blind audit | `letter.py render`, `art_check.py gutter/diff`, `letter.py proofs` ([first-read audit](references/audit-first-read.md); plate 25) | neutral first-read table PASS for every segment |
+| 9 Letter + continuity + blind audit | `letter.py render`, `art_check.py gutter/diff`, `letter.py proofs`, `letter.py verify` ([first-read audit](references/audit-first-read.md); plate 25) | `letter.py verify` PASS (you opened every proof), then neutral first-read table PASS for every segment |
 | 10 Reader and library | `python3 scripts/reader_build.py my-series` ([reader](references/reader-library.md)) | reader order + links PASS |
 | 11 Metadata, status, video handoff | fill `metadata.json`, move status one step at a time ([metadata](references/metadata-video-free-tools.md)) | `validate.py my-series` PASS |
 | 12 Publish gates (owner, rights, disclosure) | owner approves; rights manifest ([publish-gates](references/publish-gates.md)) | validator publish gate PASS |
@@ -179,7 +179,9 @@ not.
 9. **Letter, continuity, blind audit.** `letter.py render` onto the
    text-free master; `art_check.py gutter` and `diff`;
    `letter.py proofs` for phone/tablet/desktop of the WHOLE episode.
-   A neutral auditor who made none of it scrolls the 390px proof
+   OPEN the three proofs yourself, fill `proof-review.json` from
+   what you see, and run `letter.py verify proofs/` (PASS before
+   anything is sent or shown). Then a neutral auditor who made none of it scrolls the 390px proof
    once and fills the first-read table (plate 25). Any miss sends the
    segment back to the step that caused it, never to an explanatory
    caption. Then the continuity ledger and blind retell.
@@ -192,10 +194,36 @@ not.
 
 ## Lettering law (summary; references/lettering-law.md owns it)
 
-- Every balloon fully inside its own panel, 14px off the border,
-  next to its speaker and nearer them than anyone else; never over a
-  face or key prop; no balloon in the gutter, none across the panel
-  edge (plates 05, 06, 22).
+- Type (plates 26, 27): one kit per series, `type_kit` in the LOCK
+  sheet and the layout. Default `comic-caps`: Kalam Bold in capitals
+  at 44px at 800 (a 33px cap, 16px on a phone), the owner's pick;
+  captions in a different clean sans (Noto Sans), system windows in
+  Chakra Petch, SFX in Bangers. 32 bundled faces, free for commercial
+  use, licence beside each file: pick by role from
+  references/font-library.md, never by guessing a name. A series may
+  swap one role (`"fonts": {"dialogue": "patrick-hand"}`), one line
+  may set `"font"`. Unknown font, missing licence, or Bangla text in
+  a Latin face FAIL (FONT-UNKNOWN, FONT-LICENCE-MISSING,
+  FONT-SCRIPT-MISMATCH).
+- Balloon shape follows the words: the engine wraps text in phrase
+  lines (breaks after punctuation, never after the/a/to/is, no lone
+  last word) and fits an oval 1.3-2.1 times as wide as tall with
+  about one cap height of air; 3px outline. Shape follows emotion:
+  speech oval, whisper dashed, shout burst, thought cloud + dots,
+  system dark window (no tail), device angular; despair and urgent
+  thought only when the series LOCK lists them in `register_locks`.
+- Two lines of one speaker in a row: `join_prev: true` on the second.
+  The engine draws the lobes, a neck and ONE tail as one filled shape
+  with ONE closed outline (JOIN-OUTLINE-OPEN, JOIN-TAILS fail a
+  broken one). Never two floating ovals, never an outline with a gap.
+- Every balloon fully inside its own panel, 14px off the border, next
+  to its speaker and nearer them than anyone else; never over a face
+  or key prop; never across the panel edge (plates 05, 06, 22). The
+  one exception is a series lock: with `gutter_balloons: true` a line
+  may set `place: "gutter-above"`; the balloon then sits wholly in
+  the white gap above its panel and a short tail (at most 110px, 54px
+  on a phone) crosses the border to a head staged near the top
+  (GUTTER-NO-ROOM, GUTTER-TAIL-LONG, GUTTER-FAR-FROM-SPEAKER; plate 28).
 - Tail: from the balloon toward the mouth, 28-60px, tip 12px+ short
   of the face, and its line meets the speaker's face first. Thought
   uses dots to the thinker, never no tail.
@@ -203,29 +231,33 @@ not.
   balloons per panel, 2 sentences and 15 words each (aim for 3-8).
 - Text at least 34px at 800 wide (16.6px at 390), Bangla 36px, SFX
   40px (Bangla 44px). Split lines; never shrink.
-- Registers: speech oval, whisper dashed, shout burst, thought cloud
-  + dots, system tinted box (no tail), device angular; despair and
-  urgent thought only when the series LOCK lists them in
-  `register_locks`.
 - Narration is a box in a corner of its own panel by default (a
   series may lock bare text hugging its panel, 0-70px) and says what
   THIS beat needs (time, place, a voice the art cannot show). Never
   printed on a prop, never a spoken line, never between panels.
-- SFX names its `source`, sits within 80px of it, never over a face
-  or another text.
+- SFX (plate 28): big display letters (72px default), white fill,
+  thick dark outline, leaning -10 degrees by default (cap 35), named
+  `source`, within 80px of it or on it (a splash on its puddle), never
+  over a face or a body (SFX-COVERS-FACE, SFX-COVERS-BODY). Use as
+  many as the scene makes.
 - Staging the words depend on: a speaking face is 90px+ wide and
   states its expression; a big panel has a subject worth the scroll;
-  a gap over 240px names its intent; the first speaker stands on the
-  left and keeps that side; an off-panel voice is shown in the next
-  panel; everyone who speaks is named on the page by their second
-  line (references/lettering-law.md, "Staging").
+  a gap over 240px names its intent (a gutter balloon counts); the
+  first speaker stands on the left and keeps that side; an off-panel
+  voice is shown in the next panel; everyone who speaks is named on
+  the page by their second line (references/lettering-law.md,
+  "Staging").
 - Words lettered = words in the script (exact text and speaker diff).
-- Fonts are bundled in assets/fonts (SIL OFL 1.1, licence beside
-  each): Comic Neue / Patrick Hand dialogue, Source Serif 4 / Kalam
-  captions, Bangers SFX, Hind Siliguri / Noto Sans Bengali / Baloo
-  Da 2 for Bangla. Bangla needs Pillow with raqm; without it the
-  engine stops instead of breaking conjuncts (plate 21,
-  references/bangla-lettering.md).
+- Bangla needs Pillow with raqm; without it the engine stops instead
+  of breaking conjuncts (plate 21, references/bangla-lettering.md).
+- **Verify before you deliver.** Nothing is sent to the owner, shown
+  as a sample or called done until you have OPENED the rendered
+  proofs (phone, tablet, desktop) and written what you saw, check by
+  check, in `proofs/proof-review.json`; `letter.py verify proofs/`
+  must PASS. The record names each image by its SHA-256, so a
+  re-render after the review fails it (PROOF-NOT-VIEWED,
+  PROOF-REVIEW-STALE, PROOF-REVIEW-FAIL). The validator refuses
+  render_proof without a fresh review.
 
 ## Story pull (summary; references/story-pull.md owns it)
 
@@ -355,7 +387,7 @@ when it did not.
 | `story_check.py` | story lock; `--pull` hook / payoff / release / earned cliffhanger |
 | `divide_episodes.py` | length to episodes and segments |
 | `validate.py` | plan, episode or library checks (`--checklist` groups the fix list) |
-| `letter.py` | place, check, render, blocking guide, proofs, first-read sheet |
+| `letter.py` | place, check, render, blocking guide, proofs, verify (proof review), first-read sheet |
 | `lettering_core.py` | the engine behind letter.py (font metrics, geometry, codes) |
 | `art_check.py` | gutter clean, baked/erased balloons, repaint diff |
 | `prompt_builder.py` | per-panel image prompts, guide images, sample-first note |

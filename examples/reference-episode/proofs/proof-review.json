@@ -1,0 +1,35 @@
+{
+ "viewer": "Claude (builder, v1.5.1 rebuild); stand-in blocking art",
+ "viewed_at": "2027-01-02T15:20:00+06:00",
+ "images_sha256": {
+  "phone": "3c4bf4145079d3e00a4e68a3402d63bfe4f71fe0022ea2c58e72cc8235e017bd",
+  "tablet": "a9b04804914bacc8713d115318c627c1338beaab3b249ab814dc4e81f0bcd8e6",
+  "desktop": "164024c206ea69fe4127a7afcab5df6de99a8748e06504de945bb976aa87d4ef"
+ },
+ "checks": {
+  "outline_closed": {
+   "result": "PASS",
+   "note": "phone.png opened in five crops: every oval, the P09 thought cloud and both caption boxes have one closed outline; no joined balloons in this episode"
+  },
+  "tails_short": {
+   "result": "PASS",
+   "note": "P03, P05, P07, P08, P09 and P11 tails are short wedges that stop above the speaker's head; the P09 thought dots trail down to Mina"
+  },
+  "text_fits": {
+   "result": "PASS",
+   "note": "all capitals sit inside their ovals with air; P05 'THE RULE / IS THE RULE, / JONAH.' keeps the name on its own line after a comma, a deliberate break"
+  },
+  "sfx_clear": {
+   "result": "PASS",
+   "note": "CREAK sits beside the rope under the hand in P06 and DONG beside the bell in P11; neither touches a face or a body"
+  },
+  "reading_order": {
+   "result": "PASS",
+   "note": "in P05 Jonah's balloon is higher and left, Mina's lower and right; P11 reads caption, DONG, then Mina's balloon top to bottom"
+  },
+  "phone_first_read": {
+   "result": "PASS",
+   "note": "at 390px every line reads without zoom; weak spots noted: P04 strip is cramped beside its caption and Mina's face is cut by the bottom border in P05 and P09"
+  }
+ }
+}

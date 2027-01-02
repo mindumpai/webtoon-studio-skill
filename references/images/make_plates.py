@@ -834,7 +834,7 @@ def p25():
     seg={"canvas":{"w":800,"h":1880},
          "panels":[{"id":"P1","x":0,"y":100,"w":800,"h":900,"beat":"P1","bg":[250,206,160],"ground":0.76},
                    {"id":"P2","x":60,"y":1080,"w":680,"h":760,"beat":"P2","bg":[214,232,204],"ground":0.8}],
-         "faces":[F_("kai","P1",[110,640,200,215]),F_("ava","P1",[490,650,200,215]),
+         "faces":[F_("kai","P1",[110,700,200,215]),F_("ava","P1",[490,740,200,215]),
                   F_("ava","P2",[300,1440,200,215],expression="sad")],
          "items":[{"kind":"caption","panel":"P1","order":1,"beat":"P1","text":"The morning of the exam."},
                   {"kind":"bubble","panel":"P1","order":2,"speaker":"kai","text":"You forgot your pass."},

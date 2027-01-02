@@ -1,7 +1,7 @@
 {
  "canvas": {
   "w": 800,
-  "h": 1760
+  "h": 1880
  },
  "panels": [
   {
@@ -43,14 +43,14 @@
    "x": 0,
    "y": 1040,
    "w": 800,
-   "h": 680,
+   "h": 800,
    "beat": "P03",
    "bg": [
     250,
     206,
     160
    ],
-   "ground": 0.7,
+   "ground": 0.74,
    "ground_color": [
     164,
     128,
@@ -89,8 +89,8 @@
    "panel": "P03",
    "who": "Mina",
    "box": [
-    330,
-    1300,
+    380,
+    1420,
     170,
     190
    ],
@@ -117,9 +117,9 @@
    "panel": "P01",
    "box": [
     150,
-    110,
+    226,
     18,
-    260
+    180
    ],
    "what": "bell post",
    "color": [
@@ -132,7 +132,7 @@
    "panel": "P01",
    "box": [
     130,
-    100,
+    214,
     60,
     50
    ],
@@ -199,7 +199,7 @@
     110,
     1100,
     40,
-    560
+    680
    ],
    "what": "bell post",
    "color": [
@@ -231,18 +231,20 @@
    "order": 1,
    "beat": "P01",
    "text": "Last ferry of the season. Almost sundown.",
+   "kit": "comic-caps",
+   "font_id": "noto-sans",
    "lines": [
-    "Last ferry of the season.",
-    "Almost sundown."
+    "LAST FERRY OF THE SEASON.",
+    "ALMOST SUNDOWN."
    ],
-   "size": 36,
+   "size": 38,
    "lang": "en",
-   "tw": 389.8,
-   "th": 114.2,
-   "x": 280.2,
+   "tw": 526.3,
+   "th": 87.5,
+   "x": 94,
    "y": 74,
-   "w": 425.8,
-   "h": 150.2
+   "w": 562.3,
+   "h": 123.5
   },
   {
    "kind": "bubble",
@@ -251,46 +253,49 @@
    "speaker": "Mina",
    "register": "speech",
    "text": "The last bell rings at sundown.",
+   "kit": "comic-caps",
+   "font_role": "dialogue",
+   "font_id": "kalam-bold",
    "lines": [
-    "The last",
-    "bell rings",
-    "at sundown."
+    "THE LAST",
+    "BELL RINGS",
+    "AT SUNDOWN."
    ],
-   "rx": 155.7,
-   "ry": 114.3,
-   "size": 36,
+   "rx": 233.8,
+   "ry": 125.2,
+   "size": 44,
    "lang": "en",
-   "cx": 601.7,
-   "cy": 1176.3,
+   "cx": 463.8,
+   "cy": 1251.2,
    "tail": {
     "kind": "triangle",
     "poly": [
      [
-      522.2,
-      1264.9
+      451.2,
+      1370.4
      ],
      [
-      543.3,
-      1280.1
+      477.2,
+      1370.3
      ],
      [
-      512.0,
-      1301.5
+      464.4,
+      1408.0
      ]
     ],
     "tip": [
-     512.0,
-     1301.5
+     464.4,
+     1408.0
     ],
     "base": [
-     529.3,
-     1277.4
+     464.3,
+     1376.4
     ],
     "target": [
-     415.0,
-     1436.8
+     465.0,
+     1556.8
     ],
-    "length": 29.619749967853405
+    "length": 31.616048124788986
    }
   }
  ],

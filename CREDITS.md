@@ -138,6 +138,23 @@ github.com/google/fonts on 2027-01-02:
   (https://github.com/notofonts/latin-greek-cyrillic)
 - Balsamiq Sans, Copyright 2011 The Balsamiq Sans Project Authors
   (https://github.com/balsamiq/balsamiqsans)
+- Caveat, Copyright 2014 The Caveat Project Authors
+  (https://github.com/googlefonts/caveat)
+- Shadows Into Light, Architects Daughter and Gloria Hallelujah,
+  Copyright (c) 2010 Kimberly Geswein (kimberlygeswein.com)
+- Neucha, Copyright (c) 2008-2010 Jovanny Lemonad (http://www.jovanny.ru)
+- Gaegu, Copyright 2018 The Gaegu Project Authors
+- Baloo 2, Copyright 2019 The Baloo 2 Project Authors
+  (https://github.com/EkType/Baloo2)
+- Kalam (already bundled; now the default dialogue face, the owner's
+  pick in GitHub issue #14), Copyright (c) 2014 Indian Type Foundry
+
+Luckiest Guy (Astigmatic), Apache License 2.0, bundled unmodified with
+its LICENSE.txt from github.com/google/fonts (apache/luckiestguy) on
+2027-01-02.
+
+Every bundled face and its roles: references/font-library.md; every
+face rendered: plate 27.
 
 ## Real-webtoon studies (v1.5.1)
 

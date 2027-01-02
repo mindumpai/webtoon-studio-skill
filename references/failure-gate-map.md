@@ -92,3 +92,18 @@ audit/v1.5.0/FIRST-READ-AUDITS.md).
 | "not approved" accepted as an approver name (fresh-agent runs) | NOT_A_PERSON words refused | Machine |
 | Shipped example claimed an audit and owner approval nobody gave (v1.3.0 reference episode) | example downgraded to story-locked; ReferenceHonesty test | Machine |
 | An approver name is any text: the validator cannot tell a real owner from an invented one | none possible in code | Honest limit (GAPS) |
+
+## Owner feedback on "The Last Bus Home" (GitHub issue #14, v1.5.1)
+
+| Failure (where seen) | Gate | Kind |
+|---|---|---|
+| Thin small type "read weak" at phone width (36px) | default kit comic-caps: Kalam Bold capitals 44px (cap 33); TEXT-TOO-SMALL floor 34 | Machine + plate 26 |
+| One default font, no options | 32-face library by role (references/font-library.md, plate 27); FONT-UNKNOWN, FONT-ROLE-UNKNOWN, FONT-LICENCE-MISSING, FONT-FILE-MISSING | Machine |
+| Bangla line in a Latin face | FONT-SCRIPT-MISMATCH | Machine |
+| Two thoughts of one speaker drawn as disconnected lobes / an outline with its seam erased open | `join_prev` union shape, one outline; JOIN-OUTLINE-OPEN, JOIN-TOO-FAR, JOIN-TAILS | Machine + plate 26 |
+| Huge stabbing tail | TAIL-TOO-LONG (60px), GUTTER-TAIL-LONG (110px) | Machine |
+| Balloon in the white gap above a panel (wanted, when short-tailed) | series lock `gutter_balloons`, `place: "gutter-above"`; GUTTER-NOT-LOCKED, GUTTER-NO-ROOM, GUTTER-BALLOON-OUT, GUTTER-TAIL-SHORT, GUTTER-FAR-FROM-SPEAKER | Machine + plate 28 |
+| SFX timid or over a character | SFX default 72px, white fill, dark outline, -10 degree lean; SFX-COVERS-FACE, SFX-COVERS-BODY, SFX-ANGLE, SFX-FAR-FROM-SOURCE | Machine + plate 28 |
+| Sample sent to the owner unviewed (open outline, huge tail) | `letter.py verify`: PROOF-NOT-VIEWED, PROOF-REVIEW-STALE, PROOF-REVIEW-FAIL; validator render_proof | Machine (the record) + Eye (the look) |
+| Landscape panels squeezed into the scroll; white bands pasted after the art | references/image-prompting.md "Panel shape, space and style" | Eye (sample-first check) |
+| Code-drawn stand-in art shown as a check episode | image-prompting.md: real generation for check episodes, stand-in labelled `structure_demo` | Eye + metadata |

@@ -394,57 +394,81 @@ def line_height(f):
         else asc + desc
 
 
+PUNCT_END = ",.!?;:\u2026\u0964"
+
+
+def wrap_score(lines, f, n_words, widths=None):
+    """How a professional letterer would rate a set of balloon lines
+    (lower is better). Used for every candidate break, so the best
+    phrase break wins over the merely narrowest one."""
+    widths = widths or [text_w(f, l) for l in lines]
+    n = len(lines)
+    lh = line_height(f) * 1.12
+    widest = max(widths)
+    r = (widest / 2 + 26) / (n * lh / 2 + 18)
+    # real two-line balloons run wider than tall ones (measured ovals
+    # 1.3-2.1 on the drawn shape; the text block alone runs wider)
+    hi = 2.8 if n <= 2 else 2.4
+    score = max(0.0, 1.35 - r, r - hi) * (1.0 if n <= 2 else 1.5) + 0.06 * n
+    wpl = n_words / float(n)
+    if wpl < 2 and n_words >= 4:
+        score += 0.35
+    if n >= 4 and n_words < 14:
+        score += 0.4
+    if n >= 3 and max(widths[1:-1]) < max(widths[0], widths[-1]) * 0.92:
+        score += 0.15                 # not a lozenge
+    if n > 1:
+        # ragged pairs: a line much shorter than its neighbour
+        for a, b in zip(widths, widths[1:]):
+            if min(a, b) < 0.45 * max(a, b):
+                score += 0.12
+    if n > 1 and n_words > 3 and len(lines[-1].split()) == 1:
+        score += 0.5 if lines[-2][-1:] in PUNCT_END else 0.7    # widow
+    for k, ln in enumerate(lines[:-1]):
+        toks = ln.split()
+        last = toks[-1]
+        if last[-1:] in PUNCT_END:
+            score -= 0.14             # break at a phrase end
+        elif last.lower().strip("\"'\u2019") in LEAD_IN_WORDS:
+            score += 0.75             # "...THE / RULE" reads broken
+        if len(toks) == 1 and n_words > 3:
+            # a lone word on an upper line ("Wait," / "Then") looks stray
+            score += 0.3 if last[-1:] not in PUNCT_END else 0.14
+    return score
+
+
 def diamond_wrap(text, f, max_w, min_lines=1):
-    """Break text into balanced lines that fit max_w and make a balloon
-    a professional letterer would draw: an oval about 1.5x as wide as
-    tall, lines in a lozenge (middle longest), breaks at phrase ends,
-    no stranded short word, and no more lines than the words need.
-    Returns the best line list, or None when nothing fits."""
+    """Break text into lines that fit max_w and make a balloon a
+    professional letterer would draw: an oval about 1.5x as wide as
+    tall, lines in a lozenge, breaks at phrase ends, never after a
+    lead-in word, no widow. Every break is scored (wrap_score), not just
+    the narrowest. Returns the best line list, or None when nothing
+    fits."""
+    import itertools
     words = str(text).split()
     if not words:
         return [""]
+    wcache = {}
+
+    def w_of(a, b):
+        if (a, b) not in wcache:
+            wcache[(a, b)] = text_w(f, " ".join(words[a:b]))
+        return wcache[(a, b)]
     best = None
-    top = min(2, len(words)) if len(words) <= 3 else min(MAX_LINES, len(words))
+    top = min(2, len(words)) if len(words) <= 3 else \
+        min(MAX_LINES, len(words))
     for n in range(max(1, min(min_lines, top)), top + 1):
-        lines = _balanced(words, n, f)
-        if lines is None:
-            continue
-        widths = [text_w(f, l) for l in lines]
-        if max(widths) > max_w:
-            continue
-        if len(lines) > 1 and min(len(l) for l in lines) <= 3:
-            continue            # never strand "I" or "a" on its own line
-        a, b = fit_ellipse(lines, f)
-        r = a / b
-        # a comfortable oval is 1.35-2.4 wide per unit of height
-        score = max(0.0, 1.35 - r, r - 2.4) + 0.06 * len(lines)
-        # words per line: 2-4 reads best on a phone (real median 3-5
-        # words per balloon); a line of one word in a long balloon or
-        # a fourth line for a short line both cost
-        wpl = len(words) / float(len(lines))
-        if wpl < 2 and len(words) >= 4:
-            score += 0.35
-        if len(lines) >= 4 and len(words) < 14:
-            score += 0.4
-        if len(lines) >= 3:
-            mid = max(widths[1:-1])
-            if mid < max(widths[0], widths[-1]):
-                score += 0.15
-        if len(lines) > 1 and len(words) > 3 and \
-                len(lines[-1].split()) == 1 and \
-                lines[-2][-1:] not in ",.!?;:\u2026\u0964":
-            score += 0.3        # a widow: one word left over at the end
-        for ln in lines[:-1]:
-            if len(ln.split()) == 1 and ln[-1:] not in ",.!?;:\u2026\u0964":
-                score += 0.25   # a lone lead-in word ("Then") on top
-        for i in range(len(lines) - 1):
-            last = lines[i].split()[-1]
-            if last[-1:] in ",.!?;:\u2026\u0964":
-                score -= 0.12
-            elif last.lower().strip("\"'") in LEAD_IN_WORDS:
-                score += 0.2
-        if best is None or score < best[0]:
-            best = (score, lines)
+        for cuts in itertools.combinations(range(1, len(words)), n - 1):
+            idx = (0,) + cuts + (len(words),)
+            widths = [w_of(idx[k], idx[k + 1]) for k in range(n)]
+            if max(widths) > max_w:
+                continue
+            lines = [" ".join(words[idx[k]:idx[k + 1]]) for k in range(n)]
+            if n > 1 and min(len(l) for l in lines) <= 3:
+                continue        # never strand "I" or "a" on its own line
+            sc = wrap_score(lines, f, len(words), widths)
+            if best is None or sc < best[0]:
+                best = (sc, lines)
     if best is None:
         return None
     return best[1]
@@ -490,6 +514,8 @@ def _balanced(words, n, f):
         for i, l in enumerate(lines):
             if len(l.split()) == 1 and (0 < i < n - 1 or len(l) <= 3):
                 penalty += 0.3 * widest
+        if len(words) > 3 and len(lines[-1].split()) == 1:
+            penalty += 0.35 * widest      # widow: a lone last word
         # v1.5.1 phrase-aware breaks (professional lettering practice):
         # break after punctuation where possible, and never end a line
         # on a word that leads into the next (the, a, to, is, of...)
@@ -723,8 +749,15 @@ def measure(layout, item):
         else:                   # one voice: real blocks reach ~470 px
             max_w = min(480, max(pw * 0.6, min(pw - 2 * PANEL_MARGIN - 60,
                                                280)))
-        lines = diamond_wrap(shown(item.get("text", ""), kit), f, max_w,
-                             item.get("_min_lines", 1))
+        txt = shown(item.get("text", ""), kit)
+        lines = diamond_wrap(txt, f, max_w, item.get("_min_lines", 1))
+        # a letterer widens a balloon a little rather than strand a word
+        roomy = min(max_w * 1.2, pw - 2 * PANEL_MARGIN - 60)
+        if lines and roomy > max_w and not item.get("_min_lines"):
+            wide = diamond_wrap(txt, f, roomy)
+            if wide and wrap_score(wide, f, len(txt.split())) + 0.15 < \
+                    wrap_score(lines, f, len(txt.split())):
+                lines = wide
         if lines is None:
             return f, None
         # Bangla: matras and below-base signs need more air (bangla-lettering.md)

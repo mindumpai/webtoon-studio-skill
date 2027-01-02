@@ -536,7 +536,15 @@ def cmd_proofs(args):
         page = Image.new("RGB", (w, col.height), (236, 236, 236))
         page.paste(col, ((w - column) // 2, 0))
         page.save(out_dir / ("%s.png" % name))
-    meta = {"segments": segs, "segment_count": len(segs),
+    import os
+    rel = []
+    for sg in segs:   # never write a builder's home path into the record
+        try:
+            rel.append(os.path.relpath(Path(sg).resolve(),
+                                       out_dir.resolve().parent))
+        except ValueError:
+            rel.append(Path(sg).name)
+    meta = {"segments": rel, "segment_count": len(segs),
             "master_width": width, "strip_height_at_master": total,
             "phone_height": int(total * 390 / width),
             "images_sha256": {v: core.file_sha256(out_dir / ("%s.png" % v))

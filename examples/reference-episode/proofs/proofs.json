@@ -1,13 +1,18 @@
 {
  "segments": [
-  "/root/work/webtoon-studio-skill/examples/reference-episode/webtoon/cover.png",
-  "/root/work/webtoon-studio-skill/examples/reference-episode/webtoon/01.png",
-  "/root/work/webtoon-studio-skill/examples/reference-episode/webtoon/02.png",
-  "/root/work/webtoon-studio-skill/examples/reference-episode/webtoon/03.png",
-  "/root/work/webtoon-studio-skill/examples/reference-episode/webtoon/04.png"
+  "webtoon/cover.png",
+  "webtoon/01.png",
+  "webtoon/02.png",
+  "webtoon/03.png",
+  "webtoon/04.png"
  ],
  "segment_count": 5,
  "master_width": 800,
- "strip_height_at_master": 9560,
- "phone_height": 4660
+ "strip_height_at_master": 10320,
+ "phone_height": 5031,
+ "images_sha256": {
+  "phone": "3c4bf4145079d3e00a4e68a3402d63bfe4f71fe0022ea2c58e72cc8235e017bd",
+  "tablet": "a9b04804914bacc8713d115318c627c1338beaab3b249ab814dc4e81f0bcd8e6",
+  "desktop": "164024c206ea69fe4127a7afcab5df6de99a8748e06504de945bb976aa87d4ef"
+ }
 }

@@ -1,0 +1,35 @@
+{
+ "viewer": "TODO: who opened the images (the builder's name/role)",
+ "viewed_at": "TODO: ISO date-time after the last render",
+ "images_sha256": {
+  "phone": "3c4bf4145079d3e00a4e68a3402d63bfe4f71fe0022ea2c58e72cc8235e017bd",
+  "tablet": "a9b04804914bacc8713d115318c627c1338beaab3b249ab814dc4e81f0bcd8e6",
+  "desktop": "164024c206ea69fe4127a7afcab5df6de99a8748e06504de945bb976aa87d4ef"
+ },
+ "checks": {
+  "outline_closed": {
+   "result": "TODO: PASS or FAIL",
+   "note": "TODO: what you saw, naming panels: every balloon and joined shape has one closed outline; no lobe floats apart"
+  },
+  "tails_short": {
+   "result": "TODO: PASS or FAIL",
+   "note": "TODO: what you saw, naming panels: every tail is short, connected and points at its speaker; none is a long spear"
+  },
+  "text_fits": {
+   "result": "TODO: PASS or FAIL",
+   "note": "TODO: what you saw, naming panels: every line sits inside its balloon with air around it"
+  },
+  "sfx_clear": {
+   "result": "TODO: PASS or FAIL",
+   "note": "TODO: what you saw, naming panels: every sound sits at its source, off faces and bodies"
+  },
+  "reading_order": {
+   "result": "TODO: PASS or FAIL",
+   "note": "TODO: what you saw, naming panels: balloons read top to bottom, left to right"
+  },
+  "phone_first_read": {
+   "result": "TODO: PASS or FAIL",
+   "note": "TODO: what you saw, naming panels: at phone width, who speaks and what changed reads on the first pass"
+  }
+ }
+}

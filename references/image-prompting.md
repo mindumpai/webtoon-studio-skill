@@ -31,6 +31,37 @@ shows the prompt's anatomy.
 6. **Letter**: `letter.py render` onto the text-free master, then
    `art_check.py diff` proves the art outside the letters is untouched.
 
+## Panel shape, space and style (GitHub issue #14, owner's check episode)
+
+- **Real image generation for any check or sample episode.** Stand-in
+  blocking art (`letter.py blocking`) proves layout and lettering only.
+  When you use it, say so in the delivery message and in metadata
+  (`structure_demo: true`); never present it as the art.
+- **Native vertical panels.** Generate each panel at its own shape in
+  the layout (portrait or square for most beats, a tall strip for a
+  reveal). Ask the model for that aspect ratio directly. A landscape
+  image squeezed or cropped into the scroll reads wrong: the faces come
+  out small and the reserved zones land in the wrong place.
+- **Reserve the letters' space in the art itself.** The empty zones in
+  the guide image come from `letter.py place`, sized for the real text
+  (Kalam Bold capitals at 44px, a 33px cap). Prompt them by position
+  ("empty pale sky in the upper left third, no objects there"). Never
+  paste white bands onto finished art to make room: a white band added
+  after the art reads as a hole. If the series locks `gutter_balloons`,
+  the gap above the panel is the room, so stage the speaker's head in
+  the top third of the panel (plate 28).
+- **Clean flat manhwa rendering** unless the series style lock says
+  otherwise: clear line art, flat or two-tone cel shading, simple
+  backgrounds that keep the focal figure readable at 390px. Painterly
+  noise, heavy texture and busy detail fight the lettering.
+- **Character sheet attached every generation.** The owner's check
+  episode held identity only because the sheet was attached each time.
+  Attach it even for a background figure who returns.
+- **Look before you deliver.** After lettering, open the phone proof
+  and run `letter.py verify` (references/lettering-law.md, "Verify
+  before deliver"). A model cannot see its own output until it opens
+  the file.
+
 ## What every panel prompt contains (prompt_builder writes it)
 
 | Part | Why | Source |

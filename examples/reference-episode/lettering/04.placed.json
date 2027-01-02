@@ -1,7 +1,7 @@
 {
  "canvas": {
   "w": 800,
-  "h": 2410
+  "h": 2610
  },
  "panels": [
   {
@@ -28,7 +28,7 @@
    "x": 0,
    "y": 1570,
    "w": 800,
-   "h": 700,
+   "h": 900,
    "beat": "P11",
    "gap_intent": "contemplation",
    "bg": [
@@ -104,7 +104,7 @@
    "who": "Mina",
    "box": [
     380,
-    2010,
+    2210,
     180,
     200
    ],
@@ -148,7 +148,7 @@
     110,
     1630,
     40,
-    600
+    800
    ],
    "what": "bell post",
    "color": [
@@ -195,33 +195,39 @@
    "order": 1,
    "beat": "P11",
    "text": "Back alone, an hour late.",
+   "kit": "comic-caps",
+   "font_id": "noto-sans",
    "lines": [
-    "Back alone, an hour late."
+    "BACK ALONE, AN HOUR LATE."
    ],
-   "size": 36,
+   "size": 38,
    "lang": "en",
-   "tw": 402.7,
-   "th": 57.1,
-   "x": 347.3,
+   "tw": 544.0,
+   "th": 43.7,
+   "x": 206.0,
    "y": 1584,
-   "w": 438.7,
-   "h": 93.1
+   "w": 580.0,
+   "h": 79.7
   },
   {
    "kind": "sfx",
    "panel": "P11",
    "order": 2,
    "x": 180,
-   "y": 1660,
+   "y": 1680,
    "size": 72,
    "text": "DONG",
    "source": "bell",
+   "kit": "comic-caps",
+   "font_id": "bangers",
+   "tw0": 150.18125,
+   "th0": 93.60000000000001,
    "lines": [
     "DONG"
    ],
    "lang": "en",
-   "tw": 135.8,
-   "th": 87.4
+   "tw": 164.2,
+   "th": 118.3
   },
   {
    "kind": "bubble",
@@ -230,46 +236,50 @@
    "speaker": "Mina",
    "register": "speech",
    "text": "I rang it late. The harbour master will hear it from me.",
+   "kit": "comic-caps",
+   "font_role": "dialogue",
+   "font_id": "kalam-bold",
    "lines": [
-    "I rang it late. The",
-    "harbour master will",
-    "hear it from me."
+    "I RANG IT LATE.",
+    "THE HARBOUR",
+    "MASTER WILL HEAR",
+    "IT FROM ME."
    ],
-   "rx": 219.6,
-   "ry": 114.3,
-   "size": 36,
+   "rx": 260.9,
+   "ry": 165.5,
+   "size": 44,
    "lang": "en",
-   "cx": 473.6,
-   "cy": 1850.3,
+   "cx": 466.9,
+   "cy": 1997.5,
    "tail": {
     "kind": "triangle",
     "poly": [
      [
-      459.3,
-      1958.4
+      455.3,
+      2157.1
      ],
      [
-      485.3,
-      1958.7
+      481.3,
+      2156.9
      ],
      [
-      471.8,
-      1998.0
+      468.6,
+      2198.0
      ]
     ],
     "tip": [
-     471.8,
-     1998.0
+     468.6,
+     2198.0
     ],
     "base": [
-     472.2,
-     1964.5
+     468.3,
+     2163.0
     ],
     "target": [
      470.0,
-     2154.0
+     2354.0
     ],
-    "length": 33.486028509573934
+    "length": 34.96580611309171
    }
   }
  ],
