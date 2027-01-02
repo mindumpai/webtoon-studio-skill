@@ -52,11 +52,14 @@ references/images/ show the structure.
 - Dialogue font: TODO named font. Fallback: TODO. Licences: TODO
   allowlisted spellings for BOTH faces (font.licence +
   font.fallback_licence), checked TODO YYYY-MM-DD. Default source
-  is a Google Fonts OFL family (for example Patrick Hand + Comic
-  Neue fallback, both SIL OFL 1.1); record the actual source here:
-  TODO. Caption font (serif default, one face, no drift): TODO
-  named caption font + fallback + both licences + checked date.
-  SFX is hand-lettered bold italic at its source. Single-weight
+  is the bundled library (references/font-library.md, plate 27);
+  the default kit comic-caps is Kalam Bold in capitals with a
+  Patrick Hand fallback, both SIL OFL 1.1 (the owner's pick); record
+  the actual source here: TODO. Caption font (a different clean face,
+  default Noto Sans, one face, no drift): TODO named caption font +
+  fallback + both licences + checked date. type_kit: TODO (one per
+  series); fonts lock (optional, one role swapped): TODO. SFX is big,
+  white with a dark outline, leaning, at its source (plate 28). Single-weight
   note: if a locked font has one weight only, it has no
   bold/italic face for shout and SFX; lock a second face
   (bold/italic companion) or a stated synthetic bold/oblique
@@ -73,7 +76,7 @@ references/images/ show the structure.
   dialogue 34-38, shout 42+, caption 34-42, SFX 40+ (Bangla 44+).
 - Balloons: fully inside their own panel (14px margin), next to
   the speaker and nearer them than anyone else, never over a face
-  or key prop; at most 3 per panel, 2 sentences and 20 words
+  or key prop; at most 3 per panel, 2 sentences and 15 words
   each. Gutter or edge-crossing balloons FAIL (plate 22).
   register_locks TODO [] or [despair/urgent-thought] only if
   truly used.
@@ -100,7 +103,7 @@ references/images/ show the structure.
   Contrast at least 4.5:1 for every text-on-fill pair;
   readable at phone 390px with no zoom.
 - Budget: at most 3 bubbles per panel; target at most 14 words
-  per bubble, engine ceiling 20 words and 2 sentences. SFX at most 4
+  per bubble, engine ceiling 15 words and 2 sentences. SFX at most 4
   words, one per visible source, max 2 per panel (counted in
   words/panel). Caption at most 12 words, one per panel; clock
   captions only on a real time change. Dialogue panels at

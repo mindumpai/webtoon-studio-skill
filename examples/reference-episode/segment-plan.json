@@ -1762,26 +1762,26 @@
   "script_ref": "script/dialogue-script.md",
   "scale": "nano-default",
   "font": {
-   "name": "Patrick Hand",
-   "fallback": "Comic Neue, sans-serif",
+   "name": "Kalam Bold",
+   "fallback": "Patrick Hand, Comic Neue, sans-serif",
    "licence": "SIL OFL 1.1",
    "fallback_licence": "SIL OFL 1.1",
    "licence_checked": true,
-   "checked_date": "2026-12-31"
+   "checked_date": "2027-01-02"
   },
   "caption_font": {
-   "name": "Source Serif 4",
-   "fallback": "Georgia, serif",
+   "name": "Noto Sans",
+   "fallback": "Hind Siliguri, sans-serif",
    "licence": "SIL OFL 1.1",
    "fallback_licence": "SIL OFL 1.1",
    "licence_checked": true,
-   "checked_date": "2026-12-31"
+   "checked_date": "2027-01-02"
   },
   "sizes_px_at_800": {
-   "dialogue": 36,
-   "whisper": 34,
+   "dialogue": 44,
+   "whisper": 40,
    "shout": 54,
-   "caption": 40,
+   "caption": 38,
    "sfx_small": 40,
    "sfx_medium": 72,
    "sfx_peak": 130

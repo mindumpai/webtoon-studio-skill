@@ -100,6 +100,23 @@ def _bad(text):
     return PLACEHOLDER.search(str(text) if text is not None else "")
 
 
+_WHO_NOISE = {"the", "a", "an", "agent", "session", "claude", "model",
+              "writer", "scorer", "neutral", "auditor", "self", "by"}
+
+
+def _same_who(a, b):
+    """Same writer and scorer after dressing is removed ("builder agent"
+    vs "Builder (self-score)"). v1.5.1: a plain string compare let a
+    reworded self-score pass."""
+    def toks(x):
+        return {t for t in re.findall(r"[a-z0-9]+", str(x or "").lower())
+                if t not in _WHO_NOISE and t != "score"}
+    ta, tb = toks(a), toks(b)
+    if not ta or not tb:
+        return str(a or "").strip().lower() == str(b or "").strip().lower()
+    return ta <= tb or tb <= ta
+
+
 def check(doc, allow_pending=False):
     f = []
     opts = doc.get("options") or []
@@ -157,13 +174,18 @@ def check(doc, allow_pending=False):
         if _bad(o.get("cliffhanger_honesty")):
             f.append("CLIFFHANGER-UNEARNED [%s]: say which established fact "
                      "makes the ending fair" % oid)
-        if o.get("written_by") and o.get("written_by") == o.get("scored_by"):
-            f.append("SELF-SCORED [%s]: the scorer must not be the writer"
-                     % oid)
+        if o.get("written_by") and _same_who(o.get("written_by"),
+                                             o.get("scored_by")):
+            f.append("SELF-SCORED [%s]: the scorer must not be the writer "
+                     "(names compared after dropping titles and "
+                     "punctuation)" % oid)
         for who in ("written_by", "scored_by"):
             if _bad(o.get(who)):
                 f.append("WHO-MISSING [%s]: %s" % (oid, who))
         sc = o.get("scores") or {}
+        if str(o.get("scores_status") or "").lower() == "pending" and \
+                allow_pending:
+            continue            # honest: no neutral scorer yet
         for c in CRITERIA:
             v = sc.get(c)
             if not isinstance(v, (int, float)) or not 1 <= v <= 10:
@@ -199,8 +221,9 @@ def check(doc, allow_pending=False):
     if st == "pending":
         if not allow_pending:
             f.append("OWNER-PENDING: the owner has not chosen; show all five "
-                     "and the ranking, then record the pick or mix. No "
-                     "sheets or art before this.")
+                     "and the ranking, then record the pick or mix. Until "
+                     "then, drafts only (SKILL.md 'When you are the only "
+                     "agent'): nothing is locked, sampled or published.")
     elif st == "picked":
         if oc.get("pick") not in ids:
             f.append("OWNER-PICK: pick must be one option id")

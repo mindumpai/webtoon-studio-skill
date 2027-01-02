@@ -405,3 +405,66 @@ class BundleComplete(unittest.TestCase):
                                                 "bundle_check.py")],
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+
+class PendingStoryGates(unittest.TestCase):
+    """Fresh-agent run: SKILL.md tells a lone agent to record neutral
+    story tests as PENDING, but the validator only accepted "pass",
+    which pushed the agent toward faking a pass."""
+
+    def _result(self, status):
+        import validate
+        plan = json.loads((REPO / "examples" / "reference-episode" /
+                           "segment-plan.json").read_text())
+        plan["story"]["retell"]["mute_test"]["status"] = status
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp)
+        for name in ("segment-plan.json",):
+            pass
+        shutil.copytree(REPO / "examples" / "reference-episode",
+                        tmp / "ep")
+        (tmp / "ep" / "segment-plan.json").write_text(json.dumps(plan))
+        return validate.validate_series(tmp / "ep"), tmp / "ep"
+
+    def test_pending_is_listed_not_failed(self):
+        res, _ = self._result("pending")
+        self.assertFalse(any("mute_test" in f for f in res.failures),
+                         res.failures)
+        self.assertTrue(any("mute_test is pending" in p
+                            for p in res.pending), res.pending)
+
+    def test_pending_blocks_sample_status(self):
+        import validate
+        res, ep = self._result("pending")
+        meta = json.loads((ep / "metadata.json").read_text())
+        meta["status"] = "sample"
+        (ep / "metadata.json").write_text(json.dumps(meta))
+        res = validate.validate_series(ep)
+        self.assertTrue(any("STORY-GATE-PENDING" in f
+                            for f in res.failures), res.failures)
+
+    def test_reworded_self_score_is_caught(self):
+        import story_options
+        self.assertTrue(story_options._same_who("builder agent",
+                                                "Builder (self-score)"))
+        self.assertFalse(story_options._same_who("builder agent",
+                                                 "neutral reader 2"))
+
+
+class OtherBody(unittest.TestCase):
+    def test_balloon_on_another_characters_body_fails(self):
+        b = {"canvas": {"w": 800, "h": 900},
+             "panels": [{"id": "P", "x": 0, "y": 0, "w": 800, "h": 880}],
+             "faces": [{"panel": "P", "who": "ava", "box": [120, 200, 150,
+                                                          160],
+                        "expression": "calm"},
+                       {"panel": "P", "who": "bo", "box": [520, 200, 150, 160],
+                        "expression": "calm"}],
+             "items": [{"kind": "bubble", "panel": "P", "order": 1,
+                        "speaker": "ava", "text": "Hi."}]}
+        lay, _ = core.load_layout(copy.deepcopy(b))
+        core.place(lay)
+        it = lay["items"][0]
+        it["cx"], it["cy"] = 595, 560        # on Bo's chest
+        codes = [f.code for f in core.check(lay)]
+        self.assertIn("BUBBLE-ON-OTHER-BODY", codes)

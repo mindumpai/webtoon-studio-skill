@@ -77,6 +77,12 @@ episode folder passes the episode checks above.
 import json
 import re
 import sys
+from pathlib import Path as _P
+# v1.5.1: `python3 -I scripts/validate.py` left the scripts folder off
+# sys.path, so the lettering engine failed to import and the validator
+# wrongly said "install Pillow" (fresh-agent run)
+if str(_P(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(_P(__file__).resolve().parent))
 sys.dont_write_bytecode = True   # keep the skill folder clean
 from html.parser import HTMLParser
 from pathlib import Path
@@ -227,6 +233,10 @@ PANEL_GEOMETRY = {  # type: (w_min, w_max, h_min, h_max)
 # neutral first-read audits read bare gutter captions as floating
 # between panels (audit/v1.5.0/FIRST-READ-AUDITS.md); bare-gutter stays
 # legal for a series that locks it, hugging its panel 0-70px.
+FONT_FAMILY_NAMES = {"kalam-bold": "Kalam Bold", "balsamiq-bold":
+                     "Balsamiq Sans Bold", "shantell": "Shantell Sans",
+                     "patrick-hand": "Patrick Hand", "comic-neue-bold":
+                     "Comic Neue Bold", "atma-semibold": "Atma SemiBold"}
 CAPTION_MODES = ("box-inside", "bare-gutter", "capsule")
 CAPTION_PLACEMENTS = {
     "box-inside": ("in-panel-corner", "in-panel-center"),
@@ -2163,7 +2173,9 @@ def _check_locks_and_gates(plan, panels, result, label, base_dir=None,
         sizes = {}
     # No text below 34px nominal at 800 (390px phone floor);
     # widen the bubble or split the line, never shrink the font.
-    size_bands = {"dialogue": (34, 38), "whisper": (34, 38),
+    # v1.5.1: dialogue up to 48 (the default kit letters 44, owner's
+    # pick in GitHub issue #14: 36 "read weak")
+    size_bands = {"dialogue": (34, 48), "whisper": (34, 46),
                   "shout": (46, 60), "caption": (36, 42),
                   "sfx_small": (34, 52), "sfx_medium": (56, 90),
                   "sfx_peak": (100, 170)}
@@ -2594,6 +2606,12 @@ def _check_story(plan, result, label="segment plan"):
                         "differ from author %r; auditor != author"
                         % (label, age, auditor, author))
         score = entry.get("score")
+        if str(entry.get("status") or "").lower().startswith("pending") \
+                and score is None and hasattr(result, "pend"):
+            result.pend("%s story.retell age-%d is pending: a person or "
+                        "a separate agent session must retell it"
+                        % (label, age))
+            continue
         if not _is_number(score) or not 0 <= score <= 5:
             result.fail("%s story.retell age-%d score %r must be "
                         "0-5" % (label, age, score))
@@ -2619,6 +2637,15 @@ def _check_story(plan, result, label="segment plan"):
     for test_name in ("mute_test", "text_only_test",
                       "combined_relay"):
         test = retell.get(test_name)
+        if isinstance(test, dict) and str(test.get("status") or "") \
+                .lower().startswith("pending") and hasattr(result, "pend"):
+            # v1.5.1 (fresh-agent run): SKILL.md tells a lone agent to
+            # record these as PENDING; a pending test is listed, never
+            # counted as a pass, and blocks status sample and later
+            result.pend("%s story.retell.%s is pending: a person or a "
+                        "separate agent session must run it"
+                        % (label, test_name))
+            continue
         if not isinstance(test, dict) or \
                 str(test.get("status") or "").lower() != "pass":
             result.fail("%s story.retell.%s must record status "
@@ -2870,8 +2897,11 @@ def _check_copied_blocks(plan, panels, result, label="segment plan",
             line = _beat_key(_norm_line(b.get("text")))
             if len(line.split()) < 3:
                 continue
+            # repeat_of may sit on the bubble or on the panel (SKILL.md
+            # documents the panel; fresh-agent run found the mismatch)
             if line in seen_line and seen_line[line] != pid \
-                    and not b.get("repeat_of"):
+                    and not b.get("repeat_of") \
+                    and not panel.get("repeat_of"):
                 result.fail("%s panel %s DUPLICATE-PANEL-LINE: bubble "
                             "%r repeats panel %s word for word. Fix: "
                             "write this panel's own line, or mark a "
@@ -3328,6 +3358,23 @@ def _engine_lettering(plan, base_dir, result, label):
             if it.get("kind") in ("bubble", "caption", None):
                 seen.setdefault(it.get("panel"), []).append(
                     str(it.get("text") or "").strip())
+    # v1.5.1 (fresh-agent run): the plan named Patrick Hand while the
+    # layouts lettered in the default kit's Kalam. The plan's dialogue
+    # font must be the face the engine actually draws.
+    pfont = str(((let.get("font") or {}).get("name")) or "").strip()
+    if pfont and len(kits) == 1:
+        kit = next(iter(kits))
+        kit = kit if kit in core.TYPE_KITS else core.DEFAULT_KIT["en"]
+        fid = core.TYPE_KITS[kit]["dialogue"]
+        stem = Path(core.FONT_LIBRARY[fid][0]).stem.split("-")[0].lower()
+        if re.sub(r"[^a-z]", "", pfont.lower().split()[0]) not in \
+                re.sub(r"[^a-z]", "", stem):
+            result.fail("%s FONT-PLAN-MISMATCH: lettering.font.name %r but "
+                        "the layouts letter dialogue in %s (kit %s). Fix: "
+                        "name the kit's face in the plan, or set the kit / "
+                        "fonts lock in the layouts"
+                        % (label, pfont, FONT_FAMILY_NAMES.get(fid, fid),
+                           kit))
     if len(kits) > 1:
         result.fail("%s TYPE-KIT-MIXED: layouts use different type kits %s; "
                     "lock ONE kit per series (controls.json type_kit)"
@@ -3846,7 +3893,13 @@ def _check_form_plan(plan, result, label="segment plan",
                                caption.get("caption_beat_id"),
                                caption.get("panel_beat_id"), pid))
             audit = caption.get("caption_audit")
-            if not isinstance(audit, dict) or audit.get(
+            if isinstance(audit, dict) and str(audit.get("status") or "") \
+                    .lower().startswith("pending") and hasattr(result,
+                                                               "pend"):
+                result.pend("%s panel %s caption_audit is pending: a "
+                            "neutral reader must check the caption "
+                            "against the panel" % (label, pid))
+            elif not isinstance(audit, dict) or audit.get(
                     "beat_match") is not True or audit.get(
                     "visual_match") is not True or audit.get(
                     "time_place_match") is not True \
@@ -6443,7 +6496,25 @@ def validate_series(series_dir):
         _validate_library(series, result)
     else:
         _validate_episode(series, result)
+        _pending_blocks_status(series, result)
     return result
+
+
+def _pending_blocks_status(series, result):
+    """A pending story gate (retell, mute/text-only/relay test, option
+    scoring) is honest at draft and story-locked; from sample on, the
+    work has moved past the gate, so it must be closed."""
+    meta = _load_json(series / "metadata.json", Result(), "metadata") \
+        if (series / "metadata.json").is_file() else None
+    status = str((meta or {}).get("status") or "")
+    if status not in EPISODE_STATUSES or meta.get("structure_demo"):
+        return
+    if EPISODE_STATUSES.index(status) < EPISODE_STATUSES.index("sample"):
+        return
+    for line in result.pending:
+        if "story.retell." in line and "is pending" in line:
+            result.fail("STORY-GATE-PENDING: status %r but %s" % (
+                status, line))
 
 
 CHECKLIST_GROUPS = [

@@ -149,6 +149,10 @@ github.com/google/fonts on 2027-01-02:
 - Kalam (already bundled; now the default dialogue face, the owner's
   pick in GitHub issue #14), Copyright (c) 2014 Indian Type Foundry
 
+Bangers (Vernon Adams), SIL OFL 1.1, Copyright 2010 The Bangers
+Project Authors, bundled since v1.3.0 as the default SFX face (the
+fresh-agent run found it missing from this file).
+
 Luckiest Guy (Astigmatic), Apache License 2.0, bundled unmodified with
 its LICENSE.txt from github.com/google/fonts (apache/luckiestguy) on
 2027-01-02.

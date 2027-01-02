@@ -83,8 +83,11 @@ class StoryGates(_Plan):
         def mutate(plan):
             plan["story"]["retell"]["auditors"] = \
                 plan["story"]["retell"]["auditors"][:2]
+            # v1.5.1: "pending" is an honest PENDING line (see
+            # test_v151_issue14 PendingStoryGates); any other non-pass
+            # status still fails
             plan["story"]["retell"]["mute_test"]["status"] = \
-                "pending"
+                "skipped"
         fails = self.fails(mutate)
         self.assertIn("age-20", fails)
         self.assertIn("mute_test", fails)
@@ -125,7 +128,7 @@ class IntegrationFields(_Plan):
             plan["lettering"]["sizes_px_at_800"].update(
                 dialogue=24, whisper=18)
         fails = self.fails(old_standard)
-        self.assertIn("outside 34-38", fails)
+        self.assertIn("outside 34-48", fails)  # v1.5.1 band
         self.assertIn("whisper", fails)
 
 

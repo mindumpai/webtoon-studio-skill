@@ -11,8 +11,8 @@
  "strip_height_at_master": 10320,
  "phone_height": 5031,
  "images_sha256": {
-  "phone": "3c4bf4145079d3e00a4e68a3402d63bfe4f71fe0022ea2c58e72cc8235e017bd",
-  "tablet": "a9b04804914bacc8713d115318c627c1338beaab3b249ab814dc4e81f0bcd8e6",
-  "desktop": "164024c206ea69fe4127a7afcab5df6de99a8748e06504de945bb976aa87d4ef"
+  "phone": "c08f6461f1475a9f03a3aa54843571970b6319c06dca7709242c0254cabfe223",
+  "tablet": "6a2bd1af60d75634633009c28ddbd2cb985d86dada72a0b04d8fdf1d1d112d9d",
+  "desktop": "e4ef6455205c0436c7050ea4921dac0739bedd6bee9434b7174d7a438088d453"
  }
 }

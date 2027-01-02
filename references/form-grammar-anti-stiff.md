@@ -85,7 +85,8 @@ never shrink gaps below their band or shrink type to fit.
   structured group-wide waiver is recorded. Background crowd is
   silhouettes with no dialogue attribution from tiny faces.
 - Face floor (inferred house gate, labelled inferred in research):
-  speaking face at least 120px at 800 in dialogue panels, at least
+  speaking face: aim for 120px+ at 800 in dialogue panels (the
+  engine fails under 90px, SPEAKER-FACE-TOO-SMALL), at least
   200px for an emotional turn/reaction (`face_px_at_800`,
   `emotional_turn`). Establishing wide may go smaller only with no
   dialogue and a closer panel following. Crop closer; never add a

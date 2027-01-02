@@ -1107,6 +1107,8 @@ def _best_bubble_spot(layout, item, panel, placed):
     blockers = [fc["rect"] for fc in layout["faces"]
                 if fc.get("panel") == panel["id"]] + \
         [k["rect"] for k in layout["keep"] if k.get("panel") == panel["id"]]
+    blockers += [inflate(br, -12) for who, br in body_rects(
+        layout, panel["id"]) if who != item.get("speaker")]
     prev = [p for p in placed if p.get("panel") == panel["id"]
             and p.get("kind", "bubble") == "bubble" and "cx" in p]
     # captions and SFX that read earlier: the bubble starts below their
@@ -1815,6 +1817,17 @@ def _check_bubble(layout, item, panel, inner, blockers, locks, where, text):
             fails.append(Fail("BUBBLE-COVERS-FACE", where, "%r covers "
                               "%s's face" % (text, fc.get("who")),
                               "move it off the face or re-stage"))
+    # v1.5.1 (fresh-agent run): a balloon parked on ANOTHER character's
+    # chest reads as that character's line; the engine placed one and
+    # no gate failed it. The speaker's own body is a soft cost only.
+    for who, br in body_rects(layout, panel["id"]):
+        if who != item.get("speaker") and \
+                ellipse_hits_rect(cx, cy, a, b, inflate(br, -12)):
+            fails.append(Fail("BUBBLE-ON-OTHER-BODY", where, "%r sits on "
+                              "%s's body" % (text, who),
+                              "move it beside its own speaker, off every "
+                              "other character"))
+            break
     for kc in layout["keep"]:
         if kc.get("panel") == panel["id"] and \
                 ellipse_hits_rect(cx, cy, a, b, kc["rect"]):

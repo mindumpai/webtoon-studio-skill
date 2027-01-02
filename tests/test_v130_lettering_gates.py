@@ -212,7 +212,7 @@ class LetteringLaw(_Plan):
         # nano-default preset bands supersede ledger/large-form.
         def too_small(plan):
             plan["lettering"]["sizes_px_at_800"]["dialogue"] = 18
-        self.assertFailsWith(too_small, "outside 34-38")
+        self.assertFailsWith(too_small, "outside 34-48")  # v1.5.1 band
         def preset_ok(plan):
             plan["lettering"]["sizes_px_at_800"].update(
                 dialogue=36, whisper=36, caption=38, shout=54)
@@ -712,8 +712,8 @@ class LargeFormBands(_Plan):
             plan["lettering"]["sizes_px_at_800"].update(
                 dialogue=28, whisper=22, caption=24, shout=42)
         fails = self.fails(mutate)
-        for word in ("dialogue size 28 outside 34-38",
-                     "whisper size 22 outside 34-38",
+        for word in ("dialogue size 28 outside 34-48",
+                     "whisper size 22 outside 34-46",
                      "caption size 24 outside 36-42",
                      "shout size 42 outside 46-60"):
             self.assertIn(word, fails)

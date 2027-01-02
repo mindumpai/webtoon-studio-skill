@@ -37,7 +37,7 @@ sample segment before batching:
    must never swallow a cast colour. Similar hues separate by value
    and place, stated per location.
 4. **Character visibility base.** Face and character floors are
-   owned by form-grammar (speaking face 120px, emotional 200px at
+   owned by form-grammar (speaking face: aim 120px, engine floor 90px; emotional 200px at
    800, inferred gate; at most 3 named in close/medium; group wide
    establishing only). Stage closer instead of shrinking: fewer
    full bodies, overlapping arcs, foreground shoulders, faces on
