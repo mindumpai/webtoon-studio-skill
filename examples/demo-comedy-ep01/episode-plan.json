@@ -1,0 +1,25 @@
+{
+ "episode": 1,
+ "note": "Division view for one episode: segment panels sum to total_panels, each segment 1-5 panels. Canonical detail (locks, lettering, panels_detail, bubble_space, captions, stage gates) lives in segment-plan.json; keep the two in agreement, counts derived not declared. Plan with scripts/divide_episodes.py, check with scripts/validate.py. Panels numbered continuously (P01, P02, ...).",
+ "segments": [
+  {
+   "beat": "hook: day 19 of the dish war; Dilnoza brings a bargain speaker to judge and both promise its word is final",
+   "file": "webtoon/01.png",
+   "panels": 4
+  },
+  {
+   "beat": "the judge agrees with Dilnoza, then agrees with Bartek too",
+   "file": "webtoon/02.png",
+   "panels": 4
+  },
+  {
+   "beat": "they wash together; the judge finishes updating and tells Dilnoza she is wrong",
+   "file": "webtoon/03.png",
+   "panels": 3
+  }
+ ],
+ "total_panels": 11,
+ "place_registry": "places/registry.json",
+ "character_registry": "characters/registry.json",
+ "place_character_note": "SHARED REGISTRIES WIN: places/registry.json and characters/registry.json in the shared workspace are the single source; do not embed place/character registry copies in an episode plan (validator fails shadowing/mismatch). planned_places + place_library_complete live in the shared place registry. Per panel/shot reference_selection is minimal sufficient and capped: only characters in frame at the needed angle/expression/outfit, the one place view shown (or top-view-map/situation-still when that is the view), relevant props, each ref tracing to the pack/library, why each in specific words; never dump-all, never off-frame refs. A second ref for one character only for focal face/signature/scale with why. Background elements must trace to the place fixed_elements/detail_elements in full (exact registered name or whole words; a substring does not trace), each with a meaningful relevance phrase; a place_state change needs a story_beat naming what changed (never 'x', 'stuff', or 'change'); situation must match a registered situation for that place; angle/camera required. Place change needs transition {from, to, route, landmarks, establishing_beat} following the map, never teleport. Video needs JSON video_shots with place_id + reference_selection in episode-plan.json or segment-plan.json; prose clip-plan.md alone is not checked. Legacy character_references_attached/place_reference_attached/sheets_attached, if present, list only the minimal selected in-frame refs at the registry version."
+}

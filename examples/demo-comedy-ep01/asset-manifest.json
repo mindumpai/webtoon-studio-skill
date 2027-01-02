@@ -1,0 +1,45 @@
+{
+ "original_only": false,
+ "assets": [
+  {
+   "name": "Kalam font (Bold, Regular)",
+   "source_url": "https://fonts.google.com/specimen/Kalam",
+   "licence": "SIL OFL 1.1",
+   "attribution": "Kalam by the Indian Type Foundry, SIL OFL 1.1",
+   "creator": "Indian Type Foundry",
+   "date_checked": "2027-01-02"
+  },
+  {
+   "name": "Noto Sans font",
+   "source_url": "https://fonts.google.com/noto/specimen/Noto+Sans",
+   "licence": "SIL OFL 1.1",
+   "attribution": "Noto Sans, Copyright 2022 The Noto Project Authors, SIL OFL 1.1",
+   "creator": "The Noto Project Authors",
+   "date_checked": "2027-01-02"
+  },
+  {
+   "name": "Bangers font",
+   "source_url": "https://fonts.google.com/specimen/Bangers",
+   "licence": "SIL OFL 1.1",
+   "attribution": "Bangers, Copyright 2010 The Bangers Project Authors, SIL OFL 1.1",
+   "creator": "The Bangers Project Authors",
+   "date_checked": "2027-01-02"
+  },
+  {
+   "name": "Luckiest Guy font",
+   "source_url": "https://fonts.google.com/specimen/Luckiest+Guy",
+   "licence": "Apache 2.0",
+   "attribution": "Luckiest Guy by Astigmatic, Apache 2.0",
+   "creator": "Astigmatic",
+   "date_checked": "2027-01-02"
+  },
+  {
+   "name": "Segment and cover art (stand-in)",
+   "source_url": "original production record in this episode folder",
+   "licence": "original own work",
+   "attribution": "code-drawn stand-in blocking art from scripts/letter.py blocking",
+   "creator": "Claude (builder agent)",
+   "date_checked": "2027-01-02"
+  }
+ ]
+}

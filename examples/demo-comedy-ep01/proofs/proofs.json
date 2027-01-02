@@ -1,0 +1,16 @@
+{
+ "segments": [
+  "webtoon/01.png",
+  "webtoon/02.png",
+  "webtoon/03.png"
+ ],
+ "segment_count": 3,
+ "master_width": 800,
+ "strip_height_at_master": 10200,
+ "phone_height": 4972,
+ "images_sha256": {
+  "phone": "b1f0ce39e3cf9792bf6a1654a3ce411dbb5e58a2936e94585db3df5e32971f88",
+  "tablet": "b8a22a25242fe6902e4ea37252863ac10c5e8aa605d7c914b23dedd210d90b99",
+  "desktop": "d28d2b359488da242b82e9ef73b6b1f738c6176808e42d3d72c0132275801eaf"
+ }
+}

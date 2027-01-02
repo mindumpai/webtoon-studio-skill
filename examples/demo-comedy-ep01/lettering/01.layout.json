@@ -1,0 +1,486 @@
+{
+ "canvas": {
+  "w": 800,
+  "h": 3620
+ },
+ "panels": [
+  {
+   "id": "P01",
+   "x": 0,
+   "y": 60,
+   "w": 800,
+   "h": 900,
+   "beat": "P01",
+   "beat_text": "Dilnoza and Bartek glare across a tower of dirty dishes",
+   "bg": [
+    206,
+    224,
+    238
+   ],
+   "ground": 0.8,
+   "ground_color": [
+    176,
+    146,
+    112
+   ]
+  },
+  {
+   "id": "P02",
+   "x": 300,
+   "y": 1120,
+   "w": 460,
+   "h": 400,
+   "beat": "P02",
+   "beat_text": "a hand slams a cheap smart speaker onto the counter",
+   "bg": [
+    206,
+    224,
+    238
+   ],
+   "ground": 0.8,
+   "ground_color": [
+    176,
+    146,
+    112
+   ]
+  },
+  {
+   "id": "P03",
+   "x": 50,
+   "y": 1720,
+   "w": 700,
+   "h": 700,
+   "beat": "P03",
+   "beat_text": "Dilnoza presents the speaker as the judge; it says hello",
+   "bg": [
+    206,
+    224,
+    238
+   ],
+   "ground": 0.8,
+   "ground_color": [
+    176,
+    146,
+    112
+   ]
+  },
+  {
+   "id": "P04",
+   "x": 0,
+   "y": 2600,
+   "w": 800,
+   "h": 860,
+   "beat": "P04",
+   "beat_text": "both promise the speaker's word is final and shake on it",
+   "bg": [
+    206,
+    224,
+    238
+   ],
+   "ground": 0.8,
+   "ground_color": [
+    176,
+    146,
+    112
+   ]
+  }
+ ],
+ "faces": [
+  {
+   "panel": "P01",
+   "who": "Dilnoza",
+   "box": [
+    50,
+    510,
+    170,
+    180
+   ],
+   "expression": "anger",
+   "body_color": [
+    222,
+    168,
+    52
+   ],
+   "skin": [
+    214,
+    160,
+    120
+   ],
+   "hair": [
+    34,
+    28,
+    26
+   ],
+   "hair_style": "long"
+  },
+  {
+   "panel": "P01",
+   "who": "Bartek",
+   "box": [
+    580,
+    680,
+    170,
+    180
+   ],
+   "expression": "anger",
+   "body_color": [
+    46,
+    128,
+    104
+   ],
+   "skin": [
+    246,
+    206,
+    170
+   ],
+   "hair": [
+    156,
+    68,
+    40
+   ],
+   "hair_style": "short"
+  },
+  {
+   "panel": "P02",
+   "who": "Yessa",
+   "box": [
+    340,
+    1350,
+    150,
+    120
+   ],
+   "expression": "neutral",
+   "kind": "device",
+   "body_color": [
+    150,
+    96,
+    176
+   ]
+  },
+  {
+   "panel": "P03",
+   "who": "Dilnoza",
+   "box": [
+    80,
+    1980,
+    160,
+    170
+   ],
+   "expression": "joy",
+   "body_color": [
+    222,
+    168,
+    52
+   ],
+   "skin": [
+    214,
+    160,
+    120
+   ],
+   "hair": [
+    34,
+    28,
+    26
+   ],
+   "hair_style": "long"
+  },
+  {
+   "panel": "P03",
+   "who": "Yessa",
+   "box": [
+    520,
+    2270,
+    170,
+    130
+   ],
+   "expression": "neutral",
+   "kind": "device",
+   "body_color": [
+    150,
+    96,
+    176
+   ]
+  },
+  {
+   "panel": "P04",
+   "who": "Dilnoza",
+   "box": [
+    80,
+    3000,
+    180,
+    190
+   ],
+   "expression": "joy",
+   "body_color": [
+    222,
+    168,
+    52
+   ],
+   "skin": [
+    214,
+    160,
+    120
+   ],
+   "hair": [
+    34,
+    28,
+    26
+   ],
+   "hair_style": "long"
+  },
+  {
+   "panel": "P04",
+   "who": "Bartek",
+   "box": [
+    540,
+    3200,
+    180,
+    190
+   ],
+   "expression": "neutral",
+   "body_color": [
+    46,
+    128,
+    104
+   ],
+   "skin": [
+    246,
+    206,
+    170
+   ],
+   "hair": [
+    156,
+    68,
+    40
+   ],
+   "hair_style": "short"
+  }
+ ],
+ "keep_clear": [
+  {
+   "panel": "P01",
+   "box": [
+    340,
+    620,
+    120,
+    44
+   ],
+   "what": "stacked dirty plate",
+   "shape": "box",
+   "color": [
+    240,
+    240,
+    232
+   ]
+  },
+  {
+   "panel": "P01",
+   "box": [
+    315,
+    672,
+    170,
+    44
+   ],
+   "what": "stacked dirty plate",
+   "shape": "box",
+   "color": [
+    226,
+    232,
+    214
+   ]
+  },
+  {
+   "panel": "P01",
+   "box": [
+    330,
+    724,
+    140,
+    44
+   ],
+   "what": "stacked dirty plate",
+   "shape": "box",
+   "color": [
+    240,
+    240,
+    232
+   ]
+  },
+  {
+   "panel": "P01",
+   "box": [
+    305,
+    776,
+    190,
+    44
+   ],
+   "what": "stacked dirty plate",
+   "shape": "box",
+   "color": [
+    232,
+    222,
+    200
+   ]
+  },
+  {
+   "panel": "P01",
+   "box": [
+    325,
+    828,
+    150,
+    44
+   ],
+   "what": "stacked dirty plate",
+   "shape": "box",
+   "color": [
+    240,
+    240,
+    232
+   ]
+  },
+  {
+   "panel": "P01",
+   "box": [
+    300,
+    880,
+    200,
+    44
+   ],
+   "what": "stacked dirty plate",
+   "shape": "box",
+   "color": [
+    226,
+    232,
+    214
+   ]
+  },
+  {
+   "panel": "P02",
+   "box": [
+    345,
+    1144,
+    150,
+    110
+   ],
+   "what": "Dilnoza's hand",
+   "color": [
+    214,
+    160,
+    120
+   ],
+   "sleeve": [
+    222,
+    168,
+    52
+   ]
+  },
+  {
+   "panel": "P04",
+   "box": [
+    310,
+    3300,
+    100,
+    80
+   ],
+   "what": "Dilnoza's hand",
+   "color": [
+    214,
+    160,
+    120
+   ],
+   "sleeve": [
+    222,
+    168,
+    52
+   ]
+  },
+  {
+   "panel": "P04",
+   "box": [
+    410,
+    3300,
+    100,
+    80
+   ],
+   "what": "Bartek's hand",
+   "color": [
+    246,
+    206,
+    170
+   ],
+   "sleeve": [
+    46,
+    128,
+    104
+   ]
+  }
+ ],
+ "items": [
+  {
+   "kind": "caption",
+   "panel": "P01",
+   "order": 1,
+   "beat": "P01",
+   "text": "Flat 4B. Day 19 of the dish war."
+  },
+  {
+   "kind": "bubble",
+   "panel": "P01",
+   "order": 2,
+   "speaker": "Dilnoza",
+   "register": "speech",
+   "text": "Your turn, Bartek. Obviously."
+  },
+  {
+   "kind": "bubble",
+   "panel": "P01",
+   "order": 3,
+   "speaker": "Bartek",
+   "register": "speech",
+   "text": "I did them Tuesday, Dilnoza!"
+  },
+  {
+   "kind": "sfx",
+   "panel": "P02",
+   "order": 1,
+   "text": "THUNK",
+   "source": "Yessa"
+  },
+  {
+   "kind": "bubble",
+   "panel": "P03",
+   "order": 1,
+   "speaker": "Dilnoza",
+   "register": "speech",
+   "text": "Meet Yessa. It's updating."
+  },
+  {
+   "kind": "bubble",
+   "panel": "P03",
+   "order": 2,
+   "speaker": "Yessa",
+   "register": "device",
+   "text": "Hello. You are right."
+  },
+  {
+   "kind": "bubble",
+   "panel": "P04",
+   "order": 1,
+   "speaker": "Dilnoza",
+   "register": "speech",
+   "text": "Deal? Whatever it says, goes."
+  },
+  {
+   "kind": "bubble",
+   "panel": "P04",
+   "order": 2,
+   "speaker": "Bartek",
+   "register": "speech",
+   "text": "Deal. Whatever it says, goes."
+  }
+ ],
+ "lang": "en",
+ "type_kit": "comic-caps",
+ "register_locks": [
+  "shout"
+ ]
+}

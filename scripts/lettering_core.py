@@ -860,9 +860,13 @@ def body_rects(layout, panel_id):
         if fc.get("body_rect"):
             out.append((fc.get("who"), fc["body_rect"]))
             continue
+        if fc.get("kind") == "device":
+            continue            # a screen or speaker has no body
         fr = fc["rect"]
         fw = fr[2] - fr[0]
         bottom = panel["rect"][3] if panel else fr[3] + 3 * (fr[3] - fr[1])
+        if isinstance(fc.get("floor_y"), (int, float)):
+            bottom = min(bottom, fc["floor_y"])   # where the figure stands
         out.append((fc.get("who"), (fr[0] - fw * 0.3, fr[3] + 4,
                                     fr[2] + fw * 0.3, bottom)))
     return out
@@ -1013,19 +1017,27 @@ def _join_spot(layout, item, panel, placed):
                        for q in others)
     # lift the balloon before it (never above the panel) until the pair
     # fits: a joined pair needs its height together, above the speaker
-    base_cx, base_cy = p["cx"], p["cy"]
-    lift = 0
-    while base_cy - lift - p["ry"] >= pr[1]:
-        pcy = base_cy - lift
-        if lift == 0 or free(base_cx, pcy, p["rx"], p["ry"]):
-            for f in (0.45, 0.25, 0.0, -0.25, -0.45):
-                cx, cy = base_cx + side * f * p["rx"], pcy + dy
-                if free(cx, cy, a, b):
-                    if lift:
-                        p["cy"] = pcy
-                        _make_tail(layout, p, panel)
-                    return cx, cy
-        lift += 10
+    # and, if that is not enough, slide the pair sideways (v1.5.1 demo:
+    # the first balloon sat beside the head with no room under it)
+    base_cx0, base_cy = p["cx"], p["cy"]
+    for dx in (0, -40, 40, -80, 80, -120, 120, -160, 160, -220, 220):
+        base_cx = base_cx0 + dx
+        if dx and (base_cx - p["rx"] < pr[0] or base_cx + p["rx"] > pr[2] or
+                   centre_ambiguous(layout, p, base_cx, panel["id"])):
+            continue
+        lift = 0
+        while base_cy - lift - p["ry"] >= pr[1]:
+            pcy = base_cy - lift
+            if (lift == 0 and dx == 0) or free(base_cx, pcy, p["rx"],
+                                               p["ry"]):
+                for f in (0.45, 0.25, 0.0, -0.25, -0.45):
+                    cx, cy = base_cx + side * f * p["rx"], pcy + dy
+                    if free(cx, cy, a, b):
+                        if lift or dx:
+                            p["cx"], p["cy"] = base_cx, pcy
+                            _make_tail(layout, p, panel)
+                        return cx, cy
+            lift += 10
     return None
 
 
@@ -1077,16 +1089,32 @@ def _place_sfx(layout, item, panel, placed):
             tr = _text_rect(p)
             if tr:
                 taken.append(tr)
-    for x, y in spots:
+    # v1.5.1 demo audit: BLIP between a character and its machine read
+    # as orphaned. Among the free spots beside the source, take the one
+    # farthest from any other character, so the sound clearly belongs to
+    # its source (first listed wins a tie).
+    others = [((fc["rect"][0] + fc["rect"][2]) / 2.0,
+               (fc["rect"][1] + fc["rect"][3]) / 2.0)
+              for fc in layout["faces"] if fc.get("panel") == panel["id"]
+              and fc.get("who") != src]
+    best = None
+    for k, (x, y) in enumerate(spots):
         box = (x, y, x + w, y + h)
         if box[0] < inner[0] or box[2] > inner[2] or box[1] < inner[1] \
                 or box[3] > inner[3]:
             continue
         if any(rects_hit(box, t) for t in taken):
             continue
-        item["x"], item["y"] = x, y
-        return True
-    return False
+        cx, cy = x + w / 2.0, y + h / 2.0
+        far = min([math.hypot(cx - ox, cy - oy) for ox, oy in others] or
+                  [1e9])
+        key = (-min(far, 400), k)
+        if best is None or key < best[0]:
+            best = (key, (x, y))
+    if best is None:
+        return False
+    item["x"], item["y"] = best[1]
+    return True
 
 
 def _best_bubble_spot(layout, item, panel, placed):
@@ -1160,6 +1188,9 @@ def _best_bubble_spot(layout, item, panel, placed):
                             x, y, a + 8, b + 8, r):
                         ok = False
                         break
+            if ok and head and centre_ambiguous(layout, item, x,
+                                                panel["id"]) is not None:
+                ok = False
             if ok and off:
                 target = offpanel_target(panel, item["speaker"], x, y)
             if ok:
@@ -1287,6 +1318,25 @@ def offpanel_target(panel, speaker, cx, cy):
     return {"left": (pr[0], cy), "right": (pr[2], cy),
             "top": (cx, pr[1]), "bottom": (cx, pr[3])}.get(side,
                                                           (pr[0], cy))
+
+
+def centre_ambiguous(layout, item, x, panel_id):
+    """The other face whose centre is about as near the balloon's
+    centre as the speaker's (horizontally), or None. v1.5.1 demo audit:
+    a wide shout centred between two open mouths was read as either
+    character's, though its tail was correct."""
+    face = _speaker_face(layout, item)
+    if not face:
+        return None
+    own = abs(x - (face["rect"][0] + face["rect"][2]) / 2.0)
+    for fc in layout["faces"]:
+        if fc.get("panel") != panel_id or fc is face or \
+                fc.get("who") == face.get("who") or fc.get("kind") == "device":
+            continue
+        other = abs(x - (fc["rect"][0] + fc["rect"][2]) / 2.0)
+        if other < 1.25 * own and own > 60:
+            return fc
+    return None
 
 
 def _gap_to_face(cx, cy, a, b, r):
@@ -1696,6 +1746,19 @@ def _check_staging(layout):
         # only a reveal in the NEXT panel counts: a voice seen in the
         # panel before was still read as "could be anyone" (E6 audit)
         near = ids[k + 1:k + 2] if k >= 0 else []
+        shown = [n for n in near if voice in faces_by_panel.get(n, ())]
+        if shown and len(faces_by_panel.get(shown[0], ())) > 1 and \
+                not it.get("voice_named_in_line"):
+            # v1.5.1 demo audit: the next panel showed BOTH characters,
+            # and the reader could not tell which one had whispered
+            fails.append(Fail("OFFPANEL-AMBIGUOUS", where, "off-panel voice "
+                              "%s is revealed in %s beside %s; the reader "
+                              "cannot tell who spoke" % (
+                                  voice, shown[0], ", ".join(sorted(
+                                      faces_by_panel[shown[0]] - {voice}))),
+                              "show the speaker in this panel, reveal them "
+                              "alone next, or name them in the line "
+                              "(voice_named_in_line: true)"))
         if not any(voice in faces_by_panel.get(n, ()) for n in near) and \
                 not it.get("voice_named_in_line"):
             fails.append(Fail("OFFPANEL-UNSEEN", where, "off-panel voice %s "
@@ -1869,6 +1932,15 @@ def _check_bubble(layout, item, panel, inner, blockers, locks, where, text):
                           "mark the speaker's face, or use "
                           "offpanel:left/right/top for an off-panel voice"))
         return fails
+    other = centre_ambiguous(layout, item, cx, panel["id"]) if face and \
+        not item.get("_joined_no_tail") else None
+    if other is not None:
+        fails.append(Fail("BUBBLE-CENTRE-AMBIGUOUS", where, "%r is centred "
+                          "about as near %s as its speaker %s; readers give "
+                          "a balloon to the face under its middle" % (
+                              text, other.get("who"), face.get("who")),
+                          "move it over its speaker, or narrow it into more "
+                          "lines (letter.py place does both)"))
     if face and cy - b >= face["rect"][3] - 4 and not item.get("below_ok"):
         fails.append(Fail("BUBBLE-BELOW-FACE", where, "%r sits under %s's "
                           "face, on the body" % (text, face.get("who")),
@@ -2071,7 +2143,9 @@ def _check_sfx(item, panel, inner, blockers, where, layout=None):
     r = (item["x"], item["y"], item["x"] + w, item["y"] + h)
     # an SFX keeps half the balloon margin off the border (B3 audit: an
     # SFX flush with the border read as running off the panel)
-    half = PANEL_MARGIN / 2
+    # v1.5.1 demo audit: a leaning SFX 7px off the border read as
+    # clipped; it now keeps the full balloon margin
+    half = 0
     if not (r[0] >= inner[0] - half and r[2] <= inner[2] + half
             and r[1] >= inner[1] - half and r[3] <= inner[3] + half):
         fails.append(Fail("SFX-OUTSIDE-PANEL", where, "SFX %r leaves its "

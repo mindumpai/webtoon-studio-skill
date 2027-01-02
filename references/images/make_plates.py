@@ -869,7 +869,7 @@ def p21():
          "faces":[F_("ava","B1",[300,540,150,160])],
          "keep_clear":[{"panel":"B1","box":[560,160,200,230],"what":"rainy window","color":[120,150,190]}],
          "items":[{"kind":"caption","panel":"B1","order":1,"beat":"B1","text":"রাত ৩টা। ঢাকা।"},
-                  {"kind":"sfx","panel":"B1","order":2,"x":600,"y":200,"size":56,"text":"ঝমঝম","source":"rainy window"},
+                  {"kind":"sfx","panel":"B1","order":2,"size":56,"text":"ঝমঝম","source":"rainy window"},
                   {"kind":"bubble","panel":"B1","order":3,"speaker":"ava","text":"বৃষ্টি নামলেই ফেরি ছাড়বে।"}]}
     lay,_=core.load_layout(copy.deepcopy(seg)); core.place(lay)
     art=letter_cli.blocking_image(lay); ad=ImageDraw.Draw(art)

@@ -468,3 +468,43 @@ class OtherBody(unittest.TestCase):
         it["cx"], it["cy"] = 595, 560        # on Bo's chest
         codes = [f.code for f in core.check(lay)]
         self.assertIn("BUBBLE-ON-OTHER-BODY", codes)
+
+
+class DemoAuditGates(unittest.TestCase):
+    """The three misreads of the first neutral read of the demo comedy,
+    each now a gate."""
+
+    def test_offpanel_voice_revealed_among_others_is_ambiguous(self):
+        b = {"canvas": {"w": 800, "h": 1500},
+             "panels": [{"id": "P1", "x": 0, "y": 0, "w": 800, "h": 600},
+                        {"id": "P2", "x": 0, "y": 700, "w": 800, "h": 780}],
+             "faces": [{"panel": "P2", "who": "ava", "box": [100, 1150, 160,
+                                                           170],
+                        "expression": "shock"},
+                       {"panel": "P2", "who": "bo", "box": [520, 1150, 160,
+                                                          170],
+                        "expression": "shock"}],
+             "items": [{"kind": "bubble", "panel": "P1", "order": 1,
+                        "speaker": "offpanel:left", "voice": "ava",
+                        "register": "whisper", "text": "Am I ever wrong?"}]}
+        _, codes = run(b)
+        self.assertIn("OFFPANEL-AMBIGUOUS", codes)
+
+    def test_balloon_centred_between_two_faces_fails(self):
+        b = {"canvas": {"w": 800, "h": 900},
+             "panels": [{"id": "P", "x": 0, "y": 0, "w": 800, "h": 880}],
+             "faces": [{"panel": "P", "who": "ava", "box": [40, 480, 200,
+                                                          215],
+                        "expression": "shock"},
+                       {"panel": "P", "who": "bo", "box": [560, 480, 200,
+                                                         215],
+                        "expression": "shock"}],
+             "items": [{"kind": "bubble", "panel": "P", "order": 1,
+                        "speaker": "ava", "text": "It agrees with "
+                                                  "everybody!"}]}
+        lay, codes = run(b)
+        self.assertEqual(codes, [])          # the engine avoids it
+        it = lay["items"][0]
+        it["cx"] = 400                        # a hand-moved middle balloon
+        codes = [f.code for f in core.check(lay)]
+        self.assertIn("BUBBLE-CENTRE-AMBIGUOUS", codes)

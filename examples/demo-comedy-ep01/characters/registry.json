@@ -1,0 +1,170 @@
+{
+ "registry_version": 1,
+ "characters": [
+  {
+   "name": "Dilnoza",
+   "main": true,
+   "role": "lead, flatmate who cannot stand being wrong",
+   "sheet": "characters/sheets/dilnoza.md",
+   "identity_block": "Dilnoza, adult woman in her mid twenties, a head taller than Bartek, long straight black hair with a blunt fringe, warm brown skin, mustard-yellow oversized jumper, brisk upright posture, chin up when she is sure she is right.",
+   "palette": [
+    "#dea834",
+    "#221c1a",
+    "#d6a078"
+   ],
+   "voice": "quick, certain, ends lines with 'obviously'; never says sorry",
+   "status": "locked",
+   "version": 1,
+   "lock_note": "locked by the builder agent on 2027-01-02 for this draft; the owner has NOT approved it (owner review pending)",
+   "reference_pack": {
+    "front": "characters/references/dilnoza/reference-pack.md#front",
+    "side": "characters/references/dilnoza/reference-pack.md#side",
+    "back": "characters/references/dilnoza/reference-pack.md#back",
+    "three_quarter": "characters/references/dilnoza/reference-pack.md#three-quarter",
+    "close_face": "characters/references/dilnoza/reference-pack.md#close-face",
+    "full_body": "characters/references/dilnoza/reference-pack.md#full-body",
+    "expressions": [
+     "neutral",
+     "joy",
+     "anger",
+     "grief",
+     "shock",
+     "fear"
+    ],
+    "poses_actions": [
+     "slams an object on the counter",
+     "points across the counter",
+     "scrubs a plate with her sleeves pushed up"
+    ],
+    "scale_vs_others": "a head taller than Bartek; the speaker Yessa is about the size of her head",
+    "outfit_variants": [
+     "mustard oversized jumper with sleeves pushed to the elbow when washing"
+    ],
+    "signature_details": [
+     "long straight black hair with a blunt fringe",
+     "mustard jumper",
+     "chin up when certain"
+    ],
+    "do_drift": [
+     "expression changes from smug to furious to shocked",
+     "sleeves up or down"
+    ],
+    "dont_drift": [
+     "never short hair",
+     "never a colour other than mustard for the jumper",
+     "never shorter than Bartek"
+    ]
+   }
+  },
+  {
+   "name": "Bartek",
+   "main": true,
+   "role": "support, the other flatmate, calm and stubborn",
+   "sheet": "characters/sheets/bartek.md",
+   "identity_block": "Bartek, adult man in his mid twenties, a head shorter than Dilnoza, round face, short copper-red hair in a bowl cut, pale freckled skin, dark green hoodie, relaxed slouch, grins when he is winning quietly.",
+   "palette": [
+    "#2e8068",
+    "#9c4428",
+    "#f6ceaa"
+   ],
+   "voice": "slow, dry, answers a question with a question",
+   "status": "locked",
+   "version": 1,
+   "lock_note": "locked by the builder agent on 2027-01-02 for this draft; the owner has NOT approved it (owner review pending)",
+   "reference_pack": {
+    "front": "characters/references/bartek/reference-pack.md#front",
+    "side": "characters/references/bartek/reference-pack.md#side",
+    "back": "characters/references/bartek/reference-pack.md#back",
+    "three_quarter": "characters/references/bartek/reference-pack.md#three-quarter",
+    "close_face": "characters/references/bartek/reference-pack.md#close-face",
+    "full_body": "characters/references/bartek/reference-pack.md#full-body",
+    "expressions": [
+     "neutral",
+     "joy",
+     "anger",
+     "grief",
+     "shock",
+     "fear"
+    ],
+    "poses_actions": [
+     "leans in to ask the speaker a question",
+     "shakes hands on a deal",
+     "washes a plate with a satisfied grin"
+    ],
+    "scale_vs_others": "a head shorter than Dilnoza; head about twice the size of the speaker",
+    "outfit_variants": [
+     "dark green hoodie, sleeves down"
+    ],
+    "signature_details": [
+     "copper bowl cut",
+     "dark green hoodie",
+     "always a head shorter than Dilnoza"
+    ],
+    "do_drift": [
+     "expression changes",
+     "hood up or down in later episodes"
+    ],
+    "dont_drift": [
+     "never taller than Dilnoza",
+     "never a hair colour other than copper",
+     "never without the green hoodie"
+    ]
+   }
+  },
+  {
+   "name": "Yessa",
+   "main": false,
+   "role": "the bargain smart speaker used as judge (a device, not a person)",
+   "sheet": "characters/sheets/yessa.md",
+   "identity_block": "Yessa, a cheap bargain-bin smart speaker: a small rounded purple box about the size of a person's head, five black grille lines on the left half of its face, one round amber status light on the right half that glows while it updates; it has no face, no eyes and no mouth.",
+   "palette": [
+    "#9660b0",
+    "#e6c878",
+    "#221c1a"
+   ],
+   "voice": "flat, polite, machine-even; always short sentences",
+   "status": "locked",
+   "version": 1,
+   "lock_note": "locked by the builder agent on 2027-01-02 for this draft; the owner has NOT approved it (owner review pending)",
+   "reference_pack": {
+    "front": "characters/references/yessa/reference-pack.md#front",
+    "side": "characters/references/yessa/reference-pack.md#side",
+    "back": "characters/references/yessa/reference-pack.md#back",
+    "three_quarter": "characters/references/yessa/reference-pack.md#three-quarter",
+    "close_face": "characters/references/yessa/reference-pack.md#close-face",
+    "full_body": "characters/references/yessa/reference-pack.md#full-body",
+    "expressions": [
+     "neutral",
+     "joy",
+     "anger",
+     "grief",
+     "shock",
+     "fear"
+    ],
+    "poses_actions": [
+     "sits on the counter",
+     "status light blinks while updating",
+     "answers from the grille"
+    ],
+    "scale_vs_others": "about the size of Dilnoza's head",
+    "outfit_variants": [
+     "no outfit; the purple casing never changes"
+    ],
+    "signature_details": [
+     "purple rounded box",
+     "five black grille lines",
+     "round amber status light"
+    ],
+    "do_drift": [
+     "status light on, off or blinking"
+    ],
+    "dont_drift": [
+     "never a face, eyes or mouth",
+     "never a colour other than purple",
+     "never any readable brand text"
+    ]
+   },
+   "kind": "device"
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "audit_status": "not audited (2027-01-02: no neutral reader available)",
+ "cast": [
+  "Dilnoza",
+  "Bartek",
+  "Yessa"
+ ],
+ "cover": "webtoon/cover.png",
+ "credits": "Original story, script and code-drawn stand-in art made by an AI agent (Claude) with the webtoon skill. Fonts Kalam, Noto Sans, Bangers (SIL OFL 1.1) and Luckiest Guy (Apache 2.0), bundled with the skill.",
+ "director": "script/director-breakdown.md",
+ "episode_number": 1,
+ "mentioned_only": [],
+ "panels": 11,
+ "publish_status": "unpublished",
+ "revision_log": [],
+ "script": "script/dialogue-script.md",
+ "segments": 3,
+ "slug": "yes-you-are-right",
+ "synopsis": "Day 19 of the dish war. Dilnoza brings in a bargain smart speaker to settle whose turn it is, and both swear its word is final.",
+ "title": "Yes, You Are Right",
+ "video_plan": "",
+ "character_registry": "characters/registry.json",
+ "character_registry_version": 1,
+ "character_versions": {
+  "Dilnoza": 1,
+  "Bartek": 1,
+  "Yessa": 1
+ },
+ "skill_version": "1.5.1",
+ "place_registry": "places/registry.json",
+ "place_registry_version": 1,
+ "place_versions": {
+  "flat-4b-kitchen": 1
+ },
+ "registry_note": "Shared workspace, never copied per episode: in a library, character_registry / place_registry point one level up (../characters/registry.json, ../places/registry.json) so every episode of the webtoon reuses the same sheets, reference packs, and place library; the *_version and *_versions pins record exactly which locked versions this episode used.",
+ "owner_approved_by": "",
+ "owner_approved_date": "",
+ "ai_disclosure": "Made with AI assistance (story, script, layout, lettering) on code-drawn stand-in blocking art, not final art. Not reviewed or approved by an owner.",
+ "asset_manifest": "asset-manifest.json",
+ "gates": {
+  "sample_segment": {
+   "status": "pending",
+   "file": "webtoon/blind-audit.md",
+   "generator": "Claude (builder agent)",
+   "auditor": "",
+   "date": "",
+   "phone_width_checked": false,
+   "exact_text_diff": "",
+   "locked_base": "flat"
+  },
+  "episode_gate": {
+   "status": "pending",
+   "file": "webtoon/blind-audit.md",
+   "generator": "Claude (builder agent)",
+   "auditor": "",
+   "date": "",
+   "phone_width_checked": false,
+   "exact_text_diff": "",
+   "locked_base": "flat"
+  }
+ },
+ "adaptation_notes": [],
+ "status": "draft",
+ "companions_used": [],
+ "owner_approver": "",
+ "video_planned": false,
+ "sample_gate": {
+  "segment": "webtoon/01.png",
+  "verdict": "pending",
+  "by": "",
+  "generator": "Claude (builder agent)",
+  "date": "",
+  "locked_base": "flat"
+ },
+ "render_proof": {
+  "phone": "proofs/phone.png",
+  "tablet": "proofs/tablet.png",
+  "desktop": "proofs/desktop.png"
+ },
+ "status_reason": "stays at draft: the owner has not picked the story, the story options were self-scored, and the retells, mute/text-only/combined-relay tests, sample gate and first-read audit all need a neutral reader",
+ "pending_gates": [
+  "owner pick among the five story options (story/options.json)",
+  "neutral scoring of the five options",
+  "blind retell at ages 10/15/20",
+  "mute, text-only and combined-relay tests",
+  "neutral caption check (P01)",
+  "sample segment gate",
+  "first-read audit of proofs/phone.png",
+  "owner approval and publish gate"
+ ],
+ "stand_in_art": true
+}

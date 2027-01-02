@@ -1,0 +1,63 @@
+{
+ "registry_version": 1,
+ "places": [
+  {
+   "place_id": "flat-4b-kitchen",
+   "name": "Flat 4B kitchen",
+   "sheet": "places/sheets/flat-4b-kitchen.md",
+   "status": "locked",
+   "version": 1,
+   "lock_note": "locked by the builder agent for this draft; owner review pending",
+   "fixed_elements": [
+    "kitchen counter",
+    "sink",
+    "back wall"
+   ],
+   "detail_elements": [
+    "kitchen counter",
+    "sink",
+    "back wall",
+    "stack of dirty plates",
+    "Yessa the speaker"
+   ],
+   "state": {
+    "time": "evening",
+    "weather": "indoors, clear",
+    "damage": "none",
+    "props": [
+     "stack of dirty plates",
+     "Yessa the speaker"
+    ],
+    "crowd": "Dilnoza and Bartek only",
+    "layout": "counter across the room, sink centre, Dilnoza left, Bartek right"
+   },
+   "library": {
+    "top_view_map": "places/library/flat-4b-kitchen-library.md#top-view-map",
+    "close_ups": [
+     "places/library/flat-4b-kitchen-library.md#close-ups"
+    ],
+    "angle_views": [
+     "places/library/flat-4b-kitchen-library.md#angle-views",
+     "places/library/flat-4b-kitchen-library.md#angle-views-reverse"
+    ],
+    "interior": "places/library/flat-4b-kitchen-library.md#interior",
+    "exterior": {
+     "not_applicable": "indoor kitchen; no exterior view appears in the story"
+    },
+    "day_variant": "places/library/flat-4b-kitchen-library.md#day-variant",
+    "night_variant": "places/library/flat-4b-kitchen-library.md#night-variant"
+   },
+   "situations": [
+    "dish war in the flat 4B kitchen, evening"
+   ],
+   "planned_variants": [
+    "day",
+    "night"
+   ]
+  }
+ ],
+ "library_complete": true,
+ "planned_places": [
+  "flat-4b-kitchen"
+ ]
+}

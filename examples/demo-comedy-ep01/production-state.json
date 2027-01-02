@@ -1,0 +1,16 @@
+{
+ "stage": "plan",
+ "completed_segments": [
+  "01",
+  "02",
+  "03"
+ ],
+ "locked_sheets": [
+  "Dilnoza@v1",
+  "Bartek@v1",
+  "Yessa@v1",
+  "flat-4b-kitchen@v1"
+ ],
+ "updated": "2027-01-02",
+ "note": "Sheets are builder locks for this draft, not owner locks. Segments are lettered on stand-in blocking art; neutral gates are pending, so the stage stays at plan."
+}
