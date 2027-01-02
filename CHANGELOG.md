@@ -5,7 +5,7 @@ Semantic Versioning. A version is published only after review, fixes,
 re-test/compare, and merge; the GitHub tag/release is created from the
 merged commit, never from an unreviewed branch.
 
-## [1.6.0] - 2027-01-02 (branch feat/v1.6.0-clean-lettering-looks, not merged)
+## [1.6.0] - 2027-01-02 (pull request #15, merged on the owner's request after review; no release tag yet)
 
 The owner's review: balloons looked pixelated and unclear, letters did
 not look natural, and every balloon was the same flat white, unlike

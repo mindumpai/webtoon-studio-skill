@@ -182,8 +182,10 @@ balloons from one speaker (the first two pieces are one shape; a third
 piece is its own balloon). Narration becomes caption boxes stacked top
 to bottom in the panel. Every later piece has `"cont": true`. If a
 panel has no room for the whole chain, move the later pieces to the
-next panel (change their `panel`); the story gets another panel,
-never fewer words. The script keeps each line whole: the text checks
+next panel (change their `panel`, keep them right after the piece
+before them in the file, and give them an `order` lower than that
+panel's own lines so they read first there); the story gets another
+panel, never fewer words. The script keeps each line whole: the text checks
 rejoin the pieces (`chain_texts`), and a piece that does not follow
 its line fails (CHAIN-BROKEN). Plate 31 shows a 3-box narration and a
 joined 2-piece speech.

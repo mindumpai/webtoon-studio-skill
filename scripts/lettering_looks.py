@@ -246,9 +246,10 @@ def look_problems(layout):
                 "shape %r is ignored" % (it.get("register"), sh),
                 "drop shape, or make the line plain speech (%s)"
                 % ", ".join(core.SHAPE_OVERRIDABLE)))
+    # file order, the same order chain_texts() rejoins pieces in, so a
+    # piece moved on to the next panel is judged the way it is read
     prev = None
-    for i, it in enumerate(sorted(layout["items"], key=lambda x: (
-            str(x.get("panel")), x.get("order", 99)))):
+    for i, it in enumerate(layout["items"]):
         if it.get("cont") and (prev is None or
                                prev.get("kind", "bubble") !=
                                it.get("kind", "bubble") or

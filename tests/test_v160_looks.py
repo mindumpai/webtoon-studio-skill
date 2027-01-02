@@ -382,3 +382,30 @@ class SegmentPull(unittest.TestCase):
             r = story_check.pull_check(self.plan(end))
             self.assertFalse(any(x.startswith("SEGMENT-NO-PULL") for x in r),
                              end)
+
+
+class ChainAcrossPanels(unittest.TestCase):
+    def test_a_piece_moved_to_the_next_panel_is_still_one_line(self):
+        d = {"canvas": {"w": 800, "h": 2000}, "type_kit": "comic-caps",
+             "panels": [{"id": "P1", "x": 0, "y": 0, "w": 800, "h": 900,
+                         "beat": "a"},
+                        {"id": "P2", "x": 0, "y": 1000, "w": 800, "h": 1000,
+                         "beat": "a"}],
+             "faces": [{"panel": "P1", "who": "k", "box": [300, 560, 200, 210],
+                        "expression": "calm"},
+                       {"panel": "P2", "who": "k", "box": [300, 1660, 200, 210],
+                        "expression": "calm"}],
+             "items": [{"kind": "bubble", "panel": "P1", "order": 1,
+                        "speaker": "k", "text": "I waited three winters for you."},
+                       {"kind": "bubble", "panel": "P2", "order": 0.5,
+                        "speaker": "k", "cont": True,
+                        "text": "And you never once wrote back."},
+                       {"kind": "bubble", "panel": "P2", "order": 1,
+                        "speaker": "k", "text": "Why?"}]}
+        lay, f = core.load_layout(copy.deepcopy(d))
+        f += core.place(lay) + core.check(lay)
+        self.assertNotIn("CHAIN-BROKEN", codes(f))
+        whole = [t for _, t in core.chain_texts(d["items"])]
+        self.assertEqual(whole[0], "I waited three winters for you. And you "
+                                   "never once wrote back.")
+
